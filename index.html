@@ -72,7 +72,15 @@
     .resource-card h3 { margin-bottom: 0.5rem !important; }
     .hf-icon { height: 1.1em; width: auto; vertical-align: -0.15em; }
     .hf-icon-lg { height: 1.2em; }
-    .affil-logo { height: 72px; width: auto; margin: 0.75rem 0 0.25rem; }
+    .lab-badge { margin: 1rem 0 .25rem; }
+    .lab-badge a { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem 1rem .35rem .45rem;
+      border: 1px solid var(--border-color); border-radius: 999px; background: var(--background-secondary);
+      color: var(--text-primary); font-size: .95rem; text-decoration: none; transition: var(--transition); }
+    .lab-badge a:hover { border-color: var(--primary-color); color: var(--primary-color); box-shadow: var(--shadow-sm); }
+    .lab-badge-logo { height: 28px; width: 28px; display: block; }
+    .lab-badge-name { font-weight: 700; }
+    .lab-badge-org { color: var(--text-secondary); padding-left: .5rem; border-left: 1px solid var(--border-color); }
+    @media (max-width: 520px) { .lab-badge-org { display: none; } }
   </style>
 
   <script type="application/ld+json">
@@ -113,11 +121,19 @@
             </div>
 
             <div class="is-size-5 publication-authors">
-              <img src="static/images/cau_logo.png" alt="Chung-Ang University logo" class="affil-logo"><br>
-              <span class="author-block">School of Computer Science and Engineering, Chung-Ang University, Seoul, South Korea</span>
+              <span class="author-block">School of Computer Science and Engineering,
+                <a href="https://www.cau.ac.kr/" target="_blank" rel="noopener">Chung-Ang University</a>, Seoul, South Korea</span>
+            </div>
+
+            <div class="lab-badge">
+              <a href="https://www.cau.ac.kr/" target="_blank" rel="noopener">
+                <img src="static/images/cau_logo.png" alt="" class="lab-badge-logo">
+                <span class="lab-badge-name">Chung-Ang University</span>
+                <span class="lab-badge-org">CSE 59358-01 3D Machine Intelligence</span>
+              </a>
             </div>
             <div class="is-size-6 publication-authors" style="margin-top: 0.5rem;">
-              Team 06 &middot; Task ID: T12 &middot; CSE 59358-01 3D Machine Intelligence, Fall 2026
+              Team 06 &middot; Task ID: T12 &middot; Fall 2026
             </div>
 
             <div class="column has-text-centered">
