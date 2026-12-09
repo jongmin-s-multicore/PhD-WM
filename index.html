@@ -194,7 +194,36 @@
       <div class="content in-short">
         <h2 class="title is-3 has-text-centered">Why PhD-WM</h2>
 
-        <h3 class="title is-5">The problem</h3>
+        <h3 class="title is-5">Why don&rsquo;t world models know physics?</h3>
+        <p>
+          A world model predicts how a scene will evolve, and robots, driving systems and interactive simulators plan with
+          those predictions. The predictions look plausible, but over long horizons, and especially outside the training
+          data, they stop following physical laws. Planning relies on exactly these long, out-of-distribution predictions,
+          so this is a serious limitation.
+        </p>
+        <p>
+          A physics simulator keeps simple laws without effort, and much of physics-based learning has improved accuracy the
+          same way: by handing the model explicit physical quantities such as positions, velocities or the governing
+          equations. A world model has none of these. It sees only pixels, and it does not know which dynamics apply to the
+          scene in front of it.
+        </p>
+        <p>
+          LeHami and Latent Dynamics Reasoning (LDR) close part of this gap by building an assumed law into the architecture,
+          a symplectic position&ndash;momentum predictor or explicit kinematic integration, and extracting the matching
+          quantities from pixels with a lightweight encoder. This works for uniform motion, 2D balls and small mechanical
+          systems. The real world is harder in two ways: what a camera sees is richer than such encoders can represent, and
+          the dynamics are richer than any single assumed law.
+        </p>
+
+        <h3 class="title is-5">Our starting point</h3>
+        <p>
+          We assume instead that the features of a strong pre-trained encoder already describe the physical state in an
+          abstract form. DINOv2 was never trained to obey a physical law, so nothing ties its features to dynamics. We build
+          that tie ourselves, with the temporal derivative: next to each patch feature we keep how fast it is changing, and
+          we train the predictor on both.
+        </p>
+
+        <h3 class="title is-5">The problem, in one example</h3>
         <p>
           Show DINO-WM a cloth 4.2 times larger than any cloth it was trained on. Over nine predicted steps it draws the cloth
           smaller, on average about 30&nbsp;% of the way back toward the training sizes (drift \(u = 0.296\)).
