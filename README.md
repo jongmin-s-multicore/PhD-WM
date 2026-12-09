@@ -35,16 +35,16 @@ We evaluate out-of-distribution generalization on deformable and particle-based 
 
 ## Core code
 
-The method itself is a small amount of code on top of DINO-WM. The rest of `ptc_cloth/` is experiment machinery: data generation (Push Sand, water), evaluation, sealed readers, ablation variants and PushT planning.
+The method itself is a small amount of code on top of DINO-WM. The rest of `phdwm/` is experiment machinery: data generation (Push Sand, water), evaluation, sealed readers, ablation variants and PushT planning.
 
 | What | Where |
 |---|---|
-| Predictor (Ours): per-patch state (q, p), shared Transformer core, residual update q + Δq, p + Δp | `FreePredictor` in [`ptc_cloth/work/results/lc6_patch/lc6p_models.py`](ptc_cloth/work/results/lc6_patch/lc6p_models.py) |
-| Transformer core reused from the DINO-WM ViT predictor | `make_core` in the same file (`models/vit.py`) |
-| q = standardized frozen DINOv2 patch tokens; p = Savitzky–Golay temporal derivative of q | `Standardize` in [`lc6_patch/lc6p_train.py`](ptc_cloth/work/results/lc6_patch/lc6p_train.py); `sg_momentum` in [`lehami_phyworld/lh_common.py`](ptc_cloth/work/results/lehami_phyworld/lh_common.py) |
+| Predictor (Ours): per-patch state (q, p), shared Transformer core, residual update q + Δq, p + Δp | `FreePredictor` in [`phdwm/lc6_patch/lc6p_models.py`](phdwm/lc6_patch/lc6p_models.py) |
+| Transformer core reused from the DINO-WM ViT predictor | `make_core` in the same file (`dino_wm/models/vit.py`) |
+| q = standardized frozen DINOv2 patch tokens; p = Savitzky–Golay temporal derivative of q | `Standardize` in [`lc6_patch/lc6p_train.py`](phdwm/lc6_patch/lc6p_train.py); `sg_momentum` in [`lehami_phyworld/lh_common.py`](phdwm/lehami_phyworld/lh_common.py) |
 | Autoregressive rollout loss (anchor at frame 3, self-fed steps, MSE on q and p) | `lehami_loss` in `lh_common.py` (our model passes `zero_sigreg`, so the SIGReg term is zero) |
-| Training loop (AdamW, cosine decay, batch 8, fp32) | `cmd_train` in `lc6p_train.py`; run for the report by [`cloth_mid4/m4_train.py`](ptc_cloth/work/results/cloth_mid4/m4_train.py) (`train --kind PT --arm C`) |
-| Teacher-forced variant (R-TF / R1) | [`ptc_mech/`](ptc_cloth/work/results/ptc_mech) (`run_pm_r1.sh`), [`ptc_split/rs_models.py`](ptc_cloth/work/results/ptc_split/rs_models.py) |
+| Training loop (AdamW, cosine decay, batch 8, fp32) | `cmd_train` in `lc6p_train.py`; run for the report by [`cloth_mid4/m4_train.py`](phdwm/cloth_mid4/m4_train.py) (`train --kind PT --arm C`) |
+| Teacher-forced variant (R-TF / R1) | [`ptc_mech/`](phdwm/ptc_mech) (`run_pm_r1.sh`), [`ptc_split/rs_models.py`](phdwm/ptc_split/rs_models.py) |
 
 ## Main results
 
@@ -94,7 +94,7 @@ In the code and in the result documents our model is called **PT-C**. The report
 
 | Report | Code and documents |
 |---|---|
-| DINO-WM (teacher-forced) | DINO-WM mid4 base, row B (`ptc_cloth/work/thread0-clothsize`, `predictor_multi.py`) |
+| DINO-WM (teacher-forced) | DINO-WM mid4 base, row B (`dino_wm_cloth`, `predictor_multi.py`) |
 | DINO-WM (autoregressive) | row M (`cloth_mid4/m4_mmodel_v2.py`, `m4_mtrain_v2.py`) |
 | Ours (autoregressive) | PT-C, row C (`cloth_mid4/m4_train_v2.py`, model in `lc6_patch/lc6p_models.py`) |
 | Ours (teacher-forced) | R-TF / R1 (`ptc_split/rs_models.py`, `rs_train.py`; `ptc_mech/`) |
@@ -103,28 +103,49 @@ In the code and in the result documents our model is called **PT-C**. The report
 
 Repository: https://github.com/jongmin-s-multicore/PhD-WM (branch `main`). The submitted zip is `git archive` of `main` at the submission deadline; the commit id is stored as the zip comment (`unzip -z <zip>`).
 
-This is a copy of branch `hanbin5/ptc-cloth` of [jongmin-s-multicore/thread0](https://github.com/jongmin-s-multicore/thread0/tree/hanbin5/ptc-cloth) at commit `56a682b`, plus the scripts that draw the report figures (`paper_figures/`).
+```
+PhD-WM/
+├── phdwm/            our code: model, training, evaluation and analysis, one folder per experiment
+│   ├── lc6_patch/        the predictor (lc6p_models.py) and its training loop (lc6p_train.py)
+│   ├── cloth_mid4/       Cloth Size: training on four sizes, evaluation (Table 1)
+│   ├── ptc_mech/         ablations and Ours (teacher-forced) (Table 3)
+│   ├── ptc_split/        teacher forcing vs rollout training
+│   ├── ptc_other/        Pour Water (Table 2, early fill)
+│   ├── sand_sim/, water_sim/, multi_amount/   Push Sand data generation, training, evaluation (Table 2)
+│   ├── pusht_planning_ptc/   PushT planning (Table 4)
+│   ├── long_rollout/     50-step rollouts (appendix)
+│   ├── lehami_phyworld/  shared rollout loss (lh_common.py)
+│   └── ...               other experiments of the project that are not in the report tables
+├── figures/          scripts and stored values of every report figure and table
+├── dino_wm/          DINO-WM code (fork of gaoyuezhou/dino_wm at 0a9492f) and our reproduction (repro/)
+├── dino_wm_cloth/    the DINO-WM checkout used for the cloth runs (predictor_multi.py, data loaders)
+├── docs/             design and result of each experiment (Korean), sealed readings, report tables, run records, sources and licenses
+├── assets/           images of this README
+└── environment.yaml
+```
+
+The code was developed on branch `hanbin5/ptc-cloth` of [jongmin-s-multicore/thread0](https://github.com/jongmin-s-multicore/thread0/tree/hanbin5/ptc-cloth) (commit `56a682b`) and reorganized into these folders for this release. Our code is about 155,000 lines of Python in 455 files plus 112 shell run scripts; the DINO-WM code is about 16,000 lines.
 
 | Path | Content |
 |---|---|
-| `train.py`, `plan.py`, `models/`, `conf/`, `datasets/`, `env/`, `planning/` | DINO-WM code (fork of [gaoyuezhou/dino_wm](https://github.com/gaoyuezhou/dino_wm) at `0a9492f`); see `README_upstream.md` |
-| `repro/` | our DINO-WM reproduction: environment setup, settings (`repro/SETTINGS.md`), evaluation scripts |
-| `ptc_cloth/work/results/` | our model, training, evaluation and analysis code for every experiment in the report |
-| `ptc_cloth/docs/` | design (written before the values) and result of each experiment (Korean) |
-| `ptc_cloth/reports/`, `ptc_cloth/analysis/` | report tables and the sealed readings the report numbers come from |
-| `ptc_cloth/figures/` | earlier versions of the cloth and PushT figures with the values behind them |
-| `paper_figures/` | the scripts and values of the figures in the report (see below) |
-| `README_ptc_cloth.md`, `ptc_cloth/README.md`, `ptc_cloth/README_20261209.md` | detailed READMEs of the experiments, setup and runs |
+| `phdwm/` | our model, training, evaluation and analysis code for every experiment in the report |
+| `figures/` | the scripts and values of the figures and tables in the report (see below) |
+| `dino_wm/` | DINO-WM code (`train.py`, `plan.py`, `models/`, `conf/`, `datasets/`, `env/`, `planning/`); see `dino_wm/README.md`. `dino_wm/repro/`: our DINO-WM reproduction (environment setup, settings `dino_wm/repro/SETTINGS.md`, evaluation scripts) |
+| `dino_wm_cloth/` | DINO-WM with the cloth data loaders, used to train DINO-WM (teacher-forced) and imported by `phdwm/` for the ViT predictor core |
+| `docs/design/` | design (written before the values) and result of each experiment (Korean) |
+| `docs/reports/`, `docs/analysis/` | report tables and the sealed readings the report numbers come from |
+| `docs/old_figures/` | earlier versions of the cloth and PushT figures with the values behind them |
+| `docs/README_branch.md`, `docs/README_experiments.md`, `docs/README_20261209.md` | detailed READMEs of the experiments, setup and runs |
 
-Datasets and checkpoints are not in this repository. They are on Hugging Face (links above). `ptc_cloth/README.md` ("Stored files on Hugging Face") says where to put each file.
+Datasets and checkpoints are not in this repository. They are on Hugging Face (links above). `docs/README_experiments.md` ("Stored files on Hugging Face") says where to put each file.
 
 This is our own experiment, not a reproduction of a published paper. DINO-WM is the baseline; we retrained it on our data with its original setting (teacher-forced) and with our training setting (autoregressive).
 
 ## Environment
 
 - Python 3.9.19, PyTorch 2.3.0 + CUDA 12.1, torchvision 0.18.0 (full list: `environment.yaml`).
-  `conda env create -f environment.yaml`, then `repro/setup/` installs the rest; check with `repro/setup/check_env.sh`.
-- Cloth, sand and water data were generated with PyFleX (`env/deformable_env`, `ptc_cloth/work/results/sand_sim`, `water_sim`).
+  `conda env create -f environment.yaml`, then `dino_wm/repro/setup/` installs the rest; check with `dino_wm/repro/setup/check_env.sh`.
+- Cloth, sand and water data were generated with PyFleX (`dino_wm/env/deformable_env`, `phdwm/sand_sim`, `phdwm/water_sim`).
 - Frozen encoder: DINOv2 ViT-S/14 (downloaded by `torch.hub`).
 - GPUs: RTX 3090 Ti and RTX 3090 (24 GB). Our model: batch 8, 13-frame clips, 61,170 steps, fp32, peak GPU memory 3.70 GiB (torch), 0.154–0.165 s per step on an RTX 3090 Ti. DINO-WM (autoregressive): 3.62 GiB, 0.144–0.155 s per step.
 
@@ -138,17 +159,17 @@ Nothing large is stored in this repository. Download with `huggingface-cli downl
 | Cloth Size evaluation sets (0.10–4.2×, 100 episodes each) | dataset [`hanbin5/cloth-sim-eval`](https://huggingface.co/datasets/hanbin5/cloth-sim-eval) | Table 1, figures |
 | Our checkpoints (PT-C, R-TF/R1, ablation rows, Pour Water, Push Sand, PushT), token statistics, evaluation outputs, videos | model [`hanbin5/ptc-cloth`](https://huggingface.co/hanbin5/ptc-cloth) (`cloth_mid4/`, `mech/`, `ptc_split/`, `other_datasets/`, `multi_amount/`, `pusht_planning/`, `long_rollout/`, `eval/`, `stats/`, `videos/`) | all tables |
 | DINO-WM (teacher-forced) cloth checkpoints | model [`hanbin5/dino-wm-cloth-size`](https://huggingface.co/hanbin5/dino-wm-cloth-size) | DINO-WM rows |
-| Pour Water data | ACWM-Phys (see `ptc_cloth/SOURCES_20261209.md`) | Table 2 |
-| PushT data | DINO-WM release (see `README_upstream.md`) | Table 4 |
-| Push Sand data | generated with `ptc_cloth/work/results/sand_sim/` and `water_sim/` (PyFleX) | Table 2 |
+| Pour Water data | ACWM-Phys (see `docs/SOURCES_20261209.md`) | Table 2 |
+| PushT data | DINO-WM release (see `dino_wm/README.md`) | Table 4 |
+| Push Sand data | generated with `phdwm/sand_sim/` and `water_sim/` (PyFleX) | Table 2 |
 
-`ptc_cloth/README.md` ("Stored files on Hugging Face") says where to put each file. Rows that were still training on 2026-12-09 (R1b seed 2, Push Sand teacher-forced and water seed 1, PushT and Pour Water teacher-forced) are added to `hanbin5/ptc-cloth` after they are checked.
+`docs/README_experiments.md` ("Stored files on Hugging Face") says where to put each file. Rows that were still training on 2026-12-09 (R1b seed 2, Push Sand teacher-forced and water seed 1, PushT and Pour Water teacher-forced) are added to `hanbin5/ptc-cloth` after they are checked.
 
 ## Paths
 
-The scripts use these environment variables (`repro/env.sh` sets them; `ptc_cloth/README.md`, "Paths"):
+The scripts use these environment variables (`dino_wm/repro/env.sh` sets them; `docs/README_experiments.md`, "Paths"):
 
-- `DINO_WORK`: working folder. Copy `ptc_cloth/work/` into it, and put this repository with `ptc_cloth/work/thread0-clothsize/` over it at `$DINO_WORK/thread0-clothsize`.
+- `DINO_WORK`: working folder. Copy `phdwm/` to `$DINO_WORK/results/` and `dino_wm_cloth/` to `$DINO_WORK/thread0-clothsize` (see the folder map under "Exact commands").
 - `DATASET_DIR`: data folder (Hugging Face datasets above).
 - `DINO_TRAIN`: DINO-WM training outputs.
 
@@ -160,22 +181,22 @@ Run the scripts from `$DINO_WORK`. Each folder has a README with the arguments; 
 
 | Report | Training | Evaluation and numbers | Figure |
 |---|---|---|---|
-| Table 1 (cloth size, u), Fig. 3 (size readout) | `cloth_mid4/run_m4_stage1.sh` (inputs, PT-C seed 0), `run_m4_c_seed.sh 1`, `2` (PT-C seeds), `run_m4_m_seed_v2.sh checks` then `0`, `1`, `2` (DINO-WM autoregressive); DINO-WM teacher-forced: `ptc_cloth/work/thread0-clothsize/repro/colab/predictor_multi.py`; Ours teacher-forced: `ptc_split/rs_train.py`, `ptc_mech/` (R1) | `cloth_mid4/run_m4_stage2.sh`, `run_m4_f_eval.sh eval all`, `run_m4_f_eval.sh report` (`m4_report_f.py`); values in `ptc_cloth/reports/cloth_mid4_followup/` | `python paper_figures/main/fig_size_readout_v5.py --out <stem>` |
-| Fig. 4 (4.2× qualitative) | as above | shared decoder: `lc6_patch/run_stage0.sh` | `paper_figures/main/fig5_cloth42_qual_v3.py` |
-| Table 2 (Pour Water, Push Sand) | `ptc_other/` (Pour Water), `multi_amount/`, `sand_sim/`, `water_sim/` (Push Sand, one and three amounts) | `multi_amount/ma_eval_v*.py`, `ptc_other/`; early fill: `paper_figures/early_fill/po_pour_early_fill.py`, `early_fill_core.py` | Fig. (early fill): `paper_figures/verified/fig6_pour_early_fill/fig6_pour_early_fill_v2.py` |
-| Table 3 (ablations) | `ptc_mech/run_pm_e3.sh`, `run_pm_r1.sh`, `run_pm_e6.sh` (see the Table 3 commands below) | `ptc_mech/run_pm_eval_v5.sh`; numbers: `paper_figures/ablation/pm_2x2_v1.py`, `ptc_cloth/analysis/ptc_mechanism/pm_read_v31.py` | – |
-| Table 4 (PushT planning), PushT figure | `pusht_planning_ptc/` | `pusht_planning_ptc/` (MPC-CEM, 300 samples, top 30, 30 steps) | `paper_figures/pusht/fig_pusht_planning_v3.py` |
-| u(k) over 9 steps | as Table 1 | as Table 1 | `paper_figures/main/fig_u_k_v4.py --out <stem>` |
-| u(k) over 50 steps, decoded long rollouts | as Table 1 | `long_rollout/run_gen_long.sh`, `run_lr_eval.sh`, `run_lr_eval_r1_v2.sh` | `paper_figures/main/fig_u_k_long_v2.py`; `long_frames.py` makes `out/long_frames.npz` (35 MB, not stored), then `fig_long_qual.py` |
-| Physical consistency table | as Table 1 and 2 | `paper_figures/consistency/phys_violations_v1.py` (see below) | – |
+| Table 1 (cloth size, u), Fig. 3 (size readout) | `cloth_mid4/run_m4_stage1.sh` (inputs, PT-C seed 0), `run_m4_c_seed.sh 1`, `2` (PT-C seeds), `run_m4_m_seed_v2.sh checks` then `0`, `1`, `2` (DINO-WM autoregressive); DINO-WM teacher-forced: `dino_wm_cloth/repro/colab/predictor_multi.py`; Ours teacher-forced: `ptc_split/rs_train.py`, `ptc_mech/` (R1) | `cloth_mid4/run_m4_stage2.sh`, `run_m4_f_eval.sh eval all`, `run_m4_f_eval.sh report` (`m4_report_f.py`); values in `docs/reports/cloth_mid4_followup/` | `python figures/main/fig_size_readout_v5.py --out <stem>` |
+| Fig. 4 (4.2× qualitative) | as above | shared decoder: `lc6_patch/run_stage0.sh` | `figures/main/fig5_cloth42_qual_v3.py` |
+| Table 2 (Pour Water, Push Sand) | `ptc_other/` (Pour Water), `multi_amount/`, `sand_sim/`, `water_sim/` (Push Sand, one and three amounts) | `multi_amount/ma_eval_v*.py`, `ptc_other/`; early fill: `figures/early_fill/po_pour_early_fill.py`, `early_fill_core.py` | Fig. (early fill): `figures/verified/fig6_pour_early_fill/fig6_pour_early_fill_v2.py` |
+| Table 3 (ablations) | `ptc_mech/run_pm_e3.sh`, `run_pm_r1.sh`, `run_pm_e6.sh` (see the Table 3 commands below) | `ptc_mech/run_pm_eval_v5.sh`; numbers: `figures/ablation/pm_2x2_v1.py`, `docs/analysis/ptc_mechanism/pm_read_v31.py` | – |
+| Table 4 (PushT planning), PushT figure | `pusht_planning_ptc/` | `pusht_planning_ptc/` (MPC-CEM, 300 samples, top 30, 30 steps) | `figures/pusht/fig_pusht_planning_v3.py` |
+| u(k) over 9 steps | as Table 1 | as Table 1 | `figures/main/fig_u_k_v4.py --out <stem>` |
+| u(k) over 50 steps, decoded long rollouts | as Table 1 | `long_rollout/run_gen_long.sh`, `run_lr_eval.sh`, `run_lr_eval_r1_v2.sh` | `figures/main/fig_u_k_long_v2.py`; `long_frames.py` makes `out/long_frames.npz` (35 MB, not stored), then `fig_long_qual.py` |
+| Physical consistency table | as Table 1 and 2 | `figures/consistency/phys_violations_v1.py` (see below) | – |
 
-The figure scripts read the values in their `out/*.json` files and the sealed readings under `ptc_cloth/analysis/`; they do not recompute evaluations. `paper_figures/main/*.py` import the drawing code of `paper_figures/mid4/`.
+The figure scripts read the values in their `out/*.json` files and the sealed readings under `docs/analysis/`; they do not recompute evaluations. `figures/main/*.py` import the drawing code of `figures/mid4/`.
 
 ## Exact commands for each table and figure
 
-**Before running a figure or table script.** The scripts were written for the working folder of our machine and keep its layout. Copy the folders to these places under `$DINO_WORK`: `ptc_cloth/work/results` → `results/`, `ptc_cloth/analysis` → `results/lab/analysis`, `ptc_cloth/docs` → `results/lab/design`, `paper_figures/main` → `results/paper-phase-space-wm/output/figures`, `paper_figures/mid4` → `results/paper_figures/mid4`, `paper_figures/verified` → `results/paper_figures/20261209_verified`, `paper_figures/early_fill` → `results/ptc_other/early_fill`, `paper_figures/pusht` → `results/pusht_planning_ptc/paper_fig`. They read evaluation outputs under `$DINO_WORK/runs/` (download them from Hugging Face `hanbin5/ptc-cloth`). Some figure scripts also check sha256 lists of our machine (`runs/lab/hardware/...`) that are not released, and the `$DINO_WORK` path rewrite changed a few pinned json files; these checks then stop the script.
+**Before running a figure or table script.** The scripts were written for the working folder of our machine and keep its layout. Copy the folders to these places under `$DINO_WORK`: `phdwm` → `results/`, `docs/analysis` → `results/lab/analysis`, `docs/design` → `results/lab/design`, `figures/main` → `results/paper-phase-space-wm/output/figures`, `figures/mid4` → `results/figures/mid4`, `figures/verified` → `results/figures/20261209_verified`, `figures/early_fill` → `results/ptc_other/early_fill`, `figures/pusht` → `results/pusht_planning_ptc/paper_fig`. They read evaluation outputs under `$DINO_WORK/runs/` (download them from Hugging Face `hanbin5/ptc-cloth`). Some figure scripts also check sha256 lists of our machine (`runs/lab/hardware/...`) that are not released, and the `$DINO_WORK` path rewrite changed a few pinned json files; these checks then stop the script.
 
-**What we checked for this release.** We did not re-run the figure scripts from this release. Each figure's drawn values are stored next to it in `paper_figures/*/out/*.json`, and the Table 3 values in `paper_figures/ablation/` were checked against the report. Table 3 rows "visual latent q only" and "+ patch-wise projection" got more seeds after the report was written; the table below gives both.
+**What we checked for this release.** We did not re-run the figure scripts from this release. Each figure's drawn values are stored next to it in `figures/*/out/*.json`, and the Table 3 values in `figures/ablation/` were checked against the report. Table 3 rows "visual latent q only" and "+ patch-wise projection" got more seeds after the report was written; the table below gives both.
 
 ### Table 1, Table 4 and the figures
 
@@ -183,34 +204,34 @@ Run every command from `$DINO_WORK`. The figure scripts find each other by their
 
 | In this repository | Place under `$DINO_WORK` |
 |---|---|
-| `ptc_cloth/work/results/<x>` | `results/<x>` |
-| `ptc_cloth/analysis/<x>` | `results/lab/analysis/<x>` |
-| `paper_figures/main/` | `results/paper-phase-space-wm/output/figures/` |
-| `paper_figures/mid4/` | `results/paper_figures/mid4/` |
-| `paper_figures/verified/` | `results/paper_figures/20261209_verified/` |
-| `paper_figures/early_fill/` | `results/ptc_other/early_fill/` |
-| `paper_figures/pusht/` (`fig_pusht_planning_v3.py`) | `results/pusht_planning_ptc/paper_fig/` |
-| `paper_figures/table1/pm_r1seeds_small_v1.py` | `results/lab/analysis/ptc_mechanism/` |
+| `phdwm/<x>` | `results/<x>` |
+| `docs/analysis/<x>` | `results/lab/analysis/<x>` |
+| `figures/main/` | `results/paper-phase-space-wm/output/figures/` |
+| `figures/mid4/` | `results/figures/mid4/` |
+| `figures/verified/` | `results/figures/20261209_verified/` |
+| `figures/early_fill/` | `results/ptc_other/early_fill/` |
+| `figures/pusht/` (`fig_pusht_planning_v3.py`) | `results/pusht_planning_ptc/paper_fig/` |
+| `figures/table1/pm_r1seeds_small_v1.py` | `results/lab/analysis/ptc_mechanism/` |
 
 Evaluation of the cloth rows runs on an RTX 3090 Ti (the scripts check the card kind). Each cloth u is the mean over seeds of five checkpoints (steps 53,014–61,170), model steps 4–12.
 
 | Item | Training | Evaluation | Numbers / figure | Value read from (in this repository) |
 |---|---|---|---|---|
-| Table 1, DINO-WM (teacher-forced), seeds 1–3 | `ptc_cloth/work/thread0-clothsize/repro/colab/predictor_multi.py` (batch 24, 61,875 steps, TF32 and bf16; `README_ptc_cloth.md`); checkpoints on HF `hanbin5/dino-wm-cloth-size` | `CUDA_VISIBLE_DEVICES=0 bash results/cloth_mid4/run_m4_stage2.sh` (step 3, `m4_dino_eval.py` -> `runs/cloth_mid4/eval/dino_mid4.npz`) | `bash results/cloth_mid4/run_m4_f_eval.sh report` (`m4_report_f.py`) | `ptc_cloth/reports/cloth_mid4_followup/m4f_values.json`, `m4f_tables.md` |
+| Table 1, DINO-WM (teacher-forced), seeds 1–3 | `dino_wm_cloth/repro/colab/predictor_multi.py` (batch 24, 61,875 steps, TF32 and bf16; `docs/README_branch.md`); checkpoints on HF `hanbin5/dino-wm-cloth-size` | `CUDA_VISIBLE_DEVICES=0 bash results/cloth_mid4/run_m4_stage2.sh` (step 3, `m4_dino_eval.py` -> `runs/cloth_mid4/eval/dino_mid4.npz`) | `bash results/cloth_mid4/run_m4_f_eval.sh report` (`m4_report_f.py`) | `docs/reports/cloth_mid4_followup/m4f_values.json`, `m4f_tables.md` |
 | Table 1, DINO-WM (autoregressive) = M, seeds 0–2 | `CUDA_VISIBLE_DEVICES=0 bash results/cloth_mid4/run_m4_m_seed_v2.sh checks`, then `bash results/cloth_mid4/run_m4_m_seed_v2.sh <S>` | `CUDA_VISIBLE_DEVICES=0 bash results/cloth_mid4/run_m4_f_eval.sh eval M0 M1 M2` | `bash results/cloth_mid4/run_m4_f_eval.sh report` | same `m4f_values.json` |
 | Table 1, Ours (autoregressive) = PT-C, seeds 0–2 | seed 0: `CUDA_VISIBLE_DEVICES=0 bash results/cloth_mid4/run_m4_stage1.sh`; seeds 1, 2: `bash results/cloth_mid4/run_m4_c_seed.sh <S>` | seed 0: `bash results/cloth_mid4/run_m4_stage2.sh`; seeds 1, 2: `bash results/cloth_mid4/run_m4_f_eval.sh eval C1 C2` | `bash results/cloth_mid4/run_m4_f_eval.sh report` | same `m4f_values.json` |
-| Table 1, Ours (teacher-forced) = R1, seeds 0–2, large sizes (2.00, 2.48, 4.2×) | `bash results/ptc_mech/run_pm_r1.sh R1 <S>` | `bash results/ptc_mech/run_pm_eval_v5.sh eval R1 <S>` | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lab/analysis/ptc_mechanism/pm_r1seeds_v2.py runs/ptc_mech <out.json> --eye results/lab/analysis/ptc_mechanism/eye_analyst.json` | `ptc_cloth/analysis/ptc_mechanism/pm_r1seeds_20261209T015017Z.json`, `reading_r1seeds_3.md` |
-| Table 1, Ours (teacher-forced) = R1, small sizes (0.10, 0.26, 0.40×) | as above | as above | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lab/analysis/ptc_mechanism/pm_r1seeds_small_v1.py <out.json>` | `paper_figures/table1/pm_r1seeds_small_20261209T104539Z.json`, `reading_r1seeds_small.md` |
-| Fig. size readout | as Table 1 | as Table 1 | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_size_readout_v5.py --out <stem>` (R1 row: `paper_figures/mid4/r1row_v3.py`) | `paper_figures/main/out/fig_size_readout_v5.json` |
-| Fig. 4.2× qualitative | as Table 1 | decoded with the shared decoder (`results/lc6_patch/run_stage0.sh`; HF `lc6_patch/decoders`) | `CUDA_VISIBLE_DEVICES= LD_LIBRARY_PATH=$HOME/.mujoco/mujoco210/bin:/usr/lib/nvidia _FIG5_LD_READY=1 envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig5_cloth42_qual_v3.py --out <stem>` | `paper_figures/main/out/fig5_cloth42_qual_v3.json` |
-| u(k), 9 steps (appendix) | as Table 1 | as Table 1 | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_u_k_v4.py --out <stem>` | `paper_figures/main/out/fig_u_k_v4.json` |
+| Table 1, Ours (teacher-forced) = R1, seeds 0–2, large sizes (2.00, 2.48, 4.2×) | `bash results/ptc_mech/run_pm_r1.sh R1 <S>` | `bash results/ptc_mech/run_pm_eval_v5.sh eval R1 <S>` | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lab/analysis/ptc_mechanism/pm_r1seeds_v2.py runs/ptc_mech <out.json> --eye results/lab/analysis/ptc_mechanism/eye_analyst.json` | `docs/analysis/ptc_mechanism/pm_r1seeds_20261209T015017Z.json`, `reading_r1seeds_3.md` |
+| Table 1, Ours (teacher-forced) = R1, small sizes (0.10, 0.26, 0.40×) | as above | as above | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lab/analysis/ptc_mechanism/pm_r1seeds_small_v1.py <out.json>` | `figures/table1/pm_r1seeds_small_20261209T104539Z.json`, `reading_r1seeds_small.md` |
+| Fig. size readout | as Table 1 | as Table 1 | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_size_readout_v5.py --out <stem>` (R1 row: `figures/mid4/r1row_v3.py`) | `figures/main/out/fig_size_readout_v5.json` |
+| Fig. 4.2× qualitative | as Table 1 | decoded with the shared decoder (`results/lc6_patch/run_stage0.sh`; HF `lc6_patch/decoders`) | `CUDA_VISIBLE_DEVICES= LD_LIBRARY_PATH=$HOME/.mujoco/mujoco210/bin:/usr/lib/nvidia _FIG5_LD_READY=1 envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig5_cloth42_qual_v3.py --out <stem>` | `figures/main/out/fig5_cloth42_qual_v3.json` |
+| u(k), 9 steps (appendix) | as Table 1 | as Table 1 | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_u_k_v4.py --out <stem>` | `figures/main/out/fig_u_k_v4.json` |
 | 50-step data | none | `CUDA_VISIBLE_DEVICES=0 bash results/long_rollout/run_gen_long.sh bench`, then `CUDA_VISIBLE_DEVICES=0 LR_N=50 bash results/long_rollout/run_gen_long.sh gen` | – | – |
-| u(k), 50 steps (appendix) | as Table 1 | `CUDA_VISIBLE_DEVICES=0 bash results/long_rollout/run_lr_eval.sh all`; R1: `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 bash results/long_rollout/run_lr_eval_r1_v2.sh` | `CUDA_VISIBLE_DEVICES= python results/long_rollout/lr_eval_v2.py report`, then `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_u_k_long_v2.py --out <stem>` | `paper_figures/table1/long_rollout_report_v2/values.json`, `paper_figures/main/out/fig_u_k_long_v2.json` |
-| Decoded 50-step rollouts (appendix) | as Table 1 | as above | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/long_frames.py` (writes `out/long_frames.npz`, 35 MB, not stored), then `envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_long_qual.py` | `paper_figures/main/out/fig_long_qual.pdf` |
-| Early fill figure (Pour Water) | `CUDA_VISIBLE_DEVICES=0 bash results/ptc_other/run_po_pour.sh 0` (Ours); DINO-WM: `train.py` with `paper_figures/table2/train_pw_h1f5_hydra.yaml` | `CUDA_VISIBLE_DEVICES=0 bash results/ptc_other/run_po_pour_eval.sh 0` | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/ptc_other/early_fill/po_pour_early_fill.py --eval_dir runs/ptc_other/pour/eval --out results/ptc_other/early_fill/out`, then `python results/paper_figures/20261209_verified/fig6_pour_early_fill/fig6_pour_early_fill_v2.py --out <stem>` | `paper_figures/early_fill/out/early_fill_values.json` |
+| u(k), 50 steps (appendix) | as Table 1 | `CUDA_VISIBLE_DEVICES=0 bash results/long_rollout/run_lr_eval.sh all`; R1: `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 bash results/long_rollout/run_lr_eval_r1_v2.sh` | `CUDA_VISIBLE_DEVICES= python results/long_rollout/lr_eval_v2.py report`, then `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_u_k_long_v2.py --out <stem>` | `figures/table1/long_rollout_report_v2/values.json`, `figures/main/out/fig_u_k_long_v2.json` |
+| Decoded 50-step rollouts (appendix) | as Table 1 | as above | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/long_frames.py` (writes `out/long_frames.npz`, 35 MB, not stored), then `envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_long_qual.py` | `figures/main/out/fig_long_qual.pdf` |
+| Early fill figure (Pour Water) | `CUDA_VISIBLE_DEVICES=0 bash results/ptc_other/run_po_pour.sh 0` (Ours); DINO-WM: `train.py` with `figures/table2/train_pw_h1f5_hydra.yaml` | `CUDA_VISIBLE_DEVICES=0 bash results/ptc_other/run_po_pour_eval.sh 0` | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/ptc_other/early_fill/po_pour_early_fill.py --eval_dir runs/ptc_other/pour/eval --out results/ptc_other/early_fill/out`, then `python results/figures/20261209_verified/fig6_pour_early_fill/fig6_pour_early_fill_v2.py --out <stem>` | `figures/early_fill/out/early_fill_values.json` |
 | Table 4 PushT, training (DINO-WM = D-eq, history 3; Ours = PT-C) | `CUDA_VISIBLE_DEVICES=1 bash results/pusht_planning_ptc/run_pp_train.sh` (D-eq 49,701 steps, then PT-C 61,170 steps, same card) | – | – | HF `pusht_planning/checkpoints` |
-| Table 4 PushT, planning (MPC-CEM, 300 samples, top 30, 30 steps; RTX 3060) | as above | `bash results/pusht_planning_ptc/run_pp_eval_v4.sh $DINO_WORK/runs/pusht_planning_ptc_3060 <STAGE> [ROW]`, stages in order `link`, `vclips`, `vhost`, `vcompare`, `A deq`, `A ptc`, `A deq1`, `B deq`, `B ptc`, `C deq`, `C ptc`, `report` | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lab/analysis/pusht_planning_ptc/pp_analyst_read_v2.py runs/pusht_planning_ptc_3060 <out.json> runs/pusht_planning_ptc_3060/openloop/openloop.json` | `ptc_cloth/analysis/pusht_planning_ptc/pp_read_20261208T121234Z.json` |
-| PushT figure | as above | as above | `python3 results/pusht_planning_ptc/paper_fig/fig_pusht_planning_v3.py` | `paper_figures/pusht/fig_pusht_planning_v3.json`; inputs `paper_figures/pusht/inputs/openloop.json`, `pp_calc.json` |
+| Table 4 PushT, planning (MPC-CEM, 300 samples, top 30, 30 steps; RTX 3060) | as above | `bash results/pusht_planning_ptc/run_pp_eval_v4.sh $DINO_WORK/runs/pusht_planning_ptc_3060 <STAGE> [ROW]`, stages in order `link`, `vclips`, `vhost`, `vcompare`, `A deq`, `A ptc`, `A deq1`, `B deq`, `B ptc`, `C deq`, `C ptc`, `report` | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lab/analysis/pusht_planning_ptc/pp_analyst_read_v2.py runs/pusht_planning_ptc_3060 <out.json> runs/pusht_planning_ptc_3060/openloop/openloop.json` | `docs/analysis/pusht_planning_ptc/pp_read_20261208T121234Z.json` |
+| PushT figure | as above | as above | `python3 results/pusht_planning_ptc/paper_fig/fig_pusht_planning_v3.py` | `figures/pusht/fig_pusht_planning_v3.json`; inputs `figures/pusht/inputs/openloop.json`, `pp_calc.json` |
 
 The machine path inside the copied json files was replaced by `$DINO_WORK`, so their sha256 differ from the ones the figure scripts recorded. The commands were traced from the scripts' usage lines and READMEs and were not run again for this release.
 
@@ -218,30 +239,30 @@ The machine path inside the copied json files was replaced by `$DINO_WORK`, so t
 
 ### Table 2 (Amount retention, `tab:water_sand`) and the physical consistency table (`tab:consistency`)
 
-Run every command from `$DINO_WORK`. Paths are in this repository: `ptc_cloth/work/results/...` is copied to `$DINO_WORK/results/...`, `ptc_cloth/analysis/...` is `$DINO_WORK/results/lab/analysis/...`, and `paper_figures/...` holds the extra scripts and values. Environment variables for the training and eval chains (`PO_*`, `FT_REPO_CLOTH`, `LP_ROOT`, `TORCH_HOME`) are explained in each README named in the cell.
+Run every command from `$DINO_WORK`. Paths are in this repository: `phdwm/...` is copied to `$DINO_WORK/results/...`, `docs/analysis/...` is `$DINO_WORK/results/lab/analysis/...`, and `figures/...` holds the extra scripts and values. Environment variables for the training and eval chains (`PO_*`, `FT_REPO_CLOTH`, `LP_ROOT`, `TORCH_HOME`) are explained in each README named in the cell.
 
 | Item | Training command | Evaluation / number command | Where the value is read |
 |---|---|---|---|
-| Pour Water, DINO-WM (teacher-forced), R̄ 0.094 | `python train.py` in `thread0-clothsize` with the resolved config `paper_figures/table2/train_pw_h1f5_hydra.yaml` (October run `train_pw_h1f5`, env `acwm_pour_water`, loader `ptc_cloth/work/thread0-clothsize/datasets/acwm_pour_water_dset.py`, epoch 6 checkpoint used) | `CUDA_VISIBLE_DEVICES=0 bash results/ptc_other/run_po_pour_eval.sh 0` (README `results/ptc_other/README_po_pour_eval.md`), then `python results/lab/analysis/ptc_other_datasets/po_read_v5.py runs/ptc_other OUT` | `ptc_cloth/analysis/ptc_other_datasets/po_read_20261209T015658Z.json`, note `reading_pour.md` (high-water row) |
+| Pour Water, DINO-WM (teacher-forced), R̄ 0.094 | `python train.py` in `thread0-clothsize` with the resolved config `figures/table2/train_pw_h1f5_hydra.yaml` (October run `train_pw_h1f5`, env `acwm_pour_water`, loader `dino_wm_cloth/datasets/acwm_pour_water_dset.py`, epoch 6 checkpoint used) | `CUDA_VISIBLE_DEVICES=0 bash results/ptc_other/run_po_pour_eval.sh 0` (README `results/ptc_other/README_po_pour_eval.md`), then `python results/lab/analysis/ptc_other_datasets/po_read_v5.py runs/ptc_other OUT` | `docs/analysis/ptc_other_datasets/po_read_20261209T015658Z.json`, note `reading_pour.md` (high-water row) |
 | Pour Water, Ours (autoregressive), R̄ 0.055 | `CUDA_VISIBLE_DEVICES=0 bash results/ptc_other/run_po_pour.sh 0` (README `results/ptc_other/README_po_pour.md`) | same eval and reader as the row above | same json, `reading_pour.md` |
-| Pour Water early fill (DINO-WM 0.546, Ours 0.011, Real 0.007) | as the two rows above | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B paper_figures/early_fill/po_pour_early_fill.py --eval_dir runs/ptc_other/pour/eval --out paper_figures/early_fill/out` | `paper_figures/early_fill/out/early_fill_values.json`, `early_fill_tables.md` |
-| Push Sand one amount (DINO-WM 0.539, Ours 0.641; two seeds) | `bash results/sand_sim/run_sand_train_v2.sh single prep`, then `CUDA_VISIBLE_DEVICES=0 bash results/sand_sim/run_sand_train_v2.sh single ptc <seed>` and `... single dino <seed>` for seeds 0, 1 | `for s in prep encdec rows tokens report; do CUDA_VISIBLE_DEVICES=0 bash results/multi_amount/run_ma_eval_v7.sh $s <seed>; done`, then `python results/multi_amount/ma_report_seeds.py --env sand --seed0 runs/multi_amount/sand --seed1 runs/multi_amount/sand/seed1 --out runs/multi_amount/sand/report_seeds`, then `python results/lab/analysis/multi_amount/ma_read_v6.py --seed0 runs/multi_amount/sand --seed1 runs/multi_amount/sand/seed1 --env sand` | `paper_figures/table2/ma_read_v6_sand_s1_20261209T113806Z.json`, note `paper_figures/table2/reading_sand_s1.md` (2.0×, W1, seed mean) |
+| Pour Water early fill (DINO-WM 0.546, Ours 0.011, Real 0.007) | as the two rows above | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B figures/early_fill/po_pour_early_fill.py --eval_dir runs/ptc_other/pour/eval --out figures/early_fill/out` | `figures/early_fill/out/early_fill_values.json`, `early_fill_tables.md` |
+| Push Sand one amount (DINO-WM 0.539, Ours 0.641; two seeds) | `bash results/sand_sim/run_sand_train_v2.sh single prep`, then `CUDA_VISIBLE_DEVICES=0 bash results/sand_sim/run_sand_train_v2.sh single ptc <seed>` and `... single dino <seed>` for seeds 0, 1 | `for s in prep encdec rows tokens report; do CUDA_VISIBLE_DEVICES=0 bash results/multi_amount/run_ma_eval_v7.sh $s <seed>; done`, then `python results/multi_amount/ma_report_seeds.py --env sand --seed0 runs/multi_amount/sand --seed1 runs/multi_amount/sand/seed1 --out runs/multi_amount/sand/report_seeds`, then `python results/lab/analysis/multi_amount/ma_read_v6.py --seed0 runs/multi_amount/sand --seed1 runs/multi_amount/sand/seed1 --env sand` | `figures/table2/ma_read_v6_sand_s1_20261209T113806Z.json`, note `figures/table2/reading_sand_s1.md` (2.0×, W1, seed mean) |
 | Push Sand three amounts (DINO-WM 0.841, Ours 0.909; two seeds) | `bash results/sand_sim/run_sand_train_v2.sh multi prep`, then `... multi ptc <seed>` and `... multi dino <seed>` for seeds 0, 1 | same as the row above | same json and note |
-| Push Sand one amount, Ours (teacher-forced) 0.788 (seed 0) | `CUDA_VISIBLE_DEVICES=0 bash results/sand_sim/run_sand_train_tf_v2.sh single 0` (README `results/sand_sim/README_sand_train_tf_v2.md`) | eval rows as above, then `python results/multi_amount/ma_report_tf.py` (README `results/multi_amount/README_ma_report_tf.md`), then `python paper_figures/table2/ma_read_tf_v2.py runs/multi_amount/sand OUT` (sealed reader; options `--pair-move`, `--contact-json`, `--draws 10000`) | `paper_figures/table2/ma_read_tf_v2_sand_single_20261209T122847Z.json`, note `reading_tf_sand_single.md` |
-| Copy of the last observed frame, 0.927 | none | computed by the sealed reader of the row above (frame 3 held fixed) | `paper_figures/table2/reading_tf_sand_single.md` ("copy R", 2.0× W1) |
-| Physical consistency table (water, cloth 4.2×, 0.10×, 1.00×; all columns) | as Tables 1 and 2 | `PO_STUB_REAL_PY=envs/dino_wm/bin/python CUDA_VISIBLE_DEVICES= bash results/ptc_other/py_with_stubs.sh paper_figures/consistency/phys_violations_v1.py --threads 6` (README `paper_figures/consistency/README.md`; it reads the stored eval npz files) | `paper_figures/consistency/out/phys_violations_tables.md`, `out/phys_violations.json` |
+| Push Sand one amount, Ours (teacher-forced) 0.788 (seed 0) | `CUDA_VISIBLE_DEVICES=0 bash results/sand_sim/run_sand_train_tf_v2.sh single 0` (README `results/sand_sim/README_sand_train_tf_v2.md`) | eval rows as above, then `python results/multi_amount/ma_report_tf.py` (README `results/multi_amount/README_ma_report_tf.md`), then `python figures/table2/ma_read_tf_v2.py runs/multi_amount/sand OUT` (sealed reader; options `--pair-move`, `--contact-json`, `--draws 10000`) | `figures/table2/ma_read_tf_v2_sand_single_20261209T122847Z.json`, note `reading_tf_sand_single.md` |
+| Copy of the last observed frame, 0.927 | none | computed by the sealed reader of the row above (frame 3 held fixed) | `figures/table2/reading_tf_sand_single.md` ("copy R", 2.0× W1) |
+| Physical consistency table (water, cloth 4.2×, 0.10×, 1.00×; all columns) | as Tables 1 and 2 | `PO_STUB_REAL_PY=envs/dino_wm/bin/python CUDA_VISIBLE_DEVICES= bash results/ptc_other/py_with_stubs.sh figures/consistency/phys_violations_v1.py --threads 6` (README `figures/consistency/README.md`; it reads the stored eval npz files) | `figures/consistency/out/phys_violations_tables.md`, `out/phys_violations.json` |
 
 ### Table 3 (ablations at 4.2x, Cloth Size, u)
 
-Run from `$DINO_WORK` with the repo's `ptc_cloth/work/results/` copied to `$DINO_WORK/results/`. Every u is the mean over seeds of the five checkpoints 53,014–61,170 at 4.2x, model steps 4–12. Evaluation runs only on an RTX 3090 Ti (the scripts check the card).
+Run from `$DINO_WORK` with the repo's `phdwm/` copied to `$DINO_WORK/results/`. Every u is the mean over seeds of the five checkpoints 53,014–61,170 at 4.2x, model steps 4–12. Evaluation runs only on an RTX 3090 Ti (the scripts check the card).
 
 | Row (report) | Code row | Training | Evaluation | Number (reader) | Value read from (in repo) |
 |---|---|---|---|---|---|
-| visual latent q only, autoregressive (report: 0.215, 2 seeds; after the report, 3 seeds: 0.221) | E3, seeds 0–2 | `bash results/ptc_mech/run_pm_e3.sh <S>` | `bash results/ptc_mech/run_pm_eval_v5.sh eval E3 <S>` | `CUDA_VISIBLE_DEVICES= python -I paper_figures/ablation/pm_2x2_v1.py runs/ptc_mech <out.json> --eye results/lab/analysis/ptc_mechanism/eye_analyst.json` | `paper_figures/ablation/pm_2x2_v1_partial_20261209T134337Z.json` (`rows_64.2`), note `reading_2x2_partial.md` |
+| visual latent q only, autoregressive (report: 0.215, 2 seeds; after the report, 3 seeds: 0.221) | E3, seeds 0–2 | `bash results/ptc_mech/run_pm_e3.sh <S>` | `bash results/ptc_mech/run_pm_eval_v5.sh eval E3 <S>` | `CUDA_VISIBLE_DEVICES= python -I figures/ablation/pm_2x2_v1.py runs/ptc_mech <out.json> --eye results/lab/analysis/ptc_mechanism/eye_analyst.json` | `figures/ablation/pm_2x2_v1_partial_20261209T134337Z.json` (`rows_64.2`), note `reading_2x2_partial.md` |
 | visual latent q only, teacher-forced (report: 0.203, 1 seed; after the report, 2 seeds: 0.190) | R1b, seeds 0–1 | `bash results/ptc_mech/run_pm_r1.sh R1b <S>` | `bash results/ptc_mech/run_pm_eval_v5.sh eval R1b <S>` | same `pm_2x2_v1.py` run | same json |
 | q and p, autoregressive = Ours (0.186) | C (PT-C), seeds 0–2 | seed 0: `bash results/cloth_mid4/run_m4_stage1.sh`; seeds 1, 2: `bash results/cloth_mid4/run_m4_c_seed.sh <S>` | `bash results/cloth_mid4/run_m4_f_eval.sh eval all` | same `pm_2x2_v1.py` run | same json |
-| q and p, teacher-forced (0.100) | R1, seeds 0–2 | `bash results/ptc_mech/run_pm_r1.sh R1 <S>` | `bash results/ptc_mech/run_pm_eval_v5.sh eval R1 <S>` | same `pm_2x2_v1.py` run (R1 seeds also in `ptc_cloth/analysis/ptc_mechanism/pm_r1seeds_v2.py`) | same json |
-| DINO-WM (teacher-forced) (0.296) | B (DINO-WM mid4), seeds 1–3 | `ptc_cloth/work/thread0-clothsize/repro/colab/predictor_multi.py` (batch 24, 61,875 steps, TF32 and bf16; see `README_ptc_cloth.md` and `ptc_cloth/README.md`) | stored file `runs/cloth_mid4/eval/dino_mid4.npz` (cloth mid4 design) | `CUDA_VISIBLE_DEVICES= python -I ptc_cloth/analysis/ptc_mechanism/pm_read_v31.py runs/ptc_mech <out.json> --eye results/lab/analysis/ptc_mechanism/eye_analyst.json` | `paper_figures/ablation/e6_values_4.2.json` (`B`) |
+| q and p, teacher-forced (0.100) | R1, seeds 0–2 | `bash results/ptc_mech/run_pm_r1.sh R1 <S>` | `bash results/ptc_mech/run_pm_eval_v5.sh eval R1 <S>` | same `pm_2x2_v1.py` run (R1 seeds also in `docs/analysis/ptc_mechanism/pm_r1seeds_v2.py`) | same json |
+| DINO-WM (teacher-forced) (0.296) | B (DINO-WM mid4), seeds 1–3 | `dino_wm_cloth/repro/colab/predictor_multi.py` (batch 24, 61,875 steps, TF32 and bf16; see `docs/README_branch.md` and `docs/README_experiments.md`) | stored file `runs/cloth_mid4/eval/dino_mid4.npz` (cloth mid4 design) | `CUDA_VISIBLE_DEVICES= python -I docs/analysis/ptc_mechanism/pm_read_v31.py runs/ptc_mech <out.json> --eye results/lab/analysis/ptc_mechanism/eye_analyst.json` | `figures/ablation/e6_values_4.2.json` (`B`) |
 | + autoregressive training (0.310) | M, seeds 0–2 | `bash results/cloth_mid4/run_m4_m_seed_v2.sh checks`, then `... <S>` | `bash results/cloth_mid4/run_m4_f_eval.sh eval M0 M1 M2` | same `pm_read_v31.py` run | `e6_values_4.2.json` (`M`) |
 | + residual output (0.233, 2 seeds) | E6, seeds 0–1 | `bash results/ptc_mech/run_pm_e6.sh <S>` | `bash results/ptc_mech/run_pm_eval_v5.sh eval E6 <S>` | same `pm_read_v31.py` run | `e6_values_4.2.json` (`E6`, `E6s1`), note `reading_e3e6_s1.md` |
 | + patch-wise projection, without p (report: 0.215, 2 seeds; after the report, 3 seeds: 0.221) | E3 | as row 1 | as row 1 | as row 1 | as row 1 |
@@ -257,8 +278,8 @@ These commands were traced from the run scripts and their READMEs; they were not
 
 ## Notes
 
-- In the copied text files the machine's working folder is written as `$DINO_WORK`. Because of this replacement some `SHA256SUMS` lists do not match the files; `ptc_cloth/changed_files_20261209.tsv` lists the changed files of `ptc_cloth/`.
-- Licenses of the data and code sources: `ptc_cloth/SOURCES_20261209.md`, `ptc_cloth/LICENSES/`, `LICENSE`.
+- In the copied text files the machine's working folder is written as `$DINO_WORK`. Because of this replacement some `SHA256SUMS` lists do not match the files; `docs/changed_files_20261209.tsv` lists the changed files (old paths: `ptc_cloth/...`).
+- Licenses of the data and code sources: `docs/SOURCES_20261209.md`, `docs/LICENSES/`, `LICENSE`.
 
 ## Citation
 
@@ -273,4 +294,4 @@ These commands were traced from the run scripts and their READMEs; they were not
 
 ## License
 
-See `LICENSE` (DINO-WM code), `ptc_cloth/LICENSES/` and `ptc_cloth/SOURCES_20261209.md` (data and code sources). The LDR rows are under the Adobe Research License (noncommercial research use only).
+See `LICENSE` (DINO-WM code), `docs/LICENSES/` and `docs/SOURCES_20261209.md` (data and code sources). The LDR rows are under the Adobe Research License (noncommercial research use only).
