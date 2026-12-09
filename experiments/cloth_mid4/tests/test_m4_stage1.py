@@ -92,7 +92,7 @@ def main():
             i = ds.video_names.index(e_["name"])
             rows = np.asarray(tok[e_["offset"]: e_["offset"] + e_["n_obs"]])
             ok &= np.array_equal(acts[e_["a_offset"]: e_["a_offset"] + e_["n_act"]], ds.actions[i].numpy().astype(np.float32))
-            if e_["source"] == "lc6_patch_cache":
+            if e_["source"] == "phdwm_cache":
                 o_ = old[(e_["split"], e_["name"])]
                 ok &= np.array_equal(rows, np.asarray(otok[o_["offset"]: o_["offset"] + o_["n_obs"]]))
             else:
@@ -110,7 +110,7 @@ def main():
     check("4. vcache: encoded sample bit equal on the same device, copied episodes equal the LC6-patch rows", bool(ok), e[-300:] if rc else "")
 
     env2 = dict(env, LC6P_CACHE=str(cdir))
-    rc, o, e = run([ROOT / "results/lc6_patch/lc6p_stats.py", "stats", "--out", td / "token_stats.npz"], env2)
+    rc, o, e = run([ROOT / "results/phdwm/lc6p_stats.py", "stats", "--out", td / "token_stats.npz"], env2)
     env3 = dict(env, M4_CACHE=str(cdir), M4_STATS=str(td / "token_stats.npz"), M4_ACTIONS=str(h5p))
     out = td / "run"
     rc3, o3, e3 = run([M4 / "m4_train.py", "train", "--kind", "PT", "--arm", "C", "--seed", "0", "--batch", "2", "--clip", "13", "--steps", "2", "--ckpt_steps", "2",

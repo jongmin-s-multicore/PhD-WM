@@ -201,7 +201,7 @@ def main(argv=None):
         v.add_argument("--step", type=int, required=True, choices=sorted(V1.KS.values()))
         v.add_argument("--out", required=True)
         v.add_argument("--device", default="cuda")
-        v.add_argument("--dec_dir", default=str(V1.ROOT / "train_runs" / "lc6_patch" / "decoders"))
+        v.add_argument("--dec_dir", default=str(V1.ROOT / "train_runs" / "phdwm" / "decoders"))
         t = sub.add_parser("eye_template")
         t.add_argument("--row", required=True)
         t.add_argument("--seed", type=int, required=True)

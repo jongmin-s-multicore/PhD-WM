@@ -23,7 +23,7 @@ import eval_pour_water  # noqa: E402,F401
 import po_sand_train  # noqa: E402
 
 po_sand_train.swap()
-sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+sys.path.insert(0, str(ROOT / "results" / "phdwm"))
 import lc6p_train  # noqa: E402,F401
 sys.path.insert(0, str(ROOT / "results" / "lehami_cloth"))
 import lc_eval  # noqa: E402,F401

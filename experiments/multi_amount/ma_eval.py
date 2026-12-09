@@ -77,7 +77,7 @@ def save_npz(p, arr):
 
 # ------------------------------------------------------------------ shared pieces
 def add_paths():
-    for d in ("lc6_patch", "sand_sim", "lehami_cloth"):
+    for d in ("phdwm", "sand_sim", "lehami_cloth"):
         q = str(ROOT / "results" / d)
         if q not in sys.path:
             sys.path.insert(0, q)

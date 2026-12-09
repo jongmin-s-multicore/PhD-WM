@@ -3,16 +3,16 @@ results/lab/design/20261202_inrange_rollout_quality/design.md 2-4, 9, 12, 13; En
 Coder 2026-12-02). dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=), torch threads --threads (default 6).
 Values go to files only; nothing but progress and paths is printed.
 
-  run --kind pt --run train_runs/lc6_patch/PTA_s0 --step 61170
-         LC6-patch PT arm (A, B, C): lc6p_eval's inputs (imported unchanged: lc6p_train.Standardize with data_ssd/lc6_patch/token_stats.npz, fs_actions with
+  run --kind pt --run train_runs/phdwm/PTA_s0 --step 61170
+         LC6-patch PT arm (A, B, C): lc6p_eval's inputs (imported unchanged: lc6p_train.Standardize with data_ssd/phdwm/token_stats.npz, fs_actions with
          lc6p_train.action_table checked equal to the run's config.json), batches of 20 episodes, float32; rollout = lc_eval.forward("lehami", model, Z[:, :4], A, 3, 9)
          (lc6p_eval.run_batch's rollout call; the one step is not made), turned back to token values (q x token_std + token_mean). A seed in a run_status
          "diverged" entry is refused (학습 발산).
   run --kind dino --label all9lr_s1_e30
-         DINO-WM all9-lr (the checkpoints of runs/lehami_cloth/eval/dino_all9lr.npz meta; sha256 checked against runs/lc6_patch/stage0/dino_c4.json):
+         DINO-WM all9-lr (the checkpoints of runs/lehami_cloth/eval/dino_all9lr.npz meta; sha256 checked against runs/phdwm/stage0/dino_c4.json):
          cloth_size_eval.load_model on the CPU, eval_acwm_phys.Episode frames as lc6p_dino_eval, lcfs_dino_eval.rollout_c4 (frame 3 alone, the actions of steps 3..11)
   Both: the nine in-range sets, the counts.npz episodes 0..99, steps 4..12; y = the Stage 0 evaluation tokens; regions C, B of rq_stage0 (sets/<set>.npz);
-         rq_common.measure per (episode, step). V-device (design 3): the mean token of the CPU prediction against the stored GPU roll_mean (PT: runs/lc6_patch/eval/
+         rq_common.measure per (episode, step). V-device (design 3): the mean token of the CPU prediction against the stored GPU roll_mean (PT: runs/phdwm/eval/
          <label>.npz roll_mean/<set>; DINO-WM: stage0/dino_c4.npz roll_mean/<model>/<set>), relative ||difference|| / ||roll_mean|| per (episode, step); pass: median
          <= 1e-3 and largest <= 1e-2 over every (set, episode, step), and the relative RMS difference to the stored video tokens of nine/ind rows 0 and 50 <= 1e-2.
          The prediction tokens of nine/ind rows 0 and 50 are kept (float16); no other prediction token is stored.
@@ -38,7 +38,7 @@ sys.path.insert(0, str(HERE))
 import rq_common as Q  # noqa: E402
 
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+sys.path.insert(0, str(ROOT / "results" / "phdwm"))
 import lc6p_common as P  # noqa: E402
 
 BASE = Path(os.environ.get("RQ_RUNS") or ROOT / "runs" / "rollout_quality")
@@ -108,7 +108,7 @@ def measure_batch(S, s, yhat, y, C, B, st):
 
 
 def run_pt(a, com):
-    sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
     import h5py
     import lc6p_eval as EV
     TR, M, torch = EV.TR, EV.M, EV.torch

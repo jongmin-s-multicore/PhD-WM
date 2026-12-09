@@ -18,7 +18,7 @@ cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 (cd "$HERE" && sha256sum -c --quiet SHA256SUMS_pm_pview SHA256SUMS_pm_pview_v2 SHA256SUMS_pm_pview_v3) || fail "sha256 of the code (SHA256SUMS_pm_pview, _v2, _v3)"
-(cd "$W/results/lc6_patch" && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3) || fail "lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3) || fail "phdwm sha256"
 (cd "$W/results/cloth_mid4" && sha256sum -c --quiet SHA256SUMS_m4_stage1) || fail "cloth_mid4 sha256"
 (cd "$W/results/lehami_cloth" && grep -E " (lc_common|lc_eval)\.py$" SHA256SUMS | sha256sum -c --quiet -) || fail "lehami_cloth lc_common, lc_eval sha256"
 J() {  # J <done file> <command>

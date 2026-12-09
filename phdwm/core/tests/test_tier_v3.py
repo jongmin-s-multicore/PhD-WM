@@ -15,7 +15,7 @@ no value of a run is read.
   9. run_stage1_v3.sh differs from run_stage1.sh only in header lines, the start line, the tier call and the LC6P_TIER_ONLY line; with a stand-in python:
      seed 0 with LC6P_TIER_ONLY=1 calls lc6p_tier_v3.py once and ends (exit 0, nothing else called); seed 1 with the tier and arms in place ends with ARMS_DONE.
  10. with CUDA only: card_uuid() (CUDA_VISIBLE_DEVICES through nvidia-smi -i) = this process's uuid by pid after CUDA starts.
-  CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/lc6_patch/tests/test_tier_v3.py
+  CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/phdwm/tests/test_tier_v3.py
 """
 import difflib
 import json
@@ -225,10 +225,10 @@ def shell():
     check("run_stage1_v3.sh differs from run_stage1.sh only in header lines, the start line, the tier call and the LC6P_TIER_ONLY line", ok,
           f"-{len(removed)} +{len(added)}")
     R = TD / "root"
-    S1, TRD = R / "runs" / "lc6_patch" / "stage1", R / "train_runs" / "lc6_patch"
-    for d in (S1, R / "runs" / "lc6_patch" / "stage0", R / "thread0-clothsize" / "repro", R / "bin"):
+    S1, TRD = R / "runs" / "phdwm" / "stage1", R / "train_runs" / "phdwm"
+    for d in (S1, R / "runs" / "phdwm" / "stage0", R / "thread0-clothsize" / "repro", R / "bin"):
         d.mkdir(parents=True, exist_ok=True)
-    (R / "runs" / "lc6_patch" / "stage0" / "STAGE0_DONE").write_text("x")
+    (R / "runs" / "phdwm" / "stage0" / "STAGE0_DONE").write_text("x")
     (R / "thread0-clothsize" / "repro" / "env.sh").write_text("")
     log = TD / "calls.txt"
     py = R / "bin" / "python"

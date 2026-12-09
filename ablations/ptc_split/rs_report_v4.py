@@ -23,7 +23,7 @@ What changes against v3 (design 16):
   5. The card sentences of 16.5 replace 14.2's fixed sentence. Notes when the GPU 1 meta of seed 2 is not an RTX 3090 (non-Ti), when a seed-2 torch (GPU 1 or
      L4) is not 2.3.0, and when seed 0 / 1 do not match A100 / RTX 3090 Ti.
   R-TF-q s2 passed by the "other" route and seed 2 read for H-p -> the H-p marks get "R-TF-q s2 의 checkpoint 는 VM 쪽 sha 와 견주지 못했다".
-  Seed 0 is as v3 (--colab-lc6 0=DIR --colab-runs 0=DIR --vtoken 0=JSON --venv 0=JSON); seed 1 is this machine's (runs/lc6_patch, runs/ptc_split).
+  Seed 0 is as v3 (--colab-lc6 0=DIR --colab-runs 0=DIR --vtoken 0=JSON --venv 0=JSON); seed 1 is this machine's (runs/phdwm, runs/ptc_split).
 Narrative: as v3, plus PT-C's seed 2 value from GPU 1 with the L4 value beside it, and seed 2's L4 D row.
 Outputs (never overwritten): <out>/rs_v4_values.json, rs_v4_tables.md, <out>/inputs/ (GPU 1 and the other seeds), <out>/inputs_l4/ (the ten L4 files).
 usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/ptc_split/rs_report_v4.py --colab-lc6 0=DIR --colab-runs 0=DIR --vtoken 0=JSON --venv 0=JSON
@@ -197,7 +197,7 @@ def main(argv=None):
     ap.add_argument("--l4-runs", help="L4 folder with eval/PTTF_s2_e*.npz (V-env and narrative only)")
     ap.add_argument("--vtoken2", action="append", help="JSON: one L4 VM's V-token record (vt_compare) for seed 2; one per VM, repeatable")
     ap.add_argument("--checks2", help="JSON: the Engineer's 16.2 checks of seed 2 (V-ckpt, V-load per arm)")
-    ap.add_argument("--lc6", default=str(ROOT / "runs" / "lc6_patch"))
+    ap.add_argument("--lc6", default=str(ROOT / "runs" / "phdwm"))
     ap.add_argument("--runs", default=str(ROOT / "runs" / "ptc_split"))
     ap.add_argument("--counts", default=str(ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"))
     ap.add_argument("--const", default=str(ROOT / "runs" / "predictor_compare" / "one_seed_constants.json"))
@@ -367,7 +367,7 @@ def main(argv=None):
     res["narrative"]["LC6-patch PT-C seed 0 (RTX 3090, 서술)"] = old0
     for f in L6.read_runs(str(lc6 / "eval"), "PTC", set()).values():
         if "_s0_" in Path(f).name:
-            ins[f"lc6_patch {Path(f).name}"] = CS.sha256(f)
+            ins[f"phdwm {Path(f).name}"] = CS.sha256(f)
     pv = {str(s): {k: (A[("PTC", s)] or {}).get(k) for k in ("a010_u_edge", "a420_u_rel")} for s in SEEDS}
     pv["2 (L4, 서술)"] = {k: (L4["PTC"] or {}).get(k) for k in ("a010_u_edge", "a420_u_rel")}
     res["narrative"]["PT-C seed values"] = pv

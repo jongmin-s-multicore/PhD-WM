@@ -18,7 +18,7 @@ stop() { echo "$2" > $RUNS/STOP_$1; echo "stop: $2"; exit 3; }
 echo "ldr d2c start $(date -u +%FT%TZ) host $(hostname) GPU ${CUDA_VISIBLE_DEVICES:-none}"
 (cd $D && sha256sum -c --quiet SHA256SUMS_ldr_d2c SHA256SUMS_ldr_d2) || stop code "ldr sha256"
 (cd $R/results/ptc_mech && sha256sum -c --quiet SHA256SUMS_pm_eval SHA256SUMS_pm_eval_v2 SHA256SUMS_pm_eval_v3) || stop code "pm_eval sha256"
-(cd $R/results/lc6_patch && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1_v3 SHA256SUMS_stage3_v3) || stop code "lc6_patch sha256"
+(cd $R/results/phdwm && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1_v3 SHA256SUMS_stage3_v3) || stop code "phdwm sha256"
 (cd $R/results/cloth_mid4 && sha256sum -c --quiet SHA256SUMS_m4_stage1) || stop code "cloth_mid4 sha256"
 [ -e $RUNS/d2_cloth_units.json ] || stop units "no $RUNS/d2_cloth_units.json"
 if [ "${LDR_NO_ENV:-}" != 1 ]; then cd $R/thread0-clothsize; set +u; source repro/env.sh > /dev/null 2>&1; set -u; fi

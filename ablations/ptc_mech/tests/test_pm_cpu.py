@@ -1,6 +1,6 @@
 """Test of the CPU rows E1, E7, T2 (pm_cpu.py, run_pm_cpu.sh; design 3.3, 4.2, 4.4, 13, 16.4, 17.2; Coder 2026-12-08). CPU, small (1-2 episodes, four torch threads),
 the real checkpoints and evaluation tokens. No result value is printed: checks print only ok / FAIL and, on failure, shapes or differences of the code paths.
-  1 the passed files used are unchanged (cloth_mid4 SHA256SUMS_m4_stage1, _m4_m_v2, _m4_m; lc6_patch stage0 / stage1 / stage3_v3); SHA256SUMS_pm_cpu holds the
+  1 the passed files used are unchanged (cloth_mid4 SHA256SUMS_m4_stage1, _m4_m_v2, _m4_m; phdwm stage0 / stage1 / stage3_v3); SHA256SUMS_pm_cpu holds the
     new files; bash -n run_pm_cpu.sh
   2 the one-step functions equal the evaluation paths on the first episode of nine/ind, frames 4..12: C against lc6p_eval.run_batch's one step (after
     m4_train.swap), M against m4_mmodel_v2.run_batch's one step, B against its own rollout (cloth_size_eval.ahead, n = 1) mapped to C's standardized space;
@@ -56,7 +56,7 @@ def run(args, env=None):
 
 def t1():
     for d, files in ((ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1", "SHA256SUMS_m4_m_v2", "SHA256SUMS_m4_m"]),
-                     (ROOT / "results/lc6_patch", ["SHA256SUMS_stage0", "SHA256SUMS_stage1", "SHA256SUMS_stage3_v3"]), (PM, ["SHA256SUMS_pm_cpu"])):
+                     (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1", "SHA256SUMS_stage3_v3"]), (PM, ["SHA256SUMS_pm_cpu"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout[-300:] + p.stderr)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_cpu") if l.strip()}
@@ -219,7 +219,7 @@ def t6():
     fake.chmod(0o755)
     w = TD / "w"
     (w / "results").mkdir(parents=True)
-    for name in ("ptc_mech", "cloth_mid4", "lc6_patch"):
+    for name in ("ptc_mech", "cloth_mid4", "phdwm"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
     os.symlink(REPO, w / "thread0-clothsize")
     env = dict(ENV, DINO_WORK=str(w), PM_PY=str(fake))

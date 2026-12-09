@@ -1,6 +1,6 @@
 """Test of m4_train_v2.py and run_m4_c_seed.sh (cloth mid4 follow-up Part 1, design 20261207_cloth_mid4_followup 3, 8, 13.2; Lab 2026-12-07; Coder).
 CPU, small. No training run; no loss value is opened (the made-up runs' records are copies or invented numbers).
-  1 the passed files are unchanged (SHA256SUMS_m4_stage1, lc6_patch SHA256SUMS_stage0 / stage1); run_m4_c_seed.sh passes bash -n; SHA256SUMS_m4_c_seed
+  1 the passed files are unchanged (SHA256SUMS_m4_stage1, phdwm SHA256SUMS_stage0 / stage1); run_m4_c_seed.sh passes bash -n; SHA256SUMS_m4_c_seed
   2 train: seed 0's command line is run_m4_stage1.sh's (--kind PT --arm C --seed 0 --batch 8 --clip 13 --out .../PTC_s0); seed S gives the same with S and
     PTC_s<S>; an --out without _s<S> is refused
   3 bench: lc6p_train.bench gets the arm and kind given (the passed bench command ran arm A); a real 2-step CPU bench of arm C writes arm C
@@ -82,7 +82,7 @@ def copy_listed(src, dst, sums):
 def main():
     try:
         p = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_m4_stage1", "SHA256SUMS_m4_c_seed"], cwd=CODE, capture_output=True, text=True)
-        q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "results" / "lc6_patch", capture_output=True, text=True)
+        q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "results" / "phdwm", capture_output=True, text=True)
         b = subprocess.run(["bash", "-n", str(CODE / "run_m4_c_seed.sh")], capture_output=True, text=True)
         sums = (CODE / "SHA256SUMS_m4_c_seed").read_text()
         check("1 passed files unchanged, bash -n, sums", p.returncode == 0 and q.returncode == 0 and b.returncode == 0
@@ -188,10 +188,10 @@ def main():
         code.mkdir(parents=True)
         for s in ("SHA256SUMS_m4_stage1", "SHA256SUMS_m4_c_seed"):
             copy_listed(CODE, code, s)
-        lc = W / "results" / "lc6_patch"
+        lc = W / "results" / "phdwm"
         lc.mkdir(parents=True)
         for s in ("SHA256SUMS_stage0", "SHA256SUMS_stage1"):
-            copy_listed(ROOT / "results" / "lc6_patch", lc, s)
+            copy_listed(ROOT / "results" / "phdwm", lc, s)
         (W / "thread0-clothsize" / "repro").mkdir(parents=True)
         (W / "thread0-clothsize" / "repro" / "env.sh").write_text("true\n")
         (W / "runs" / "cloth_mid4" / "stage1").mkdir(parents=True)

@@ -15,7 +15,7 @@ Frames (design 5.2, D2's rule):
                  among that size's frames (numpy default_rng([0, p]); 64 independent draws per batch).
 Writes <DEC>/D<p>/decoder.pt (the VQVAE state dict and its config), train.json (losses every 500 steps, frames per size, device, inputs and code sha256),
 train_frames.json (the episodes learned: split or set, name, size; Engineer's V-leak). Never overwrites.
-usage (cwd thread0-clothsize, env sourced): python results/lc6_patch/lc6p_decoder.py --parity 0 [--steps 40000] [--batch 64] [--device cuda] [--workers 6]
+usage (cwd thread0-clothsize, env sourced): python results/phdwm/lc6p_decoder.py --parity 0 [--steps 40000] [--batch 64] [--device cuda] [--workers 6]
 """
 import argparse
 import json

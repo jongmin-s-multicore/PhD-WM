@@ -1,6 +1,6 @@
 """Test of the sand_sim measurement decoder (sand_decoder.py, run_sand_decoder.sh; design 20261209_multi_amount 19.2; Coder2 2026-12-08). CPU, a made-up
 cache in Coder0's layout (7 amounts x 2 episodes x 13 frames of random tokens and frames), 12 steps of batch 2. No result value is printed.
-  1 SHA256SUMS_sand_decoder holds the new files; lc6_patch sets unchanged; bash -n
+  1 SHA256SUMS_sand_decoder holds the new files; phdwm sets unchanged; bash -n
   2 the batch plan: amounts drawn uniformly (counts of 20,000 draws within 5 % of 1/7 each), every row of the chosen amount
   3 a run of 12 steps writes decoder.pt, train.json, train_frames.json, DECODER_DONE; lc6p_decoder.load_decoder and lc6p_vread.draw read it (uint8 224 frames)
   4 a run stopped at step 6 and resumed gives the same weights as the unbroken run, bit for bit
@@ -79,8 +79,8 @@ def t1():
     check("1 sha256 of the new set", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(MA / "SHA256SUMS_sand_decoder") if l.strip()}
     check("1 SHA256SUMS_sand_decoder files", names == {"sand_decoder.py", "run_sand_decoder.sh", "tests/test_sand_decoder.py", "README_sand_decoder.md"}, names)
-    p = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage3_v3"], cwd=ROOT / "results" / "lc6_patch", capture_output=True, text=True)
-    check("1 lc6_patch sets unchanged", p.returncode == 0, p.stdout[-300:])
+    p = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage3_v3"], cwd=ROOT / "results" / "phdwm", capture_output=True, text=True)
+    check("1 phdwm sets unchanged", p.returncode == 0, p.stdout[-300:])
     check("1 bash -n", subprocess.run(["bash", "-n", str(MA / "run_sand_decoder.sh")]).returncode == 0)
 
 

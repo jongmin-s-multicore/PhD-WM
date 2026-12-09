@@ -1,6 +1,6 @@
 """Test of row F2c (pm_f2c.py, run_pm_f2c.sh; design results/lab/design/20261208_ptc_mechanism/design.md 37, 39; Coder 2026-12-08). CPU, small (batch 2, few
 steps, no DataLoader workers, four torch threads); the real mid4 cache and evaluation tokens. Outputs go to a temporary folder. No result value is read.
-  1 the passed files used are unchanged (SHA256SUMS_pm_f2; lehami_diss dh_models.py; cloth_mid4 SHA256SUMS_m4_stage1; lc6_patch stage0 / stage1);
+  1 the passed files used are unchanged (SHA256SUMS_pm_f2; lehami_diss dh_models.py; cloth_mid4 SHA256SUMS_m4_stage1; phdwm stage0 / stage1);
     SHA256SUMS_pm_f2c holds the new files; bash -n run_pm_f2c.sh
   2 info: F2c's parameters equal F2b's, its weights bit-equal to F2b's of the seed (devices 1,2 and 1,2,3; device 3 adds buffers only)
   3 V-reduce-F2c, V-ramp, V-cap pass
@@ -61,7 +61,7 @@ def load(p):
 
 def t1():
     for d, files in ((PM, ["SHA256SUMS_pm_f2", "SHA256SUMS_pm_f2c"]), (ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1"]),
-                     (ROOT / "results/lc6_patch", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"])):
+                     (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
     line = [l for l in open(ROOT / "results/lehami_diss/SHA256SUMS") if l.strip().endswith(" dh_models.py")]
@@ -169,7 +169,7 @@ def space(name):
     w = TD / name
     for sub in ("results", "runs/cloth_mid4/stage1", "runs/ptc_mech/f2c", "runs/ptc_mech/f2c_s0", "train_runs/ptc_mech/F2b_s0"):
         (w / sub).mkdir(parents=True, exist_ok=True)
-    for r in ("ptc_mech", "cloth_mid4", "lc6_patch", "lehami_diss"):
+    for r in ("ptc_mech", "cloth_mid4", "phdwm", "lehami_diss"):
         os.symlink(ROOT / "results" / r, w / "results" / r)
     os.symlink(REPO, w / "thread0-clothsize")
     (w / "runs/cloth_mid4/stage1/STAGE1_DONE").write_text("x\n")

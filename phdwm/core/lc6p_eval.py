@@ -20,7 +20,7 @@ Per set (arrays (episodes, 13), NaN at steps 0-3 unless said):
   video_tokens/<set>/<row> (13, n, 384) float16: the de-standardized rollout of rows 0 and 50 of nine/ind, ln1/a010, pr420/a420, steps 0-3 the real tokens
 Checks in meta: the names of every set equal in counts.npz, the token index and eval_sets.h5; the action statistics equal the run's record; the weights' and inputs' sha256.
 Output (never overwritten): <out> (default <RUNS>/eval/<label>.npz) with meta (json).
-usage (cwd thread0-clothsize, env sourced): python results/lc6_patch/lc6p_eval.py --run train_runs/lc6_patch/PTA_s0 --step 61170 [--out FILE] [--device cuda]
+usage (cwd thread0-clothsize, env sourced): python results/phdwm/lc6p_eval.py --run train_runs/phdwm/PTA_s0 --step 61170 [--out FILE] [--device cuda]
          [--bs 20] [--workers 8] [--max_eps N (tests)]
 """
 import argparse

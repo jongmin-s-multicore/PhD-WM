@@ -41,7 +41,7 @@ ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.par
 OUT = Path(os.environ.get("PM_PVIEW_OUT") or ROOT / "runs" / "ptc_mech" / "pview")
 STORE = Path(os.environ.get("PM_PVIEW_STORE") or ROOT / "data_ssd" / "ptc_pview")
 M4 = ROOT / "data_ssd" / "cloth_mid4"
-EVTOK = ROOT / "data_ssd" / "lc6_patch" / "evaltok"
+EVTOK = ROOT / "data_ssd" / "phdwm" / "evaltok"
 COUNTS = ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"
 EVAL_H5 = ROOT / "data_ssd" / "lehami_cloth" / "eval_sets.h5"
 P_RUNS = ROOT / "runs" / "ptc_mech" / "p"
@@ -97,7 +97,7 @@ def number(name):
 def setup():
     if "P" in _S:
         return _S
-    sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
     sys.path.insert(0, str(ROOT / "results" / "lehami_cloth"))
     import lc6p_common as P
     TC = P.dino_env()

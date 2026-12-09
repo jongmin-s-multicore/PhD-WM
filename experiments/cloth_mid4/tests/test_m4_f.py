@@ -139,7 +139,7 @@ def main():
         if ok:
             import numpy as np
             z = np.load(ev2 / "M_s1_e30.npz", allow_pickle=False)
-            sets = json.load(open(ROOT / "data_ssd" / "lc6_patch" / "evaltok" / "index.json"))["sets"]
+            sets = json.load(open(ROOT / "data_ssd" / "phdwm" / "evaltok" / "index.json"))["sets"]
             for s in sets:
                 for q in (f"px/roll/{s}", f"px/one/{s}", f"z1/{s}", f"z1/copy/{s}"):
                     x = np.asarray(z[q], np.float64)
@@ -269,7 +269,7 @@ def main():
                 f = line.split(None, 1)[1].strip()
                 (code / f).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(CODE / f, code / f)
-        for d in ("lc6_patch", "video_tools", "size_dynamics"):
+        for d in ("phdwm", "video_tools", "size_dynamics"):
             os.symlink(ROOT / "results" / d, W_ / "results" / d)
         (W_ / "thread0-clothsize" / "repro").mkdir(parents=True)
         (W_ / "thread0-clothsize" / "repro" / "env.sh").write_text("true\n")

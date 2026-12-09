@@ -27,7 +27,7 @@ source repro/env.sh >/dev/null 2>&1 || stop setup "repro/env.sh"
 (cd "$HERE" && sha256sum -c --quiet SHA256SUMS_pm_r2) || stop code "SHA256SUMS_pm_r2"
 (cd "$W/results/ptc_split" && sha256sum -c --quiet SHA256SUMS SHA256SUMS_v2 SHA256SUMS_v3 SHA256SUMS_v4) || stop code "ptc_split sha256"
 (cd "$W/results/colab_seeds" && sha256sum -c --quiet SHA256SUMS) || stop code "colab_seeds sha256 (venv_compare)"
-(cd "$W/results/lc6_patch" && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3) || stop code "lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3) || stop code "phdwm sha256"
 nvidia-smi --query-gpu=name --format=csv,noheader -i "${CUDA_VISIBLE_DEVICES:-0}" > "$O/card_$PART.txt" 2>/dev/null || true
 STEPS="53014:26 55053:27 57092:28 59131:29 61170:30"
 ev() {  # ev <run dir> <step> <out npz>

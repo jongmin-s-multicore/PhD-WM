@@ -5,7 +5,7 @@
   3. lc6p_stats.stats on a made-up float16 cache = numpy float64 over the same values (1e-12 relative), the mean-token statistics too.
   4. lc6p_stage0 on made-up arrays: rollout = real and one step = real with E1 0.4 -> V-ref passes (ten run-checkpoints); the own reading = the shared one -> V-bridge-D
      passes; an in-range set read at 0.8 -> V-read-D fails and the stop rule fires; a rollout of 1.3 x the real pixels in the middle sizes -> V-ref fails at G2.
-  CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/lc6_patch/tests/test_stage0.py
+  CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/phdwm/tests/test_stage0.py
 """
 import json
 import os

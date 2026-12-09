@@ -17,7 +17,7 @@ Computes three post-hoc descriptive sections without modifying any existing file
      - Side-by-side joint table combining total-water conservation and pre-pour causal-order violation (`r_early`, `S_early`, `Delta_t`).
 
   2. [Priority 1-2] Cloth `mid4` area conservation violation (`Real`, `Enc-Dec`, `DINO-WM (B)`, `M`, `PT-C (C)`, `R-TF (R1)`)
-     - Reads sealed `runs/lehami_cloth/prep/counts.npz`, `runs/lc6_patch/stage0/vread.npz`,
+     - Reads sealed `runs/lehami_cloth/prep/counts.npz`, `runs/phdwm/stage0/vread.npz`,
        `runs/cloth_mid4/eval/{dino_mid4.npz, M_s0..2_e26..30.npz, PTC_s0..2_e26..30.npz}`, and
        `runs/ptc_mech/eval/R1_s0..2_e26..30.npz` (B uses the 3 gate-passing seeds 1, 2, 3 of `m4f_values.json`;
        M, C, R1 use seeds 0, 1, 2, 5 checkpoints each).
@@ -532,7 +532,7 @@ def compute_cloth_physics_iq_2d(root: Path, mid4_eval_dir: Path, pm_eval_dir: Pa
     torch.set_num_threads(threads)
     dev = torch.device("cpu")
 
-    lc6p_dir = str(root / "results" / "lc6_patch")
+    lc6p_dir = str(root / "results" / "phdwm")
     lc_dir = str(root / "results" / "lehami_cloth")
     for d in (lc6p_dir, lc_dir):
         if d not in sys.path:
@@ -818,7 +818,7 @@ def run_all(
     pour_eval_dir = pour_eval_dir or (root / "runs" / "ptc_other" / "pour" / "eval")
     early_json_path = early_json_path or (root / "results" / "ptc_other" / "early_fill" / "out" / "early_fill_values.json")
     counts_path = counts_path or (root / "runs" / "lehami_cloth" / "prep" / "counts.npz")
-    vread_path = vread_path or (root / "runs" / "lc6_patch" / "stage0" / "vread.npz")
+    vread_path = vread_path or (root / "runs" / "phdwm" / "stage0" / "vread.npz")
     mid4_eval_dir = mid4_eval_dir or (root / "runs" / "cloth_mid4" / "eval")
     pm_eval_dir = pm_eval_dir or (root / "runs" / "ptc_mech" / "eval")
     pour_frames_npz = pour_frames_npz or (root / "runs" / "paper_videos_20261209" / "pour_water" / "frames.npz")

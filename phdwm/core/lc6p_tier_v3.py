@@ -22,8 +22,8 @@ Parent (this file, no CUDA in it): for tier k = start_tier .. 4 (lc6p_train.TIER
   - the card: the single CUDA_VISIBLE_DEVICES value given to nvidia-smi -i (Hardware sets CUDA_DEVICE_ORDER=PCI_BUS_ID); each child's own uuid must be the same,
     else exit 2 (the free values would be of another card).
 usage (cwd thread0-clothsize, env sourced, CUDA_VISIBLE_DEVICES=<one card>):
-  python results/lc6_patch/lc6p_tier_v3.py --out tier_seed0.json [--limit_hours 24] [--steps 100] [--workers 6] [--start_tier 1 [--earlier FILE]] [--all_tiers]
-  python results/lc6_patch/lc6p_tier_v3.py bench1 --batch 24 --clip 13 --out tier1_bench.json    (the child; the parent calls it)
+  python results/phdwm/lc6p_tier_v3.py --out tier_seed0.json [--limit_hours 24] [--steps 100] [--workers 6] [--start_tier 1 [--earlier FILE]] [--all_tiers]
+  python results/phdwm/lc6p_tier_v3.py bench1 --batch 24 --clip 13 --out tier1_bench.json    (the child; the parent calls it)
 """
 import argparse
 import hashlib

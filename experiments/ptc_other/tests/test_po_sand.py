@@ -1,7 +1,7 @@
 """Test of the Push Sand part of PT-C on other datasets (po_sand.py, po_sand_train.py, run_po_sand.sh; design results/lab/design/20261208_ptc_other_datasets/
 design.md 3, 6, 12.2.3; Coder 2026-12-08). CPU, small (2 or 3 training episodes, four torch threads). The real ACWM-Phys push_sand data, the baseline's
 hydra.yaml and checkpoint, the October token file and cloth mid4 C seed 0's config of this machine; outputs in a temporary store. No result value is read.
-  1 sha256: lc6_patch SHA256SUMS_stage0, _stage1_v3 unchanged; SHA256SUMS_po_sand holds the new files; bash -n
+  1 sha256: phdwm SHA256SUMS_stage0, _stage1_v3 unchanged; SHA256SUMS_po_sand holds the new files; bash -n
   2 split: 1,605 / 179 episodes = an independent randperm(1784, seed 42) (90 %); the action mean and std = an independent pose_next computation (std + 1e-6)
   3 actions (3 episodes): rows = the raw pose_next actions, the last row of an episode NaN, the json's episodes in the list order
   4 cache (2 episodes, CPU): tokens = the baseline model's encode_obs (plan.load_model, the October token path; bit equal, float16); train_actions = the
@@ -30,7 +30,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
-LC = ROOT / "results" / "lc6_patch"
+LC = ROOT / "results" / "phdwm"
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
 REPO = ROOT / "thread0-clothsize"
 REF_C = ROOT / "train_runs" / "cloth_mid4" / "PTC_s0" / "config.json"
@@ -70,7 +70,7 @@ def load(p):
 
 def t1():
     p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_stage0", "SHA256SUMS_stage1_v3"], cwd=LC, capture_output=True, text=True)
-    check("1 lc6_patch sha256", p.returncode == 0, p.stdout[-300:] + p.stderr)
+    check("1 phdwm sha256", p.returncode == 0, p.stdout[-300:] + p.stderr)
     p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_po_sand"], cwd=PO, capture_output=True, text=True)
     check("1 SHA256SUMS_po_sand", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PO / "SHA256SUMS_po_sand") if l.strip()}

@@ -9,6 +9,7 @@ mkdir -p "$DINO_WORK/results"
 for group in phdwm experiments ablations extra; do
   for d in "$REPO/$group"/*/; do
     name="$(basename "$d")"
+    [ "$group/$name" = "phdwm/core" ] && name="phdwm"   # the scripts find the model code as results/phdwm
     [ -e "$DINO_WORK/results/$name" ] || ln -s "$d" "$DINO_WORK/results/$name"
   done
 done

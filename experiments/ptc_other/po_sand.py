@@ -1,5 +1,5 @@
 """PT-C on other datasets, ACWM-Phys Push Sand: the inputs of the training (design results/lab/design/20261208_ptc_other_datasets/design.md 3, 6, 12.2.3;
-Coder 2026-12-08). dino_wm env with the DINO-WM checkout (FT_REPO_CLOTH, default <root>/thread0-clothsize) and the LC6-patch code (results/lc6_patch, unchanged).
+Coder 2026-12-08). dino_wm env with the DINO-WM checkout (FT_REPO_CLOTH, default <root>/thread0-clothsize) and the LC6-patch code (results/phdwm, unchanged).
 
 The data cells of design 3 are read from the baseline DINO-WM run train_sand_h1f5 (PO_SAND_BASE/hydra.yaml): ACWMPhysDataset (datasets/acwm_phys_dset.py) on
 <data_path>/ind_train, action_format pose_next (action t = (x, z, cos yaw, sin yaw) of the pusher pose at frame t + 1; 4 dimensions per raw frame, 20 per model step
@@ -48,7 +48,7 @@ ROOT = Path(os.environ.get("PO_ROOT") or os.environ.get("DINO_WORK") or HERE.par
 BASE = Path(os.environ.get("PO_SAND_BASE") or ROOT / "train_runs" / "outputs" / "train_sand_h1f5")
 STORE = Path(os.environ.get("PO_SAND_STORE") or ROOT / "data_ssd" / "ptc_other" / "sand")
 REF_TOKENS = Path(os.environ.get("PO_SAND_REF_TOKENS") or "$DATA/data/acwm_ood_tokens/sand_tokens_real.npy")
-LC6P = HERE.parent / "lc6_patch"
+LC6P = HERE.parent / "phdwm"
 T_RAW, FS, ADIM = 64, 5, 4
 VT_EPS, VT_FRAMES = range(8), (0, 20, 40, 60)       # 12.2.3
 REF_N_IND = 100                                     # sand_tokens_real.npy rows: ind_test 0..99, then ood_test 0..99

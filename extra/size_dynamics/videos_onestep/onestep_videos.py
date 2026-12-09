@@ -1,7 +1,7 @@
 """One-step cloth videos: GT | DINO-WM all9-lr | PT-C, the one step of size-as-dynamics (sd_run.py) drawn, with a change row below (LeHami's
 request for the user, 2026-12-05: "영상으로 보내줘. 예측 자체의 품질을 다시 확인하고 싶어."; panels cut to DINO-WM and PT-C the same day by
 LeHami after the user: PT-A, PT-B left out; Coder 2026-12-05). Pictures only; no verdict uses them.
-dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). The passed files (results/lc6_patch/lc6p_videos.py, lc6p_eval.py,
+dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). The passed files (results/phdwm/lc6p_videos.py, lc6p_eval.py,
 lc6p_vread.py, results/size_dynamics/sd_run.py, sd_core.py, the LC video code) are imported unchanged.
 
 Models (lc6p_videos' classes, checkpoints sha256 checked as there): DINO-WM all9-lr seed 1 e30; LC6-patch PT-C seed 0 e30 (step 61170).
@@ -39,7 +39,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[2])
 sys.path.insert(0, str(HERE.parent))
-sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+sys.path.insert(0, str(ROOT / "results" / "phdwm"))
 import lc6p_videos as LV  # noqa: E402  (lc6p_eval, make_cloth_videos, make_videos)
 import sd_core as S  # noqa: E402
 import sd_run as SR  # noqa: E402
@@ -142,7 +142,7 @@ def sd_compare(mine, sd_files, key, row, panel):
 def main(argv=None, objects=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("--out", default=str(HERE / "videos"))
-    ap.add_argument("--runs", default=str(P.ROOT / "train_runs" / "lc6_patch"))
+    ap.add_argument("--runs", default=str(P.ROOT / "train_runs" / "phdwm"))
     ap.add_argument("--dec_dir", default=str(P.DEC))
     ap.add_argument("--sd_dirs", default=",".join(str(d) for d in SD_DIRS))
     ap.add_argument("--eval_h5", default=MC.EVAL_H5)

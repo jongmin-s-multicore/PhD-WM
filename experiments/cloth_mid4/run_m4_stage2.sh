@@ -25,7 +25,7 @@ source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 log "0 code check"
 (cd "$HERE" && sha256sum -c SHA256SUMS_m4_stage2 SHA256SUMS_m4_stage1 >/dev/null) || fail "0 sha256"
-(cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 SHA256SUMS_videos >/dev/null) || fail "0 lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 SHA256SUMS_videos >/dev/null) || fail "0 phdwm sha256"
 (cd "$W/results/video_tools" && sha256sum -c SHA256SUMS >/dev/null) || fail "0 video_tools sha256"
 (cd "$W/results/size_dynamics/videos_onestep" && sha256sum -c SHA256SUMS >/dev/null) || fail "0 onestep_videos sha256"
 log "1 waiting for stage 1"

@@ -1,7 +1,7 @@
 """Test of the row E6 of the PT-C mechanism design (pm_e6.py, run_pm_e6.sh; design results/lab/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7, 9e5a33c5;
 Coder 2026-12-08). CPU, small (8 training clips, no DataLoader workers, four torch threads), dino_wm env, the real mid4 cache and M's config. Outputs go to
 a temporary folder (run_test_clean.py, disk). No result value is read or printed.
-  1 the passed files used are unchanged (cloth_mid4 SHA256SUMS_m4_m_v2, SHA256SUMS_m4_m, SHA256SUMS_m4_stage1; lc6_patch stage0 / stage1); SHA256SUMS_pm_e6
+  1 the passed files used are unchanged (cloth_mid4 SHA256SUMS_m4_m_v2, SHA256SUMS_m4_m, SHA256SUMS_m4_stage1; phdwm stage0 / stage1); SHA256SUMS_pm_e6
     holds the new files; run_pm_e6.sh passes bash -n
   2 info: E6 has M's parameters plus the head (404 x 404 + 404); the shared tensors of E6 and M (seed 0) are equal and equal M mid4 seed 0's config value
   3 V-delta passes
@@ -50,7 +50,7 @@ def load(p):
 
 def t1():
     for d, files in ((ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_m_v2", "SHA256SUMS_m4_m", "SHA256SUMS_m4_stage1"]),
-                     (ROOT / "results/lc6_patch", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"]), (PM, ["SHA256SUMS_pm_e6"])):
+                     (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"]), (PM, ["SHA256SUMS_pm_e6"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_e6") if l.strip()}
@@ -143,7 +143,7 @@ def t6():
     w = TD / "w"
     for sub in ("results", "train_runs/cloth_mid4", "runs/cloth_mid4/stage1"):
         (w / sub).mkdir(parents=True, exist_ok=True)
-    for name in ("ptc_mech", "cloth_mid4", "lc6_patch"):
+    for name in ("ptc_mech", "cloth_mid4", "phdwm"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
     os.symlink(REPO, w / "thread0-clothsize")
     os.symlink(ROOT / "train_runs/cloth_mid4/M_s0", w / "train_runs/cloth_mid4/M_s0")

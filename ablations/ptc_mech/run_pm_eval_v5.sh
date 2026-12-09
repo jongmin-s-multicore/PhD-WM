@@ -45,7 +45,7 @@ source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_eval_v5 SHA256SUMS_pm_eval_v4 SHA256SUMS_pm_eval_v3 SHA256SUMS_pm_eval_v2 SHA256SUMS_pm_eval SHA256SUMS_pm_train1 SHA256SUMS_pm_f2 SHA256SUMS_pm_e6 >/dev/null) || fail "sha256 of the code"
 (cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage1 >/dev/null) || fail "cloth_mid4 sha256"
-(cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 >/dev/null) || fail "lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 >/dev/null) || fail "phdwm sha256"
 card() {
   local gpu
   gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")

@@ -4,7 +4,7 @@
 # that is free first, an RTX 3090 or 3090 Ti; recorded):
 #   tmux new -d -s pm-t1q1-s0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/ptc_mech/run_pm_t1.sh T1q1 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/t1q1_s0/train.log'
 # Steps (each skipped when its output exists):
-#   0 sha256 of the code (SHA256SUMS_pm_t1, SHA256SUMS_pm_f2, lehami_diss dh_models.py, cloth_mid4 SHA256SUMS_m4_stage1, lc6_patch stage0 / stage1); the card
+#   0 sha256 of the code (SHA256SUMS_pm_t1, SHA256SUMS_pm_f2, lehami_diss dh_models.py, cloth_mid4 SHA256SUMS_m4_stage1, phdwm stage0 / stage1); the card
 #   1 pm_t1.py info and vsub (V-substep) on the CPU, shared by the rows -> runs/ptc_mech/t1/{info,v_sub}.json; both must pass
 #   2 m (16.3): T1q8 benches m = 8, 4, 2 (500 steps; with gradient checkpointing when the plain bench fails) and takes the first m whose 61,170 steps take
 #     <= 48 hours -> runs/ptc_mech/t1q8_s0/m.json; none: T1_SKIPPED (tell Lab). T1p8 waits for m.json and benches that m (the same checkpointing rule).
@@ -40,7 +40,7 @@ export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_t1 SHA256SUMS_pm_f2 >/dev/null) || fail "0 sha256"
 (cd "$W/results/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 dh_models.py sha256"
 (cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
-(cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 [ -e "$W/runs/cloth_mid4/stage1/STAGE1_DONE" ] || fail "0 the mid4 inputs (runs/cloth_mid4/stage1/STAGE1_DONE) are not there"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 case "$ROW:$gpu" in "T1q1:NVIDIA GeForce RTX 3090") ;; T1q8:"NVIDIA GeForce RTX 3090"|T1q8:"NVIDIA GeForce RTX 3090 Ti"|T1p8:"NVIDIA GeForce RTX 3090"|T1p8:"NVIDIA GeForce RTX 3090 Ti") ;;

@@ -1,7 +1,7 @@
 """water_sim training of PT-C and the DINO-WM model of the evaluation (design results/lab/design/20261209_multi_amount, 3; Coder0 2026-12-09). dino_wm env, GPU.
 A copy of results/sand_sim/sand_train.py (passed) in which only the dataset's names differ (diff the two files); ma_eval_v2.py imports it for water_sim.
 
-PT-C: results/lc6_patch/lc6p_train.py (passed, unchanged) with its own commands, after swapping only the data-defined inputs of a row (water_prep.py):
+PT-C: results/phdwm/lc6p_train.py (passed, unchanged) with its own commands, after swapping only the data-defined inputs of a row (water_prep.py):
   LC6P_CACHE -> STORE/<row>/cache, LC6P_STATS -> STORE/<row>/token_stats.npz (lc6p_stats.py stats on that cache, unchanged),
   lc6p_common.TRAIN_H5 / TRAIN_JSON -> STORE/<row>/water_actions.h5 / .json, lc6p_models.ACT_IN 30 -> 15 (3 action dimensions x frameskip 5).
   lc6p_train.action_table z-scores the row's own h5 rows (design 3: the row's training list). The recipe is cloth mid4 C's (PT arm C, clips of 13, 61,170 steps,

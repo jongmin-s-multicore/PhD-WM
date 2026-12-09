@@ -28,7 +28,7 @@ source repro/env.sh >/dev/null 2>&1 || { echo "repro/env.sh" >&2; exit 1; }
 export OMP_NUM_THREADS=8
 sums() {
   (cd "$HERE" && sha256sum -c SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage1 >/dev/null) || return 1
-  (cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || return 1
+  (cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || return 1
 }
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 

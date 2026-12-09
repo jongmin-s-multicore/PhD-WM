@@ -1,7 +1,7 @@
 """Test of the F2 rows of the PT-C mechanism design (pm_f2.py, run_pm_f2.sh; design results/lab/design/20261208_ptc_mechanism/design.md 14.3, 14.5, 14.6,
 9e5a33c5; Coder 2026-12-08). CPU, dino_wm env, the real mid4 cache and C's config. Outputs go to a temporary folder (run_test_clean.py removes it). No result
 value is read or printed.
-  1 the passed files used are unchanged (cloth_mid4 SHA256SUMS_m4_stage1, lehami_diss dh_models.py, lc6_patch stage0 / stage1); SHA256SUMS_pm_f2 holds the new
+  1 the passed files used are unchanged (cloth_mid4 SHA256SUMS_m4_stage1, lehami_diss dh_models.py, phdwm stage0 / stage1); SHA256SUMS_pm_f2 holds the new
     files; run_pm_f2.sh passes bash -n
   2 info: the PT-B part of F2a and F2b is bit-equal to PT-B's of the seed; the heads are 0 (but F2a's first Linear and F2b's W); the added parameter counts are
     F2a 778 x 1024 + 1024 + 1024 x 384 + 384 and F2b 394 x 384 + 384 + 394 x 24576 + 24576 + 64 x 384
@@ -51,7 +51,7 @@ def load(p):
 
 
 def t1():
-    for d, files in ((ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1"]), (ROOT / "results/lc6_patch", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"]),
+    for d, files in ((ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1"]), (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"]),
                      (PM, ["SHA256SUMS_pm_f2"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
@@ -146,7 +146,7 @@ def t7():
     w = TD / "w"
     for sub in ("results", "train_runs/cloth_mid4", "runs/cloth_mid4/stage1", "runs/ptc_mech/f2"):
         (w / sub).mkdir(parents=True, exist_ok=True)
-    for name in ("ptc_mech", "cloth_mid4", "lc6_patch", "lehami_diss"):
+    for name in ("ptc_mech", "cloth_mid4", "phdwm", "lehami_diss"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
     os.symlink(REPO, w / "thread0-clothsize")
     os.symlink(ROOT / "train_runs/cloth_mid4/PTC_s0", w / "train_runs/cloth_mid4/PTC_s0")

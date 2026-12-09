@@ -1,5 +1,5 @@
 """PT-C on ACWM-Phys Pour Water: the LC6-patch trainer with the Pour Water inputs (design results/lab/design/20261208_ptc_other_datasets/design.md 16.2 and 3;
-Coder 2 2026-12-08). dino_wm env, GPU (CPU for tests). As po_sand_train.py (passed, not changed): results/lc6_patch/lc6p_train.py (passed, unchanged) is run with
+Coder 2 2026-12-08). dino_wm env, GPU (CPU for tests). As po_sand_train.py (passed, not changed): results/phdwm/lc6p_train.py (passed, unchanged) is run with
 its own commands and arguments, and only the data-defined inputs are set before it is imported:
   LC6P_CACHE   -> <PO_POUR_STORE>/cache            (po_pour.py cache: tokens of the baseline's 882 training episodes, 300 frames each)
   LC6P_STATS   -> <PO_POUR_STORE>/token_stats.npz  (lc6p_stats.py stats on that cache, unchanged code: the training list's tokens)
@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("PO_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 STORE = Path(os.environ.get("PO_POUR_STORE") or ROOT / "data_ssd" / "ptc_other" / "pour")
 CACHE, STATS, H5, SPLIT = STORE / "cache", STORE / "token_stats.npz", STORE / "pour_actions.h5", STORE / "split.json"
-LC6P = HERE.parent / "lc6_patch"
+LC6P = HERE.parent / "phdwm"
 ACT_IN = 10
 T_RAW, FS, CLIP = 300, 5, 13
 MAX_STARTS = T_RAW - FS * (CLIP - 1)     # 240: s + 60 < 300

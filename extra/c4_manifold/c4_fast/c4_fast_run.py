@@ -94,7 +94,7 @@ def setup_c4_env(work_root: Path):
     """Bootstrap the pinned C4 work_root (m4_train.swap + lc6p_c4) without modifying any file on disk."""
     root = Path(work_root).resolve(strict=True)
     os.environ.update(LP_ROOT=str(root), LH_ROOT=str(root), DINO_WORK=str(root), DINO_WM_SDPA="0")
-    for name in ("cloth_mid4", "lc6_patch"):
+    for name in ("cloth_mid4", "phdwm"):
         p = str(root / "results" / name)
         if p not in sys.path:
             sys.path.insert(0, p)

@@ -275,13 +275,13 @@ def t4_pinned_real_queries_with_and_without_evaltok():
             prov,
         )
 
-    # (b) Simulate outside PRO 6000 layout WITHOUT data_ssd/lc6_patch/evaltok!
+    # (b) Simulate outside PRO 6000 layout WITHOUT data_ssd/phdwm/evaltok!
     ext_work = TD / "outside_no_evaltok"
     ext_work.mkdir()
     for name in ("results", "thread0-clothsize", "lehami", "runs"):
         (ext_work / name).symlink_to((PILOT_WORK / name).resolve(), target_is_directory=True)
     (ext_work / "data_ssd").mkdir()
-    # Symlink ONLY cloth_mid4 (do NOT symlink lc6_patch/evaltok!)
+    # Symlink ONLY cloth_mid4 (do NOT symlink phdwm/evaltok!)
     (ext_work / "data_ssd" / "cloth_mid4").symlink_to((PILOT_WORK / "data_ssd" / "cloth_mid4").resolve(), target_is_directory=True)
 
     out_b = TD / "vexact_no_evaltok.json"

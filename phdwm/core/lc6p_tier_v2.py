@@ -19,7 +19,7 @@ stops with exit 2 and names the tier: when Hardware's guard/STOPPED_gpu<g> shows
 Tiers already in the partial file are not benched again. The first fitting tier is chosen and written to --out (the same "chosen" as version 1, so
 lc6p_train.py combine reads it); none -> exit 3.
 usage (cwd thread0-clothsize, env sourced):
-  python results/lc6_patch/lc6p_tier_v2.py --out tier_seed0.json [--limit_hours 24] [--steps 100] [--workers 6] [--guard_stopped 1 --guard_record FILE]
+  python results/phdwm/lc6p_tier_v2.py --out tier_seed0.json [--limit_hours 24] [--steps 100] [--workers 6] [--guard_stopped 1 --guard_record FILE]
 """
 import argparse
 import gc

@@ -103,7 +103,7 @@ def env_setup():
     import m4_mtrain_v2 as T
     P, LT, MM = T.setup()
     TC = P.dino_env()
-    sys.path.insert(0, str(P.ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(P.ROOT / "results" / "phdwm"))
     import lc6p_train as TR
     return P, TR, MM, TC, T
 

@@ -8,7 +8,7 @@
      meta checks; an existing output is not overwritten
   5. run_stage3.sh eval 0 (PT arms marked diverged, so only the PV arms run on the CPU): e26 .. e30, the skips, EVAL_DONE, nothing again on a restart; report
      without both EVAL_DONE files stops
-  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/lc6_patch/tests/test_stage3_eval.py
+  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/phdwm/tests/test_stage3_eval.py
 """
 import json
 import os

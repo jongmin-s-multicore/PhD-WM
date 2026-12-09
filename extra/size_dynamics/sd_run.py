@@ -4,12 +4,12 @@ Coder 2026-12-02). dino_wm env, cwd thread0-clothsize with repro/env.sh sourced,
 Values go to files only; nothing but progress and paths is printed.
 
   run --kind dino --label all9lr_s1_e30
-        DINO-WM all9-lr (history 1). The checkpoints of runs/lc6_patch/stage0/dino_c4.json (sha256 checked). Frames as lc6p_dino_eval (eval_acwm_phys.Episode,
+        DINO-WM all9-lr (history 1). The checkpoints of runs/phdwm/stage0/dino_c4.json (sha256 checked). Frames as lc6p_dino_eval (eval_acwm_phys.Episode,
         the dataset transform, model frames raw 0, 5, ..., 60, the 12 actions of 30 dims with the ind_train statistics). One step k = 4..12:
         cloth_size_eval.ahead(model, frames, actions, 1, 1) (imported unchanged; lc6p_dino_eval's call). z = model.encode_obs of the 13 frames (lc6p_dino_eval's
         z_real). z1_cpu = mean over tokens and dims of (one step - z)^2 (raw tokens, dino_c4.npz's z1 definition). The pair action: the same call with the
         actions of the pair episode (history 1: the prediction of frame k uses the action of step k - 1 alone).
-  run --kind pt --run train_runs/lc6_patch/PTA_s0 --step 61170
+  run --kind pt --run train_runs/phdwm/PTA_s0 --step 61170
         LC6-patch PT arm: lc6p_eval's inputs (lc6p_train.Standardize("PT"), lc6p_eval.fs_actions with lc6p_train.action_table checked equal to the run's
         config.json); one step k = 4..12 = lc_eval.forward("lehami", model, Z[:, k - 4:k], A, k - 1, 1) (lc6p_eval.run_batch's line; forward uses the action
         embedding of step k - 1 alone). z1_cpu = mean of (one step - real)^2 in the standardized latent (the stored z1's space). A diverged seed is refused.
@@ -18,7 +18,7 @@ Values go to files only; nothing but progress and paths is printed.
         pair episode of index i: (i + n / 2) mod n in the counts.npz order.
         sd_core.step_sums per episode.
         V-device (design 4): per set |sum z1_cpu - sum z1_stored| / sum z1_stored over the episodes and steps <= 1e-3 (stored: DINO-WM dino_c4.npz z1/<model>/<set>,
-        PT runs/lc6_patch/eval/<label>.npz z1/<set>); a set whose stored key is missing has no V-device (design 10 2: narrative); passed when every set that has
+        PT runs/phdwm/eval/<label>.npz z1/<set>); a set whose stored key is missing has no V-device (design 10 2: narrative); passed when every set that has
         one passes.
         Output (never overwritten): <out>/<label>.npz (<set>/<key> (n, 9), <set>/bias (n,), <set>/z1_cpu (n, 9)) with meta.
   floor V-floor's E_n (design 10 1): the eleven judged sets (nine in range, ln1/a010, pr420/a420), episodes 0-9, frames of steps 3..12 encoded again on the CPU by the
@@ -45,7 +45,7 @@ sys.path.insert(0, str(HERE))
 import sd_core as S  # noqa: E402
 
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+sys.path.insert(0, str(ROOT / "results" / "phdwm"))
 sys.path.insert(0, str(ROOT / "results" / "rollout_quality"))
 import lc6p_common as P  # noqa: E402
 import rq_stage1 as RS  # noqa: E402  (diverged, dino_label; unchanged)

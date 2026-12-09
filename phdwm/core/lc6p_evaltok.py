@@ -5,7 +5,7 @@ runs/lehami_cloth/prep/counts.npz names/<set> in that order (the first 100 of ea
 (lc6p_common: the all9-lr dataset transform, Resize 196, the config's DINOv2, float16; train_cloth.py's Frames loader).
 Writes <EVTOK>/<set with / as __>_tokens.npy (episodes, 65, 196, 384) float16 and index.json (names, episode numbers, device, code and counts sha256). A set whose
 file exists is skipped; index.json is written at the end.
-usage (cwd thread0-clothsize, env sourced): python results/lc6_patch/lc6p_evaltok.py [--device cuda] [--workers 4] [--max_eps N (tests)] [--out DIR]
+usage (cwd thread0-clothsize, env sourced): python results/phdwm/lc6p_evaltok.py [--device cuda] [--workers 4] [--max_eps N (tests)] [--out DIR]
 """
 import argparse
 import os

@@ -26,7 +26,7 @@ source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_tf_eval_v2 SHA256SUMS_pm_tf_eval SHA256SUMS_pm_e4 SHA256SUMS_pm_train1 >/dev/null) || fail "sha256 of the code"
 (cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 SHA256SUMS_m4_stage2 >/dev/null) || fail "cloth_mid4 sha256"
-(cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage0 >/dev/null) || fail "lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 >/dev/null) || fail "phdwm sha256"
 done_of() {  # ROW VERSION [STATES_DIR]
   case "$1:$2" in
     E5:mm) [ -e "$R/e5_mm/E5_DONE" ] || fail "no runs/ptc_mech/e5_mm/E5_DONE" ;;

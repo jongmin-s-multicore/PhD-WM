@@ -234,7 +234,7 @@ exec __PY__ "$@"
 def space(name, c_bytes=None):
     w = TD / name
     (w / "results").mkdir(parents=True)
-    for r in ("ptc_mech", "cloth_mid4", "lc6_patch", "lehami_diss", "ptc_split"):
+    for r in ("ptc_mech", "cloth_mid4", "phdwm", "lehami_diss", "ptc_split"):
         os.symlink(ROOT / "results" / r, w / "results" / r)
     os.symlink(REPO, w / "thread0-clothsize")
     refs = w / "outside_refs"

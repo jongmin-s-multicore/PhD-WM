@@ -49,7 +49,7 @@ def make_inputs(td, env):
         if rc:
             errs.append(e[-500:])
     cdir, h5 = td / "cache_test1", td / "mid4_actions_test1.h5"
-    rc, o, e = run([ROOT / "results/lc6_patch/lc6p_stats.py", "stats", "--out", td / "token_stats.npz"], dict(env, LC6P_CACHE=str(cdir)))
+    rc, o, e = run([ROOT / "results/phdwm/lc6p_stats.py", "stats", "--out", td / "token_stats.npz"], dict(env, LC6P_CACHE=str(cdir)))
     if rc:
         errs.append(e[-500:])
     env2 = dict(env, M4_CACHE=str(cdir), M4_STATS=str(td / "token_stats.npz"), M4_ACTIONS=str(h5))
@@ -155,7 +155,7 @@ def main():
 
     import m4_report as R
     counts = np.load(ROOT / "runs/lehami_cloth/prep/counts.npz", allow_pickle=False)
-    vread = np.load(ROOT / "runs/lc6_patch/stage0/vread.npz", allow_pickle=False)
+    vread = np.load(ROOT / "runs/phdwm/stage0/vread.npz", allow_pickle=False)
     sets = list(R.IN) + list(R.OOR)
     D0 = {s: np.asarray(counts[f"px/{s}"], np.float64) for s in sets}
     seed_u = {0: 0.48, 1: 0.52, 2: 0.50, 3: 0.54}

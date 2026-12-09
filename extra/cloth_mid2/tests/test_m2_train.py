@@ -1,6 +1,6 @@
 """Test of the cloth mid2 training code: m2_prep.py, m2_checks.py, run_m2_c.sh, run_m2_b.sh (design 20261207_cloth_mid4_followup 17.1-17.3, 17.6, 1c9ccd2f; Lab
 2026-12-07; Coder). CPU, small: no training, no token encoded, the 37 GB mid4 token file only linked and 64 frames read. No value is printed.
-  1 the passed files are unchanged (cloth_mid4 SHA256SUMS_m4_c_seed, m4_stage1; lc6_patch stage0, stage1); bash -n; SHA256SUMS_m2_train
+  1 the passed files are unchanged (cloth_mid4 SHA256SUMS_m4_c_seed, m4_stage1; phdwm stage0, stage1); bash -n; SHA256SUMS_m2_train
   2 m2_prep list, actions, cache, vlist on the real mid4 inputs into a temporary M2_DATA: V-list-2 passes (950 + 950, the mid4 split file's names, mod 40 in 0..18);
     the actions are the mid4 rows of those episodes in order, the json's mean / std are the mid2 rows' (not mid4's); the index keeps the mid4 offsets of exactly
     those episodes; the token and action files are links to the mid4 cache; lc6p_train.Clips on the mid2 inputs (the m4_train swap with M4_DATA) sees 1,900
@@ -147,7 +147,7 @@ def main():
     try:
         p = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_m2_train"], cwd=CODE, capture_output=True, text=True)
         q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_m4_c_seed", "SHA256SUMS_m4_stage1"], cwd=ROOT / "results" / "cloth_mid4", capture_output=True, text=True)
-        r_ = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "results" / "lc6_patch", capture_output=True, text=True)
+        r_ = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "results" / "phdwm", capture_output=True, text=True)
         bn = [subprocess.run(["bash", "-n", str(CODE / f)], capture_output=True).returncode for f in ("run_m2_c.sh", "run_m2_b.sh")]
         sums = (CODE / "SHA256SUMS_m2_train").read_text()
         check("1 passed files unchanged, bash -n, sums", p.returncode == q.returncode == r_.returncode == 0 and bn == [0, 0]
@@ -200,7 +200,7 @@ def main():
         details = []
         for chunk in (2048, 37, 64):
             out = TD / f"lc_full_{chunk}.npz"
-            r = py([ROOT / "results" / "lc6_patch" / "lc6p_stats.py", "stats", "--chunk", chunk, "--out", out], dict(env, LC6P_CACHE=str(fc)))
+            r = py([ROOT / "results" / "phdwm" / "lc6p_stats.py", "stats", "--chunk", chunk, "--out", out], dict(env, LC6P_CACHE=str(fc)))
             z = np.load(out)
             mu, sd, mmu, msd, n = MP.stats_of(tok, np.arange(tok.shape[0]), chunk)
             same = r.returncode == 0 and all(np.array_equal(z[k], v) for k, v in (("token_mean", mu), ("token_std", sd), ("mean_mean", mmu), ("mean_std", msd)))
@@ -212,7 +212,7 @@ def main():
                 np.save(d / "train_tokens.npy", np.asarray(tok[rows]))
                 (d / "index.json").write_text("{}")
                 o2 = TD / f"lc_{name}_{chunk}.npz"
-                r2 = py([ROOT / "results" / "lc6_patch" / "lc6p_stats.py", "stats", "--chunk", chunk, "--out", o2], dict(env, LC6P_CACHE=str(d)))
+                r2 = py([ROOT / "results" / "phdwm" / "lc6p_stats.py", "stats", "--chunk", chunk, "--out", o2], dict(env, LC6P_CACHE=str(d)))
                 z2 = np.load(o2)
                 m = MP.stats_of(tok, rows, chunk)
                 same = r2.returncode == 0 and all(np.array_equal(z2[k], v) for k, v in zip(("token_mean", "token_std", "mean_mean", "mean_std"), m[:4]))
@@ -262,10 +262,10 @@ def main():
               f"blist {rcs} vseed2 {vr} {r.stderr[-200:]}")
 
         W = TD / "w"
-        for sub_ in ("results/cloth_mid2", "results/cloth_mid4", "results/lc6_patch"):
+        for sub_ in ("results/cloth_mid2", "results/cloth_mid4", "results/phdwm"):
             (W / sub_).mkdir(parents=True)
         for src, dst, sums_ in ((CODE, W / "results/cloth_mid2", ("SHA256SUMS_m2_train",)), (ROOT / "results/cloth_mid4", W / "results/cloth_mid4",
-                                ("SHA256SUMS_m4_c_seed", "SHA256SUMS_m4_stage1")), (ROOT / "results/lc6_patch", W / "results/lc6_patch", ("SHA256SUMS_stage0", "SHA256SUMS_stage1"))):
+                                ("SHA256SUMS_m4_c_seed", "SHA256SUMS_m4_stage1")), (ROOT / "results/phdwm", W / "results/phdwm", ("SHA256SUMS_stage0", "SHA256SUMS_stage1"))):
             for s in sums_:
                 shutil.copy2(src / s, dst / s)
                 for line in (src / s).read_text().splitlines():

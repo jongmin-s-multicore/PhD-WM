@@ -1,7 +1,7 @@
 """PT-C mechanism: evaluation of the self-fed rows and the V-frame check (design results/lab/design/20261208_ptc_mechanism/design.md 4.1, 6.1, 14.3, 16.1 V-frame,
 16.6, e9d4740e and later; Lab 2026-12-08; Coder). dino_wm env, cwd = thread0-clothsize, GPU (RTX 3090 Ti for the verdict, design 6.1, V-card).
 
-eval  one run-checkpoint of a self-fed row with results/lc6_patch/lc6p_eval.py (passed, unchanged), after the row's setup:
+eval  one run-checkpoint of a self-fed row with results/phdwm/lc6p_eval.py (passed, unchanged), after the row's setup:
         E3       pm_e3.setup()   (m4_train.swap: mid4 statistics and actions; arm E3 = rs_models.QModel; lc6p_eval's lehami forward)
         F2a/F2b  pm_f2.setup()   (arm F2a / F2b = PT-B with the F2 force; lc6p_eval's lehami forward)
         E6       pm_e6.setup()   (arm E6 = EModel) and lc6p_eval.run_batch -> m4_mmodel_v2.run_batch (M's rollout and one step, as m4_meval.py)
@@ -203,7 +203,7 @@ def cmd_vframe(a):
 
 VC_ROWS = 10
 SAMPLES = {"A": (6, 12), "B": (9, 12)}         # design 23-24: A = Enc-Dec of the real frames, B = LC6-patch PT-B seed 0 e30 rollout (broken cloth)
-PTB_RUN = ROOT / "train_runs" / "lc6_patch" / "PTB_s0"
+PTB_RUN = ROOT / "train_runs" / "phdwm" / "PTB_s0"
 PTB_STEP = 61170
 
 
@@ -212,7 +212,7 @@ def cmd_vsample(a):
     import hashlib
     import numpy as np
     from PIL import Image
-    sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
     import lc6p_train as TR                        # no mid4 swap: the LC6-patch inputs (nine-size statistics and actions), as PT-B was trained and evaluated
     import lc6p_eval as E
     P, torch = TR.P, TR.torch
@@ -277,7 +277,7 @@ def cmd_vsample_c(a):
     import hashlib
     import numpy as np
     from PIL import Image
-    sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
     import lc6p_train as TR                        # no mid4 swap: the LC6-patch inputs
     import lc6p_eval as E
     P, torch = TR.P, TR.torch
@@ -294,7 +294,7 @@ def cmd_vsample_c(a):
     files, runs = {}, {}
     rows = min(C_ROWS, a.max_eps) if a.max_eps else C_ROWS
     for rn in (C_RUNS[: a.max_runs] if a.max_runs else C_RUNS):
-        run = ROOT / "train_runs" / "lc6_patch" / rn
+        run = ROOT / "train_runs" / "phdwm" / rn
         cfg = json.load(open(run / "config.json"))
         if not (rec["mean"] == cfg["action"]["mean"] and rec["std"] == cfg["action"]["std"]):
             raise SystemExit(f"{rn}: the action statistics differ from its config.json record")
@@ -326,7 +326,7 @@ def cmd_vsample_c(a):
                "rows": rows, "order": "runs PTB_s0, PTB_s1, PTA_s0, PTA_s1; sets as listed; rows from 0 (design 26)",
                "sets_in_range": "all nine sets are within the nine training sizes of LC6-patch (0.26x .. 2.48x); listed from the base size outward "
                                 "(1.00, 0.80, 1.25, 0.60, 1.60, 0.40, 2.00, 0.26, 2.48)",
-               "source": f"rollouts regenerated from train_runs/lc6_patch/<run>/weights_step{PTB_STEP}.pt with lc6p_eval's frames, actions, standardization and "
+               "source": f"rollouts regenerated from train_runs/phdwm/<run>/weights_step{PTB_STEP}.pt with lc6p_eval's frames, actions, standardization and "
                          "run_batch (LC6-patch nine-size inputs; the stored evaluation files keep rollout tokens of rows 0 and 50 of nine/ind only), drawn by the "
                          "shared decoder D_(n mod 2)", "sheets": "C_sheets/<run>/<set>/row<i>.png: steps 6-12 left to right (for looking; vcheck reads C/)",
                "decoders_sha256": {p: P.sha256(Path(a.dec_dir) / f"D{p}" / "decoder.pt") for p in (0, 1)}, "png_sha256": files,
@@ -440,11 +440,11 @@ def main(argv=None):
     e.add_argument("--out", required=True)
     v.add_argument("--out_dir", required=True)
     v.add_argument("--png", default="")
-    v.add_argument("--dec_dir", default=str(ROOT / "train_runs" / "lc6_patch" / "decoders"))
+    v.add_argument("--dec_dir", default=str(ROOT / "train_runs" / "phdwm" / "decoders"))
     vs = sub.add_parser("vsample")
     vs.add_argument("--out", required=True)
     vs.add_argument("--device", default="cuda")
-    vs.add_argument("--dec_dir", default=str(ROOT / "train_runs" / "lc6_patch" / "decoders"))
+    vs.add_argument("--dec_dir", default=str(ROOT / "train_runs" / "phdwm" / "decoders"))
     c = sub.add_parser("vcheck")
     c.add_argument("--sample_dir", required=True)
     c.add_argument("--human_a", required=True)
@@ -456,7 +456,7 @@ def main(argv=None):
     vc = sub.add_parser("vsample_c")
     vc.add_argument("--out", required=True)
     vc.add_argument("--device", default="cuda")
-    vc.add_argument("--dec_dir", default=str(ROOT / "train_runs" / "lc6_patch" / "decoders"))
+    vc.add_argument("--dec_dir", default=str(ROOT / "train_runs" / "phdwm" / "decoders"))
     vc.add_argument("--max_eps", type=int, default=0)
     vc.add_argument("--max_runs", type=int, default=0)
     vc.add_argument("--max_sets", type=int, default=0)

@@ -1,9 +1,9 @@
 """PT-C recipe split: the report (design results/lab/design/20261202_ptc_recipe_split/design.md 4, 5, 10; Engineer criteria C8; Coder 2026-12-02). CPU, dino_wm env.
 Values to files only; nothing but paths is printed.
 
-Inputs: PT-C's stored LC6-patch evaluation files (runs/lc6_patch/eval/PTC_s<seed>_e<k>.npz, design 10: used as they are) and the new arms' files of rs_eval.py
+Inputs: PT-C's stored LC6-patch evaluation files (runs/phdwm/eval/PTC_s<seed>_e<k>.npz, design 10: used as they are) and the new arms' files of rs_eval.py
   (runs/ptc_split/eval/PTTF_*, PTTFQ_*); LC6-patch Stage 0 (vread.npz, vread.json, stage0.json, dino_c4.npz / .json) and counts.npz; diverged seeds from
-  runs/lc6_patch/stage1/run_status_seed*.json (PT-C) and runs/ptc_split/stage1/run_status_seed*.json (the new arms; the LC6-patch rule, design 10).
+  runs/phdwm/stage1/run_status_seed*.json (PT-C) and runs/ptc_split/stage1/run_status_seed*.json (the new arms; the LC6-patch rule, design 10).
 Per arm (lc6p_report's functions, unchanged): dec_parts, dec_block, add_diverged, counts_of -> the gate (passes: all ten run-checkpoints pass G1-G3);
   seed_vals of the small side a010 u_edge and the large side a420 u_rel (seed value = the mean of the seed's five run-checkpoints).
 Marks (5): split_mark(u_hi, u_lo): read only when both arms pass the gate and V-read-D passes on the sets (0.10x: ln1/a010; 4.2x: pr420/a420, pr420/a248);
@@ -13,7 +13,7 @@ Marks (5): split_mark(u_hi, u_lo): read only when both arms pass the gate and V-
 Narrative: the judged classes of a010 u_edge and a420 u_rel per arm and of DINO-WM all9-lr (the same tool, lc6p_stage0.rows); whether R-TF-q's a010 class is
   all9-lr's.
 Outputs (never overwritten): <out>/rs_values.json, rs_tables.md.
-usage: CUDA_VISIBLE_DEVICES= python -I results/ptc_split/rs_report.py [--lc6 runs/lc6_patch] [--runs runs/ptc_split] [--out DIR]
+usage: CUDA_VISIBLE_DEVICES= python -I results/ptc_split/rs_report.py [--lc6 runs/phdwm] [--runs runs/ptc_split] [--out DIR]
 """
 import argparse
 import glob
@@ -26,7 +26,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+sys.path.insert(0, str(ROOT / "results" / "phdwm"))
 import lc6p_report as L6  # noqa: E402
 
 TRUE, FALSE, UNDET, NOTREAD = "참", "거짓", "가를 수 없음", "읽지 않음"
@@ -63,7 +63,7 @@ def diverged(paths, arm):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
-    ap.add_argument("--lc6", default=str(ROOT / "runs" / "lc6_patch"))
+    ap.add_argument("--lc6", default=str(ROOT / "runs" / "phdwm"))
     ap.add_argument("--runs", default=str(ROOT / "runs" / "ptc_split"))
     ap.add_argument("--counts", default=str(ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"))
     ap.add_argument("--out", default=str(HERE / "out"))

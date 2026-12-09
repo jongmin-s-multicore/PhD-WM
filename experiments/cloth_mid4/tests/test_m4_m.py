@@ -1,6 +1,6 @@
 """Test of m4_mmodel.py, m4_mtrain.py and run_m4_m_seed.sh (cloth mid4 follow-up Part 2, the row M; design 20261207_cloth_mid4_followup 5.1, 8, 13.3;
 Lab 2026-12-07; Coder). CPU, small (Lab: one test at a time on this host while trainings run). No loss value of a run is opened.
-  1 the passed files are unchanged (SHA256SUMS_m4_stage1, SHA256SUMS_m4_c_seed, lc6_patch SHA256SUMS_stage0 / stage1); bash -n; SHA256SUMS_m4_m
+  1 the passed files are unchanged (SHA256SUMS_m4_stage1, SHA256SUMS_m4_c_seed, phdwm SHA256SUMS_stage0 / stage1); bash -n; SHA256SUMS_m4_m
   2 V-form-M on the CPU (B = mid4 s1 epoch 15, nine/ind row 0 and nine/a248 row 0, steps 4 and 8): passed (rel <= 1e-5) and the parameter counts of M and of
     B's predictor, action and proprio encoders are equal (the full check, eight and four rows on the RTX 3090 Ti, is run_m4_m_seed.sh checks)
   3 V-loss-M (one batch of two clips, seed-0 initial weights): the frame-4 term is bit equal to the teacher-forcing one step; frame 5 is self-fed
@@ -145,7 +145,7 @@ def result(r):
 def main():
     try:
         p = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_m4_stage1", "SHA256SUMS_m4_c_seed", "SHA256SUMS_m4_m"], cwd=CODE, capture_output=True, text=True)
-        q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "results" / "lc6_patch", capture_output=True, text=True)
+        q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "results" / "phdwm", capture_output=True, text=True)
         b = subprocess.run(["bash", "-n", str(CODE / "run_m4_m_seed.sh")], capture_output=True, text=True)
         sums = (CODE / "SHA256SUMS_m4_m").read_text()
         check("1 passed files unchanged, bash -n, sums", p.returncode == 0 and q.returncode == 0 and b.returncode == 0
@@ -189,10 +189,10 @@ def main():
                 f = line.split(None, 1)[1].strip()
                 (code / f).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(CODE / f, code / f)
-        lc = W / "results" / "lc6_patch"
+        lc = W / "results" / "phdwm"
         lc.mkdir(parents=True)
         for s in ("SHA256SUMS_stage0", "SHA256SUMS_stage1"):
-            src = ROOT / "results" / "lc6_patch"
+            src = ROOT / "results" / "phdwm"
             shutil.copy2(src / s, lc / s)
             for line in (src / s).read_text().splitlines():
                 f = line.split(None, 1)[1].strip()

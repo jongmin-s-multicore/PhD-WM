@@ -16,7 +16,7 @@ Checks: the checkpoints' sha256 = LC's meta; z_real's token mean = LC's dino_all
   encode_obs tokens vs the evaluation-path tokens of lc6p_evaltok on episode 0 of every set (largest difference).
 Outputs (never overwritten): <RUNS>/stage0/dino_c4.npz (px/real, px/recon_own/<m>, px/roll_own/<m>, px/one_own/<m>, px/roll_shared/<m>, px/one_shared/<m>, z1/<m>,
   z1/copy, roll_mean/<m> per set; video tokens), dino_c4.json (meta, checks).
-usage (cwd thread0-clothsize, env sourced): python results/lc6_patch/lc6p_dino_eval.py [--device cuda] [--workers 8] [--max_eps N (tests)] [--models N (tests)]
+usage (cwd thread0-clothsize, env sourced): python results/phdwm/lc6p_dino_eval.py [--device cuda] [--workers 8] [--max_eps N (tests)] [--models N (tests)]
 """
 import argparse
 import json

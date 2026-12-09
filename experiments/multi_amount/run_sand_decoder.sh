@@ -15,7 +15,7 @@ mkdir -p $OUT $R/runs/multi_amount
 stop() { echo "$1" > $OUT/STOP; echo "stop: $1"; exit 3; }
 echo "sand decoder start $(date -u +%FT%TZ) host $(hostname) GPU ${CUDA_VISIBLE_DEVICES:-none}"
 (cd $D && sha256sum -c --quiet SHA256SUMS_sand_decoder) || stop "code sha256"
-(cd $R/results/lc6_patch && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage3_v3) || stop "lc6_patch sha256"
+(cd $R/results/phdwm && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage3_v3) || stop "phdwm sha256"
 [ -e $STORE/dec/DEC_DONE ] || stop "no $STORE/dec/DEC_DONE"
 if [ "${SD_NO_ENV:-}" != 1 ]; then cd $R/thread0-clothsize; set +u; source repro/env.sh > /dev/null 2>&1; set -u; fi
 if [ ! -e $OUT/DECODER_DONE ]; then

@@ -1,33 +1,33 @@
 #!/bin/bash
-# LC6-patch Stage 1 and 2, version 3 (Coder 2026-12-01): run_stage1.sh (passed, not changed) with step (1) calling lc6p_tier_v3.py (one process per tier,
-# design 15's memory.free condition; exit 4 = a tier not judged because another process used the card: the chain stops, start it again after that work).
-# LC6P_TIER_ONLY=1 ends the chain after step (1) (Lab: the tier step runs without the guard; the chain is then started again under the guard and skips (1)).
-# Nothing else differs. Below: version 1's header.
+# LC6-patch Stage 1 and 2, version 2 (Coder 2026-12-01): run_stage1.sh (passed, not changed) with step (1) calling lc6p_tier_v2.py, the tier rule with design 15's
+# memory condition (the smallest nvidia-smi free during the bench steps >= 2,048 MiB). Nothing else differs. Use run_stage1_v2.sh in place of run_stage1.sh.
+# If Hardware's guard stops the tier inside a bench, lc6p_tier_v2.py stops on the next start (exit 2); pass --guard_stopped <tier> --guard_record <file> in
+# LC6P_TIER_ARGS (see lc6p_tier_v2.py). Below: version 1's header.
 # LC6-patch Stage 1 and 2: the bench, the tier, the data checks and the six arms of one seed on one card (design 9, 14; Coder 2026-11-30). dino_wm env, cwd
 # thread0-clothsize. Stage 0 must be done (STAGE0_DONE: the cache and the token statistics). One chain per card (design 9: seed 0 on GPU 1, seed 1 on GPU 0):
-#   tmux new -d -s lc6p-s1-seed0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/lc6_patch/run_stage1_v3.sh 0 2>&1 | tee -a $DINO_WORK/runs/lc6_patch/stage1/run_seed0.log'
-#   tmux new -d -s lc6p-s1-seed1 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/lc6_patch/run_stage1_v3.sh 1 2>&1 | tee -a $DINO_WORK/runs/lc6_patch/stage1/run_seed1.log'
+#   tmux new -d -s lc6p-s1-seed0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/phdwm/run_stage1_v2.sh 0 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage1/run_seed0.log'
+#   tmux new -d -s lc6p-s1-seed1 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/phdwm/run_stage1_v2.sh 1 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage1/run_seed1.log'
 # Steps (a step whose output exists is skipped; the chain can be started again; a stopped arm resumes from its last.pt):
 #   (1) the tier rule on this card (lc6p_train.py tier, PT-A, 100 steps per tier) -> stage1/tier_seed<S>.json. The card should have no other job (the speeds decide the tier).
 #   (2) seed 0's chain waits for both cards' files and writes stage1/tier.json (lc6p_train.py combine: the larger tier number, design 9) and stage1/plan_check.json
 #       (lc6p_check_plan.py, CPU: the action pairing, both seeds' batch plans, the whole token cache); seed 1's chain waits for them.
 #       No fitting tier on a card -> TIER_NONE, a failed check -> PLAN_FAIL; both chains stop and no arm starts (Lab is told with the bench values).
-#   (3) the arms in the design's order (9, "card 마다"): PV-A, PV-B, PV-C, PT-C, PT-A, PT-B, each to train_runs/lc6_patch/<kind><arm>_s<S> (lc6p_train.py train, 61,170
+#   (3) the arms in the design's order (9, "card 마다"): PV-A, PV-B, PV-C, PT-C, PT-A, PT-B, each to train_runs/phdwm/<kind><arm>_s<S> (lc6p_train.py train, 61,170
 #       steps). A non-finite loss (NONFINITE): the run moves to <out>_try1 and starts again from the start once; a second stop is 학습 발산 and the chain goes on
 #       with the next arm (Engineer A7; stage1/run_status_seed<S>.json). Any other failure (a NaN action in the loss steps included) stops the chain.
 #   (4) stage1/ARMS_DONE_seed<S> when the six arms of the seed are done or diverged.
-# Env: LC6P_RUNS (runs/lc6_patch), LC6P_TRAIN_RUNS (train_runs/lc6_patch), LC6P_WORKERS (6), LC6P_LIMIT_HOURS (24), LC6P_TIER_ARGS, LC6P_TRAIN_ARGS (tests only).
+# Env: LC6P_RUNS (runs/phdwm), LC6P_TRAIN_RUNS (train_runs/phdwm), LC6P_WORKERS (6), LC6P_LIMIT_HOURS (24), LC6P_TIER_ARGS, LC6P_TRAIN_ARGS (tests only).
 set -euo pipefail
 S=${1:?seed 0 or 1}
 [ "$S" = 0 ] || [ "$S" = 1 ] || { echo "seed must be 0 or 1"; exit 2; }
 R=${LP_ROOT:-${DINO_WORK:?set LP_ROOT or DINO_WORK}}
-D=$R/results/lc6_patch
-RUNS=${LC6P_RUNS:-$R/runs/lc6_patch}
-TR=${LC6P_TRAIN_RUNS:-$R/train_runs/lc6_patch}
+D=$R/results/phdwm
+RUNS=${LC6P_RUNS:-$R/runs/phdwm}
+TR=${LC6P_TRAIN_RUNS:-$R/train_runs/phdwm}
 W=${LC6P_WORKERS:-6}
 S1=$RUNS/stage1
 mkdir -p $S1 $TR
-echo "lc6p stage1 (v3) seed $S start $(date -u +%FT%TZ) GPU ${CUDA_VISIBLE_DEVICES:-none}"
+echo "lc6p stage1 (v2) seed $S start $(date -u +%FT%TZ) GPU ${CUDA_VISIBLE_DEVICES:-none}"
 [ -e $RUNS/stage0/STAGE0_DONE ] || { echo "Stage 0 is not done ($RUNS/stage0/STAGE0_DONE missing)"; exit 2; }
 cd $R/thread0-clothsize
 set +u; source repro/env.sh; set -u
@@ -36,11 +36,10 @@ nvidia-smi --query-gpu=index,name,memory.used,utilization.gpu --format=csv,nohea
 # (1) the tier rule on this card
 if [ ! -e $S1/tier_seed$S.json ]; then
   rc=0
-  python $D/lc6p_tier_v3.py --out $S1/tier_seed$S.json --limit_hours ${LC6P_LIMIT_HOURS:-24} --workers $W ${LC6P_TIER_ARGS:-} || rc=$?
+  python $D/lc6p_tier_v2.py --out $S1/tier_seed$S.json --limit_hours ${LC6P_LIMIT_HOURS:-24} --workers $W ${LC6P_TIER_ARGS:-} || rc=$?
   if [ $rc -eq 3 ]; then date -u +%FT%TZ > $S1/TIER_NONE; echo "no tier fits on this card (seed $S): stop, tell Lab"; exit 3; fi
   [ $rc -eq 0 ] || exit $rc
 fi
-if [ "${LC6P_TIER_ONLY:-0}" = 1 ]; then echo "tier step only (LC6P_TIER_ONLY=1): end $(date -u +%FT%TZ)"; exit 0; fi
 
 # (2) one tier for both cards, the data checks
 stop_if_failed() {

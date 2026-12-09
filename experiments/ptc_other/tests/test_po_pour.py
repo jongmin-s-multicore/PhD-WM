@@ -2,7 +2,7 @@
 results/lab/design/20261208_ptc_other_datasets/design.md 16, 17; Coder 2 2026-12-08). CPU, small (2 or 3 training episodes, four torch threads). The real ACWM-Phys
 pour_water data, the baseline's hydra.yaml and checkpoint (train_pw_h1f5) and cloth mid4 C seed 0's config of this machine; outputs in a temporary store.
 No result value is read or printed.
-  1 sha256: lc6_patch SHA256SUMS_stage0, _stage1_v3 unchanged; the Push Sand sums unchanged; SHA256SUMS_po_pour holds the new files; bash -n
+  1 sha256: phdwm SHA256SUMS_stage0, _stage1_v3 unchanged; the Push Sand sums unchanged; SHA256SUMS_po_pour holds the new files; bash -n
   2 split: 882 / 98 episodes = an independent randperm(980, seed 42) over ind_train without episodes 60-79; no excluded episode; the action mean and std = an
     independent computation from metadata.pt (dims 1 and 3, std + 1e-6)
   3 actions (3 episodes): rows 0-298 = the raw actions (dims 1, 3), row 299 NaN, the json's episodes in the list order
@@ -37,7 +37,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
-LC = ROOT / "results" / "lc6_patch"
+LC = ROOT / "results" / "phdwm"
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
 REPO = ROOT / "thread0-clothsize"
 REF_C = ROOT / "train_runs" / "cloth_mid4" / "PTC_s0" / "config.json"
@@ -73,7 +73,7 @@ def load(p):
 
 def t1():
     p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_stage0", "SHA256SUMS_stage1_v3"], cwd=LC, capture_output=True, text=True)
-    check("1 lc6_patch sha256", p.returncode == 0, p.stdout[-300:] + p.stderr)
+    check("1 phdwm sha256", p.returncode == 0, p.stdout[-300:] + p.stderr)
     p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_po_sand", "SHA256SUMS_po_sand_v2", "SHA256SUMS_po_sand_eval", "SHA256SUMS_po_pour"], cwd=PO, capture_output=True,
                        text=True)
     check("1 Push Sand sums unchanged, SHA256SUMS_po_pour", p.returncode == 0, p.stdout + p.stderr)

@@ -1,5 +1,5 @@
 """PT-C on ACWM-Phys Push Sand: the LC6-patch trainer with the Push Sand inputs (design results/lab/design/20261208_ptc_other_datasets/design.md 3; Coder
-2026-12-08). dino_wm env, GPU (CPU for tests). As cloth mid4's m4_train.py: results/lc6_patch/lc6p_train.py (passed, unchanged) is run with its own commands and
+2026-12-08). dino_wm env, GPU (CPU for tests). As cloth mid4's m4_train.py: results/phdwm/lc6p_train.py (passed, unchanged) is run with its own commands and
 arguments, and only the data-defined inputs (design 3, "data 가 정하는 칸") are set before it is imported:
   LC6P_CACHE   -> <PO_SAND_STORE>/cache            (po_sand.py cache: tokens of the baseline's 1,605 training episodes)
   LC6P_STATS   -> <PO_SAND_STORE>/token_stats.npz  (lc6p_stats.py stats on that cache, unchanged code: the training list's tokens)
@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("PO_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 STORE = Path(os.environ.get("PO_SAND_STORE") or ROOT / "data_ssd" / "ptc_other" / "sand")
 CACHE, STATS, H5, SPLIT = STORE / "cache", STORE / "token_stats.npz", STORE / "sand_actions.h5", STORE / "split.json"
-LC6P = HERE.parent / "lc6_patch"
+LC6P = HERE.parent / "phdwm"
 ACT_IN = 20
 
 

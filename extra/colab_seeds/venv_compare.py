@@ -7,7 +7,7 @@ Both files are read with lc6p_report's functions, unchanged: dec_parts (with thi
 Pass: every |e_VM - e_stored| <= 0.01 and |E1_VM - E1_stored| <= 0.01 over the nine sizes, and |u_edge_VM - u_edge_stored| <= 0.02.
 Output <out> (.json, never overwritten; the Engineer reads the values there). Printed: the path and "V-env passed" or "V-env FAILED" only (Hardware must not see
 values).
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/colab_seeds/venv_compare.py --vm <VM PTC_s1_e30.npz> [--stored runs/lc6_patch/eval/PTC_s1_e30.npz]
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/colab_seeds/venv_compare.py --vm <VM PTC_s1_e30.npz> [--stored runs/phdwm/eval/PTC_s1_e30.npz]
        --out <json>
 """
 import argparse
@@ -21,7 +21,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+sys.path.insert(0, str(ROOT / "results" / "phdwm"))
 import lc6p_report as L6  # noqa: E402
 
 TOL_E, TOL_U = 0.01, 0.02
@@ -46,8 +46,8 @@ def flat_u(u):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--vm", required=True)
-    ap.add_argument("--stored", default=str(ROOT / "runs" / "lc6_patch" / "eval" / f"{ARM}_s{SEED}_e{K}.npz"))
-    ap.add_argument("--lc6", default=str(ROOT / "runs" / "lc6_patch"))
+    ap.add_argument("--stored", default=str(ROOT / "runs" / "phdwm" / "eval" / f"{ARM}_s{SEED}_e{K}.npz"))
+    ap.add_argument("--lc6", default=str(ROOT / "runs" / "phdwm"))
     ap.add_argument("--counts", default=str(ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"))
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)

@@ -1,7 +1,7 @@
 """PT-C mechanism: the rows of design 44.2 trained on a card outside this machine (F2c, LG, T1q8, T1p8, E3 seed 1, E6 seed 1; design
 results/lab/design/20261208_ptc_mechanism/design.md 20, 44, 45; Lab and Designer 2026-12-08; Coder). dino_wm env. See ptc_cloth/OUTSIDE_RUNS_v2.md.
 
-The rows train with their own code on this machine (pm_f2c.py, pm_lg.py, pm_t1.py, pm_e3.py, pm_e6.py, all through results/lc6_patch/lc6p_train.py after the
+The rows train with their own code on this machine (pm_f2c.py, pm_lg.py, pm_t1.py, pm_e3.py, pm_e6.py, all through results/phdwm/lc6p_train.py after the
 mid4 swap), which reads the mid4 inputs from M4_DATA (default $DINO_WORK/data_ssd/cloth_mid4). Outside, those inputs are made as follows (design 20.1: the data
 and the training list may not change):
   - copied from the branch (this machine's files, sha256 checked): cache/index.json (the episode list, order, offsets), cache/train_actions.npy, mid4_actions.h5

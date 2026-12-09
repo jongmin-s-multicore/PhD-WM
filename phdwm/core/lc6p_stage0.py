@@ -14,7 +14,7 @@ V-bridge-D: lc_analyze.small_side and large_side of the ten run-checkpoints read
   the classes equal; a failure does not stop (the sentence "두 decoder 의 읽기가 다르다" is added, comparisons only among shared-decoder rows).
 Stop (design 8): an in-range set failing V-read-D or V-ref failing -> no arm training; the values go to Lab.
 Outputs (never overwritten): <RUNS>/stage0/stage0.json, stage0.md. Nothing but the paths is printed.
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lc6_patch/lc6p_stage0.py [--stage0 runs/lc6_patch/stage0]
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/phdwm/lc6p_stage0.py [--stage0 runs/phdwm/stage0]
 """
 import argparse
 import json
@@ -73,7 +73,7 @@ def rows(arr, vread, meta, counts, way):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stage0", default=str(ROOT / "runs" / "lc6_patch" / "stage0"))
+    ap.add_argument("--stage0", default=str(ROOT / "runs" / "phdwm" / "stage0"))
     ap.add_argument("--counts", default=str(ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"))
     a = ap.parse_args(argv)
     st = Path(a.stage0)
@@ -113,7 +113,7 @@ def main(argv=None):
     out["checks"] = {"checkpoints_equal_lc": all(v["equal_lc"] for v in meta["checkpoints"].values()), "zreal_vs_lc": meta["checks"]["zreal_vs_lc"],
                      "encode_obs_vs_evaltok_max": max(meta["checks"]["encode_obs_vs_evaltok"].values())}
     out["blocks"] = blocks
-    out["meta"] = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "design": "results/lab/design/20261130_lc6_patch/design.md (35f4c63fdf82998b)",
+    out["meta"] = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "design": "results/lab/design/20261130_phdwm/design.md (35f4c63fdf82998b)",
                    "steps": S.ROLL, "inputs_sha256": {f: R.sha256(st / f) for f in ("dino_c4.npz", "dino_c4.json", "vread.npz", "vread.json")},
                    "script_sha256": R.sha256(os.path.abspath(__file__)), "lcfs_report_sha256": R.sha256(R.__file__), "seconds": round(time.time() - t0, 1)}
     LA.A.write_new(str(st / "stage0.json"), json.dumps(LA.A.clean(out), indent=1, ensure_ascii=False))

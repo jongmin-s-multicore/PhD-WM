@@ -9,7 +9,7 @@ Rows (29.1, 51.11): label -> checkpoint
     C_s0..2   train_runs/cloth_mid4/PTC_s<k> weights_step61170 (lehami step on [q, p])
   nine (LC6-patch statistics; lc6p_train without the swap):
     all9lr_s1, s2  DINO-WM train_cloth_sim_h1f5_all9lr_s<k> epoch 30 (the same one step as pm_cpu's B, with the LC6-patch statistics)
-    PTC9_s0, s1    train_runs/lc6_patch/PTC_s<k> weights_step61170
+    PTC9_s0, s1    train_runs/phdwm/PTC_s<k> weights_step61170
     RTF_s0..2      recipe split PTTF_s<k> weights_step61170 (seed 0: the Colab fetch copy, its sha256 list checked; seeds 1, 2: train_runs/ptc_split)
     RTFq_s1        train_runs/ptc_split/PTTFQ_s1 (rs_models.QModel: p passes through unchanged)
 Sets (row 0-19 of each): mid4 ind = nine/ind, a200 = nine/a200, a248 = nine/a248, a420 = pr420/a420; nine ind, a420, a010 = ln1/a010.
@@ -57,13 +57,13 @@ RTF0 = ROOT / "runs/lab/hardware/colab/ss/out_ptc_s0_20261203T204218Z"
 RTF0_RUN = RTF0 / "tree$DINO_WORK/train_runs/ptc_split/PTTF_s0"
 RTF0_SUMS = ROOT / "runs/lab/hardware/hf_ptc/ptc_split_s0_weights.sha256"   # 59856cf7 (Lab 2026-12-08)
 STEP, EPOCH_ALL9 = 61170, 30
-DEC_DIR = ROOT / "train_runs" / "lc6_patch" / "decoders"
+DEC_DIR = ROOT / "train_runs" / "phdwm" / "decoders"
 STORED = {  # V-rerun: the stored evaluation of the same checkpoint (51.11): (file, key template)
     "B": (ROOT / "runs/cloth_mid4/eval/dino_mid4.npz", "px/roll_shared/mid4_s{k}_e15/{key}"),
     "M": (ROOT / "runs/cloth_mid4/eval/M_s{k}_e30.npz", "px/roll/{key}"),
     "C": (ROOT / "runs/cloth_mid4/eval/PTC_s{k}_e30.npz", "px/roll/{key}"),
-    "all9lr": (ROOT / "runs/lc6_patch/stage0/dino_c4.npz", "px/roll_shared/all9lr_s{k}_e30/{key}"),
-    "PTC9": (ROOT / "runs/lc6_patch/eval/PTC_s{k}_e30.npz", "px/roll/{key}"),
+    "all9lr": (ROOT / "runs/phdwm/stage0/dino_c4.npz", "px/roll_shared/all9lr_s{k}_e30/{key}"),
+    "PTC9": (ROOT / "runs/phdwm/eval/PTC_s{k}_e30.npz", "px/roll/{key}"),
     "RTF": (ROOT / "runs/ptc_split/eval/PTTF_s{k}_e30.npz", "px/roll/{key}"),
     "RTFq": (ROOT / "runs/ptc_split/eval/PTTFQ_s{k}_e30.npz", "px/roll/{key}"),
 }
@@ -120,7 +120,7 @@ def setup(cond):
         if _S["cond"] != cond:
             raise SystemExit("one condition per process")
         return _S
-    sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
     sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
     sys.path.insert(0, str(ROOT / "results" / "ptc_split"))
     sys.path.insert(0, str(HERE))
@@ -249,7 +249,7 @@ class Row:
                     raise SystemExit(f"PTTF_s0 copy: sha256 differs for {bad[:2]}")
                 run = RTF0_RUN
             else:
-                run = {"PTC9": ROOT / "train_runs/lc6_patch" / f"PTC_s{self.seed}", "RTF": ROOT / "train_runs/ptc_split" / f"PTTF_s{self.seed}",
+                run = {"PTC9": ROOT / "train_runs/phdwm" / f"PTC_s{self.seed}", "RTF": ROOT / "train_runs/ptc_split" / f"PTTF_s{self.seed}",
                        "RTFq": ROOT / "train_runs/ptc_split" / f"PTTFQ_s{self.seed}"}[self.fam]
             r = LehamiStep(run)
             self.impl, self.ckpt = r, r.ckpt

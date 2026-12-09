@@ -157,7 +157,7 @@ import shutil; shutil.copy("{bout}/train_cloth_sim_h1f5_mid2_s0_ep14.pt", "{bad_
         ok = r.returncode == 0
         if ok:
             z = np.load(ev / "dino_mid2.npz")
-            sets = json.load(open(ROOT / "data_ssd" / "lc6_patch" / "evaltok" / "index.json"))["sets"]
+            sets = json.load(open(ROOT / "data_ssd" / "phdwm" / "evaltok" / "index.json"))["sets"]
             want = set()
             for s in sets:
                 want |= {f"z1/copy/{s}", f"z1_std/copy/{s}", f"px/real/{s}", f"names/{s}"}
@@ -221,7 +221,7 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
             sys.path.insert(0, str(CODE))
             import m2_report as MR
             cnt = np.load(ROOT / "runs/lehami_cloth/prep/counts.npz", allow_pickle=False)
-            vr = np.load(ROOT / "runs/lc6_patch/stage0/vread.npz", allow_pickle=False)
+            vr = np.load(ROOT / "runs/phdwm/stage0/vread.npz", allow_pickle=False)
             d4 = np.load(EV4 / "dino_mid4.npz", allow_pickle=False)
             s = "pr420/a420"
             real, rec = np.asarray(cnt[f"px/{s}"], np.float64)[:, 4:13], np.asarray(vr[f"px_pair/{s}"], np.float64)[:, 4:13]
@@ -274,7 +274,7 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
                     f = line.split(None, 1)[1].strip()
                     (dst / f).parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(src / f, dst / f)
-        for d in ("lc6_patch", "video_tools", "size_dynamics"):
+        for d in ("phdwm", "video_tools", "size_dynamics"):
             os.symlink(ROOT / "results" / d, W_ / "results" / d)
         (W_ / "thread0-clothsize/repro").mkdir(parents=True)
         (W_ / "thread0-clothsize/repro/env.sh").write_text("true\n")

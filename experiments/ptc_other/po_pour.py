@@ -1,6 +1,6 @@
 """PT-C on other datasets, ACWM-Phys Pour Water: the inputs of the training (design results/lab/design/20261208_ptc_other_datasets/design.md 16, with 3, 6
 and 12.2.3; Lab 2026-12-08 12:2xZ, the user's words (사용자 요청); Coder 2 2026-12-08). dino_wm env with the DINO-WM checkout (FT_REPO_CLOTH, default
-<root>/thread0-clothsize; its datasets/acwm_pour_water_dset.py is the hanbin5/water branch's blob a8506229) and the LC6-patch code (results/lc6_patch, unchanged).
+<root>/thread0-clothsize; its datasets/acwm_pour_water_dset.py is the hanbin5/water branch's blob a8506229) and the LC6-patch code (results/phdwm, unchanged).
 The Push Sand files (po_sand*.py, passed) are not changed; this file follows po_sand.py and differs where the data differs.
 
 The data cells (design 16.2) are read from the baseline DINO-WM run train_pw_h1f5 (PO_POUR_BASE/hydra.yaml) and its dataset code:
@@ -52,7 +52,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("PO_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 BASE = Path(os.environ.get("PO_POUR_BASE") or ROOT / "train_runs" / "outputs" / "train_pw_h1f5")
 STORE = Path(os.environ.get("PO_POUR_STORE") or ROOT / "data_ssd" / "ptc_other" / "pour")
-LC6P = HERE.parent / "lc6_patch"
+LC6P = HERE.parent / "phdwm"
 T_RAW, FS, ADIM = 300, 5, 2
 ACTION_DIMS = (1, 3)
 EXCLUDE = tuple(range(60, 80))

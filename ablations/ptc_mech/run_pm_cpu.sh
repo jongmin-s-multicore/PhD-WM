@@ -20,7 +20,7 @@ cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_cpu >/dev/null) || fail "sha256 of the code (SHA256SUMS_pm_cpu)"
 (cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m >/dev/null) || fail "cloth_mid4 sha256"
-(cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 >/dev/null) || fail "lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 >/dev/null) || fail "phdwm sha256"
 job() {  # job <json> <args...>
   local f=$1; shift
   [ -e "$f" ] && { echo "skip $* (done)"; return 0; }

@@ -10,7 +10,7 @@
   3. the marks by hand on made-up counts (hypotheses()): H-gate 거짓 (both arms n_G2 <= 5), H-form 참 (PT-C passes, A and B fail), H-token 거짓 with both sentences,
      V-ref G3 failing -> H-token 가를 수 없음 (mark_before 참), V-ref G2 failing -> H-gate, H-form 가를 수 없음; h_out: D >= max(0.15, 2N) in both seeds -> 참,
      the threshold grows with N, D <= -threshold -> the note "Hamiltonian arm 이 더 당긴다".
-  CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/lc6_patch/tests/test_stage3_report.py
+  CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/phdwm/tests/test_stage3_report.py
 """
 import json
 import os

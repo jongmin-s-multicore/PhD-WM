@@ -12,8 +12,8 @@ Part A, inside mid2 (17.4): the module tables of m4_report are set to mid2's bef
   rollout (and one step beside). A row that fails the gate gets values only (no mark). V-read-D: a set with P_EncDec outside 0.90-1.10 is left out.
 Part B, across 9 -> 4 -> 2 (17.5, 18.3): Δg_s = g_s(DINO-WM row) - g_s(PT-C row), g = ln(P / P_EncDec) on the small side and -ln(P / P_EncDec) on the large side.
   Conditions and rows:
-    nine  DINO-WM all9-lr (runs/lc6_patch/stage0/dino_c4.npz px/{roll,one}_shared/all9lr_s{1,2}_e26..30: seed value = mean of the seed's five, row = mean of the
-          two seed values), PT-C LC6-patch seed 0 (runs/lc6_patch/eval/PTC_s0_e26..30.npz)
+    nine  DINO-WM all9-lr (runs/phdwm/stage0/dino_c4.npz px/{roll,one}_shared/all9lr_s{1,2}_e26..30: seed value = mean of the seed's five, row = mean of the
+          two seed values), PT-C LC6-patch seed 0 (runs/phdwm/eval/PTC_s0_e26..30.npz)
     four  the mid4 base B (runs/cloth_mid4/eval/dino_mid4.npz: seeds 1-3 = mid4_s1_e15; mid4_s2_e14, mid4_s2_e15; mid4_s3_e14, mid4_s3_e15), C seed 0
           (runs/cloth_mid4/eval/PTC_s0_e26..30.npz); C seeds 1, 2 beside when their files are there
     two   B-mid2 (one seed, two checkpoints), C-mid2
@@ -276,9 +276,9 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--eval", default=str(ROOT / "runs" / "cloth_mid2" / "eval"))
     ap.add_argument("--eval4", default=str(ROOT / "runs" / "cloth_mid4" / "eval"))
-    ap.add_argument("--lc6p_eval", default=str(ROOT / "runs" / "lc6_patch" / "eval"))
-    ap.add_argument("--dino_c4", default=str(ROOT / "runs" / "lc6_patch" / "stage0" / "dino_c4.npz"))
-    ap.add_argument("--vread", default=str(ROOT / "runs" / "lc6_patch" / "stage0" / "vread.npz"))
+    ap.add_argument("--lc6p_eval", default=str(ROOT / "runs" / "phdwm" / "eval"))
+    ap.add_argument("--dino_c4", default=str(ROOT / "runs" / "phdwm" / "stage0" / "dino_c4.npz"))
+    ap.add_argument("--vread", default=str(ROOT / "runs" / "phdwm" / "stage0" / "vread.npz"))
     ap.add_argument("--counts", default=str(ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"))
     ap.add_argument("--train", default=str(ROOT / "train_runs" / "cloth_mid2"))
     ap.add_argument("--b_log", default=str(ROOT / "runs" / "cloth_mid2" / "b_train" / "train.log"))

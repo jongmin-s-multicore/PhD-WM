@@ -1,18 +1,18 @@
 #!/bin/bash
 # LC6-patch Stage 3: evaluation of the six arms of one seed on the card that trained them (design 3.5, 5; Engineer A6, E1, E2; Coder 2026-11-30), then the report.
 # dino_wm env, cwd thread0-clothsize. Needs stage1/ARMS_DONE_seed<S> (the chain of run_stage1.sh) and Stage 0's decoders and evaluation tokens.
-#   tmux new -d -s lc6p-s3-seed0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/lc6_patch/run_stage3.sh eval 0 2>&1 | tee -a $DINO_WORK/runs/lc6_patch/stage3/eval_seed0.log'
-#   tmux new -d -s lc6p-s3-seed1 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/lc6_patch/run_stage3.sh eval 1 2>&1 | tee -a $DINO_WORK/runs/lc6_patch/stage3/eval_seed1.log'
-#   then (CPU, after EVAL_DONE_seed0 and EVAL_DONE_seed1): bash $DINO_WORK/results/lc6_patch/run_stage3.sh report
-# eval <S>: for PV-A, PV-B, PV-C, PT-C, PT-A, PT-B and the checkpoints 53,014 .. 61,170: lc6p_eval.py -> runs/lc6_patch/eval/<kind><arm>_s<S>_e<k>.npz (a file that
+#   tmux new -d -s lc6p-s3-seed0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/phdwm/run_stage3.sh eval 0 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage3/eval_seed0.log'
+#   tmux new -d -s lc6p-s3-seed1 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/phdwm/run_stage3.sh eval 1 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage3/eval_seed1.log'
+#   then (CPU, after EVAL_DONE_seed0 and EVAL_DONE_seed1): bash $DINO_WORK/results/phdwm/run_stage3.sh report
+# eval <S>: for PV-A, PV-B, PV-C, PT-C, PT-A, PT-B and the checkpoints 53,014 .. 61,170: lc6p_eval.py -> runs/phdwm/eval/<kind><arm>_s<S>_e<k>.npz (a file that
 #   exists is skipped). A run that diverged twice (stage1/run_status_seed<S>.json "diverged") is not evaluated. A missing weights file of a run that did not diverge
 #   stops the chain. The batch is fixed (--bs 20): the values of a batch of another size differ in the last bits. stage3/EVAL_DONE_seed<S> at the end.
-# report: lc6p_report.py (CPU) -> results/lc6_patch/out/lc6p_values.json, lc6p_tables.md; stage3/REPORT_DONE.
+# report: lc6p_report.py (CPU) -> results/phdwm/out/lc6p_values.json, lc6p_tables.md; stage3/REPORT_DONE.
 set -euo pipefail
 R=${LP_ROOT:-${DINO_WORK:?set LP_ROOT or DINO_WORK}}
-D=$R/results/lc6_patch
-RUNS=${LC6P_RUNS:-$R/runs/lc6_patch}
-TR=${LC6P_TRAIN_RUNS:-$R/train_runs/lc6_patch}
+D=$R/results/phdwm
+RUNS=${LC6P_RUNS:-$R/runs/phdwm}
+TR=${LC6P_TRAIN_RUNS:-$R/train_runs/phdwm}
 MODE=${1:?eval <seed> | report}
 mkdir -p $RUNS/stage3 $RUNS/eval
 cd $R/thread0-clothsize

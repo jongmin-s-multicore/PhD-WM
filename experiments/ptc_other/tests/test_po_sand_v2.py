@@ -70,7 +70,7 @@ def t2():
         if rc != 0:
             check(f"2 prep {cmd[0]}", False, out[-300:])
             return
-    rc, out = run(["-I", ROOT / "results/lc6_patch/lc6p_stats.py", "stats", "--out", STORE / "token_stats.npz"], env=dict(ENV, LC6P_CACHE=str(STORE / "cache")))
+    rc, out = run(["-I", ROOT / "results/phdwm/lc6p_stats.py", "stats", "--out", STORE / "token_stats.npz"], env=dict(ENV, LC6P_CACHE=str(STORE / "cache")))
     rc, out = run(["-I", PO / "po_sand_bench.py", "--out", TD / "bench_c.json", "--batch", "2", "--steps", "1", "--workers", "0", "--device", "cpu"])
     b = load(TD / "bench_c.json") if (TD / "bench_c.json").exists() else {}
     train_line = [l for l in open(PO / "run_po_sand_v2.sh") if "po_sand_train.py train" in l]

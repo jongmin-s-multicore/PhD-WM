@@ -1,7 +1,7 @@
 """Test of the evaluation of the self-fed rows and V-frame (pm_eval.py, run_pm_eval.sh; design results/lab/design/20261208_ptc_mechanism/design.md 4.1, 6.1, 16.1,
 16.6; Coder 2026-12-08). CPU, small (2 episodes per set, four torch threads); the real evaluation tokens, actions, counts, decoders and C/M configs. Made-up runs
 hold the seed-0 initial weights of each row (no training). Outputs go to a temporary folder (run_test_clean.py, disk). No result value of a trained run is read.
-  1 the passed files used are unchanged (SHA256SUMS_pm_train1, _pm_f2, _pm_e6; cloth_mid4 m4_m_v2, m4_m, m4_stage1; lc6_patch stage0, stage1, stage3_v3);
+  1 the passed files used are unchanged (SHA256SUMS_pm_train1, _pm_f2, _pm_e6; cloth_mid4 m4_m_v2, m4_m, m4_stage1; phdwm stage0, stage1, stage3_v3);
     SHA256SUMS_pm_eval holds the new files; run_pm_eval.sh passes bash -n
   2 components(): one blob 1; two blobs each >= 5 % 2; a speck under 5 % not counted; diagonal contact one component (8-connectivity); an empty mask 0;
     the closing (design 23) joins two blobs 2 pixels apart (2 without it) and keeps blobs 8 pixels apart as 2
@@ -60,7 +60,7 @@ def run(args, cwd=REPO, env=None):
 def t1():
     for d, files in ((PM, ["SHA256SUMS_pm_train1", "SHA256SUMS_pm_f2", "SHA256SUMS_pm_e6", "SHA256SUMS_pm_eval"]),
                      (ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_m_v2", "SHA256SUMS_m4_m", "SHA256SUMS_m4_stage1"]),
-                     (ROOT / "results/lc6_patch", ["SHA256SUMS_stage0", "SHA256SUMS_stage1", "SHA256SUMS_stage3_v3"])):
+                     (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1", "SHA256SUMS_stage3_v3"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_eval") if l.strip()}
@@ -260,7 +260,7 @@ def t7():
     fake.chmod(0o755)
     w = TD / "w"
     (w / "results").mkdir(parents=True)
-    for name in ("ptc_mech", "cloth_mid4", "lc6_patch"):
+    for name in ("ptc_mech", "cloth_mid4", "phdwm"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
     os.symlink(REPO, w / "thread0-clothsize")
     env = dict(ENV, DINO_WORK=str(w), PM_PY=str(fake))

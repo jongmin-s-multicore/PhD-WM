@@ -106,7 +106,7 @@ def t3_4():
     V = json.load(open(out / "values.json"))
     import m4_report as R
     import m4_report_f as F
-    D = F.load(str(MID4), np.load(ROOT / "runs/lc6_patch/stage0/vread.npz", allow_pickle=False), np.load(ROOT / "runs/lehami_cloth/prep/counts.npz", allow_pickle=False))
+    D = F.load(str(MID4), np.load(ROOT / "runs/phdwm/stage0/vread.npz", allow_pickle=False), np.load(ROOT / "runs/lehami_cloth/prep/counts.npz", allow_pickle=False))
     ok_all = True
     for s, name in (("pr420/a420", "4.2"), ("nine/a200", "2.00"), ("nine/a248", "2.48")):
         clabs = {k: [F.lab_c(k, j) for j in R.KS] for k in (0, 1, 2)}

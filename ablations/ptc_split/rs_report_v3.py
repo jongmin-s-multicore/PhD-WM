@@ -23,7 +23,7 @@ Marks (mark_seeds; D_s = u(hi) - u(lo) signed, per readable seed):
   V-ref G1 or G2 failing -> every mark 가를 수 없음 (as v1).
 Sentence (C3-6): per seed the card and torch from the evaluation meta, the fixed sentence of 14.2, and a note when the recorded card does not match it.
 Narrative: per seed D_loss and D_p (0.10x and 4.2x, every seed with values, readable or not), per arm and seed the 0.10x / 4.2x classes, the arm's class over
-its non-diverged seeds, PT-C's three seed values and LC6-patch's PT-C seed 0 (RTX 3090, runs/lc6_patch/eval, narrative only), DINO-WM all9-lr's classes.
+its non-diverged seeds, PT-C's three seed values and LC6-patch's PT-C seed 0 (RTX 3090, runs/phdwm/eval, narrative only), DINO-WM all9-lr's classes.
 Outputs (never overwritten): <out>/rs_v3_values.json, rs_v3_tables.md, <out>/inputs/.
 usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/ptc_split/rs_report_v3.py --colab-lc6 0=DIR --colab-runs 0=DIR --vtoken 0=JSON --venv 0=JSON
        [--colab-lc6 2=DIR --colab-runs 2=DIR --vtoken 2=JSON --venv 2=JSON] --out DIR
@@ -40,7 +40,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 CODE = HERE.parent                                     # results/: code folders
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])     # data root: runs/
-sys.path.insert(0, str(CODE / "lc6_patch"))
+sys.path.insert(0, str(CODE / "phdwm"))
 sys.path.insert(0, str(CODE / "colab_seeds"))
 import lc6p_report as L6  # noqa: E402
 import cs_common as CS  # noqa: E402
@@ -168,7 +168,7 @@ def main(argv=None):
     ap.add_argument("--colab-runs", action="append", help="S=DIR: the VM's ptc_split folder of seed S (eval/PTTF_sS_e*, PTTFQ_sS_e*)")
     ap.add_argument("--vtoken", action="append", help="S=JSON: vt_compare's output for the VM of seed S")
     ap.add_argument("--venv", action="append", help="S=JSON: venv_compare's output for the VM of seed S")
-    ap.add_argument("--lc6", default=str(ROOT / "runs" / "lc6_patch"))
+    ap.add_argument("--lc6", default=str(ROOT / "runs" / "phdwm"))
     ap.add_argument("--runs", default=str(ROOT / "runs" / "ptc_split"))
     ap.add_argument("--counts", default=str(ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"))
     ap.add_argument("--const", default=str(ROOT / "runs" / "predictor_compare" / "one_seed_constants.json"))
@@ -265,7 +265,7 @@ def main(argv=None):
     res["narrative"]["LC6-patch PT-C seed 0 (RTX 3090, 서술)"] = old0
     for f in L6.read_runs(str(lc6 / "eval"), "PTC", set()).values():
         if "_s0_" in Path(f).name:
-            ins[f"lc6_patch {Path(f).name}"] = CS.sha256(f)
+            ins[f"phdwm {Path(f).name}"] = CS.sha256(f)
     res["narrative"]["PT-C seed values"] = {str(s): {k: (A[("PTC", s)] or {}).get(k) for k in ("a010_u_edge", "a420_u_rel")} for s in SEEDS}
     arr = dict(np.load(st0 / "dino_c4.npz", allow_pickle=False))
     per, _, _, _ = L6.S0.rows(arr, vread, json.load(open(st0 / "dino_c4.json")), counts, "shared")

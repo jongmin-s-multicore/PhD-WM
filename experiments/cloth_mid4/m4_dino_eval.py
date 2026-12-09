@@ -1,7 +1,7 @@
 """cloth mid4: DINO-WM mid4 read again at c = 4 by its own decoder and by the shared pair (design results/lab/design/20261206_cloth_mid4_ptc/design.md, 3, 5, 7,
 14; Coder 2026-12-06). dino_wm env, cwd = thread0-clothsize, GPU; counting on the CPU.
 
-The steps are those of results/lc6_patch/lc6p_dino_eval.py (passed, not changed; its loop is followed line for line here with another model list):
+The steps are those of results/phdwm/lc6p_dino_eval.py (passed, not changed; its loop is followed line for line here with another model list):
 Models (design 14.1, seven run-checkpoints): mid4 s0 epochs 14, 15; s1 epoch 15; s2 epoch 15 and epoch 14 from the mid4L s2 run (train_cloth_sim_h1f5_mid4L_s2,
   the same training: its epoch 10 and 15 tensors equal mid4 s2's, checked here by the zip listing (size and CRC32 of every stored tensor)); s3 epochs 14, 15.
   cloth_size_eval.load_model; the sha256 of every checkpoint is recorded.
@@ -86,7 +86,7 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     P.dino_env()
     sys.path.insert(0, str(P.ROOT / "results" / "lehami_lcfs"))
-    sys.path.insert(0, str(P.ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(P.ROOT / "results" / "phdwm"))
     from cloth_size_eval import ahead, load_model, to_u8
     from datasets.acwm_phys_dset import ACWMPhysDataset
     from eval_acwm_phys import Episode, OBS_HW
@@ -192,7 +192,7 @@ def main(argv=None):
             "stats": str(P.STATS), "stats_sha256": P.sha256(P.STATS), "decoders_sha256": {p: P.sha256(Path(P.DEC) / f"D{p}" / "decoder.pt") for p in (0, 1)},
             "device": P.FC.device_record(a.device), "max_eps": a.max_eps,
             "code_sha256": {"m4_dino_eval.py": P.sha256(__file__), "m4_train.py": P.sha256(MT.__file__), "lcfs_dino_eval.py": P.sha256(LF.__file__),
-                            "lc6p_vread.py": P.sha256(VR.__file__), "lc6p_dino_eval.py (followed)": P.sha256(P.ROOT / "results/lc6_patch/lc6p_dino_eval.py")},
+                            "lc6p_vread.py": P.sha256(VR.__file__), "lc6p_dino_eval.py (followed)": P.sha256(P.ROOT / "results/phdwm/lc6p_dino_eval.py")},
             "seconds": round(time.time() - t0, 1)}
     np.savez(out / "dino_mid4.npz", **out_arr)
     P.write_json(out / "dino_mid4.json", meta)

@@ -2,10 +2,10 @@
 51; Lab's order 2026-12-08; Coder). numpy (torch only for lehami's p_interp_series), CPU. Reads pm_p_roll.py's outputs under runs/ptc_mech/p/.
 
 probe --cond mid4|nine (29.2, 51.3-51.5)
-  frames: the real model frames (raw 0, 5, .., 60) of the evaluation tokens (data_ssd/lc6_patch/evaltok), standardized with the condition's statistics
-    (mid4: data_ssd/cloth_mid4/token_stats.npz; nine: data_ssd/lc6_patch/token_stats.npz), flattened 196 x 384.
+  frames: the real model frames (raw 0, 5, .., 60) of the evaluation tokens (data_ssd/phdwm/evaltok), standardized with the condition's statistics
+    (mid4: data_ssd/cloth_mid4/token_stats.npz; nine: data_ssd/phdwm/token_stats.npz), flattened 196 x 384.
   fit: rows 20-59, all 13 frames, of the in-range training sizes (mid4: nine/a060, a080, a125, a160; nine: the nine nine/* sets). Target ln(px_pair) of
-    runs/lc6_patch/stage0/vread.npz (the real tokens drawn by the decoder pair D_(n mod 2)); frames with px_pair <= 0 are left out and counted.
+    runs/phdwm/stage0/vread.npz (the real tokens drawn by the decoder pair D_(n mod 2)); frames with px_pair <= 0 are left out and counted.
   PCA 64 from the Gram matrix of the centred fit frames (float64 blocks); ridge on the 64 scores standardized with the fit's mean and sd, the target
     standardized too, (Z^T Z / n + lambda I) beta = Z^T y / n, lambda from 1e-3 .. 1e3 by 5-fold CV over the fit episodes (fold = the episode's place in the
     fit list modulo 5; the list is set by set, rows 20..59), the smallest pooled validation squared error; refit on all fit frames.
@@ -49,10 +49,10 @@ OUT = Path(os.environ.get("PM_P_OUT") or ROOT / "runs" / "ptc_mech" / "p")
 sys.path.insert(0, str(HERE))
 import pm_p_roll as PR  # noqa: E402  (labels, sets, rows; no model is loaded here)
 
-EVTOK = ROOT / "data_ssd" / "lc6_patch" / "evaltok"
-VREAD = ROOT / "runs" / "lc6_patch" / "stage0" / "vread.npz"
+EVTOK = ROOT / "data_ssd" / "phdwm" / "evaltok"
+VREAD = ROOT / "runs" / "phdwm" / "stage0" / "vread.npz"
 COUNTS = ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"
-STATS = {"mid4": ROOT / "data_ssd" / "cloth_mid4" / "token_stats.npz", "nine": ROOT / "data_ssd" / "lc6_patch" / "token_stats.npz"}
+STATS = {"mid4": ROOT / "data_ssd" / "cloth_mid4" / "token_stats.npz", "nine": ROOT / "data_ssd" / "phdwm" / "token_stats.npz"}
 FIT = {"mid4": ["nine/a060", "nine/a080", "nine/a125", "nine/a160"],
        "nine": [f"nine/{s}" for s in ("a026", "a040", "a060", "a080", "ind", "a125", "a160", "a200", "a248")]}
 SLOPE_SETS = {"mid4": ["nine/ind", "nine/a200", "nine/a248", "pr420/a420"], "nine": ["nine/ind", "pr420/a420", "ln1/a010"]}

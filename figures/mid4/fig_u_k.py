@@ -4,7 +4,7 @@ k = 7 (the self-fed length of PT-C's training).
 
 --source mid4 (default, k = 1..9 = model steps 4..12):
   g(k) is computed from the passed evaluation files runs/cloth_mid4/eval/*.npz with the passed code imported unchanged: m4_report_f.load (the rows
-  DINO-WM mid4_s<k>_e14/e15, C_s<k>_e26..30, M_s<k>_e26..30, the tool's enc-dec px from runs/lc6_patch/stage0/vread.npz and Real from
+  DINO-WM mid4_s<k>_e14/e15, C_s<k>_e26..30, M_s<k>_e26..30, the tool's enc-dec px from runs/phdwm/stage0/vread.npz and Real from
   runs/lehami_cloth/prep/counts.npz) and m4_report.step_g: g(k) = -ln(sum over episodes of rollout px at step k / the same sum of enc-dec px) (large side).
   Seed value = the mean of g(k) over its run-checkpoints; row = the mean over the seeds the follow-up report reads (m4f_values.json: per_seed unread
   None for C and M, base_seeds for DINO-WM). u(k) = g(k) / d with d the size's stored d (m4f_values.json sizes/<s>/d/value, the same d as the verdicts' u).
@@ -31,7 +31,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 MID4 = F.ROOT / "results" / "cloth_mid4"
 EVAL = F.ROOT / "runs" / "cloth_mid4" / "eval"
-VREAD = F.ROOT / "runs" / "lc6_patch" / "stage0" / "vread.npz"
+VREAD = F.ROOT / "runs" / "phdwm" / "stage0" / "vread.npz"
 COUNTS = F.ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"
 M4F = F.ROOT / "runs" / "cloth_mid4" / "report_f" / "m4f_values.json"
 OLD = F.ROOT / "runs" / "cloth_mid4" / "report" / "m4_values.json"

@@ -12,7 +12,7 @@
 # Paths: as run_po_sand_v2.sh; PO_SAND_QUANT the October values results/acwm_phys/sand_h1f5_quant.json (default PO_IN/sand_h1f5_quant.json when there, else
 # PO_ROOT/results/acwm_phys/sand_h1f5_quant.json; copied from the lab machine). Argument: the PT-C seed (0).
 # Steps (a step whose output exists is skipped; a failed check writes PO_RUNS/sand/STOP_<what> and stops, exit 3):
-#   0 sha256: ptc_other SHA256SUMS_po_sand, _po_sand_v2, _po_sand_eval, _po_sand_eval_v2; lc6_patch SHA256SUMS_stage0, _stage1_v3; the run's TRAIN_DONE
+#   0 sha256: ptc_other SHA256SUMS_po_sand, _po_sand_v2, _po_sand_eval, _po_sand_eval_v2; phdwm SHA256SUMS_stage0, _stage1_v3; the run's TRAIN_DONE
 #   1 V-repro (12.2.1): po_sand_eval.py vrepro -> sand/vrepro.json; not passed -> STOP_vrepro (design 6: fix before reading)
 #   2 the baseline: po_sand_eval.py eval --row DINOWM -> sand/eval/DINOWM_sand.npz
 #   3 PT-C: the five checkpoints 53,014 .. 61,170 of PO_TRAIN_RUNS/PTC_sand_s<S> -> sand/eval/PTC_sand_s<S>_e26..30.npz (a run without TRAIN_DONE stops:
@@ -21,7 +21,7 @@
 set -euo pipefail
 S=${1:-0}
 D=$(cd "$(dirname "$0")" && pwd)
-LC=${PO_LC6P_CODE:-$(cd "$D/../lc6_patch" && pwd)}
+LC=${PO_LC6P_CODE:-$(cd "$D/../phdwm" && pwd)}
 PY=${PO_PY:-python}
 R=${PO_ROOT:-${DINO_WORK:?set PO_ROOT or DINO_WORK}}
 export PO_ROOT=$R
@@ -36,7 +36,7 @@ echo "po sand eval v2 start $(date -u +%FT%TZ) host $(hostname) GPU ${CUDA_VISIB
 stop() { echo "$2" > $O/STOP_$1; echo "stop: $2"; exit 3; }
 case "$S" in ''|*[!0-9]*) echo "seed must be a number" >&2; exit 1 ;; esac
 (cd $D && sha256sum -c --quiet SHA256SUMS_po_sand SHA256SUMS_po_sand_v2 SHA256SUMS_po_sand_eval SHA256SUMS_po_sand_eval_v2) || stop code "ptc_other sha256"
-(cd $LC && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1_v3) || stop code "lc6_patch sha256"
+(cd $LC && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1_v3) || stop code "phdwm sha256"
 RUN=$TR/PTC_sand_s$S
 ST=$O/run_status_s$S.json
 DIV=0

@@ -24,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+sys.path.insert(0, str(ROOT / "results" / "phdwm"))
 sys.path.insert(0, str(HERE))
 import lc6p_train as T1  # noqa: E402  (lc6p_common, lc6p_models, lh_common, torch)
 import rs_models as R  # noqa: E402

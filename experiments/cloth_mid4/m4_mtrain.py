@@ -215,7 +215,7 @@ def cmd_vform(a):
     out = Path(a.out)
     if out.exists():
         raise SystemExit(f"{out} exists: never overwritten")
-    sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
     import lc6p_common as P
     P.dino_env()
     from cloth_size_eval import ahead

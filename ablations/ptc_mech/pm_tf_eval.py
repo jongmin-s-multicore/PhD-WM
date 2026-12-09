@@ -159,7 +159,7 @@ def cmd_eval(a):
         raise SystemExit(f"{out} exists: never overwritten")
     P.dino_env()
     sys.path.insert(0, str(P.ROOT / "results" / "lehami_lcfs"))
-    sys.path.insert(0, str(P.ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(P.ROOT / "results" / "phdwm"))
     from cloth_size_eval import ahead, load_model
     from cloth_size_eval import to_u8
     from datasets.acwm_phys_dset import ACWMPhysDataset

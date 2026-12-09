@@ -2,8 +2,8 @@
 numpy, CPU. Values and marks only; the verdict sentences are the Designer's.
 
 Inputs: runs/cloth_mid4/eval/PTC_s0_e<26..30>.npz (m4_eval.py = lc6p_eval), runs/cloth_mid4/eval/dino_mid4.npz/.json (m4_dino_eval.py), the shared decoder's reading
-  of the real tokens runs/lc6_patch/stage0/vread.npz (px_pair, the tool value P_EncDec), counts.npz (Real cloth pixels, names), runs/cloth_mid4/stage1/status.json
-  (PT-C "학습 발산"), the training config (card), and for the narrative the nine-size rows (runs/lc6_patch/eval/PTC_s0_e*.npz, runs/lc6_patch/stage0/dino_c4.npz).
+  of the real tokens runs/phdwm/stage0/vread.npz (px_pair, the tool value P_EncDec), counts.npz (Real cloth pixels, names), runs/cloth_mid4/stage1/status.json
+  (PT-C "학습 발산"), the training config (card), and for the narrative the nine-size rows (runs/phdwm/eval/PTC_s0_e*.npz, runs/phdwm/stage0/dino_c4.npz).
 Steps 4..12 (model frames after the real frames 0..3). Sums over episodes and steps; bootstrap weights W (draws x episodes) are multinomial counts.
   P_roll = Sw(roll) / Sw(real), P_1 = Sw(one) / Sw(real), P_EncDec = Sw(px_pair) / Sw(real)   (shared decoder; own decoder for V-bridge-D: recon_own)
   e = |ln(P_roll / P_EncDec)|;  E1 = mean over episodes of nanmean(z1[i, 4:13]) / nanmean(copy[i, 4:13]) (results/lab/size_law/n3_stats.py with steps 4..12),
@@ -390,12 +390,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("--out", required=True)
     ap.add_argument("--eval", default=str(ROOT / "runs" / "cloth_mid4" / "eval"))
-    ap.add_argument("--vread", default=str(ROOT / "runs" / "lc6_patch" / "stage0" / "vread.npz"))
+    ap.add_argument("--vread", default=str(ROOT / "runs" / "phdwm" / "stage0" / "vread.npz"))
     ap.add_argument("--counts", default=str(ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"))
     ap.add_argument("--status", default=str(ROOT / "runs" / "cloth_mid4" / "stage1" / "status.json"))
     ap.add_argument("--train_config", default=str(ROOT / "train_runs" / "cloth_mid4" / "PTC_s0" / "config.json"))
-    ap.add_argument("--lc6p_eval", default=str(ROOT / "runs" / "lc6_patch" / "eval"))
-    ap.add_argument("--dino_c4", default=str(ROOT / "runs" / "lc6_patch" / "stage0" / "dino_c4.npz"))
+    ap.add_argument("--lc6p_eval", default=str(ROOT / "runs" / "phdwm" / "eval"))
+    ap.add_argument("--dino_c4", default=str(ROOT / "runs" / "phdwm" / "stage0" / "dino_c4.npz"))
     a = ap.parse_args(argv)
     out = Path(a.out)
     for f in ("m4_values.json", "m4_tables.md"):

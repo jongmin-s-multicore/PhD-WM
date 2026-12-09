@@ -3,7 +3,7 @@
 # cloth mid4 stage 1 as C did. Run by Hardware in tmux on the RTX 3090 Ti (34.4: GPU 0, after R1b, before T1-p8):
 #   tmux new -d -s pm-lg-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/ptc_mech/run_pm_lg.sh 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/lg_s0/train.log'
 # Steps (each skipped when its output exists):
-#   0 sha256 of the code (SHA256SUMS_pm_lg, SHA256SUMS_pm_f2, lehami_diss dh_models.py, cloth_mid4 SHA256SUMS_m4_stage1, lc6_patch stage0 / stage1); the card
+#   0 sha256 of the code (SHA256SUMS_pm_lg, SHA256SUMS_pm_f2, lehami_diss dh_models.py, cloth_mid4 SHA256SUMS_m4_stage1, phdwm stage0 / stage1); the card
 #   1 pm_lg.py info, vreduce (V-reduce-LG) and vel (V-EL) on the CPU -> runs/ptc_mech/lg/{info,v_reduce,v_el}.json; all must pass
 #   2 r (34.4): bench (500 steps) at r = 16, then 4, then 0; the first whose 61,170 steps take <= 48 hours -> runs/ptc_mech/lg_s<S>/r.json
 #     {"r", "skipped": false, "bench", "limit_hours", "rule"}; a bench that fails (e.g. out of memory) counts as not within; none -> r.json {"r": null,
@@ -38,7 +38,7 @@ export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_lg SHA256SUMS_pm_f2 >/dev/null) || fail "0 sha256"
 (cd "$W/results/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 dh_models.py sha256"
 (cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
-(cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 [ -e "$W/runs/cloth_mid4/stage1/STAGE1_DONE" ] || fail "0 the mid4 inputs (runs/cloth_mid4/stage1/STAGE1_DONE) are not there"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 case "$gpu" in *"3090 Ti"*) ;; *) fail "0 LG trains on the RTX 3090 Ti (34.4); card: $gpu" ;; esac

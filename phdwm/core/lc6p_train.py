@@ -19,10 +19,10 @@ Outputs of train (never overwritten; --resume continues from last.pt): <out>/con
   code, the shared weights' sha256, GPU, host), log.jsonl (every train record also has the host's free memory, Shmem, the RssShmem of the process and its
   workers (Engineer A9) and the GPU peak), weights_step<N>.pt, last.pt every 5,000 steps, TRAIN_DONE; NONFINITE and an exit on a non-finite loss.
 usage (cwd thread0-clothsize, env sourced):
-  python results/lc6_patch/lc6p_train.py train --kind PT --arm A --seed 0 --batch 24 --clip 13 [--out DIR] [--resume]
-  python results/lc6_patch/lc6p_train.py bench --batch 24 --clip 13 [--steps 100] --out bench.json
-  python results/lc6_patch/lc6p_train.py tier --out tier.json [--limit_hours 24] [--steps 100]
-  python results/lc6_patch/lc6p_train.py combine --tiers tier_s0.json tier_s1.json --out tier.json   (design 9: the larger tier number of the two cards)
+  python results/phdwm/lc6p_train.py train --kind PT --arm A --seed 0 --batch 24 --clip 13 [--out DIR] [--resume]
+  python results/phdwm/lc6p_train.py bench --batch 24 --clip 13 [--steps 100] --out bench.json
+  python results/phdwm/lc6p_train.py tier --out tier.json [--limit_hours 24] [--steps 100]
+  python results/phdwm/lc6p_train.py combine --tiers tier_s0.json tier_s1.json --out tier.json   (design 9: the larger tier number of the two cards)
 """
 import argparse
 import json
@@ -281,7 +281,7 @@ def cmd_tier(a):
 
 def cmd_train(a):
     dev = torch.device(a.device)
-    out = Path(a.out or P.ROOT / "train_runs" / "lc6_patch" / f"{a.kind}{a.arm}_s{a.seed}")
+    out = Path(a.out or P.ROOT / "train_runs" / "phdwm" / f"{a.kind}{a.arm}_s{a.seed}")
     if (out / "TRAIN_DONE").exists():
         raise SystemExit(f"{out} is done")
     if (out / "config.json").exists() and not a.resume:

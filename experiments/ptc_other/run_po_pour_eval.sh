@@ -7,7 +7,7 @@
 # Paths: as run_po_pour.sh; PO_POUR_OCT the October M3 fills results/pour_water/h1f5_ep6.json (default PO_IN/h1f5_ep6.json when there, else
 # PO_ROOT/results/pour_water/h1f5_ep6.json; copied from the lab machine). PO_POUR_STARTS (default 240) is only read by po_pour_train.swap(). Argument: the seed (0).
 # Steps (a step whose output exists is skipped; a failed check writes PO_RUNS/pour/STOP_<what> and stops, exit 3):
-#   0 sha256: ptc_other SHA256SUMS_po_pour, _po_pour_eval; lc6_patch SHA256SUMS_stage0, _stage1_v3
+#   0 sha256: ptc_other SHA256SUMS_po_pour, _po_pour_eval; phdwm SHA256SUMS_stage0, _stage1_v3
 #   1 V-repro: po_pour_eval.py vrepro -> pour/vrepro.json; not passed -> STOP_vrepro (design 6: fix before reading)
 #   2 the baseline: po_pour_eval.py eval --row DINOWM -> pour/eval/DINOWM_pour.npz (steps 1-2 need no PT-C run: they can run before the training ends)
 #   3 PT-C: the five checkpoints 53,014 .. 61,170 of PO_TRAIN_RUNS/PTC_pour_s<S> -> pour/eval/PTC_pour_s<S>_e26..30.npz (a run without TRAIN_DONE stops:
@@ -16,7 +16,7 @@
 set -euo pipefail
 S=${1:-0}
 D=$(cd "$(dirname "$0")" && pwd)
-LC=${PO_LC6P_CODE:-$(cd "$D/../lc6_patch" && pwd)}
+LC=${PO_LC6P_CODE:-$(cd "$D/../phdwm" && pwd)}
 PY=${PO_PY:-python}
 R=${PO_ROOT:-${DINO_WORK:?set PO_ROOT or DINO_WORK}}
 export PO_ROOT=$R
@@ -32,7 +32,7 @@ echo "po pour eval start $(date -u +%FT%TZ) host $(hostname) GPU ${CUDA_VISIBLE_
 stop() { echo "$2" > $O/STOP_$1; echo "stop: $2"; exit 3; }
 case "$S" in ''|*[!0-9]*) echo "seed must be a number" >&2; exit 1 ;; esac
 (cd $D && sha256sum -c --quiet SHA256SUMS_po_pour SHA256SUMS_po_pour_eval) || stop code "ptc_other sha256"
-(cd $LC && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1_v3) || stop code "lc6_patch sha256"
+(cd $LC && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1_v3) || stop code "phdwm sha256"
 RUN=$TR/PTC_pour_s$S
 # a diverged seed = a non-empty "diverged" list (the file also exists after a first stop that was trained again; run_po_sand_eval.sh's grep matched the key then)
 if [ -e $O/run_status_s$S.json ] && $PY -c "import json, sys; sys.exit(0 if json.load(open(sys.argv[1]))['diverged'] else 1)" $O/run_status_s$S.json; then

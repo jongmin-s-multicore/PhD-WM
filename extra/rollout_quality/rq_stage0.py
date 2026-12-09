@@ -7,7 +7,7 @@ Frames: the nine in-range test sets (nine/<size>), the counts.npz episodes 0..99
   predictor_long.Frames does, then the raw frames 5k picked); a ladder changes the [-1, 1] 224 x 224 frame there, before DINOv2's Resize, and the changed frame is
   encoded on the CPU by lc6p_common.encode (the cache's expression, float16).
 Regions: cloth_size_eval2.objects of cloth_size_eval.to_u8 of the real frame (equality with eval_sets.h5 pixels is recorded) -> rq_common.regions.
-y = the Stage 0 evaluation tokens (data_ssd/lc6_patch/evaltok, float16 -> float32). Statistics: data_ssd/lc6_patch/token_stats.npz for every row (design 12 4).
+y = the Stage 0 evaluation tokens (data_ssd/phdwm/evaltok, float16 -> float32). Statistics: data_ssd/phdwm/token_stats.npz for every row (design 12 4).
   venc     unchanged frames of episodes 0..19 of the nine sets encoded on the CPU vs the evaluation tokens: D_all mean <= 1e-4 and the largest per-cell 1 - cos <= 1e-3
            -> <out>/venc.json (+ venc.npz per (set, episode, step) D_all and the largest cell value)
   ladders  refuses unless venc passed (design 5.1). Per set (resumable: a set whose file exists is skipped) -> <out>/sets/<set>.npz:
@@ -35,7 +35,7 @@ sys.path.insert(0, str(HERE))
 import rq_common as Q  # noqa: E402
 
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+sys.path.insert(0, str(ROOT / "results" / "phdwm"))
 import lc6p_common as P  # noqa: E402
 
 OUT = Path(os.environ.get("RQ_RUNS") or ROOT / "runs" / "rollout_quality") / "stage0"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # LC6-patch Stage 0 (design 8; Coder 2026-11-30), whole chain on one GPU (dino_wm env, cwd thread0-clothsize). No arm is trained.
-#   tmux new -d -s lc6p-s0 'CUDA_VISIBLE_DEVICES=<GPU> bash $DINO_WORK/results/lc6_patch/run_stage0.sh 2>&1 | tee -a $DINO_WORK/runs/lc6_patch/stage0/run.log'
+#   tmux new -d -s lc6p-s0 'CUDA_VISIBLE_DEVICES=<GPU> bash $DINO_WORK/results/phdwm/run_stage0.sh 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage0/run.log'
 # Steps (a step whose output exists is skipped; the chain can be started again):
 #   (1) token cache: results/lab/fixed_token/train_cloth.py cache <LC6P_CACHE> (unchanged; GPU, about 37 GB on data_ssd)
 #   (2) statistics (lc6p_stats.py stats, CPU) and the V-cache sample (lc6p_stats.py vcache, GPU)
@@ -12,12 +12,12 @@
 # LC6P_TEST_ARGS (--max_eps N), LC6P_DEC_ARGS (--steps N --max_eps N), LC6P_DINO_ARGS (--models N).
 set -euo pipefail
 R=${LP_ROOT:-${DINO_WORK:?set LP_ROOT or DINO_WORK}}
-D=$R/results/lc6_patch
-CACHE=${LC6P_CACHE:-$R/data_ssd/lc6_patch/cache}
-RUNS=${LC6P_RUNS:-$R/runs/lc6_patch}
-DEC=${LC6P_DEC:-$R/train_runs/lc6_patch/decoders}
-EVTOK=${LC6P_EVTOK:-$R/data_ssd/lc6_patch/evaltok}
-STATS=${LC6P_STATS:-$R/data_ssd/lc6_patch/token_stats.npz}
+D=$R/results/phdwm
+CACHE=${LC6P_CACHE:-$R/data_ssd/phdwm/cache}
+RUNS=${LC6P_RUNS:-$R/runs/phdwm}
+DEC=${LC6P_DEC:-$R/train_runs/phdwm/decoders}
+EVTOK=${LC6P_EVTOK:-$R/data_ssd/phdwm/evaltok}
+STATS=${LC6P_STATS:-$R/data_ssd/phdwm/token_stats.npz}
 DV="--device ${LC6P_DEVICE:-cuda}"
 mkdir -p $RUNS/stage0 $(dirname $CACHE)
 echo "lc6p stage0 start $(date -u +%FT%TZ) GPU ${CUDA_VISIBLE_DEVICES:-none}"

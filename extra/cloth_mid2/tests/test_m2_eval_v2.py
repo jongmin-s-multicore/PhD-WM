@@ -93,7 +93,7 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
                 ok &= "sentence (one step)" not in V["part_B"][s]
             ok &= all("sentence (rollout)" in V["part_B"][s] for s in ("pr420/a420", "ln1/a010") if "left_out" not in V["part_B"][s])
             cnt = np.load(ROOT / "runs/lehami_cloth/prep/counts.npz", allow_pickle=False)
-            vr = np.load(ROOT / "runs/lc6_patch/stage0/vread.npz", allow_pickle=False)
+            vr = np.load(ROOT / "runs/phdwm/stage0/vread.npz", allow_pickle=False)
             d4 = np.load(EV4 / "dino_mid4.npz", allow_pickle=False)
             s = "pr420/a420"
             real, rec = np.asarray(cnt[f"px/{s}"], np.float64)[:, 4:13], np.asarray(vr[f"px_pair/{s}"], np.float64)[:, 4:13]
@@ -107,7 +107,7 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
             lo, hi = np.percentile(dd[1:], [2.5, 97.5])
             ok &= abs(mine["value"] - dd[0]) < 1e-12 and abs(mine["lo"] - lo) < 1e-12 and abs(mine["hi"] - hi) < 1e-12
             ok &= V["V-same-set"]["passed"] is True and V["V-complete"]["passed"] is True and V["inputs_unchanged"] is True
-            ok &= V["V-same-set"]["files"][str(ROOT / "runs/lc6_patch/stage0/dino_c4.npz")].get("rule_only") is True
+            ok &= V["V-same-set"]["files"][str(ROOT / "runs/phdwm/stage0/dino_c4.npz")].get("rule_only") is True
         check("2 report v2: gates of nine and four, four's g = m4_values, two's PT-C band = four's, Δg independent, rollout-only sentences, V-same-set",
               bool(ok), (mk.stderr[-300:] + rr.stderr[-600:]) if not ok else "")
 
@@ -139,7 +139,7 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
         g9 = {"DINO-WM all9-lr": {f"all9lr_s{sd}_e{k}": {"passed": not (sd == 2 and k == 28)} for sd in (1, 2) for k in M.KS},
               "PT-C (아홉)": {f"PTC_s0_e{k}": {"passed": k != 30} for k in M.KS}}
         class Ag:
-            dino_c4, lc6p_eval = str(ROOT / "runs/lc6_patch/stage0/dino_c4.npz"), str(ROOT / "runs/lc6_patch/eval")
+            dino_c4, lc6p_eval = str(ROOT / "runs/phdwm/stage0/dino_c4.npz"), str(ROOT / "runs/phdwm/eval")
             eval4, eval = str(EV4), str(evr)
         Gr, _ = M.groups(Ag, g9, {"seeds_used": [1], "seed_labs": {1: ["mid4_s1_e15"]}}, ["pr420/a420"])
         lab9 = Gr["nine"]["labels"]
@@ -182,7 +182,7 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
 
         class A_:
             eval4, eval, lc6p_eval, dino_c4 = str(fk / "e4"), str(fk / "e2"), str(fk / "lc"), str(fk / "dino_c4.npz")
-            counts, vread = str(ROOT / "runs/lehami_cloth/prep/counts.npz"), str(ROOT / "runs/lc6_patch/stage0/vread.npz")
+            counts, vread = str(ROOT / "runs/lehami_cloth/prep/counts.npz"), str(ROOT / "runs/phdwm/stage0/vread.npz")
         vs = M.v_same_set(A_, cnt, sets_)
         f = vs["files"]
         ok = vs["passed"] is False and f[str(fk / "e4" / "dino_mid4.npz")]["passed"] and not f[str(fk / "e2" / "dino_mid2.npz")]["passed"]
@@ -200,7 +200,7 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
                     fn = line.split(None, 1)[1].strip()
                     (dst / fn).parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(src / fn, dst / fn)
-        for d in ("lc6_patch", "video_tools", "size_dynamics"):
+        for d in ("phdwm", "video_tools", "size_dynamics"):
             os.symlink(ROOT / "results" / d, W_ / "results" / d)
         (W_ / "thread0-clothsize/repro").mkdir(parents=True)
         (W_ / "thread0-clothsize/repro/env.sh").write_text("true\n")

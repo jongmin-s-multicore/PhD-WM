@@ -1,12 +1,12 @@
-"""LC6-patch common (design results/lab/design/20261130_lc6_patch/design.md, 35f4c63fdf82998b; Engineer criteria results/lab/shared/engineer/20261130_lc6_patch.md;
+"""LC6-patch common (design results/lab/design/20261130_phdwm/design.md, 35f4c63fdf82998b; Engineer criteria results/lab/shared/engineer/20261130_phdwm.md;
 Coder 2026-11-30). dino_wm env (the DINO-WM code of thread0-clothsize, the fixed-token code of results/lab/fixed_token, imported unchanged).
 
 Paths (LC6P_* environment variables override):
-  CACHE    data_ssd/lc6_patch/cache      train_cloth.py cache: train_tokens.npy (frames, 196, 384) float16, train_actions.npy, index.json (the all9-lr training list)
-  STATS    data_ssd/lc6_patch/token_stats.npz   float64 per-dimension mean and std of the cache tokens and of the mean tokens (lc6p_stats.py)
-  EVTOK    data_ssd/lc6_patch/evaltok    tokens of the evaluation sets of lc_common.SETS (the first 100 episodes, counts.npz order), all 65 raw frames (lc6p_evaltok.py)
-  DEC      train_runs/lc6_patch/decoders the decoder pair D_0, D_1 (lc6p_decoder.py)
-  RUNS     runs/lc6_patch                evaluations and reports
+  CACHE    data_ssd/phdwm/cache      train_cloth.py cache: train_tokens.npy (frames, 196, 384) float16, train_actions.npy, index.json (the all9-lr training list)
+  STATS    data_ssd/phdwm/token_stats.npz   float64 per-dimension mean and std of the cache tokens and of the mean tokens (lc6p_stats.py)
+  EVTOK    data_ssd/phdwm/evaltok    tokens of the evaluation sets of lc_common.SETS (the first 100 episodes, counts.npz order), all 65 raw frames (lc6p_evaltok.py)
+  DEC      train_runs/phdwm/decoders the decoder pair D_0, D_1 (lc6p_decoder.py)
+  RUNS     runs/phdwm                evaluations and reports
 Token path (V-cache): the dataset transform of the all9-lr config (ACWMPhysDataset), Resize(cfg.img_size // 16 x patch size = 196), the DINOv2 encoder of the config,
   float16; the same as train_cloth.py's cache and as VWorldModel.encode_obs (Resize(encoder_image_size) then the encoder).
 Mean token (PV and the D5 narrative): the mean over the 196 patch tokens of the float16 tokens cast to float32 (torch: tok.float().mean(-2)); the same in training
@@ -30,16 +30,16 @@ for p in (str(FT), str(LCD)):
 import ft_common as FC  # noqa: E402
 import lc_common as L  # noqa: E402
 
-CACHE = Path(os.environ.get("LC6P_CACHE") or ROOT / "data_ssd" / "lc6_patch" / "cache")
-STATS = Path(os.environ.get("LC6P_STATS") or ROOT / "data_ssd" / "lc6_patch" / "token_stats.npz")
-EVTOK = Path(os.environ.get("LC6P_EVTOK") or ROOT / "data_ssd" / "lc6_patch" / "evaltok")
-DEC = Path(os.environ.get("LC6P_DEC") or ROOT / "train_runs" / "lc6_patch" / "decoders")
-RUNS = Path(os.environ.get("LC6P_RUNS") or ROOT / "runs" / "lc6_patch")
+CACHE = Path(os.environ.get("LC6P_CACHE") or ROOT / "data_ssd" / "phdwm" / "cache")
+STATS = Path(os.environ.get("LC6P_STATS") or ROOT / "data_ssd" / "phdwm" / "token_stats.npz")
+EVTOK = Path(os.environ.get("LC6P_EVTOK") or ROOT / "data_ssd" / "phdwm" / "evaltok")
+DEC = Path(os.environ.get("LC6P_DEC") or ROOT / "train_runs" / "phdwm" / "decoders")
+RUNS = Path(os.environ.get("LC6P_RUNS") or ROOT / "runs" / "phdwm")
 COUNTS = ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"
 TRAIN_H5 = ROOT / "data_ssd" / "lehami_cloth" / "all9_train.h5"
 TRAIN_JSON = ROOT / "data_ssd" / "lehami_cloth" / "all9_train.json"
 EVAL_H5 = ROOT / "data_ssd" / "lehami_cloth" / "eval_sets.h5"
-DESIGN = "results/lab/design/20261130_lc6_patch/design.md (35f4c63fdf82998b)"
+DESIGN = "results/lab/design/20261130_phdwm/design.md (35f4c63fdf82998b)"
 N_PATCH, VIS, T_RAW = 196, 384, 65
 OOR_SIZE = {"ln1/a010": "a010", "ln1/a015": "a015", "ln1/a020": "a020", "pr350/a350": "a350", "pr350/a248": "a248", "pr420/a420": "a420", "pr420/a248": "a248"}
 SIZES14 = list(L.NINE) + ["a010", "a015", "a020", "a350", "a420"]

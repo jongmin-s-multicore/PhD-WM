@@ -4,7 +4,7 @@
 # Run by Hardware in tmux on GPU 0 (an RTX 3090 Ti, M seed 0's card, design 6.1; another card stops the script):
 #   tmux new -d -s pm-e6-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/ptc_mech/run_pm_e6.sh 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e6_s0/train.log'
 # Steps (each is skipped when its output exists, so the script can be started again):
-#   0 sha256 of the code (SHA256SUMS_pm_e6; cloth_mid4's SHA256SUMS_m4_m_v2, SHA256SUMS_m4_m, SHA256SUMS_m4_stage1; lc6_patch's SHA256SUMS_stage1 / stage0); the card
+#   0 sha256 of the code (SHA256SUMS_pm_e6; cloth_mid4's SHA256SUMS_m4_m_v2, SHA256SUMS_m4_m, SHA256SUMS_m4_stage1; phdwm's SHA256SUMS_stage1 / stage0); the card
 #   1 pm_e6.py info (parameter counts; the shared tensors of E6 and M equal for the seed) and vdelta (V-delta) on the CPU          -> info.json, v_delta.json
 #   2 bench, 500 steps of arm E6                                                                                                 -> bench.json
 #   3 training of E6 seed S -> train_runs/ptc_mech/E6_s<S>; as soon as config.json is written: pm_e6.py vone against train_runs/cloth_mid4/M_s<S>
@@ -32,7 +32,7 @@ export OMP_NUM_THREADS=8
 
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_e6 >/dev/null) || fail "0 sha256"
 (cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
-(cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 [ -e "$W/runs/cloth_mid4/stage1/STAGE1_DONE" ] || fail "0 the mid4 inputs (runs/cloth_mid4/stage1/STAGE1_DONE) are not there"
 [ -e "$W/train_runs/cloth_mid4/M_s$SEED/config.json" ] || fail "0 no train_runs/cloth_mid4/M_s$SEED/config.json (V-one-change's reference)"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")

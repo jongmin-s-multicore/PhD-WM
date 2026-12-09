@@ -1,6 +1,6 @@
 """sand_sim: the training lists, action files, token caches and slim files of PT-C and DINO-WM, and the decoder cache (design
 results/lab/design/20261209_multi_amount, 1.3, 1.4, 3, 5, 14.2, 19.2; Lab 2026-12-08; Coder0). dino_wm env; the cache and dec steps need a GPU.
-Passed code is imported unchanged: lc6_patch/lc6p_common (dino_env, encoder_and_resize, encode), fixed_token/train_cloth (load_cfg: the cloth slim cfg with the
+Passed code is imported unchanged: phdwm/lc6p_common (dino_env, encoder_and_resize, encode), fixed_token/train_cloth (load_cfg: the cloth slim cfg with the
 DINOv2 encoder and default_transform 224), datasets.acwm_phys_dset.ACWMPhysDataset, cloth_size_eval.to_u8.
 
 Rows (design 1.4, S): single = a100_train episodes 0-899; multi = a075_train 0-299, a100_train 0-299, a150_train 0-299 (V-list: multi's 1.0 = single's first 300).
@@ -37,7 +37,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("SAND_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 RAW = Path(os.environ.get("SAND_RAW") or "$DATA/data/sand_sim")
 STORE = Path(os.environ.get("SAND_STORE") or ROOT / "data_ssd" / "sand_sim_train")
-LC6P = ROOT / "results" / "lc6_patch"
+LC6P = ROOT / "results" / "phdwm"
 ROWS = {"single": (("a100_train", 900),), "multi": (("a075_train", 300), ("a100_train", 300), ("a150_train", 300))}
 REDUCED = {"single": (("a100_train", 600),), "multi": (("a075_train", 200), ("a100_train", 200), ("a150_train", 200))}
 AMOUNTS = ("a050", "a075", "a100", "a125", "a150", "a200", "a300")

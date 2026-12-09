@@ -47,7 +47,7 @@ def main():
         ok &= [r["builder"] for r in recs] == ["lc6p_models.build", "rs_models.build", "rs_models.build"]
         ok &= isinstance(arms[3].a.model.predictor, V.RM.QPredictor) and not isinstance(arms[2].a.model.predictor, V.RM.QPredictor)
         stops = []
-        for args in ((("PT-C", "C", ROOT / "train_runs" / "lc6_patch" / "PTC_s0", ROOT / "runs" / "lc6_patch" / "eval" / "PTC_s0_e30.npz", V.M.build)),
+        for args in ((("PT-C", "C", ROOT / "train_runs" / "phdwm" / "PTC_s0", ROOT / "runs" / "phdwm" / "eval" / "PTC_s0_e30.npz", V.M.build)),
                      (("R-TF", "TF", ROOT / "train_runs" / "ptc_split" / "PTTF_s1", ROOT / "runs" / "ptc_split" / "eval" / "PTTFQ_s1_e30.npz", V.RM.build))):
             try:
                 V.pt_arm(*args, dev)

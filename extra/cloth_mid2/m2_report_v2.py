@@ -40,7 +40,7 @@ def use_mid4_tables():
 
 
 def gates_nine(a, vread, counts):
-    sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
     import lc6p_report as LR
     arr = dict(np.load(a.dino_c4, allow_pickle=False))
     dmeta = json.load(open(Path(a.dino_c4).with_suffix(".json")))
@@ -225,9 +225,9 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--eval", default=str(ROOT / "runs" / "cloth_mid2" / "eval"))
     ap.add_argument("--eval4", default=str(ROOT / "runs" / "cloth_mid4" / "eval"))
-    ap.add_argument("--lc6p_eval", default=str(ROOT / "runs" / "lc6_patch" / "eval"))
-    ap.add_argument("--dino_c4", default=str(ROOT / "runs" / "lc6_patch" / "stage0" / "dino_c4.npz"))
-    ap.add_argument("--vread", default=str(ROOT / "runs" / "lc6_patch" / "stage0" / "vread.npz"))
+    ap.add_argument("--lc6p_eval", default=str(ROOT / "runs" / "phdwm" / "eval"))
+    ap.add_argument("--dino_c4", default=str(ROOT / "runs" / "phdwm" / "stage0" / "dino_c4.npz"))
+    ap.add_argument("--vread", default=str(ROOT / "runs" / "phdwm" / "stage0" / "vread.npz"))
     ap.add_argument("--counts", default=str(ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"))
     ap.add_argument("--train", default=str(ROOT / "train_runs" / "cloth_mid2"))
     ap.add_argument("--b_log", default=str(ROOT / "runs" / "cloth_mid2" / "b_train" / "train.log"))

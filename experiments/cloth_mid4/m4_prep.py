@@ -1,6 +1,6 @@
 """cloth mid4 PT-C: the inputs of the training (design results/lab/design/20261206_cloth_mid4_ptc/design.md, 61d991a2; 4, 7; Coder 2026-12-06). dino_wm env.
 
-The LC6-patch trainer (results/lc6_patch/lc6p_train.py, passed, unchanged) reads three things that hold the nine-size list: the token cache (LC6P_CACHE), the token
+The LC6-patch trainer (results/phdwm/lc6p_train.py, passed, unchanged) reads three things that hold the nine-size list: the token cache (LC6P_CACHE), the token
 statistics (LC6P_STATS) and the raw-action file all9_train.h5 / .json (lc6p_common.TRAIN_H5 / TRAIN_JSON). This file makes the mid4 versions of the cache and of
 the raw-action file; the statistics are made by lc6p_stats.py stats with LC6P_CACHE set to the new cache (unchanged code).
 
@@ -17,7 +17,7 @@ cache    <M4_DATA>/cache: train_tokens.npy (frames, 196, 384) float16, train_act
          results/lab/fixed_token/train_cloth.py cmd_cache (the LC6-patch cache): the same cfg (cloth_sim_slim.pt), dataset transform, Resize 196, dinov2_vits14,
          .half(), batches of 256 frames (lc6p_common.encode), the action statistics of ind_train (checked against the slim's), train_actions.npy = the dataset's
          normalized actions. Episodes that are in the LC6-patch cache (same split and video name) are copied from it (design 4: not encoded again); their actions must
-         equal the cache's bit for bit. Each episode's index entry has "source": "lc6_patch_cache" or "encoded". No valid set: lc6p_train reads only the train set.
+         equal the cache's bit for bit. Each episode's index entry has "source": "phdwm_cache" or "encoded". No valid set: lc6p_train reads only the train set.
 vcache   design 7 V-cache: per size the first and the middle episode of the encoded ones and the first copied one, all 65 raw frames, encoded again by the evaluation
          path (lc6p_common.encode) and compared with the cache rows (cells that differ, largest |difference|), and every copied episode compared with the LC6-patch
          cache rows (must be bit equal). The re-encoded sample is bit equal only on the card kind that made the rows: the LC6-patch cache was made on an
@@ -42,14 +42,14 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-LC6P = ROOT / "results" / "lc6_patch"
+LC6P = ROOT / "results" / "phdwm"
 sys.path.insert(0, str(LC6P))
 import lc6p_common as P  # noqa: E402
 
 SPLIT = Path(os.environ.get("M4_SPLIT") or ROOT / "runs/lab/cloth_mid4_seeds03/train/out/train_cloth_sim_h1f5_mid4_split.json")
 SPLIT_S12 = Path(os.environ.get("M4_SPLIT_S12") or ROOT / "runs/lab/cloth_multisize/train/mid4_s12/out/train_cloth_sim_h1f5_mid4_split.json")
 M4_DATA = Path(os.environ.get("M4_DATA") or ROOT / "data_ssd" / "cloth_mid4")
-OLD_CACHE = Path(os.environ.get("M4_OLD_CACHE") or ROOT / "data_ssd" / "lc6_patch" / "cache")
+OLD_CACHE = Path(os.environ.get("M4_OLD_CACHE") or ROOT / "data_ssd" / "phdwm" / "cache")
 CLOTH = "/data/dinowm/data/cloth_sim"
 DIMS = [0, 1, 2, 4, 5, 6]
 T_RAW, PER_SPLIT, N_TOTAL, MOD, REMS = 65, 950, 3800, 40, tuple(range(19))
@@ -228,7 +228,7 @@ def cmd_cache(a):
         assert e["n_obs"] == n_obs[k] and e["n_act"] == len(acts[k]), (sp, n)
         act_equal &= bool(np.array_equal(np.asarray(oact[e["a_offset"]: e["a_offset"] + e["n_act"]]), acts[k]))
         mm[offs[k]: offs[k] + n_obs[k]] = otok[e["offset"]: e["offset"] + e["n_obs"]]
-        source.append("lc6_patch_cache")
+        source.append("phdwm_cache")
     if not act_equal:
         raise SystemExit("the actions of a copied episode differ from the LC6-patch cache's")
     enc_k = [k for k, s in enumerate(source) if s == "encoded"]
@@ -257,7 +257,7 @@ def cmd_cache(a):
                                              for (sp, n), o, no, ao, x, s in zip(lst, offs, n_obs, a_offs, acts, source)], "frames": total}},
              "action_mean": base.action_mean.tolist(), "action_std": base.action_std.tolist(), "train_list": list_record(lst), "V-list": vl,
              "max_per_split": a.max_per_split, "copied": {"from": str(OLD_CACHE), "index_sha256": P.sha256(OLD_CACHE / "index.json"), "device": oidx.get("device"),
-                                                          "episodes": source.count("lc6_patch_cache"), "actions_bit_equal": act_equal},
+                                                          "episodes": source.count("phdwm_cache"), "actions_bit_equal": act_equal},
              "encoded_episodes": len(enc_k), "token_path": "cmd_cache's: slim cfg dataset transform, Resize(cfg.img_size // 16 x patch), dinov2 encoder, .half(), 256 per batch",
              "code_sha256": P.sha256(__file__), "seconds": round(time.time() - t0, 1)}
     P.write_json(cdir / "index.json", index)
@@ -288,7 +288,7 @@ def cmd_vcache(a):
     sample = []
     for size in sorted({e["size"] for e in eps}):
         enc_l = by.get((size, "encoded"), [])
-        cop_l = by.get((size, "lc6_patch_cache"), [])
+        cop_l = by.get((size, "phdwm_cache"), [])
         sample += ([enc_l[0], enc_l[len(enc_l) // 2]] if enc_l else []) + (cop_l[:1])
     seen, uniq = set(), []
     for e in sample:
@@ -310,7 +310,7 @@ def cmd_vcache(a):
     otok = np.load(OLD_CACHE / "train_tokens.npy", mmap_mode="r")
     copied_differ, copied_n = 0, 0
     for e in eps:
-        if e["source"] != "lc6_patch_cache":
+        if e["source"] != "phdwm_cache":
             continue
         o = old[(e["split"], e["name"])]
         copied_differ += int((np.asarray(tok[e["offset"]: e["offset"] + e["n_obs"]]) != np.asarray(otok[o["offset"]: o["offset"] + o["n_obs"]])).sum())
@@ -320,7 +320,7 @@ def cmd_vcache(a):
            "bit_equal_encoded": all(r["cells_differ"] == 0 for r in rows if r["source"] == "encoded"),
            "bit_equal_copied_sample": all(r["cells_differ"] == 0 for r in rows if r["source"] != "encoded"),
            "same_card_kind_as_cache": P.FC.device_record(a.device).get("gpu") == idx.get("device", {}).get("gpu"),
-           "copied_episodes": copied_n, "copied_cells_differ_from_lc6_patch_cache": copied_differ, "copied_bit_equal": copied_differ == 0,
+           "copied_episodes": copied_n, "copied_cells_differ_from_phdwm_cache": copied_differ, "copied_bit_equal": copied_differ == 0,
            "device": P.FC.device_record(a.device), "cache_device": idx.get("device"), "old_cache_device": idx.get("copied", {}).get("device"),
            "cache": str(cdir), "cache_index_sha256": P.sha256(cdir / "index.json"), "code_sha256": P.sha256(__file__)}
     P.write_json(out, rec)

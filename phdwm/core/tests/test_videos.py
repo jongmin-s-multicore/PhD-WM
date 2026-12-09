@@ -6,7 +6,7 @@ the evaluation tokens, frames, actions and counts are the real inputs. No result
   2. V3: the GT panel's cloth px = counts.npz for every episode
   3. V6: the PT rollout of nine/ind row 0 made here by hand (standardize, lc_eval.forward("lehami", Z[:, :4], A, 3, 9), turn back) = the video's (relative difference of
      the mean token <= 1e-6 against a stored roll_mean set to the hand rollout); never overwritten
-  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/lc6_patch/tests/test_videos.py
+  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/phdwm/tests/test_videos.py
 """
 import json
 import os

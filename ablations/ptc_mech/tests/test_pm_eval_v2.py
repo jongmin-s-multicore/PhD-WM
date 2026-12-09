@@ -156,7 +156,7 @@ def t5():
     fake.chmod(0o755)
     w = TD / "w"
     (w / "results").mkdir(parents=True)
-    for name in ("ptc_mech", "cloth_mid4", "lc6_patch", "ptc_split"):
+    for name in ("ptc_mech", "cloth_mid4", "phdwm", "ptc_split"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
     os.symlink(REPO, w / "thread0-clothsize")
     env = dict(ENV, DINO_WORK=str(w), PM_PY=str(fake))

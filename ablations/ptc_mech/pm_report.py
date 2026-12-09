@@ -44,7 +44,7 @@ import m4_report_f as F  # noqa: E402  (passed, SHA256SUMS_m4_f)
 
 MID4_EVAL = Path(os.environ.get("PM_MID4_EVAL") or ROOT / "runs" / "cloth_mid4" / "eval")
 PM_RUNS = Path(os.environ.get("PM_RUNS") or ROOT / "runs" / "ptc_mech")
-VREAD = Path(os.environ.get("PM_VREAD") or ROOT / "runs" / "lc6_patch" / "stage0" / "vread.npz")
+VREAD = Path(os.environ.get("PM_VREAD") or ROOT / "runs" / "phdwm" / "stage0" / "vread.npz")
 COUNTS = Path(os.environ.get("PM_COUNTS") or ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz")
 SELF = ("E3", "E6", "F2a", "F2b", "T1q1", "T1q8", "T1p8")
 TF = ("E5", "E4")

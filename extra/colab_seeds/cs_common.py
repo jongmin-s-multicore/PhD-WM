@@ -1,7 +1,7 @@
 """Colab second seeds: shared helpers for the two-seed reports (Engineer criteria results/lab/shared/engineer/20261203_colab_second_seeds.md K4; design addenda:
 predictor compare 26, PT-C split 13, damping/force 13, VF 13 and 15; Coder 2026-12-03). numpy only.
 
-The passed reports read every row from fixed folders (runs/lc6_patch/eval, runs/<exp>/eval, .../stage1/run_status_seed<S>.json). For the Colab seed the same
+The passed reports read every row from fixed folders (runs/phdwm/eval, runs/<exp>/eval, .../stage1/run_status_seed<S>.json). For the Colab seed the same
 arms come from another folder (the VM's runs, fetched to this machine). merge() builds a folder of the passed report's layout in which every file is a symbolic
 link to its source, chosen per (arm, seed), and the run-status files are rewritten per seed from the chosen sources (only the entries of the arms taken from that
 source). The passed report then runs unchanged on the merged folder. sources.json in the merged folder lists every link with its source path and sha256.

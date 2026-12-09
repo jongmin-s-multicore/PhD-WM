@@ -39,10 +39,10 @@ The method itself is a small amount of code on top of DINO-WM. `experiments/`, `
 
 | What | Where |
 |---|---|
-| Entry points under the report names | [`phdwm/predictor.py`](phdwm/predictor.py) (`build_phdwm`, `PhaseSpacePredictor`), [`phdwm/loss.py`](phdwm/loss.py) (`rollout_loss`). They re-export the implementation below; "lc6_patch" is the name of the experiment in which the model was first trained |
-| Predictor (Ours): per-patch state (q, p), shared Transformer core, residual update q + Δq, p + Δp | `FreePredictor` in [`phdwm/lc6_patch/lc6p_models.py`](phdwm/lc6_patch/lc6p_models.py) |
+| Entry points under the report names | [`phdwm/predictor.py`](phdwm/predictor.py) (`build_phdwm`, `PhaseSpacePredictor`), [`phdwm/loss.py`](phdwm/loss.py) (`rollout_loss`). They re-export the implementation below; the `lc6p_` file prefix comes from the experiment in which the model was first trained (LC6-patch) |
+| Predictor (Ours): per-patch state (q, p), shared Transformer core, residual update q + Δq, p + Δp | `FreePredictor` in [`phdwm/core/lc6p_models.py`](phdwm/core/lc6p_models.py) |
 | Transformer core reused from the DINO-WM ViT predictor | `make_core` in the same file (`dino_wm/models/vit.py`) |
-| q = standardized frozen DINOv2 patch tokens; p = Savitzky–Golay temporal derivative of q | `Standardize` in [`lc6_patch/lc6p_train.py`](phdwm/lc6_patch/lc6p_train.py); `sg_momentum` in [`lehami_phyworld/lh_common.py`](phdwm/lehami_phyworld/lh_common.py) |
+| q = standardized frozen DINOv2 patch tokens; p = Savitzky–Golay temporal derivative of q | `Standardize` in [`core/lc6p_train.py`](phdwm/core/lc6p_train.py); `sg_momentum` in [`lehami_phyworld/lh_common.py`](phdwm/lehami_phyworld/lh_common.py) |
 | Autoregressive rollout loss (anchor at frame 3, self-fed steps, MSE on q and p) | `lehami_loss` in `lh_common.py` (our model passes `zero_sigreg`, so the SIGReg term is zero) |
 | Training loop (AdamW, cosine decay, batch 8, fp32) | `cmd_train` in `lc6p_train.py`; run for the report by [`cloth_mid4/m4_train.py`](experiments/cloth_mid4/m4_train.py) (`train --kind PT --arm C`) |
 | Teacher-forced variant (R-TF / R1) | [`ptc_mech/`](ablations/ptc_mech) (`run_pm_r1.sh`), [`ptc_split/rs_models.py`](ablations/ptc_split/rs_models.py) |
@@ -97,7 +97,7 @@ In the code and in the result documents our model is called **PT-C**. The report
 |---|---|
 | DINO-WM (teacher-forced) | DINO-WM mid4 base, row B (`dino_wm`, `predictor_multi.py`) |
 | DINO-WM (autoregressive) | row M (`cloth_mid4/m4_mmodel_v2.py`, `m4_mtrain_v2.py`) |
-| Ours (autoregressive) | PT-C, row C (`cloth_mid4/m4_train_v2.py`, model in `lc6_patch/lc6p_models.py`) |
+| Ours (autoregressive) | PT-C, row C (`cloth_mid4/m4_train_v2.py`, model in `phdwm/core/lc6p_models.py`) |
 | Ours (teacher-forced) | R-TF / R1 (`ptc_split/rs_models.py`, `rs_train.py`; `ptc_mech/`) |
 
 ## What is in this repository
@@ -106,7 +106,7 @@ Repository: https://github.com/jongmin-s-multicore/PhD-WM (branch `main`). The s
 
 ```
 PhD-WM/
-├── phdwm/          the model: predictor.py, loss.py (report names) and their implementation (lc6_patch/, lehami_phyworld/)
+├── phdwm/          the model: predictor.py, loss.py (report names) and their implementation (core/, lehami_phyworld/)
 ├── experiments/    the experiments of the report: Cloth Size, Pour Water, Push Sand, PushT, 50-step rollouts
 ├── ablations/      Table 3: ablation models and Ours (teacher-forced)
 ├── extra/          other experiments of the project that are not in the report tables
@@ -131,7 +131,7 @@ The code was developed on branch `hanbin5/ptc-cloth` of [jongmin-s-multicore/thr
 | `docs/old_figures/` | earlier versions of the cloth and PushT figures with the values behind them |
 | `docs/README_branch.md`, `docs/README_experiments.md`, `docs/README_20261209.md` | detailed READMEs of the experiments, setup and runs |
 
-Datasets and checkpoints are not in this repository. They are on Hugging Face (links above). `docs/README_experiments.md` ("Stored files on Hugging Face") says where to put each file.
+Datasets and checkpoints are not in this repository. They are on Hugging Face (links above). `docs/README_experiments.md` ("Stored files on Hugging Face") says where to put each file. The model folder was renamed from `lc6_patch` to `phdwm` for this release: files in the Hugging Face folder `lc6_patch/` go to `$DINO_WORK/train_runs/phdwm/` (checkpoints, decoders) or `$DINO_WORK/runs/phdwm/` (evaluation inputs), and the documents in `docs/` still use the old name.
 
 This is our own experiment, not a reproduction of a published paper. DINO-WM is the baseline; we retrained it on our data with its original setting (teacher-forced) and with our training setting (autoregressive).
 
@@ -176,7 +176,7 @@ Run the scripts from `$DINO_WORK`. Each folder has a README with the arguments; 
 | Report | Training | Evaluation and numbers | Figure |
 |---|---|---|---|
 | Table 1 (cloth size, u), Fig. 3 (size readout) | `cloth_mid4/run_m4_stage1.sh` (inputs, PT-C seed 0), `run_m4_c_seed.sh 1`, `2` (PT-C seeds), `run_m4_m_seed_v2.sh checks` then `0`, `1`, `2` (DINO-WM autoregressive); DINO-WM teacher-forced: `dino_wm/repro/colab/predictor_multi.py`; Ours teacher-forced: `ptc_split/rs_train.py`, `ptc_mech/` (R1) | `cloth_mid4/run_m4_stage2.sh`, `run_m4_f_eval.sh eval all`, `run_m4_f_eval.sh report` (`m4_report_f.py`); values in `docs/reports/cloth_mid4_followup/` | `python figures/main/fig_size_readout_v5.py --out <stem>` |
-| Fig. 4 (4.2× qualitative) | as above | shared decoder: `lc6_patch/run_stage0.sh` | `figures/main/fig5_cloth42_qual_v3.py` |
+| Fig. 4 (4.2× qualitative) | as above | shared decoder: `phdwm/core/run_stage0.sh` | `figures/main/fig5_cloth42_qual_v3.py` |
 | Table 2 (Pour Water, Push Sand) | `ptc_other/` (Pour Water), `multi_amount/`, `sand_sim/`, `water_sim/` (Push Sand, one and three amounts) | `multi_amount/ma_eval_v*.py`, `ptc_other/`; early fill: `figures/early_fill/po_pour_early_fill.py`, `early_fill_core.py` | Fig. (early fill): `figures/verified/fig6_pour_early_fill/fig6_pour_early_fill_v2.py` |
 | Table 3 (ablations) | `ptc_mech/run_pm_e3.sh`, `run_pm_r1.sh`, `run_pm_e6.sh` (see the Table 3 commands below) | `ptc_mech/run_pm_eval_v5.sh`; numbers: `figures/ablation/pm_2x2_v1.py`, `docs/analysis/ptc_mechanism/pm_read_v31.py` | – |
 | Table 4 (PushT planning), PushT figure | `pusht_planning_ptc/` | `pusht_planning_ptc/` (MPC-CEM, 300 samples, top 30, 30 steps) | `figures/pusht/fig_pusht_planning_v3.py` |
@@ -217,7 +217,7 @@ Evaluation of the cloth rows runs on an RTX 3090 Ti (the scripts check the card 
 | Table 1, Ours (teacher-forced) = R1, seeds 0–2, large sizes (2.00, 2.48, 4.2×) | `bash results/ptc_mech/run_pm_r1.sh R1 <S>` | `bash results/ptc_mech/run_pm_eval_v5.sh eval R1 <S>` | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lab/analysis/ptc_mechanism/pm_r1seeds_v2.py runs/ptc_mech <out.json> --eye results/lab/analysis/ptc_mechanism/eye_analyst.json` | `docs/analysis/ptc_mechanism/pm_r1seeds_20261209T015017Z.json`, `reading_r1seeds_3.md` |
 | Table 1, Ours (teacher-forced) = R1, small sizes (0.10, 0.26, 0.40×) | as above | as above | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lab/analysis/ptc_mechanism/pm_r1seeds_small_v1.py <out.json>` | `figures/table1/pm_r1seeds_small_20261209T104539Z.json`, `reading_r1seeds_small.md` |
 | Fig. size readout | as Table 1 | as Table 1 | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_size_readout_v5.py --out <stem>` (R1 row: `figures/mid4/r1row_v3.py`) | `figures/main/out/fig_size_readout_v5.json` |
-| Fig. 4.2× qualitative | as Table 1 | decoded with the shared decoder (`results/lc6_patch/run_stage0.sh`; HF `lc6_patch/decoders`) | `CUDA_VISIBLE_DEVICES= LD_LIBRARY_PATH=$HOME/.mujoco/mujoco210/bin:/usr/lib/nvidia _FIG5_LD_READY=1 envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig5_cloth42_qual_v3.py --out <stem>` | `figures/main/out/fig5_cloth42_qual_v3.json` |
+| Fig. 4.2× qualitative | as Table 1 | decoded with the shared decoder (`results/phdwm/run_stage0.sh`; HF `lc6_patch/decoders`) | `CUDA_VISIBLE_DEVICES= LD_LIBRARY_PATH=$HOME/.mujoco/mujoco210/bin:/usr/lib/nvidia _FIG5_LD_READY=1 envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig5_cloth42_qual_v3.py --out <stem>` | `figures/main/out/fig5_cloth42_qual_v3.json` |
 | u(k), 9 steps (appendix) | as Table 1 | as Table 1 | `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_u_k_v4.py --out <stem>` | `figures/main/out/fig_u_k_v4.json` |
 | 50-step data | none | `CUDA_VISIBLE_DEVICES=0 bash results/long_rollout/run_gen_long.sh bench`, then `CUDA_VISIBLE_DEVICES=0 LR_N=50 bash results/long_rollout/run_gen_long.sh gen` | – | – |
 | u(k), 50 steps (appendix) | as Table 1 | `CUDA_VISIBLE_DEVICES=0 bash results/long_rollout/run_lr_eval.sh all`; R1: `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 bash results/long_rollout/run_lr_eval_r1_v2.sh` | `CUDA_VISIBLE_DEVICES= python results/long_rollout/lr_eval_v2.py report`, then `CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_u_k_long_v2.py --out <stem>` | `figures/table1/long_rollout_report_v2/values.json`, `figures/main/out/fig_u_k_long_v2.json` |

@@ -21,7 +21,7 @@ Marks (design 6): H-gate, H-token (with the 14:42:01Z rule for diverged seeds), 
   both D < 0.05; read only when X and PT-C pass the gate and the set passes V-read-D. V-ref (stage0.json): G1 or G2 failing -> H-gate, H-form, H-out 가를 수 없음;
   G3 failing -> H-token too.
 Outputs (never overwritten): <out>/lc6p_values.json, lc6p_tables.md.
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lc6_patch/lc6p_report.py [--runs runs/lc6_patch] [--out results/lc6_patch/out]
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/phdwm/lc6p_report.py [--runs runs/phdwm] [--out results/phdwm/out]
 """
 import argparse
 import glob
@@ -274,7 +274,7 @@ def hypotheses(nc, dec, div, vref):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--runs", default=str(ROOT / "runs" / "lc6_patch"))
+    ap.add_argument("--runs", default=str(ROOT / "runs" / "phdwm"))
     ap.add_argument("--counts", default=str(ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"))
     ap.add_argument("--lc_dino", default=str(ROOT / "runs" / "lehami_cloth" / "eval" / "dino_all9lr.npz"))
     ap.add_argument("--out", default=str(HERE / "out"))
@@ -346,7 +346,7 @@ def main(argv=None):
          "dino": dino, "V-read-D": vr_ok, "V-ref": vref, "narrative": narr, "complete": complete, "diverged": diverged, "first_run_stopped": first,
          "checks": {"V-complete": all(len([1 for v in complete[a].values() if v["complete"]]) == 5 * (2 - len(div[a])) for a in ARMS)}}
     V["checks"]["inputs_same_after"] = before == {p: R.sha256(p) for p in ins}
-    V["meta"] = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "design": "results/lab/design/20261130_lc6_patch/design.md (5, 6; d93f87c87ce6b58f)",
+    V["meta"] = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "design": "results/lab/design/20261130_phdwm/design.md (5, 6; d93f87c87ce6b58f)",
                  "steps": {"rollout": S.ROLL, "one_step": S.ONE}, "inputs_sha256": before, "script_sha256": R.sha256(os.path.abspath(__file__)),
                  "lcfs_report_sha256": R.sha256(R.__file__),
                  "probe_fits": {"fit_pair": pc.fit_pair_calls, "fit_rows": pc.rows_calls, "Ridge.fit": pc.fit_calls, "rule": "ProbeFitCache: one fit, reused"}, "seconds": round(time.time() - t0, 1)}

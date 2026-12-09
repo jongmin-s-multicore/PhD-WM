@@ -2,7 +2,7 @@
 2026-12-08). CPU, small (1 episode of 2 sets, four torch threads). The made-up states are the seed-0 initial weights of E5 (history 4) and E4 (conv) built by the
 passed pm_e5.build_cpu / pm_e4.build_cpu from slims made by the passed pm_e5.py / pm_e4.py; a temporary DINO_TRAIN links the base run (its decoder). No trained
 value is read. Outputs go to a temporary folder (run_test_clean.py, disk).
-  1 the passed files used are unchanged (SHA256SUMS_pm_train1, _pm_e4; cloth_mid4 m4_stage1, m4_stage2; lc6_patch stage0); SHA256SUMS_pm_tf_eval holds the new
+  1 the passed files used are unchanged (SHA256SUMS_pm_train1, _pm_e4; cloth_mid4 m4_stage1, m4_stage2; phdwm stage0); SHA256SUMS_pm_tf_eval holds the new
     files; run_pm_tf_eval.sh passes bash -n
   2 build of E5 (mm) and E4 (local): the merged checkpoints hold the states' predictor, action and proprio tensors and the base run's decoder; num_hist 4 / 1;
     the predictor target (ViT / pm_e4.conv_predictor); an existing build is refused
@@ -61,7 +61,7 @@ def load(p):
 
 def t1():
     for d, files in ((PM, ["SHA256SUMS_pm_train1", "SHA256SUMS_pm_e4", "SHA256SUMS_pm_tf_eval"]),
-                     (ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1", "SHA256SUMS_m4_stage2"]), (ROOT / "results/lc6_patch", ["SHA256SUMS_stage0"])):
+                     (ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1", "SHA256SUMS_m4_stage2"]), (ROOT / "results/phdwm", ["SHA256SUMS_stage0"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_tf_eval") if l.strip()}
@@ -224,7 +224,7 @@ def t7():
     fake.chmod(0o755)
     w = TD / "w"
     (w / "results").mkdir(parents=True)
-    for name in ("ptc_mech", "cloth_mid4", "lc6_patch"):
+    for name in ("ptc_mech", "cloth_mid4", "phdwm"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
     os.symlink(REPO, w / "thread0-clothsize")
     env = dict(ENV, DINO_WORK=str(w), PM_PY=str(fake))

@@ -3,7 +3,7 @@ steps 4, 8, 12 (the user's rule via Lab, 2026-12-05: every closed experiment get
 dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). Pictures only; no verdict uses them.
 
 Imported unchanged: results/size_dynamics/videos_onestep/onestep_videos.py (OnePT, OneDino, change_rows, sd_compare, SETS, SD_DIRS, SD_FILE),
-results/lc6_patch/lc6p_videos.py (score412, rel_max, the LC video helpers), results/video_tools/vt_png.py (save_png).
+results/phdwm/lc6p_videos.py (score412, rel_max, the LC video helpers), results/video_tools/vt_png.py (save_png).
 Episodes: onestep_videos.SETS (ln1/a010 rows 0, 50; nine/a026 0; nine/ind 0, 50; nine/a248 0; pr420/a420 0, 50).
 Every model panel is drawn by LC6-patch's shared decoder pair D_(n mod 2) (lc6p_vread.draw); frames 0-3 of a model panel are the real evaluation tokens (DINO-WM:
   its encode_obs of the real frames, as the earlier videos).
@@ -84,7 +84,7 @@ class PTRef:
     def __init__(self, name, arm, dev, runs=None, run=None, stored=None, builder=None, sd_files=None, sd_panel=None):
         self.name, self.sd, self.sd_panel = name, sd_files, sd_panel
         if builder is None:
-            self.a = OV.OnePT(arm, runs or str(P.ROOT / "train_runs" / "lc6_patch"), dev)
+            self.a = OV.OnePT(arm, runs or str(P.ROOT / "train_runs" / "phdwm"), dev)
         else:
             self.a = _BuiltPT(arm, run, dev, builder)
         if stored is not None:

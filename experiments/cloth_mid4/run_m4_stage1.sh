@@ -29,7 +29,7 @@ export OMP_NUM_THREADS=8
 
 log "0 code check"
 (cd "$HERE" && sha256sum -c SHA256SUMS_m4_stage1) || fail "0 sha256"
-(cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 gpu=$(python -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 log "card: $gpu (CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-})"
 
@@ -44,7 +44,7 @@ if [ ! -e "$DATA/cache/CACHE_DONE" ]; then
 fi
 if [ ! -e "$DATA/token_stats.npz" ]; then
   log "3 stats"
-  LC6P_CACHE="$DATA/cache" CUDA_VISIBLE_DEVICES= python -I "$W/results/lc6_patch/lc6p_stats.py" stats --out "$DATA/token_stats.npz" || fail "3 stats"
+  LC6P_CACHE="$DATA/cache" CUDA_VISIBLE_DEVICES= python -I "$W/results/phdwm/lc6p_stats.py" stats --out "$DATA/token_stats.npz" || fail "3 stats"
 fi
 if [ ! -e "$OUT/v_cache.json" ]; then
   case "$gpu" in *"3090 Ti"*) ;; *) fail "4 V-cache must run on an RTX 3090 Ti (card: $gpu)";; esac

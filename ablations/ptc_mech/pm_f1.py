@@ -5,11 +5,11 @@ Data (14.2, 17.5). Every trajectory is in the standardized token space of its co
 stored frame for parabola (32 frames).
   mid4      fit: the mid4 training list (data_ssd/cloth_mid4/cache, index.json), per size a060, a080, a125, a160 the first 100 episodes by episode number
             (400); tokens of the mid4 cache, standardized with data_ssd/cloth_mid4/token_stats.npz (29ad454f); actions = the cache's train_actions.npy (the
-            dataset's normalized actions). values: the LC6-patch eval tokens (data_ssd/lc6_patch/evaltok) of nine/a060, a080, a125, a160 (the test videos,
+            dataset's normalized actions). values: the LC6-patch eval tokens (data_ssd/phdwm/evaltok) of nine/a060, a080, a125, a160 (the test videos,
             100 each), the same standardization; actions = eval_sets.h5 raw actions z-scored with the mid4 cache's action_mean / action_std (lc6p_eval.fs_actions'
             rule, NaN -> 0). Described also: pr420/a420 (4.2x) with the same fit.
-  nine      fit: the all9 training list (data_ssd/lc6_patch/cache), per size of the nine the first 45 by number (405); LC6-patch statistics
-            (data_ssd/lc6_patch/token_stats.npz) and that cache's action statistics. values: nine/* (900). Described also: pr420/a420.
+  nine      fit: the all9 training list (data_ssd/phdwm/cache), per size of the nine the first 45 by number (405); LC6-patch statistics
+            (data_ssd/phdwm/token_stats.npz) and that cache's action statistics. values: nine/* (900). Described also: pr420/a420.
   parabola  fit: PW-patch stored train tokens, videos 0..399 (pieces: tsat_store/train_tokens.npy rows 0-299, f1_store/train_tokens_300_399.npy); values:
             the eval tokens (store/eval_tokens.npy) of group ID (make_report.groups: radius and velocity both "id", 176 videos); PW-patch statistics
             (store/token_stats.npz). No action.
@@ -59,7 +59,7 @@ D1 = np.array([-2, -1, 0, 1, 2], np.float64) / 10.0
 D2 = np.array([2, -1, -2, -1, 2], np.float64) / 7.0
 RAW5 = list(range(0, 65, 5))
 M4 = ROOT / "data_ssd" / "cloth_mid4"
-LC6 = ROOT / "data_ssd" / "lc6_patch"
+LC6 = ROOT / "data_ssd" / "phdwm"
 EVTOK = LC6 / "evaltok"
 EVAL_H5 = ROOT / "data_ssd" / "lehami_cloth" / "eval_sets.h5"
 PW = ROOT / "data_ssd" / "pw_patch" / "solver_xfer" / "host4" / "pw"

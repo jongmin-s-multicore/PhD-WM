@@ -6,7 +6,7 @@
 # One row at a time, in the order F2c, LG, T1q8, T1p8, E3, E6 (44.2; T1p8 needs T1q8's m.json). F2c's devices come from the F2b diagnosis (design 38; Lab writes
 # them in the issue); the default is 1,2.
 # Steps (each skipped when its output exists):
-#   0 sha256 of the code (SHA256SUMS_pm_outside, the row's SHA256SUMS, cloth_mid4 SHA256SUMS_m4_stage1, lc6_patch stage0 / stage1, lehami_diss dh_models.py);
+#   0 sha256 of the code (SHA256SUMS_pm_outside, the row's SHA256SUMS, cloth_mid4 SHA256SUMS_m4_stage1, phdwm stage0 / stage1, lehami_diss dh_models.py);
 #     the data; one card; the shipped folder $DINO_WORK/outside_refs (inputs.json)
 #   1 pm_outside.py prep (once for every row): the mid4 inputs in $DINO_WORK/data_ssd/cloth_mid4 (the copied files and the tokens encoded on this card)
 #   2 the row's CPU checks (as on this machine)
@@ -47,7 +47,7 @@ case "$ROW" in F2c) SUMS="SHA256SUMS_pm_f2c SHA256SUMS_pm_f2" ;; LG) SUMS="SHA25
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_outside $SUMS >/dev/null) || fail "0 sha256 of results/ptc_mech (copy the files unchanged)"
 (cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 sha256 of results/cloth_mid4"
 [ "$ROW" = E6 ] && { (cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_m SHA256SUMS_m4_m_v2 >/dev/null) || fail "0 sha256 of results/cloth_mid4 (M)"; }
-(cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 >/dev/null) || fail "0 sha256 of results/lc6_patch"
+(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 >/dev/null) || fail "0 sha256 of results/phdwm"
 (cd "$W/results/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 sha256 of dh_models.py"
 [ -e "$REFS/inputs.json" ] || fail "0 no $REFS/inputs.json (copy ptc_cloth/work/outside_refs to \$DINO_WORK/outside_refs)"
 for s in a060_train a080_train a125_train a160_train ind_train; do

@@ -1,6 +1,6 @@
 """Test of the water_sim measurement decoder (water_decoder.py, run_water_decoder.sh; Coder2 2026-12-09). CPU, dino_wm env: made-up water decoder splits
 (7 amounts x 1 episode of 65 frames 64 x 64, with n_pour), the real DINOv2 encoder on CPU, 6 training steps of batch 2. No result value is printed.
-  1 SHA256SUMS_water_decoder holds the new files; the sand_decoder, sand_prep and lc6_patch sets unchanged; bash -n
+  1 SHA256SUMS_water_decoder holds the new files; the sand_decoder, sand_prep and phdwm sets unchanged; bash -n
   2 water_mask of ma_eval_v2 = water_env.water_mask of gen_v5 on random images (the pixel rule the decoder's output is counted with)
   3 the runner: cache (the sand layout, 91 rows, only <a>_dec) then 6 steps -> decoder.pt, DECODER_DONE; train.json says water, has utc and both code sha256;
     lc6p_decoder.load_decoder and lc6p_vread.draw read decoder.pt (the way ma_eval_v2 uses it); the frames of the cache are the dataset's frames
@@ -100,8 +100,8 @@ def t1():
     check("1 SHA256SUMS_water_decoder files",
           names == {"water_decoder.py", "run_water_decoder.sh", "tests/test_water_decoder.py", "README_water_decoder.md"}, names)
     a = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_sand_prep"], cwd=ROOT / "results" / "sand_sim", capture_output=True)
-    b = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage3_v3"], cwd=ROOT / "results" / "lc6_patch", capture_output=True)
-    check("1 sand_prep and lc6_patch sets unchanged", a.returncode == 0 and b.returncode == 0)
+    b = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage3_v3"], cwd=ROOT / "results" / "phdwm", capture_output=True)
+    check("1 sand_prep and phdwm sets unchanged", a.returncode == 0 and b.returncode == 0)
     check("1 bash -n", subprocess.run(["bash", "-n", str(MA / "run_water_decoder.sh")]).returncode == 0)
 
 
@@ -130,7 +130,7 @@ import json, sys
 from pathlib import Path
 import numpy as np
 ma, root, store, out, raw = (Path(x) for x in sys.argv[1:6])
-sys.path.insert(0, str(root / "results" / "lc6_patch"))
+sys.path.insert(0, str(root / "results" / "phdwm"))
 sys.path.insert(0, str(root / "results" / "sand_sim"))
 import lc6p_common as P
 TC = P.dino_env()

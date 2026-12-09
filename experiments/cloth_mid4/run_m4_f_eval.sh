@@ -25,7 +25,7 @@ cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_m4_f SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage2 SHA256SUMS_m4_stage1 >/dev/null) || fail "sha256 of the code"
-(cd "$W/results/lc6_patch" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 SHA256SUMS_videos >/dev/null) || fail "lc6_patch sha256"
+(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 SHA256SUMS_videos >/dev/null) || fail "phdwm sha256"
 (cd "$W/results/video_tools" && sha256sum -c SHA256SUMS >/dev/null) || fail "video_tools sha256"
 (cd "$W/results/size_dynamics/videos_onestep" && sha256sum -c SHA256SUMS >/dev/null) || fail "onestep_videos sha256"
 mkdir -p "$EV"

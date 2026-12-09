@@ -71,7 +71,7 @@ def main(argv=None):
     bm, bcfg, bck = SE.baseline(dev, a.epoch)
     import po_sand_train as PT
     PT.swap()
-    sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
     import lc6p_train as TR
     sys.path.insert(0, str(ROOT / "results" / "lehami_cloth"))
     import lc_eval as LE

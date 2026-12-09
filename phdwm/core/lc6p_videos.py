@@ -6,20 +6,20 @@ Episodes: the LC videos' rule (results/lehami_cloth/videos/make_cloth_videos.py 
   pr420/a420 (OoD 4.2x), rows 0 and 50 of each set (the six episodes of results/lehami_lclong/decoder_stage/videos_seed0).
 Panels, 224 px each, butted:
   GT        the real frames (eval_sets.h5 pixels at raw 5k, k = 0..12)
-  DINO-WM all9-lr   all9-lr seed 1 e30 (runs/lc6_patch/stage0/dino_c4.json "all9lr_s1_e30", sha256 checked), cloth_size_eval.load_model; frames 0-3 = its encode_obs of
+  DINO-WM all9-lr   all9-lr seed 1 e30 (runs/phdwm/stage0/dino_c4.json "all9lr_s1_e30", sha256 checked), cloth_size_eval.load_model; frames 0-3 = its encode_obs of
             the real frames, frames 4-12 = lcfs_dino_eval.rollout_c4 (from the real frame 3, actions of steps 3..11; lc6p_dino_eval's rollout)
-  PT-A, PT-B, PT-C  LC6-patch seed 0 e30 (train_runs/lc6_patch/PT<arm>_s0/weights_step61170.pt): lc6p_eval's rollout (the evaluation tokens standardized as in training,
+  PT-A, PT-B, PT-C  LC6-patch seed 0 e30 (train_runs/phdwm/PT<arm>_s0/weights_step61170.pt): lc6p_eval's rollout (the evaluation tokens standardized as in training,
             lc_eval.forward("lehami", model, Z[:, :4], A, 3, 9), turned back with q x token_std + token_mean); frames 0-3 = the real evaluation tokens
   every model panel is drawn by LC6-patch's shared decoder pair: episode number n by D_(n mod 2) (lc6p_decoder.load_decoder, lc6p_vread.draw), as lc6p_eval.
 Format (the LC videos' rules): 13 frames at 3 fps, the last held 1 s (make_videos.write_mp4), half_speed/ (repeat 2), grid.mp4 (row 0 of each set, stacked), small
   labels; a border on the model panel with the smallest mean over steps 4..12 of |ln(model cloth px / real cloth px)| (the score in the README table, counts below 1
   taken as 1).
 Checks written to videos.json: V3 the GT panel's cloth px = counts.npz px/<set> of the episode; V5 the sha256 of every checkpoint and decoder; V6 per episode and model
-  the largest relative difference of the rollout's mean token at steps 4..12 to the stored evaluation's roll_mean (PT: runs/lc6_patch/eval/<label>.npz; DINO-WM:
+  the largest relative difference of the rollout's mean token at steps 4..12 to the stored evaluation's roll_mean (PT: runs/phdwm/eval/<label>.npz; DINO-WM:
   stage0/dino_c4.npz roll_mean/all9lr_s1_e30/<set>) and the number of steps whose drawn cloth px differs from the stored px/roll (px/roll_shared for DINO-WM), with
   the device of this run (the stored files were made on the training card).
 Outputs (never overwritten: an existing videos.json stops the run): <out>/*.mp4, half_speed/*.mp4, grid.mp4, videos.json, README.md.
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/lc6_patch/lc6p_videos.py [--out results/lc6_patch/videos_seed0]
+usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/phdwm/lc6p_videos.py [--out results/phdwm/videos_seed0]
        [--threads 6] [--device cpu]
 """
 import argparse
@@ -139,7 +139,7 @@ class DinoArm:
 def main(argv=None, objects=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("--out", default=str(HERE / "videos_seed0"))
-    ap.add_argument("--runs", default=str(P.ROOT / "train_runs" / "lc6_patch"))
+    ap.add_argument("--runs", default=str(P.ROOT / "train_runs" / "phdwm"))
     ap.add_argument("--dec_dir", default=str(P.DEC))
     ap.add_argument("--eval_h5", default=MC.EVAL_H5)
     ap.add_argument("--counts", default=MC.COUNTS)

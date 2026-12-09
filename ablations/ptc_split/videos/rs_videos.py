@@ -4,7 +4,7 @@ user via Lab 2026-12-05). Pictures only; no verdict uses them. dino_wm env, cwd 
 results/video_tools/vt_cloth.py makes the videos (passed): the eight episodes, the shared decoder pair, the two versions, PNGs, videos.json, README.
 The three PT panels are vt_cloth.PTRef with a model builder (vt_cloth._BuiltPT, lc6p_videos.PTArm's lines; the rollout and one step are lc6p_eval's
 lc_eval.forward("lehami") as in the stored evaluation):
-  PT-C   train_runs/lc6_patch/PTC_s1, builder lc6p_models.build, stored runs/lc6_patch/eval/PTC_s1_e30.npz
+  PT-C   train_runs/phdwm/PTC_s1, builder lc6p_models.build, stored runs/phdwm/eval/PTC_s1_e30.npz
   R-TF   train_runs/ptc_split/PTTF_s1, builder rs_models.build (arm TF = PT-C's network), stored runs/ptc_split/eval/PTTF_s1_e30.npz
   R-TF-q train_runs/ptc_split/PTTFQ_s1, builder rs_models.build (arm TFQ = QModel, q only), stored runs/ptc_split/eval/PTTFQ_s1_e30.npz
 Checks (vt_cloth's form, against the stored evaluation of seed 1 on GPU 0): rollout roll_mean (relative) and px/roll; one step z1 over steps 4-12 relative
@@ -20,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[2])
 sys.path.insert(0, str(ROOT / "results" / "video_tools"))
-sys.path.insert(0, str(ROOT / "results" / "lc6_patch"))
+sys.path.insert(0, str(ROOT / "results" / "phdwm"))
 sys.path.insert(0, str(HERE.parent))
 import vt_cloth as VT  # noqa: E402
 import lc6p_models as M  # noqa: E402
@@ -28,7 +28,7 @@ import rs_models as RM  # noqa: E402
 
 SEED, EPOCH = 1, 30
 # panel name, arm in config.json, run folder, stored evaluation, builder
-PANELS = (("PT-C", "C", ROOT / "train_runs" / "lc6_patch" / "PTC_s1", ROOT / "runs" / "lc6_patch" / "eval" / "PTC_s1_e30.npz", M.build),
+PANELS = (("PT-C", "C", ROOT / "train_runs" / "phdwm" / "PTC_s1", ROOT / "runs" / "phdwm" / "eval" / "PTC_s1_e30.npz", M.build),
           ("R-TF", "TF", ROOT / "train_runs" / "ptc_split" / "PTTF_s1", ROOT / "runs" / "ptc_split" / "eval" / "PTTF_s1_e30.npz", RM.build),
           ("R-TF-q", "TFQ", ROOT / "train_runs" / "ptc_split" / "PTTFQ_s1", ROOT / "runs" / "ptc_split" / "eval" / "PTTFQ_s1_e30.npz", RM.build))
 

@@ -2,7 +2,7 @@
   1 SHA256SUMS_pm_r2 holds the new files; the recipe split, colab_seeds and LC6-patch sets unchanged; bash -n
   2 vckpt on the real Colab fetch copy: passed, twelve files listed and equal, ten weights loaded and finite
   3 venv routes the label: an A100 file against itself passes with zero differences; the json has venv_compare's keys
-  4 run_pm_r2.sh in a made-up work root (results, thread0-clothsize, runs/lab, runs/lc6_patch and
+  4 run_pm_r2.sh in a made-up work root (results, thread0-clothsize, runs/lab, runs/phdwm and
     runs/lehami_cloth linked read only) with a fake python for rs_eval.py / rs_train.py:
     s0 -> ten evaluations from the fetch copy's runs into eval_s0_here, seven V-env records (real, on copies of the A100 files), R2_S0_DONE;
     a V-env record that did not pass -> STOP_venv; s3 -> TF and TFQ trained with seed 3 and five evaluations each, R2_S3_DONE; a non-finite loss twice
@@ -47,7 +47,7 @@ def t1():
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_r2") if l.strip()}
     check("1 SHA256SUMS_pm_r2 files", names == {"pm_r2.py", "run_pm_r2.sh", "tests/test_pm_r2.py", "README_pm_r2.md"}, names)
     for d, sums in (("ptc_split", ["SHA256SUMS", "SHA256SUMS_v2", "SHA256SUMS_v3", "SHA256SUMS_v4"]), ("colab_seeds", ["SHA256SUMS"]),
-                    ("lc6_patch", ["SHA256SUMS_stage0", "SHA256SUMS_stage1", "SHA256SUMS_stage3_v3"])):
+                    ("phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1", "SHA256SUMS_stage3_v3"])):
         p = subprocess.run(["sha256sum", "-c", "--quiet"] + sums, cwd=ROOT / "results" / d, capture_output=True, text=True)
         check(f"1 {d} unchanged", p.returncode == 0, p.stdout[-200:])
     check("1 bash -n", subprocess.run(["bash", "-n", str(PM / "run_pm_r2.sh")]).returncode == 0)
@@ -87,7 +87,7 @@ def root(name):
     (w / "runs").mkdir(parents=True)
     os.symlink(ROOT / "results", w / "results")
     os.symlink(ROOT / "thread0-clothsize", w / "thread0-clothsize")
-    for r in ("lab", "lc6_patch", "lehami_cloth"):                      # read only: the fetch copy, vread.npz, counts.npz
+    for r in ("lab", "phdwm", "lehami_cloth"):                      # read only: the fetch copy, vread.npz, counts.npz
         os.symlink(ROOT / "runs" / r, w / "runs" / r)
     fake = w / "fakepy"
     fake.write_text(FAKE.replace("__PY__", str(PY)).replace("__A100__", str(A100)))

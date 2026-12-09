@@ -1,7 +1,7 @@
 """Test of the rows R1 and R1b of the PT-C mechanism design (pm_r1.py, run_pm_r1.sh; design results/lab/design/20261208_ptc_mechanism/design.md 27.1, 27.6;
 Coder 2026-12-08). CPU, small (8 clips, 3 steps, no DataLoader workers, four torch threads); the real mid4 cache, C's config and E3's config. Outputs go to a
 temporary folder (run_test_clean.py, disk). No result value is read or printed.
-  1 the passed files used are unchanged (ptc_split rs_train.py and rs_models.py; cloth_mid4 SHA256SUMS_m4_stage1; lc6_patch stage0 / stage1);
+  1 the passed files used are unchanged (ptc_split rs_train.py and rs_models.py; cloth_mid4 SHA256SUMS_m4_stage1; phdwm stage0 / stage1);
     SHA256SUMS_pm_r1 holds the new files; run_pm_r1.sh passes bash -n
   2 info: R1's weights equal C's (PT-C) and R1b's equal E3's (QModel) of seed 0, every tensor
   3 V-tf passes (frame 4's input equals the self-fed one; later inputs are real frames; R1b has no p term)
@@ -50,7 +50,7 @@ def t1():
     line = [l for l in open(ROOT / "results/ptc_split/SHA256SUMS") if l.strip().endswith((" rs_train.py", " rs_models.py"))]
     p = subprocess.run(["sha256sum", "-c", "-"], cwd=ROOT / "results/ptc_split", input="".join(line), capture_output=True, text=True)
     check("1 rs_train.py, rs_models.py unchanged", len(line) == 2 and p.returncode == 0)
-    for d, files in ((ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1"]), (ROOT / "results/lc6_patch", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"]),
+    for d, files in ((ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1"]), (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"]),
                      (PM, ["SHA256SUMS_pm_r1"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
@@ -120,7 +120,7 @@ def t5():
     w = TD / "w"
     for sub in ("results", "runs/cloth_mid4/stage1", "train_runs/cloth_mid4"):
         (w / sub).mkdir(parents=True, exist_ok=True)
-    for name in ("ptc_mech", "cloth_mid4", "lc6_patch", "ptc_split"):
+    for name in ("ptc_mech", "cloth_mid4", "phdwm", "ptc_split"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
     os.symlink(REPO, w / "thread0-clothsize")
     (w / "runs/cloth_mid4/stage1/STAGE1_DONE").write_text("x\n")

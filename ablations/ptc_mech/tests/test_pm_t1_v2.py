@@ -55,7 +55,7 @@ def space(name):
     w = TD / name
     for sub in ("results", "runs/cloth_mid4/stage1", "runs/ptc_mech/t1", "train_runs/ptc_mech"):
         (w / sub).mkdir(parents=True, exist_ok=True)
-    for r in ("ptc_mech", "cloth_mid4", "lc6_patch", "lehami_diss"):
+    for r in ("ptc_mech", "cloth_mid4", "phdwm", "lehami_diss"):
         os.symlink(ROOT / "results" / r, w / "results" / r)
     os.symlink(REPO, w / "thread0-clothsize")
     (w / "runs/cloth_mid4/stage1/STAGE1_DONE").write_text("x\n")

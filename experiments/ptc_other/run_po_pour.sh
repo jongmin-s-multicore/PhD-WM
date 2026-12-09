@@ -1,7 +1,7 @@
 #!/bin/bash
 # PT-C on other datasets, ACWM-Phys Pour Water: the inputs, the checks and the training of PT-C (pour) on an RTX 3060 host (design
 # results/lab/design/20261208_ptc_other_datasets/design.md 16 and 17, with 3, 6, 12.2.3; Lab 2026-12-08; Coder 2 2026-12-08). Follows run_po_sand_v2.sh (passed,
-# not changed); the evaluation of the two rows is run_po_pour_eval.sh. The LC6-patch files (results/lc6_patch) are called unchanged; po_pour.py makes the inputs,
+# not changed); the evaluation of the two rows is run_po_pour_eval.sh. The LC6-patch files (results/phdwm) are called unchanged; po_pour.py makes the inputs,
 # po_pour_train.py swaps them in. Run by Hardware in tmux:
 #   tmux new -d -s po-pour 'PO_ROOT=.. PO_POUR_STORE=.. PO_POUR_DATA=.. PO_POUR_BASE=.. PO_RUNS=.. PO_TRAIN_RUNS=.. PO_PY=.. FT_REPO_CLOTH=.. LP_ROOT=.. \
 #     TORCH_HOME=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/results/ptc_other/run_po_pour.sh 0 2>&1 | tee -a <log>'
@@ -14,7 +14,7 @@
 #   pour_vtoken_ref.npz      po_pour.py vtoken-pick --out pour_vtoken_ref.npz run on the lab machine (design 17: the reference is made there), with its .json
 #   m4_PTC_s0_config.json    train_runs/cloth_mid4/PTC_s0/config.json of the lab machine (V-recipe's reference)
 # Steps (a step whose output exists is skipped; the chain can be started again). A failed check writes PO_RUNS/pour/STOP_<what> and stops (exit 3):
-#   0 sha256: lc6_patch SHA256SUMS_stage0, _stage1_v3; ptc_other SHA256SUMS_po_pour; the PO_IN files
+#   0 sha256: phdwm SHA256SUMS_stage0, _stage1_v3; ptc_other SHA256SUMS_po_pour; the PO_IN files
 #   1 po_pour.py split (CPU) -> STORE/split.json     2 po_pour.py actions (CPU) -> STORE/pour_actions.h5
 #   3 po_pour.py cache (GPU) -> STORE/cache (an interrupted cache goes on with --resume_cache)
 #   4 lc6p_stats.py stats on that cache (CPU, unchanged code) -> STORE/token_stats.npz
@@ -28,7 +28,7 @@
 set -euo pipefail
 SEEDS=${*:-0}
 D=$(cd "$(dirname "$0")" && pwd)
-LC=${PO_LC6P_CODE:-$(cd "$D/../lc6_patch" && pwd)}
+LC=${PO_LC6P_CODE:-$(cd "$D/../phdwm" && pwd)}
 PY=${PO_PY:-python}
 R=${PO_ROOT:-${DINO_WORK:?set PO_ROOT or DINO_WORK}}
 export PO_ROOT=$R
@@ -49,7 +49,7 @@ for k in sys.argv[2:]:
 print(v)" "$@"; }
 stop() { echo "$2" > $O/STOP_$1; echo "stop: $2"; exit 3; }
 for s in $SEEDS; do case "$s" in ''|*[!0-9]*) echo "seeds must be numbers" >&2; exit 1 ;; esac; done
-(cd $LC && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1_v3) || stop code "lc6_patch sha256"
+(cd $LC && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1_v3) || stop code "phdwm sha256"
 (cd $D && sha256sum -c --quiet SHA256SUMS_po_pour) || stop code "ptc_other SHA256SUMS_po_pour"
 for f in pour_vtoken_ref.npz m4_PTC_s0_config.json; do [ -e $IN/$f ] || stop inputs "$IN/$f is not here"; done
 [ -e $STORE/split.json ] || CUDA_VISIBLE_DEVICES= $PY -I $D/po_pour.py split
