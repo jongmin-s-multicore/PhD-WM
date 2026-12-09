@@ -1,7 +1,7 @@
 """C4 fast v3 runner: GPU Stage 1 (fp32 GEMM, cand_m=2048) -> GPU Stage 2 (cdist, cpu_m=64) -> CPU Stage 3 exact re-rank
-(design results/lab/design/20261209_c4_manifold/design.md 1, 6, 8, 11; Lab 2026-12-09; Coder2).
+(design docs/design/20261209_c4_manifold/design.md 1, 6, 8, 11; Lab 2026-12-09; Coder2).
 
-Passed files in results/c4_manifold/c4_fast/ (4182de8d), results/c4_manifold/c4_fast_v2/ (e3991e6f), and pinned C4 files
+Passed files in extra/c4_manifold/c4_fast/ (4182de8d), extra/c4_manifold/c4_fast_v2/ (e3991e6f), and pinned C4 files
 (fc3fca0b) are untouched. Reads pinned `c4_fast_v2/vexact_queries64.npz` (sha256 `8b0df53f...`) directly without copying.
 """
 from __future__ import annotations

@@ -1,7 +1,7 @@
 """C4 fast v2 runner: chunked float32 GEMM Stage 1 + cand_m=2048 + pinned 64 real mid4 queries vexact_queries64.npz
-(design results/lab/design/20261209_c4_manifold/design.md 1, 6, 8, 11; Lab & Designer 2026-12-09; Coder2).
+(design docs/design/20261209_c4_manifold/design.md 1, 6, 8, 11; Lab & Designer 2026-12-09; Coder2).
 
-Passed files in results/c4_manifold/c4_fast/ (SHA256SUMS_c4_fast 4182de8d) and pinned C4 files (fc3fca0b) are untouched.
+Passed files in extra/c4_manifold/c4_fast/ (SHA256SUMS_c4_fast 4182de8d) and pinned C4 files (fc3fca0b) are untouched.
 
 Changes over c4_fast_run.py (v1):
   1. Uses VramExactBankV2 (chunked float32 GEMM Stage 1 with TF32 disabled, default `cand_m = 2048`, `gemm_chunk = 8192`).

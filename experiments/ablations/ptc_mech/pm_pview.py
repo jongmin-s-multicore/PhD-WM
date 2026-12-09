@@ -1,5 +1,5 @@
-"""H-pview: is the token velocity p a second observation of the cloth's extent? (design results/lab/design/20261208_ptc_pview/design.md, 2-4, 6, 12;
-Lab 2026-12-08; Coder). dino_wm env, CPU only (cwd thread0-clothsize, repro/env.sh sourced). Reads; never writes into another experiment's folder.
+"""H-pview: is the token velocity p a second observation of the cloth's extent? (design docs/design/20261208_ptc_pview/design.md, 2-4, 6, 12;
+Lab 2026-12-08; Coder). dino_wm env, CPU only (cwd dino_wm, repro/env.sh sourced). Reads; never writes into another experiment's folder.
 
 Data (2, 12): model frames raw 0, 5, .., 60; standardized with the mid4 statistics (data_ssd/cloth_mid4/token_stats.npz, 29ad454f) as C; p = lehami
   p_causal_last of the standardized frames t-3 .. t (PT-C's p), t = 3..12; every input uses frames 3..12.
@@ -24,7 +24,7 @@ Commands (outputs never overwritten):
   roll    3.5: C mid4 s0..2's rollout tokens and p stored by P (runs/ptc_mech/p/tokens, pmom; read only; only the seeds that V-rerun v2 reads) read by (a2)
           and (b), with the real frames of the same rows -> rollout.npz, rollout.json
   video   6: |p_i| on the cloth frame, nine/ind, nine/a248, pr420/a420, nine/a026, row 0, frames 6, 9, 12 -> runs/ptc_mech/pview/video/*.png, frames.json
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_pview.py prep [--threads 8] [--max_fit N --max_eps N]
+usage (cwd dino_wm, env sourced): CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_pview.py prep [--threads 8] [--max_fit N --max_eps N]
 """
 import argparse
 import hashlib
@@ -97,8 +97,8 @@ def number(name):
 def setup():
     if "P" in _S:
         return _S
-    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
-    sys.path.insert(0, str(ROOT / "results" / "lehami_cloth"))
+    sys.path.insert(0, str(ROOT / "phdwm" / "core"))
+    sys.path.insert(0, str(ROOT / "extra" / "lehami_cloth"))
     import lc6p_common as P
     TC = P.dino_env()
     import torch

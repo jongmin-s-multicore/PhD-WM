@@ -1,7 +1,7 @@
 """PT-C mechanism: the rows of design 44.2 trained on a card outside this machine (F2c, LG, T1q8, T1p8, E3 seed 1, E6 seed 1; design
-results/lab/design/20261208_ptc_mechanism/design.md 20, 44, 45; Lab and Designer 2026-12-08; Coder). dino_wm env. See ptc_cloth/OUTSIDE_RUNS_v2.md.
+docs/design/20261208_ptc_mechanism/design.md 20, 44, 45; Lab and Designer 2026-12-08; Coder). dino_wm env. See ptc_cloth/OUTSIDE_RUNS_v2.md.
 
-The rows train with their own code on this machine (pm_f2c.py, pm_lg.py, pm_t1.py, pm_e3.py, pm_e6.py, all through results/phdwm/lc6p_train.py after the
+The rows train with their own code on this machine (pm_f2c.py, pm_lg.py, pm_t1.py, pm_e3.py, pm_e6.py, all through phdwm/core/lc6p_train.py after the
 mid4 swap), which reads the mid4 inputs from M4_DATA (default $DINO_WORK/data_ssd/cloth_mid4). Outside, those inputs are made as follows (design 20.1: the data
 and the training list may not change):
   - copied from the branch (this machine's files, sha256 checked): cache/index.json (the episode list, order, offsets), cache/train_actions.npy, mid4_actions.h5
@@ -24,11 +24,11 @@ Commands:
   pack      (outside, CPU) the upload folder: the five checkpoints, config.json, log.jsonl, mid4_inputs.json, the row's records (bench, r.json, m.json,
             devices.json, checks), status.json when it diverged, precision.json, outside_cache.json, token_sample.npz, run.json, env.txt, SHA256SUMS; in the text
             files the folders DINO_WORK, DATASET_DIR and HOME are written as $DINO_WORK, $DATASET_DIR, $HOME
-usage (outside, cwd thread0-clothsize, env sourced; ptc_cloth/OUTSIDE_RUNS_v2.md):
-  python results/ptc_mech/pm_outside.py prep --refdir $DINO_WORK/outside_refs [--device cuda] [--workers 8]
-  python results/ptc_mech/pm_outside.py run --record <dir> -- results/ptc_mech/pm_f2c.py train --seed 0
-  python results/ptc_mech/pm_outside.py early --row F2c --seed 0 --refdir $DINO_WORK/outside_refs --out <json>
-  python results/ptc_mech/pm_outside.py pack --row F2c --seed 0 --out $DINO_WORK/upload/runs/F2c_s0_<card>_<id>
+usage (outside, cwd dino_wm, env sourced; ptc_cloth/OUTSIDE_RUNS_v2.md):
+  python experiments/ablations/ptc_mech/pm_outside.py prep --refdir $DINO_WORK/outside_refs [--device cuda] [--workers 8]
+  python experiments/ablations/ptc_mech/pm_outside.py run --record <dir> -- experiments/ablations/ptc_mech/pm_f2c.py train --seed 0
+  python experiments/ablations/ptc_mech/pm_outside.py early --row F2c --seed 0 --refdir $DINO_WORK/outside_refs --out <json>
+  python experiments/ablations/ptc_mech/pm_outside.py pack --row F2c --seed 0 --out $DINO_WORK/upload/runs/F2c_s0_<card>_<id>
 """
 import argparse
 import hashlib
@@ -99,7 +99,7 @@ def cmd_prep(a):
         if not dst.exists():
             shutil.copyfile(src, dst)
     t0 = time.time()
-    sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+    sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
     import m4_prep as MP
     import torch
     P = MP.P

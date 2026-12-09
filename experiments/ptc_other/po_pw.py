@@ -1,5 +1,5 @@
 """PT-C on other datasets, PhyWorld part: the checks around PW-patch's code for the new seeds 2 and 3 on host2 (design
-results/lab/design/20261208_ptc_other_datasets/design.md 2, 3, 6, 12.2.3; Coder 2026-12-08). PW-patch's passed files are imported, never changed.
+docs/design/20261208_ptc_other_datasets/design.md 2, 3, 6, 12.2.3; Coder 2026-12-08). PW-patch's passed files are imported, never changed.
 
   vtoken-pick  the V-token sample (12.2.3): eval videos ID 0-7 and fast 0-7 (pw_common.sample_eval_videos with 8 per group, the first two groups), frames
                0, 8, 16, 24 of each -> 64 frames (64, 196, 384) float16 from PW_STORE/eval_tokens.npy, with the video numbers, frames and the source file's
@@ -16,7 +16,7 @@ results/lab/design/20261208_ptc_other_datasets/design.md 2, 3, 6, 12.2.3; Coder 
   vrepro       DINO-WM step 60,000 re-evaluated on the host (run_stage0.sh's pw_dino.py, pw_stage0_v2.py) against PW-patch's (host4's stage0_v2.json):
                the one-step velocity of ID and fast, |host - host4| <= 0.02 (design 6 V-repro); the stored October values (pw_stage0.STORED) beside it.
 Each writes a json with "passed"; exit 0 when passed, 3 when not. Nothing but the paths and pass marks is printed.
-usage: python results/ptc_other/po_pw.py vtoken-pick --out F | vtoken --host F --ref F --out F | stats --ref-stats F --ref-config F --out F
+usage: python experiments/ptc_other/po_pw.py vtoken-pick --out F | vtoken --host F --ref F --out F | stats --ref-stats F --ref-config F --out F
        | vrecipe --run DIR --ref-config F --out F | vrepro --host F --ref F --out F
 """
 import argparse
@@ -39,7 +39,7 @@ PER_GROUP = 8                    # ID 0-7 and fast 0-7
 REL_MAX = 1e-2                   # design 6 V-token
 VEL_MAX = 0.02                   # design 6 V-repro (velocity)
 RECIPE_MAY_DIFFER = {"seed", "shared_tensors_sha256", "start_checks", "started_utc", "tokens", "device"}
-DESIGN = "results/lab/design/20261208_ptc_other_datasets/design.md"
+DESIGN = "docs/design/20261208_ptc_other_datasets/design.md"
 
 
 def sha256(p):

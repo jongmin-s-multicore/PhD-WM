@@ -1,5 +1,5 @@
 """PT-C mechanism, outside runner v2: two checks of F2c's c.json added to pm_outside.py (Engineer V of SHA256SUMS_pm_outside 46e27070, 2026-12-08;
-design results/lab/design/20261208_ptc_mechanism/design.md 20, 37, 44; Coder). dino_wm env. pm_outside.py is used unchanged; see README_pm_outside_v2.md.
+design docs/design/20261208_ptc_mechanism/design.md 20, 37, 44; Coder). dino_wm env. pm_outside.py is used unchanged; see README_pm_outside_v2.md.
 
   csha   (outside, CPU) a copied file's sha256 against the shipped inputs.json: run_pm_outside_v2.sh checks F2c's c.json (copied from f2c_c.json) with it
          before every F2c step
@@ -10,8 +10,8 @@ design results/lab/design/20261208_ptc_mechanism/design.md 20, 37, 44; Coder). d
          runs/ptc_mech/f2c_s0/c.json (record keys c_file_sha256_equal, c_file_sha256_expected; passed needs both)
 Every other command (prep, refs, tokref, run, early, pack) is passed to pm_outside.py's main.
 usage:
-  python results/ptc_mech/pm_outside_v2.py csha --refdir $DINO_WORK/outside_refs --name f2c_c.json --file <run records>/c.json
-  python results/ptc_mech/pm_outside_v2.py vback --row F2c --seed 0 --run <returned run folder> --out <json>
+  python experiments/ablations/ptc_mech/pm_outside_v2.py csha --refdir $DINO_WORK/outside_refs --name f2c_c.json --file <run records>/c.json
+  python experiments/ablations/ptc_mech/pm_outside_v2.py vback --row F2c --seed 0 --run <returned run folder> --out <json>
 """
 import argparse
 import importlib.util

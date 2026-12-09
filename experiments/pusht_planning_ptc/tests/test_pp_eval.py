@@ -12,7 +12,7 @@ Coder 2026-12-06). dino_wm env, CPU. Outputs under a temporary folder (run_test_
      trajectories; never overwritten
   7. pp_videos on the plan outputs of 2 (cell A, 2 episodes): videos.json, replayed end state = plan.npz end_state, PNGs equal
   8. run_pp_eval.sh: bash -n, stages, sums
-  (cwd anywhere, source thread0-pusht-lh/repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- $DINO_WORK/envs/dino_wm/bin/python -I $DINO_WORK/results/pusht_planning_ptc/tests/test_pp_eval.py
+  (cwd anywhere, source thread0-pusht-lh/repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- $DINO_WORK/envs/dino_wm/bin/python -I $DINO_WORK/experiments/pusht_planning_ptc/tests/test_pp_eval.py
 """
 import json
 import os

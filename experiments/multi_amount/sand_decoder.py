@@ -1,5 +1,5 @@
-"""The measurement decoder of sand_sim (multi-amount design results/lab/design/20261209_multi_amount/design.md 1.4, 4.1, 14.2, 19.2; Lab 2026-12-08; Coder2).
-dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, GPU (CPU for tests).
+"""The measurement decoder of sand_sim (multi-amount design docs/design/20261209_multi_amount/design.md 1.4, 4.1, 14.2, 19.2; Lab 2026-12-08; Coder2).
+dino_wm env, cwd dino_wm with repro/env.sh sourced, GPU (CPU for tests).
 
 One decoder for every row and episode (Designer 19.2), the cloth mid4 decoder's recipe with the passed lc6p_decoder.py imported unchanged: build_decoder
 (DINO-WM's conf/decoder/vqvae.yaml VQVAE, from scratch with torch.manual_seed(0)), loss = MSE(decoded, frame in [-1, 1]) + 0.25 x VQ term (0), Adam lr 3e-4
@@ -11,7 +11,7 @@ Batches (as lc6p_decoder): an amount drawn uniformly, then a frame uniformly amo
 Output <out> (default <train>/multi_amount/sand_decoder): decoder.pt (lc6p_decoder's layout: lc6p_decoder.load_decoder reads it, lc6p_vread.draw draws),
 train.json (losses every 500 steps, frames per amount, inputs and code sha256, device), train_frames.json (the episodes learned), DECODER_DONE. last.pt every
 2,000 steps for --resume (the batch plan is deterministic, so a resumed run is the same run). Nothing is overwritten.
-usage: python results/multi_amount/sand_decoder.py [--store <dir>] [--out <dir>] [--steps 40000] [--batch 64] [--device cuda] [--workers 6] [--resume]
+usage: python experiments/multi_amount/sand_decoder.py [--store <dir>] [--out <dir>] [--steps 40000] [--batch 64] [--device cuda] [--workers 6] [--resume]
 """
 import argparse
 import json
@@ -24,7 +24,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
 import lc6p_common as P  # noqa: E402
 import lc6p_decoder as LD  # noqa: E402  (build_decoder, Batches, collate; passed, unchanged)
 

@@ -8,7 +8,7 @@ Episodes: exactly those of the size's <LR_STORE>/prep_<size>.npz (names), whose 
 Per size: episodes, names, numbers, clipped (episodes x 275, 0 / 1), recount_equals_json (true when every episode's count = its clipped_steps; the same meaning as prep.json's), recount_per_episode,
   raw_steps, tol, dtype, window_share {W: per episode}, median_share {W}. Top level: rule, raw_steps, sizes, data, code_sha256, prep_sha256, utc.
 Output (never overwritten): <LR_RUNS>/prep_clip_v2.json. Exit 1 when a recount differs from the json (the file is still written).
-usage: CUDA_VISIBLE_DEVICES= python $DINO_WORK/results/long_rollout/lr_clip_v2.py
+usage: CUDA_VISIBLE_DEVICES= python $DINO_WORK/experiments/long_rollout/lr_clip_v2.py
 """
 import json
 import sys

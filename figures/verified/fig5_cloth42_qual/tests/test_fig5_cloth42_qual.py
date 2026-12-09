@@ -5,8 +5,8 @@
   3 the PNG is a real image (width and height > 0), the PDF embeds the Computer Modern font (Cmr10 found in the PDF font names)
   4 a wrong pinned sha8 (--tamper_check_sha8) stops with a non-zero exit and writes nothing
   5 --seed 0 (rows5x3) runs and its json records seed 0; --row 3 is refused
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python -B results/paper_figures/20261209_verified/fig5_cloth42_qual/tests/test_fig5_cloth42_qual.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python -B figures/20261209_verified/fig5_cloth42_qual/tests/test_fig5_cloth42_qual.py
 """
 import json
 import os

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # PT-C mechanism, row E5, version 2: B's command with history 4, the training tokens in a float16 file on disk (pm_e5_mm.py; Lab 2026-12-08; design
-# results/lab/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7 V-hist, 15; Coder). Version 1 (run_pm_e5.sh, passed, not changed) stopped with a CUDA OOM:
+# docs/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7 V-hist, 15; Coder). Version 1 (run_pm_e5.sh, passed, not changed) stopped with a CUDA OOM:
 # B's command keeps 17.3 GB of tokens on the GPU. The recipe (batch, precision, windows, seed, batch order) is not changed.
 # Run by Hardware in tmux on GPU 1 (an RTX 3090, design 6.1; another card stops the script):
-#   tmux new -d -s pm-e5mm 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/ptc_mech/run_pm_e5_mm.sh 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e5_mm/train.log'
+#   tmux new -d -s pm-e5mm 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_e5_mm.sh 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e5_mm/train.log'
 # Disk: the token file is 34.1 GiB (3,800 episodes x 64 frames x 196 x 384 float16) under runs/ptc_mech/e5_mm/tokens; the script needs 40 GiB free unless the
 # file is complete already. RAM: the file is read through the page cache (nothing pinned); the validation tokens take 3.6 GB.
 # Steps (each skipped when its output exists):
@@ -15,7 +15,7 @@
 # Markers in runs/ptc_mech/e5_mm/: E5_DONE, E5_FAILED (with the step).
 set -u
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 B=$W/runs/ptc_mech/e5_mm
 PY=${PM_PY:-python}
 CARD=${PM_E5_CARD:-NVIDIA GeForce RTX 3090}
@@ -23,12 +23,12 @@ mkdir -p "$B"
 fail() { echo "[$(date -u +%FT%TZ)] FAILED: $1"; echo "$1" > "$B/E5_FAILED"; exit 1; }
 log() { echo "[$(date -u +%FT%TZ)] [E5 v2] $*"; }
 [ -e "$B/E5_DONE" ] && { log "done already"; exit 0; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_e5_mm SHA256SUMS_pm_train1 >/dev/null) || fail "0 sha256"
-(cd "$W/results/cloth_mid2" && sha256sum -c SHA256SUMS_m2_train >/dev/null) || fail "0 sha256 of m2_checks.py"
+(cd "$W/extra/cloth_mid2" && sha256sum -c SHA256SUMS_m2_train >/dev/null) || fail "0 sha256 of m2_checks.py"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 [ "$gpu" = "$CARD" ] || fail "0 the training card must be '$CARD' (design 6.1); card: $gpu"
 log "card: $gpu (CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-})"

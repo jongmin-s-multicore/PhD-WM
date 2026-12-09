@@ -1,7 +1,7 @@
 """Paper figure 1 v2: fig_size_readout.py (passed, not changed) plus the R-TF row (R1, one seed) (Paper 2026-12-08; Coder2). R-TF is drawn dashed with open
 diamonds (one seed, not a mean; the label says seed 0), with the bootstrap interval of the other rows' seeds; in range it has no interval. R-TF values and
 their checks: r1row.py. Outputs <out>.png, <out>.pdf, <out>.json (never overwritten).
-usage: python results/paper_figures/mid4/fig_size_readout_v2.py --out results/paper_figures/mid4/out/fig_size_readout_v2
+usage: python figures/mid4/fig_size_readout_v2.py --out figures/mid4/out/fig_size_readout_v2
 """
 import argparse
 import json

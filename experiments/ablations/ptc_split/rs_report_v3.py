@@ -1,16 +1,16 @@
-"""PT-C recipe split: the report with three seeds, v3 (design results/lab/design/20261202_ptc_recipe_split/design.md 14.2 and 15; Engineer criteria
-results/lab/shared/engineer/20261202_ptc_recipe_split.md C3-1 .. C3-8; Coder 2026-12-03). v1 (rs_report.py) and v2 (rs_report_v2.py) are frozen and not used
+"""PT-C recipe split: the report with three seeds, v3 (design docs/design/20261202_ptc_recipe_split/design.md 14.2 and 15; Engineer criteria
+extra/lab/shared/engineer/20261202_ptc_recipe_split.md C3-1 .. C3-8; Coder 2026-12-03). v1 (rs_report.py) and v2 (rs_report_v2.py) are frozen and not used
 here except through lc6p_report's functions (unchanged). CPU, dino_wm env. Values to files only; nothing but paths is printed.
 
 Seeds and sources (C3-5): seed 0 = the Colab A100 VM (PT-C retrained there, R-TF, R-TF-q), seed 1 = this machine (PT-C = LC6-patch's evaluation files,
 R-TF, R-TF-q of runs/ptc_split), seed 2 = the Colab L4 VM (PT-C, R-TF, R-TF-q). A Colab seed's folders are given per seed (--colab-lc6 S=DIR for PT-C,
---colab-runs S=DIR for R-TF / R-TF-q; each with eval/ and maybe stage1/); a Colab seed without folders is "끝나지 않음". cs_common.merge (results/colab_seeds,
+--colab-runs S=DIR for R-TF / R-TF-q; each with eval/ and maybe stage1/); a Colab seed without folders is "끝나지 않음". cs_common.merge (extra/colab_seeds,
 passed) builds <out>/inputs with symbolic links and sources.json (every source path and sha256).
 Per arm and seed (lc6p_report's functions): dec_block of the seed's five run-checkpoints -> the gate (all five pass G1-G3), the seed values of a010 u_edge
 (0.10x) and a420 u_rel (4.2x), the seed's judged classes. A seed with 1-4 files stops (an incomplete fetch); a diverged seed (run_status, names "PT-TF" or
 "R-TF" form) fails the gate.
 Readable seeds per hypothesis (C3-3, design 15): both arms of the hypothesis pass the gate in the seed's five run-checkpoints; a Colab seed (0, 2) also needs its
-V-token and V-env json (results/colab_seeds vt_compare / venv_compare, --vtoken S=JSON, --venv S=JSON) with "passed": true. Unread seeds are listed with why.
+V-token and V-env json (extra/colab_seeds vt_compare / venv_compare, --vtoken S=JSON, --venv S=JSON) with "passed": true. Unread seeds are listed with why.
 Marks (mark_seeds; D_s = u(hi) - u(lo) signed, per readable seed):
   3 seeds (14.2): N = max over the two arms of the mean of the three pairwise |differences| of the seed values; tau = max(0.15, 2N); 참 when D_s >= tau in two
           or more seeds and D_s < 0.05 in none; 거짓 when D_s < 0.05 in two or more and D_s >= tau in none; else 가를 수 없음.
@@ -25,7 +25,7 @@ Sentence (C3-6): per seed the card and torch from the evaluation meta, the fixed
 Narrative: per seed D_loss and D_p (0.10x and 4.2x, every seed with values, readable or not), per arm and seed the 0.10x / 4.2x classes, the arm's class over
 its non-diverged seeds, PT-C's three seed values and LC6-patch's PT-C seed 0 (RTX 3090, runs/phdwm/eval, narrative only), DINO-WM all9-lr's classes.
 Outputs (never overwritten): <out>/rs_v3_values.json, rs_v3_tables.md, <out>/inputs/.
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/ptc_split/rs_report_v3.py --colab-lc6 0=DIR --colab-runs 0=DIR --vtoken 0=JSON --venv 0=JSON
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I experiments/ablations/ptc_split/rs_report_v3.py --colab-lc6 0=DIR --colab-runs 0=DIR --vtoken 0=JSON --venv 0=JSON
        [--colab-lc6 2=DIR --colab-runs 2=DIR --vtoken 2=JSON --venv 2=JSON] --out DIR
 """
 import argparse

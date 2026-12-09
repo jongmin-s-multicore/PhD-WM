@@ -1,7 +1,7 @@
 #!/bin/bash
-# PT-C dynamics (plan results/lab/design/20261208_ptc_dynamics/plan.md ebdc8fa8; pm_dyn.py; Coder1 2026-12-08). CPU only, one process at a time, each under an
-# 8 GB memory scope (Lab's rule 12-08). Run by Hardware in tmux from thread0-clothsize with repro/env.sh sourced:
-#   tmux new -d -s pm-dyn 'cd <root>/thread0-clothsize && source repro/env.sh && bash <root>/results/ptc_mech/run_pm_dyn.sh 2>&1 | tee -a <root>/runs/ptc_mech/dyn/run.log'
+# PT-C dynamics (plan docs/design/20261208_ptc_dynamics/plan.md ebdc8fa8; pm_dyn.py; Coder1 2026-12-08). CPU only, one process at a time, each under an
+# 8 GB memory scope (Lab's rule 12-08). Run by Hardware in tmux from dino_wm with repro/env.sh sourced:
+#   tmux new -d -s pm-dyn 'cd <root>/dino_wm && source repro/env.sh && bash <root>/experiments/ablations/ptc_mech/run_pm_dyn.sh 2>&1 | tee -a <root>/runs/ptc_mech/dyn/run.log'
 # Steps (a row whose npz exists is skipped; a failed check stops the chain, exit 3): sha256 (SHA256SUMS_pm_dyn, SHA256SUMS_pm_p); roll C_s0, C_s1, C_s2, then
 # B_s2, B_s3, M_s0, M_s1, M_s2 (E5 / the MSE table); summary -> runs/ptc_mech/dyn/summary.json; runs/ptc_mech/dyn/DYN_DONE at the end.
 # Environment: PM_DYN_OUT (default <root>/runs/ptc_mech/dyn), PM_PY (default <root>/envs/dino_wm/bin/python), PM_DYN_THREADS (8), PM_DYN_WORKERS (4).

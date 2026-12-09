@@ -1,9 +1,9 @@
-"""PT-C mechanism, rows R1 and R1b: teacher forcing on the mid4 list (design results/lab/design/20261208_ptc_mechanism/design.md 27.1, 27.6, 93670f55;
-Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd thread0-clothsize with repro/env.sh sourced.
+"""PT-C mechanism, rows R1 and R1b: teacher forcing on the mid4 list (design docs/design/20261208_ptc_mechanism/design.md 27.1, 27.6, 93670f55;
+Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd dino_wm with repro/env.sh sourced.
 
-  R1   recipe split's R-TF (results/ptc_split/rs_train.py, arm TF: PT-C's network, teacher forcing on (q, p), PT-C's terms and weights) on the mid4 list
+  R1   recipe split's R-TF (experiments/ablations/ptc_split/rs_train.py, arm TF: PT-C's network, teacher forcing on (q, p), PT-C's terms and weights) on the mid4 list
   R1b  recipe split's R-TF-q (arm TFQ: rs_models.QModel, the network of E3, teacher forcing, the q MSE) on the mid4 list
-rs_train.py and rs_models.py (passed, SHA256SUMS of results/ptc_split) are run unchanged after m4_train.swap (the mid4 cache, statistics and actions):
+rs_train.py and rs_models.py (passed, SHA256SUMS of experiments/ablations/ptc_split) are run unchanged after m4_train.swap (the mid4 cache, statistics and actions):
 rs_train.patch() points lc6p_train's model module at rs_models and its loss at rs_train.tf_loss for TF and TFQ; everything else is lc6p_train's as in C
 (clip 13, k = 4..10, 61,170 steps, batch 8, AdamW lr 5e-5 wd 1e-3, warm-up then cosine, clip 1.0, fp32, the five checkpoints). Initial weights and batch order
 are the seed's: R1's network is bit-equal to C's of the seed (every tensor), R1b's to E3's (rs_models.QModel, every tensor). config.json adds the row and the
@@ -17,8 +17,8 @@ Commands:
           while lehami_loss feeds its own prediction; R1b's loss has no p term
   vpair   --run RUN: V-pair (27.6): R1 against C mid4 of the seed, R1b against E3 of the seed: only arm, split_arm, row, loss, momentum_weight, code_sha256 and
           the time and card keys differ; shared tensors equal; mid4_inputs.json equal but utc and the trainer sha
-usage (cwd thread0-clothsize, env sourced):
-  python results/ptc_mech/pm_r1.py train --row R1 --seed 0
+usage (cwd dino_wm, env sourced):
+  python experiments/ablations/ptc_mech/pm_r1.py train --row R1 --seed 0
 """
 import argparse
 import json
@@ -29,7 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
 sys.path.insert(0, str(HERE))
 import m4_train as MT  # noqa: E402
 
@@ -52,7 +52,7 @@ def setup():
     if "LT" in _S:
         return _S["P"], _S["LT"], _S["RT"]
     P, LT = MT.swap()
-    sys.path.insert(0, str(ROOT / "results" / "ptc_split"))
+    sys.path.insert(0, str(ROOT / "experiments" / "ablations" / "ptc_split"))
     import rs_train as RT
     assert RT.T1 is LT, "rs_train must use the swapped lc6p_train"
     RT.patch()

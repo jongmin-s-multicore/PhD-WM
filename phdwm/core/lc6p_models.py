@@ -1,4 +1,4 @@
-"""LC6-patch arms: LeHami predictors on the 196 frozen DINOv2 patch tokens (design 3.2-3.4; Engineer A2-A4; Coder 2026-11-30). torch; the DINO-WM code (thread0-clothsize
+"""LC6-patch arms: LeHami predictors on the 196 frozen DINOv2 patch tokens (design 3.2-3.4; Engineer A2-A4; Coder 2026-11-30). torch; the DINO-WM code (dino_wm
 models/vit.py, models/proprio.py) and LeHami's ham_flow.py are imported unchanged.
 
 State: q_i = the standardized patch token i (384, the token_stats file), p_i its momentum (lh_common.lehami_loss: causal SG at the anchor, p_interp_series targets).
@@ -25,7 +25,7 @@ import torch
 from torch import nn
 
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or Path(__file__).resolve().parents[2])
-REPO = Path(os.environ.get("LC6P_REPO") or ROOT / "thread0-clothsize")
+REPO = Path(os.environ.get("LC6P_REPO") or ROOT / "dino_wm")
 LEHAMI = ROOT / "lehami" / "lehami" / "models"
 for p in (str(REPO), str(LEHAMI)):
     if p not in sys.path:

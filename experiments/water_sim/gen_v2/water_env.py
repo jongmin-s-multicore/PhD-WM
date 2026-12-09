@@ -1,6 +1,6 @@
 """water_sim: pouring water with a Kuka arm in PyFleX (scene 17 yz_FluidPour of the patched cloth build), after the PyFleX example
-test_FluidManip_wKuka.py (design results/lab/design/20261209_multi_amount/design.md 10.3, 12 and 13; Coder1 2026-12-08).
-v2 (after the calibration of results/water_sim/gen): the camera is 0.5 to the left (the tilted cup left the screen), the fluid surface is drawn by default
+test_FluidManip_wKuka.py (design docs/design/20261209_multi_amount/design.md 10.3, 12 and 13; Coder1 2026-12-08).
+v2 (after the calibration of experiments/water_sim/gen): the camera is 0.5 to the left (the tilted cup left the screen), the fluid surface is drawn by default
 (design 13), the cup's pixels are those inside its projected outline, and water outside both vessels is split into settled (below the box rim) and in the air.
 
 One amount = the number of 13 x 13 particle layers in the pouring cup (AMOUNT_LAYERS); the cup (height 2.2, same for every amount) and the 3,125 particles in

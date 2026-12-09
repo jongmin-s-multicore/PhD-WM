@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PT-C mechanism, candidate P (design 29, 51; pm_p_roll.py, pm_p.py; Coder 2026-12-08). CPU only. Run by Hardware in tmux, alone (no other CPU job):
-#   tmux new -d -s pm-p 'bash $DINO_WORK/results/ptc_mech/run_pm_p.sh 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/p/run.log'
+#   tmux new -d -s pm-p 'bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_p.sh 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/p/run.log'
 # Each job runs alone in a systemd scope with MemoryMax (default 8G) and no swap; a job whose output exists is skipped, so a rerun goes on from there.
 # Order: V-accel; V-oracle (B_s1, M_s0, C_s0, two episodes; a failure stops before any rollout); the rollouts of the nine mid4 rows and the eight nine-size
 # rows (tokens, p, px); V-rerun (a failure stops: 29.7 "고친다"); probe mid4, probe nine (V-probe is recorded, not a stop); M1; M2; M3's oracle rollouts
@@ -8,7 +8,7 @@
 # Environment: PM_P_THREADS (default 8), PM_P_WORKERS (decoder counting processes, default 4), PM_P_MEM (default 8G), PM_PY.
 set -u
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 O=$W/runs/ptc_mech/p
 PY=${PM_PY:-$W/envs/dino_wm/bin/python}
 TH=${PM_P_THREADS:-8}
@@ -16,13 +16,13 @@ WK=${PM_P_WORKERS:-4}
 MEM=${PM_P_MEM:-8G}
 mkdir -p "$O"
 fail() { echo "[$(date -u +%FT%TZ)] FAILED: $1"; echo "$1" > "$O/P_FAILED"; exit 1; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_p SHA256SUMS_pm_cpu >/dev/null) || fail "sha256 of the code (SHA256SUMS_pm_p, SHA256SUMS_pm_cpu)"
-(cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage2 >/dev/null) || fail "cloth_mid4 sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 >/dev/null) || fail "phdwm sha256"
-(cd "$W/results/ptc_split" && sha256sum -c SHA256SUMS >/dev/null) || fail "ptc_split sha256"
+(cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage2 >/dev/null) || fail "cloth_mid4 sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 >/dev/null) || fail "phdwm sha256"
+(cd "$W/experiments/ablations/ptc_split" && sha256sum -c SHA256SUMS >/dev/null) || fail "ptc_split sha256"
 run() {  # run <done-file> <script> <args...>
   local f=$1 s=$2; shift 2
   [ -e "$f" ] && { echo "skip $s $* (done)"; return 0; }

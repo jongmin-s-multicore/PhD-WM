@@ -1,6 +1,6 @@
 """PT-C mechanism, CPU rows on stored checkpoints: E1 (which input tokens the one step depends on), E7 (does Δq follow p; does a step continue the previous one),
-T2 (one step composed into two) (design results/lab/design/20261208_ptc_mechanism/design.md 3.3, 4.2, 4.4, 13.2-13.4, 16.4, 17.2, 17.4; Lab 2026-12-08; Coder).
-dino_wm env, CPU (CUDA_VISIBLE_DEVICES=), cwd thread0-clothsize with repro/env.sh sourced; four to eight torch threads (shared CPU).
+T2 (one step composed into two) (design docs/design/20261208_ptc_mechanism/design.md 3.3, 4.2, 4.4, 13.2-13.4, 16.4, 17.2, 17.4; Lab 2026-12-08; Coder).
+dino_wm env, CPU (CUDA_VISIBLE_DEVICES=), cwd dino_wm with repro/env.sh sourced; four to eight torch threads (shared CPU).
 
 Rows (13.4, one checkpoint each, 6.3's count "checkpoint 아홉"): C = PT-C mid4 seeds 0-2 (train_runs/cloth_mid4/PTC_s<S>, step 61,170); M = seeds 0-2
 (train_runs/cloth_mid4/M_s<S>, 61,170); B = DINO-WM mid4 seeds 1-3 (train_runs/outputs/train_cloth_sim_h1f5_mid4_s<S>, epoch 15).
@@ -31,9 +31,9 @@ Commands (outputs never overwritten; runs/ptc_mech/cpu/<cmd>/):
         two runs of e1's estimator are bit-equal
 Low RAM: the evaluation tokens are read from their memmap per batch; --bs episodes at a time (e1 runs one episode, its 49 outputs per direction in chunks of
   --chunk). A run's peak RSS is recorded.
-usage (cwd thread0-clothsize, env sourced):
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_cpu.py e1 --row C --seed 0 [--threads 8] [--chunk 49] [--max_eps N]
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_cpu.py e7 --row B --seed 1 ;  ... e7 --row R ;  ... t2 --row M --seed 0
+usage (cwd dino_wm, env sourced):
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_cpu.py e1 --row C --seed 0 [--threads 8] [--chunk 49] [--max_eps N]
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_cpu.py e7 --row B --seed 1 ;  ... e7 --row R ;  ... t2 --row M --seed 0
 """
 import argparse
 import hashlib
@@ -48,7 +48,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
 OUT = Path(os.environ.get("PM_CPU_OUT") or ROOT / "runs" / "ptc_mech" / "cpu")
 SETS = {"x1.00": "nine/ind", "x2.48": "nine/a248", "x4.2": "pr420/a420"}
 SEEDS = {"C": (0, 1, 2), "M": (0, 1, 2), "B": (1, 2, 3)}

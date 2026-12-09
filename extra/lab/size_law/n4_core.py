@@ -1,4 +1,4 @@
-"""n4_core.py: the decision rules of the second round of the size conservation law test as pure functions (design results/lab/design/20261124_size_law_next/design.md 7, 9.1, 9.2, 9.4 R2-R6, 9.5 and the first round's
+"""n4_core.py: the decision rules of the second round of the size conservation law test as pure functions (design docs/design/20261124_size_law_next/design.md 7, 9.1, 9.2, 9.4 R2-R6, 9.5 and the first round's
 ANALYSIS_SPEC.md 6, 9; request N4; Coder 2026-11-24). Standard library only (math). No data is read here: analyze_n3.py calls these with the numbers it computed, and its --selftest calls them with hand inputs.
 Conventions (the first round's, ANALYSIS_SPEC.md 2.3): thresholds are compared with <=, >=, <, > exactly, no slack; 1/3 = 1.0 / 3.0 and 2/3 = 2.0 / 3.0; a value that is None or not finite makes a class `undetermined`.
 A "band" argument is a pair (lo, hi) of a seed value's 95 % interval. A mark is "true", "false" or "undetermined" (the design's wording is written by the Designer; here only the arithmetic).

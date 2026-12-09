@@ -1,4 +1,4 @@
-"""Test of D2, D2-TF, D2-raw (ldr_d2.py, run_ldr_pw.sh; design results/lab/design/20261208_ldr_dinov2/design.md 3.1, 3.3, 9, 15; Coder 2026-12-08). CPU, small:
+"""Test of D2, D2-TF, D2-raw (ldr_d2.py, run_ldr_pw.sh; design docs/design/20261208_ldr_dinov2/design.md 3.1, 3.3, 9, 15; Coder 2026-12-08). CPU, small:
 a made-up PW-patch store (4 videos of 32 frames of float16 tokens with a slow drift, unit statistics), batch 2, 2 steps, no DataLoader workers. Outputs in a
 temporary folder. No result value is read.
   1 sha256: pw_patch SHA256SUMS_stage0, _stage0_v2, _stage1_v2, _stage1_v3, _stage3_v3 unchanged; SHA256SUMS_ldr_d2 holds the new files; bash -n
@@ -10,8 +10,8 @@ temporary folder. No result value is read.
   6 run_ldr_pw.sh with a fake python for ldr_d2.py train / dbench / vrecipe (units and the checks real on the made-up store): rows D2 D2TF ->
     TRAIN_DONE per row, LDR_PW_TRAIN_DONE; PT-C's config missing -> STOP_inputs; bench fails -> STOP_bench, nothing trained; V-recipe fails -> the training
     is stopped; D2 non-finite twice -> run_status_D2_s2.json diverged and DIVERGED_D2_s2 (no TRAIN_DONE_D2_s2), D2TF goes on
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ldr_dinov2/tests/test_ldr_d2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         extra/ldr_dinov2/tests/test_ldr_d2.py
 """
 import json
 import os

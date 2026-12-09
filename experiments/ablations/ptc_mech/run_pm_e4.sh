@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# PT-C mechanism, row E4 (the October 3 x 3 local-conv predictor with B's trainer and command; design results/lab/design/20261208_ptc_mechanism/design.md 3.2,
+# PT-C mechanism, row E4 (the October 3 x 3 local-conv predictor with B's trainer and command; design docs/design/20261208_ptc_mechanism/design.md 3.2,
 # 6.1, 7 V-conv, 9e5a33c5; Lab and Designer 2026-12-08; Coder). predictor_multi.py (not changed) runs B's seed-0 command with a slim copy whose predictor target is
 # pm_e4.conv_predictor (pm_e4.py slim / cmd build them; nothing is typed here).
 # Run by Hardware in tmux on GPU 1 (an RTX 3090, design 6.1, E5's card; another card stops the script):
-#   tmux new -d -s pm-e4 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/ptc_mech/run_pm_e4.sh 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e4_train/train.log'
+#   tmux new -d -s pm-e4 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_e4.sh 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e4_train/train.log'
 # Tokens: PM_E4_TOKENS=disk (default: the disk file of pm_e5_mm.make_disk_encode_split under runs/ptc_mech/e4_train/tokens, 34.1 GiB, V-mm on every start; the
 # E5 v1 OOM showed that B's placement leaves little room on 24 GB) or PM_E4_TOKENS=b (B's --token_devices cuda:0,cpu). Only the place differs, not the values.
 # Steps (each skipped when its output exists):
@@ -14,7 +14,7 @@
 # Markers in runs/ptc_mech/e4_train/: E4_DONE, E4_FAILED (with the step).
 set -u
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 B=$W/runs/ptc_mech/e4_train
 PY=${PM_PY:-python}
 CARD=${PM_E4_CARD:-NVIDIA GeForce RTX 3090}
@@ -24,12 +24,12 @@ fail() { echo "[$(date -u +%FT%TZ)] FAILED: $1"; echo "$1" > "$B/E4_FAILED"; exi
 log() { echo "[$(date -u +%FT%TZ)] [E4] $*"; }
 [ -e "$B/E4_DONE" ] && { log "done already"; exit 0; }
 case "$TOK" in disk|b) ;; *) fail "0 PM_E4_TOKENS must be disk or b" ;; esac
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_e4 SHA256SUMS_pm_train1 SHA256SUMS_pm_e5_mm >/dev/null) || fail "0 sha256"
-(cd "$W/results/cloth_mid2" && sha256sum -c SHA256SUMS_m2_train >/dev/null) || fail "0 sha256 of m2_checks.py"
+(cd "$W/extra/cloth_mid2" && sha256sum -c SHA256SUMS_m2_train >/dev/null) || fail "0 sha256 of m2_checks.py"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 [ "$gpu" = "$CARD" ] || fail "0 the training card must be '$CARD' (design 6.1); card: $gpu"
 log "card: $gpu (CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-}); tokens: $TOK"

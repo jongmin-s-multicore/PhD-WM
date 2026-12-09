@@ -1,4 +1,4 @@
-"""PT-C recipe split: the report v4, seed 2 evaluated on this machine's GPU 1 (design results/lab/design/20261202_ptc_recipe_split/design.md 16, sha256
+"""PT-C recipe split: the report v4, seed 2 evaluated on this machine's GPU 1 (design docs/design/20261202_ptc_recipe_split/design.md 16, sha256
 331b7f66468a0f7e, on top of 5, 11, 14.2 and 15; Coder 2026-12-05). rs_report_v3.py (frozen) is imported for mark_seeds, readable, arm_seed and diverged_of,
 unchanged; the verdict rules and thresholds are those of v3. CPU, dino_wm env. Values to files only; nothing but paths is printed.
 
@@ -26,7 +26,7 @@ What changes against v3 (design 16):
   Seed 0 is as v3 (--colab-lc6 0=DIR --colab-runs 0=DIR --vtoken 0=JSON --venv 0=JSON); seed 1 is this machine's (runs/phdwm, runs/ptc_split).
 Narrative: as v3, plus PT-C's seed 2 value from GPU 1 with the L4 value beside it, and seed 2's L4 D row.
 Outputs (never overwritten): <out>/rs_v4_values.json, rs_v4_tables.md, <out>/inputs/ (GPU 1 and the other seeds), <out>/inputs_l4/ (the ten L4 files).
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/ptc_split/rs_report_v4.py --colab-lc6 0=DIR --colab-runs 0=DIR --vtoken 0=JSON --venv 0=JSON
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I experiments/ablations/ptc_split/rs_report_v4.py --colab-lc6 0=DIR --colab-runs 0=DIR --vtoken 0=JSON --venv 0=JSON
        --gpu1-lc6 DIR --gpu1-runs DIR --l4-lc6 DIR --l4-runs DIR --vtoken2 JSON [--vtoken2 JSON ...] --checks2 JSON --out DIR
 """
 import argparse

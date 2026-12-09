@@ -4,8 +4,8 @@
 # (its train splits are kept; its test and dec splits are moved, not removed, to WS_DATA/.aside_gen_v4/ and made again); before the long run WS_PRE_N (3)
 # test episodes of every amount are made in WS_OUT/precheck_data and checked (precheck_long.py -> WS_OUT/precheck.json): an invalid attempt stops the run.
 # FleX uses the GPU (simulation and rendering), about 1-2 GB per worker. Resumable: a finished episode is skipped, run the same command again.
-# usage (in tmux): WS_ROOT=<root> bash <root>/results/water_sim/gen_run_v2/run_water_gen_v2.sh
-#   WS_ROOT     holds results/water_sim/{gen_v5,gen_run_v2} and runs/water_sim/pybullet_dep
+# usage (in tmux): WS_ROOT=<root> bash <root>/experiments/water_sim/gen_run_v2/run_water_gen_v2.sh
+#   WS_ROOT     holds experiments/water_sim/{gen_v5,gen_run_v2} and runs/water_sim/pybullet_dep
 #   WS_FLEX     patched PyFleX (pyflex_build/*.so) and bin/ffmpeg (default $HOME/labwork/flex); WS_PY python with numpy, Pillow, torch (default $WS_ROOT/envs/dino_wm/bin/python)
 #   WS_DATA     the dataset folder (default $WS_ROOT/data_ssd/water_sim); WS_OUT logs, checks, markers (default $WS_ROOT/runs/water_sim/gen_S_v2)
 #   WS_WORKERS  FleX processes (default 1; keep 1 on a host that trains); WS_CHUNK episodes after which a process is restarted (default 100)
@@ -19,8 +19,8 @@ FLEX=${WS_FLEX:-$HOME/labwork/flex}
 PY=${WS_PY:-$WS_ROOT/envs/dino_wm/bin/python}
 DATA=${WS_DATA:-$WS_ROOT/data_ssd/water_sim}
 OUT=${WS_OUT:-$WS_ROOT/runs/water_sim/gen_S_v2}
-HERE=$WS_ROOT/results/water_sim/gen_run_v2
-GEN=$WS_ROOT/results/water_sim/gen_v5
+HERE=$WS_ROOT/experiments/water_sim/gen_run_v2
+GEN=$WS_ROOT/experiments/water_sim/gen_v5
 DEP=$WS_ROOT/runs/water_sim/pybullet_dep
 NW=${WS_WORKERS:-1}
 CHUNK=${WS_CHUNK:-100}

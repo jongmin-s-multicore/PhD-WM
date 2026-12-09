@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # C4 Option A v2 outside / Colab G4 runner (chunked float32 GEMM Stage 1 + cand_m=2048 + pinned 64 real mid4 queries;
-# design results/lab/design/20261209_c4_manifold/design.md 6, 8, 11; Lab & Designer 2026-12-09; Coder2).
+# design docs/design/20261209_c4_manifold/design.md 6, 8, 11; Lab & Designer 2026-12-09; Coder2).
 # Passed c4_fast (4182de8d) and pinned C4 files (fc3fca0b) are untouched.
 #
 # Modes:
@@ -15,13 +15,13 @@
 #
 # Usage (96 GB GPU: PRO 6000 or Colab G4):
 #   DINO_WORK=<c4 work folder> C4_PY=<python 3.12 with torch 2.7.1 cuda> RUN_ID=<id> CUDA_VISIBLE_DEVICES=0 \
-#     bash $DINO_WORK/results/c4_manifold/c4_fast_v2/run_c4_fast_v2.sh <profile|train>
+#     bash $DINO_WORK/extra/c4_manifold/c4_fast_v2/run_c4_fast_v2.sh <profile|train>
 set -euo pipefail
 
 MODE=${1:?usage: run_c4_fast_v2.sh <profile|train>}
 case "$MODE" in profile|train) ;; *) echo "mode must be profile or train: $MODE" >&2; exit 2 ;; esac
 
-W=${DINO_WORK:?set DINO_WORK (the C4 work root holding results/, thread0-clothsize/, lehami/)}
+W=${DINO_WORK:?set DINO_WORK (the C4 work root holding results/, dino_wm/, lehami/)}
 PY=${C4_PY:-python}
 ID=${RUN_ID:-local}
 case "$ID" in *[!A-Za-z0-9_-]*|'') echo "RUN_ID: letters, digits, - or _ only" >&2; exit 2 ;; esac
@@ -46,7 +46,7 @@ fail() { log "FAILED: $1"; echo "$1" > "$OUT/OUT_FAILED"; exit 1; }
 [ -e "$OUT/OUT_DONE" ] && [ "$MODE" = train ] && { log "already OUT_DONE"; exit 0; }
 [ -e "$OUT/OUT_STOPPED" ] && [ "$MODE" = train ] && { log "already OUT_STOPPED (diverged or numerical stop)"; exit 2; }
 
-(cd "$FAST1_DIR" && sha256sum -c --quiet SHA256SUMS_c4_fast) || fail "0 SHA256SUMS_c4_fast mismatch (keep results/c4_manifold/c4_fast alongside c4_fast_v2)"
+(cd "$FAST1_DIR" && sha256sum -c --quiet SHA256SUMS_c4_fast) || fail "0 SHA256SUMS_c4_fast mismatch (keep extra/c4_manifold/c4_fast alongside c4_fast_v2)"
 (cd "$FAST2_DIR" && sha256sum -c --quiet SHA256SUMS_c4_fast_v2) || fail "0 SHA256SUMS_c4_fast_v2 mismatch"
 
 probe=$($PY -c "import sys, torch; assert sys.version_info >= (3, 10), sys.version; p = torch.cuda.get_device_properties(0); print(torch.cuda.device_count(), torch.cuda.get_device_name(0), p.total_memory // 2**30, torch.__version__, sep='|')") \
@@ -60,7 +60,7 @@ if [ ! -e "$M4_DATA/cache/CACHE_DONE" ]; then
   [ -e "$REFS/inputs.json" ] || fail "1 no $REFS/inputs.json"
   PPY=${PREP_PY:-$PY}
   log "1 building mid4 token cache in $M4_DATA via pm_outside.py prep"
-  (cd "$W/thread0-clothsize" && FT_DATA=$D PM_DATA=$D DINO_WORK=$W $PPY -I "$W/results/ptc_mech/pm_outside.py" prep --refdir "$REFS" --workers "$WORKERS") \
+  (cd "$W/dino_wm" && FT_DATA=$D PM_DATA=$D DINO_WORK=$W $PPY -I "$W/experiments/ablations/ptc_mech/pm_outside.py" prep --refdir "$REFS" --workers "$WORKERS") \
     || fail "1 pm_outside.py prep"
 fi
 

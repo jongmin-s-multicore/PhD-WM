@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# PT-C mechanism, row E5 (DINO-WM history 4 with B's trainer and command; design results/lab/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7 V-hist,
-# 786b0fe2; Lab and Designer 2026-12-08; Coder). thread0-clothsize/repro/colab/predictor_multi.py runs B's seed-0 command (runs/lab/cloth_mid4_seeds03/train.log)
+# PT-C mechanism, row E5 (DINO-WM history 4 with B's trainer and command; design docs/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7 V-hist,
+# 786b0fe2; Lab and Designer 2026-12-08; Coder). dino_wm/repro/colab/predictor_multi.py runs B's seed-0 command (runs/lab/cloth_mid4_seeds03/train.log)
 # with a slim copy whose config says num_hist 4 (pm_e5.py slim), its own out folder and --tag mid4h4 (pm_e5.py cmd builds the command; nothing is typed here).
 # Run by Hardware in tmux on GPU 1 (an RTX 3090, design 6.1; another card stops the script; the command's --devices cuda:0 is the visible card):
-#   tmux new -d -s pm-e5 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/ptc_mech/run_pm_e5.sh 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e5_train/train.log'
+#   tmux new -d -s pm-e5 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_e5.sh 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e5_train/train.log'
 # B's command keeps the training tokens on cuda:0 and in RAM (--token_devices cuda:0,cpu, 17.3 GB each); E5's windows are 5 frames, so the step needs more GPU
 # memory than B's. If the bench runs out of GPU memory, tell Lab; with Lab's word set PM_E5_TOKEN_DEVICES=cpu (34.6 GB of RAM) before the first run (cmd.json).
 # Steps (each skipped when its output exists):
@@ -15,7 +15,7 @@
 # Markers in runs/ptc_mech/e5_train/: E5_DONE, E5_FAILED (with the step).
 set -u
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 B=$W/runs/ptc_mech/e5_train
 PY=${PM_PY:-python}
 CARD=${PM_E5_CARD:-NVIDIA GeForce RTX 3090}
@@ -23,12 +23,12 @@ mkdir -p "$B"
 fail() { echo "[$(date -u +%FT%TZ)] FAILED: $1"; echo "$1" > "$B/E5_FAILED"; exit 1; }
 log() { echo "[$(date -u +%FT%TZ)] [E5] $*"; }
 [ -e "$B/E5_DONE" ] && { log "done already"; exit 0; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_train1 >/dev/null) || fail "0 sha256"
-(cd "$W/results/cloth_mid2" && sha256sum -c SHA256SUMS_m2_train >/dev/null) || fail "0 sha256 of m2_checks.py"
+(cd "$W/extra/cloth_mid2" && sha256sum -c SHA256SUMS_m2_train >/dev/null) || fail "0 sha256 of m2_checks.py"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 [ "$gpu" = "$CARD" ] || fail "0 the training card must be '$CARD' (design 6.1); card: $gpu"
 log "card: $gpu (CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-})"

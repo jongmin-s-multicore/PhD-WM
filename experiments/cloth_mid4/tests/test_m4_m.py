@@ -12,7 +12,7 @@ Lab 2026-12-07; Coder). CPU, small (Lab: one test at a time on this host while t
   6 run_m4_m_seed.sh with a fake interpreter: checks refused on a card other than the RTX 3090 Ti, done on it; a seed without the C run's config refused;
     seed 0: bench, train --seed 0, V-way-M passed, MTRAIN_DONE in mtrain_s0; two non-finite runs -> mtrain_s1/status.json {"diverged": ["M_s1"]};
     a failed V-way-M stops the training; training before CHECKS_DONE refused
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/cloth_mid4/tests/test_m4_m.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I experiments/cloth_mid4/tests/test_m4_m.py
 """
 import json
 import os
@@ -75,14 +75,14 @@ def check(name, cond, detail=""):
 
 
 def env_sourced():
-    src = subprocess.run(["bash", "-c", f'source "{ROOT}/thread0-clothsize/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
+    src = subprocess.run(["bash", "-c", f'source "{ROOT}/dino_wm/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
     e = dict(x.split("=", 1) for x in src.stdout.split("\0") if "=" in x)
     e.update(CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="8")
     return e
 
 
 def py(args, env, timeout=1800):
-    return subprocess.run([str(REAL_PY), "-I"] + [str(x) for x in args], capture_output=True, text=True, env=env, cwd=ROOT / "thread0-clothsize", timeout=timeout)
+    return subprocess.run([str(REAL_PY), "-I"] + [str(x) for x in args], capture_output=True, text=True, env=env, cwd=ROOT / "dino_wm", timeout=timeout)
 
 
 LOOP = r'''
@@ -145,7 +145,7 @@ def result(r):
 def main():
     try:
         p = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_m4_stage1", "SHA256SUMS_m4_c_seed", "SHA256SUMS_m4_m"], cwd=CODE, capture_output=True, text=True)
-        q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "results" / "phdwm", capture_output=True, text=True)
+        q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "phdwm" / "core", capture_output=True, text=True)
         b = subprocess.run(["bash", "-n", str(CODE / "run_m4_m_seed.sh")], capture_output=True, text=True)
         sums = (CODE / "SHA256SUMS_m4_m").read_text()
         check("1 passed files unchanged, bash -n, sums", p.returncode == 0 and q.returncode == 0 and b.returncode == 0
@@ -181,7 +181,7 @@ def main():
               and res.get("shape") == [2, 9, 196 * 384], r.stderr[-300:])
 
         W = TD / "w"
-        code = W / "results" / "cloth_mid4"
+        code = W / "experiments" / "cloth_mid4"
         code.mkdir(parents=True)
         for s in ("SHA256SUMS_m4_stage1", "SHA256SUMS_m4_m"):
             shutil.copy2(CODE / s, code / s)
@@ -189,17 +189,17 @@ def main():
                 f = line.split(None, 1)[1].strip()
                 (code / f).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(CODE / f, code / f)
-        lc = W / "results" / "phdwm"
+        lc = W / "phdwm" / "core"
         lc.mkdir(parents=True)
         for s in ("SHA256SUMS_stage0", "SHA256SUMS_stage1"):
-            src = ROOT / "results" / "phdwm"
+            src = ROOT / "phdwm" / "core"
             shutil.copy2(src / s, lc / s)
             for line in (src / s).read_text().splitlines():
                 f = line.split(None, 1)[1].strip()
                 (lc / f).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src / f, lc / f)
-        (W / "thread0-clothsize" / "repro").mkdir(parents=True)
-        (W / "thread0-clothsize" / "repro" / "env.sh").write_text("true\n")
+        (W / "dino_wm" / "repro").mkdir(parents=True)
+        (W / "dino_wm" / "repro" / "env.sh").write_text("true\n")
         (W / "runs" / "cloth_mid4" / "stage1").mkdir(parents=True)
         (W / "runs" / "cloth_mid4" / "stage1" / "STAGE1_DONE").write_text("x\n")
         c0 = W / "train_runs" / "cloth_mid4" / "PTC_s0"

@@ -18,7 +18,7 @@ Controls (6.5, narrative): the history control (D-eq with one frame in cell A) a
   values (0.92 on the public 50 episodes; 17/20, 4/20, 0/20 at 25, 50, 75 steps); the open-loop errors; block-only success; success counts per MPC iteration;
   Stage 3 condition (cell B: a row with >= 3 successes).
 Checks: the two rows of a cell on the same goal file and card kind (design 7), V-hist (episode 0's history frames), V-obj, V-pub (copied), inputs unchanged.
-usage: python results/pusht_planning_ptc/pp_report.py --out runs/pusht_planning_ptc/report
+usage: python experiments/pusht_planning_ptc/pp_report.py --out runs/pusht_planning_ptc/report
 Outputs (never overwritten): <out>/pp_values.json, <out>/pp_tables.md.
 """
 import argparse

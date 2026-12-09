@@ -6,8 +6,8 @@ from LH_ROOT/le-wm-phyworld/phyworld through lh_common), so they are compared he
     from LH_ROOT/lehami, every module under gym, wandb, submitit, skimage, env is a stub, no stub is used; with an LH_ROOT lacking both it fails
   3 bit for bit (one made-up PT-C run with the initial weights of seed 0, --eps 2, CPU): po_sand_eval.py and po_pour_eval.py eval --row PTC --step 61170 run
     by the env's python and by the shim: every npz array has the same sha256 and the meta is equal except "seconds"; the stub runs used no stub
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_other/tests/test_run_with_stubs_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ptc_other/tests/test_run_with_stubs_v2.py
 """
 import hashlib
 import json
@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 SHIM = PO / "py_with_stubs.sh"
 WRAP = PO / "run_with_stubs.py"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())

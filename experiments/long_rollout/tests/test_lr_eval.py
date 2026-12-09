@@ -1,4 +1,4 @@
-"""Test of the long-rollout evaluation (lr_eval.py; design results/lab/design/20261208_long_rollout/design.md 3-7, 12, 14; Coder 2026-12-08). CPU, made-up
+"""Test of the long-rollout evaluation (lr_eval.py; design docs/design/20261208_long_rollout/design.md 3-7, 12, 14; Coder 2026-12-08). CPU, made-up
 prep and eval files in a temporary folder (no model, no generation). No result value of a real run is printed.
   1 SHA256SUMS_lr_eval holds the files; bash -n of the runner
   2 constants: RAW = raw 0, 5, ..., 275 (56 frames); windows W1 1-9, W2 10-25, W3 26-50; clip steps W1 15-59, W2 60-139, W3 140-264; edges a060 / a160
@@ -8,8 +8,8 @@ prep and eval files in a temporary folder (no model, no generation). No result v
     u(W) of every row-seed equals its u; D_B-C = 0.3 with a zero-width interval; the a420 marks "C 가 덜 옮긴다" in W1 and W2; W3 "읽지 않음 (끝 크기)" because
     a160's Real px in W3 is under 6 (V-real); C seed 2 fails G-long in W2 (its ind rollout px doubled there) and is left out of W2 (seeds 0, 1 read);
     V-cont against a made-up m4f_values.json (C 0.5, B 0.65: B differs by 0.15 -> the note); the copy row is present; values.json and tables.md are written and a second report stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/long_rollout/tests/test_lr_eval.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/long_rollout/tests/test_lr_eval.py
 """
 import json
 import os

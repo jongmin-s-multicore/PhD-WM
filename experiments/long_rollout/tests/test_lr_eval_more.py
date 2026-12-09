@@ -1,4 +1,4 @@
-"""More tests of the long-rollout report (lr_eval.py report and lr_eval_v2.py report; design results/lab/design/20261208_long_rollout/design.md 4-6, 12, 13, 14; Lab 2026-12-08;
+"""More tests of the long-rollout report (lr_eval.py report and lr_eval_v2.py report; design docs/design/20261208_long_rollout/design.md 4-6, 12, 13, 14; Lab 2026-12-08;
 Coder2, beside Coder0's tests/test_lr_eval.py, which covers the constants, clip_windows, vgen_actions and the large side's main path). CPU, made-up prep and
 eval files (n 5-7 episodes) in a temporary folder, one folder per case (the report never overwrites). Only pass / fail is printed (a failing check prints its
 made-up numbers, never a real run's).
@@ -17,8 +17,8 @@ episode means; used only if the Designer reads R_s as the mean). The two differ 
   6 V-read-long: a420's Enc-Dec 0.8 x Real in W2 -> V-read-long false, mark "읽지 않음 (V-read 나 V-real)"; a160's Enc-Dec 1.2 x Real in W3 -> a420 W3
     "읽지 않음 (끝 크기)"; W1 read
   7 V-cont without m4f_values.json: present false, and the report still runs; version 2 writes report_v2/values.json with "version" lr_eval_v2
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/long_rollout/tests/test_lr_eval_more.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/long_rollout/tests/test_lr_eval_more.py
 """
 import json
 import os

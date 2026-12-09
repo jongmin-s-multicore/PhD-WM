@@ -4,8 +4,8 @@
     runs/ptc_split/eval_s2_rtx3090/PTTF_s2_e30.npz; the other 16 rows are v2's places
   3 real, small: roll RTF_s2 (two episodes), then vrerun2 through v4 in a temporary folder: RTF_s2 has the three sets with v2's keys, stored_file is the
     rtx3090 file, json has stored_override and pm_p_v4.py's sha256
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_p_v4.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_p_v4.py
 """
 import json
 import os
@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_p_v4_", dir=base))
 OUTD = TD / "p"

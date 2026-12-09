@@ -1,5 +1,5 @@
-"""PT-C recipe split: training and bench of R-TF and R-TF-q (design results/lab/design/20261202_ptc_recipe_split/design.md 2, 3, 7; Engineer criteria C2-C5,
-C7, C9; Coder 2026-12-02). dino_wm env, GPU (CPU for tests), cwd thread0-clothsize with repro/env.sh sourced.
+"""PT-C recipe split: training and bench of R-TF and R-TF-q (design docs/design/20261202_ptc_recipe_split/design.md 2, 3, 7; Engineer criteria C2-C5,
+C7, C9; Coder 2026-12-02). dino_wm env, GPU (CPU for tests), cwd dino_wm with repro/env.sh sourced.
 
 lc6p_train.py (passed) is imported unchanged and run with three things swapped in:
   - its model module M becomes a view of rs_models (build and ARMS with TF and TFQ; every other name is lc6p_models')
@@ -12,8 +12,8 @@ tf_loss (teacher forcing, design 2): z = the standardized tokens (B, T, 196 x 38
   real frames k - 4 .. k - 1 (lehami.derivative.p_causal_last in float32, sg_momentum's anchor rule); the action embedding of step k - 1.
   TF: pos = mean_k MSE(q', z[:, k]), mom = mean_k MSE(p', p_ref[:, k]), loss = pos + lh_common.MOMENTUM_WEIGHT mom (PT-C's terms and weights).
   TFQ: loss = pos (q only); mom_loss is logged as 0. sigreg_loss 0 (PT-C's weight 0); std_p and std_q as lehami_loss.
-usage: python results/ptc_split/rs_train.py train --kind PT --arm TF --seed 1 --batch 8 --clip 13 [--out DIR] [--resume]     (lc6p_train's train arguments)
-       python results/ptc_split/rs_train.py bench --arm TFQ --batch 8 --clip 13 [--steps 100] --out bench.json
+usage: python experiments/ablations/ptc_split/rs_train.py train --kind PT --arm TF --seed 1 --batch 8 --clip 13 [--out DIR] [--resume]     (lc6p_train's train arguments)
+       python experiments/ablations/ptc_split/rs_train.py bench --arm TFQ --batch 8 --clip 13 [--steps 100] --out bench.json
 """
 import argparse
 import json
@@ -24,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
 sys.path.insert(0, str(HERE))
 import lc6p_train as T1  # noqa: E402  (lc6p_common, lc6p_models, lh_common, torch)
 import rs_models as R  # noqa: E402

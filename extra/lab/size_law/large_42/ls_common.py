@@ -1,10 +1,10 @@
-"""ls_common.py of the 4.2x run (design results/lab/design/20261126_size_law_large_42/design.md 3 and 9; Engineer's criteria results/lab/shared/engineer/20261126_size_law_large_42.md 2; Coder 2026-11-26).
+"""ls_common.py of the 4.2x run (design docs/design/20261126_size_law_large_42/design.md 3 and 9; Engineer's criteria extra/lab/shared/engineer/20261126_size_law_large_42.md 2; Coder 2026-11-26).
 The constants and helpers of the large side with in-frame pairs (large_side/ls_common.py of 2026-11-25, sha256 771fce1f...) with the changes of this run and nothing else. Standard library only (no numpy).
 The scripts gen_pairs.py, ls_select.py, ls_stage0.py and ls_plan.py in this folder are byte copies of the 11-25 files (sha256 equal): they import this file instead of the old one, so the code is the same and only these
 constants differ:
   PAIRS_ROOT   /data/dinowm/data/cloth_sim_pairs_42 (NEW root, LS_PAIRS_ROOT overrides it). The 11-25 data in /data/dinowm/data/cloth_sim_pairs (OLD_PAIRS_ROOT) is read by C1 and V-same and never written
   RUNS         runs/lab/size_law/large_42 (logs, listings, markers of the generation)
-  LS           results/lab/size_law/large_42
+  LS           extra/lab/size_law/large_42
   N_MADE       a248 500 and a420 500: the numbers 0 - 499 of both sizes (the default of the generator and of ls_select.py: a run without --sizes makes these two sizes and no other)
   AREA         the six sizes (the old five and a420 = 4.2)
   LARGE        the old four and a420. The scripts take the large sizes that have data (selection.json sizes): the 4.2x run has a420 only. The old sizes stay in the tuple for C1 (LS_PAIRS=a350, the old
@@ -24,7 +24,7 @@ import os
 
 ROOT = "/home/hanbin5/Research/machine"
 CLOTHSIM = f"{ROOT}/thread0-clothsim/repro/cloth_sim"
-RES = f"{ROOT}/results/lab/size_law"
+RES = f"{ROOT}/extra/lab/size_law"
 LS = f"{RES}/large_42"
 RUNS = f"{ROOT}/runs/lab/size_law/large_42"
 OLD_PAIRS_ROOT = "/data/dinowm/data/cloth_sim_pairs"

@@ -13,8 +13,8 @@ fake python for po_sand_eval.py (writes the output names and logs each call), so
     nolist    json without "diverged"                          -> STOP_status, exit 3, nothing called
     vrepro    V-repro not passed                               -> STOP_vrepro, exit 3, only vrepro called
     train     no run status, no TRAIN_DONE                     -> STOP_train, exit 3, vrepro and DINOWM called
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_other/tests/test_po_sand_eval_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ptc_other/tests/test_po_sand_eval_v2.py
 """
 import json
 import os

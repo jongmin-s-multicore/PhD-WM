@@ -7,14 +7,14 @@
 (b) open-loop visual latent q MSE against model step (1, 5, 10) for PT-C, D-eq and the public checkpoint (dotted, reference).
 
 Values are read only from outputs that passed the Engineer's value V (PushT record 24) or the sealed reading:
-  results/lab/analysis/pusht_planning_ptc/pp_read_20261208T121234Z.json   successes, n, Delta and its interval per cell; the one-frame D-eq rate
-  results/lab/design/20261206_pusht_planning_ptc/designer_calc/pp_calc.json the one-frame D-eq count (A_history.k_deq_one) and the counts (cross-check)
+  docs/analysis/pusht_planning_ptc/pp_read_20261208T121234Z.json   successes, n, Delta and its interval per cell; the one-frame D-eq rate
+  docs/design/20261206_pusht_planning_ptc/designer_calc/pp_calc.json the one-frame D-eq count (A_history.k_deq_one) and the counts (cross-check)
   runs/pusht_planning_ptc_3060/openloop/openloop.json                       rows ptc, deq, pub: report/<1|5|10>/visual_mse
 The sha256 of each is written to fig_pusht_planning.json with every value drawn. Checks (asserts): the counts of pp_read and pp_calc agree; rate = k / n;
 cell C's interval rounds to [0.048, 0.375]; the drawn values round to result.md 1.1 / 1.3 (the table numbers are written below as the check).
 Look (figure-design-style): Computer Modern (cmr10 + mathtext cm), the muted palette (PT-C teal, DINO-WM dark grey, reference grey), inward ticks, small
 labels, no title, (a) / (b) under the panels.
-usage: python3 results/pusht_planning_ptc/paper_fig/fig_pusht_planning.py   (any python with matplotlib and numpy; CPU)
+usage: python3 figures/pusht/fig_pusht_planning.py   (any python with matplotlib and numpy; CPU)
 """
 import hashlib
 import json
@@ -30,8 +30,8 @@ import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-READ = ROOT / "results/lab/analysis/pusht_planning_ptc/pp_read_20261208T121234Z.json"
-CALC = ROOT / "results/lab/design/20261206_pusht_planning_ptc/designer_calc/pp_calc.json"
+READ = ROOT / "docs/analysis/pusht_planning_ptc/pp_read_20261208T121234Z.json"
+CALC = ROOT / "docs/design/20261206_pusht_planning_ptc/designer_calc/pp_calc.json"
 OPEN = ROOT / "runs/pusht_planning_ptc_3060/openloop/openloop.json"
 OUT = HERE / "fig_pusht_planning"
 

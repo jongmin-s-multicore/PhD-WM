@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gen_long.py: long cloth episodes for the long-rollout test (design results/lab/design/20261208_long_rollout/design.md 2, 13; Lab 2026-12-08; Coder).
+"""gen_long.py: long cloth episodes for the long-rollout test (design docs/design/20261208_long_rollout/design.md 2, 13; Lab 2026-12-08; Coder).
 A new file. The simulation, the rendering, the video format and the size specs are the cloth_sim code, imported and not changed (thread0-clothsim/repro/cloth_sim:
 cloth_env.ClothMoveEnv, SIZES, ball_start, family_spec; cloth_env_ladder.register with the fitted ladder scales (the s of 0.10x and 4.2x used by ln1/a010 and pr420/a420);
 actions.py constants and limits; gen_ladder.action_seed and stored_seeds; gen_dataset.write_video: 512 x 512, 16 fps, h264 crf 23).

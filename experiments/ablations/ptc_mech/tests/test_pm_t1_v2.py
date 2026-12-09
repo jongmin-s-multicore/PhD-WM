@@ -6,8 +6,8 @@ for pm_t1.py bench, train and vpair (the card name too), so only the runner's or
   4 T1p8 without F2a's config.json: a log line and T1_VPAIR_PENDING, T1_DONE; started again with F2a's config.json: V-pair runs, T1_VPAIR_PENDING removed
   5 the same with a failing V-pair on the second start: T1_VPAIR_FAILED, exit 1
   6 T1q1 has no pair: T1_DONE, no V-pair file
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_mech/tests/test_pm_t1_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ablations/ptc_mech/tests/test_pm_t1_v2.py
 """
 import json
 import os
@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_t1_v2_", dir=base))
 FAILS, N = [], [0]
@@ -57,7 +57,7 @@ def space(name):
         (w / sub).mkdir(parents=True, exist_ok=True)
     for r in ("ptc_mech", "cloth_mid4", "phdwm", "lehami_diss"):
         os.symlink(ROOT / "results" / r, w / "results" / r)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     (w / "runs/cloth_mid4/stage1/STAGE1_DONE").write_text("x\n")
     for c in ("info", "v_sub"):
         (w / "runs/ptc_mech/t1" / f"{c}.json").write_text(json.dumps({"passed": True}))

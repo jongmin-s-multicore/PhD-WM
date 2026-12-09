@@ -1,5 +1,5 @@
-"""PT-C mechanism: evaluation, version 4: the rows LG and F2c, LG's |U| record, and E2 (design results/lab/design/20261208_ptc_mechanism/design.md 4.3, 13.1,
-34, 36, 37, 54; H-pview design 12; Lab, Designer, Engineer 2026-12-08; Coder). dino_wm env, cwd = thread0-clothsize, GPU (RTX 3090 Ti for the verdict).
+"""PT-C mechanism: evaluation, version 4: the rows LG and F2c, LG's |U| record, and E2 (design docs/design/20261208_ptc_mechanism/design.md 4.3, 13.1,
+34, 36, 37, 54; H-pview design 12; Lab, Designer, Engineer 2026-12-08; Coder). dino_wm env, cwd = dino_wm, GPU (RTX 3090 Ti for the verdict).
 
 Version 3 (pm_eval_v3.py over v2 and v1, passed) is imported unchanged; every command of it stays (eval, vframe, vframe_eye, vsample, vsample_c, vcheck,
 eye_read, eye_template, collect). Added:
@@ -20,11 +20,11 @@ eye_read, eye_template, collect). Added:
   lnp      (CPU) design 54 / H-pview 12: for one E2 file and its pair (runs/cloth_mid4/eval/PTC_s<k>_e<K>.npz, the unchanged C at the same checkpoint and
            episodes), ln of the sum over episodes and steps 4..12 of the decoded cloth pixels: per set the changed rollout and C, and C at nine/ind;
            per episode the sums are in the npz files -> <E2 file>.lnp.json
-usage (cwd thread0-clothsize, env sourced):
-  python results/ptc_mech/pm_eval_v4.py eval --row F2c --run train_runs/ptc_mech/F2c_s0 --step 61170 --out runs/ptc_mech/eval/F2c_s0_e30.npz
-  python results/ptc_mech/pm_eval_v4.py unorm --run train_runs/ptc_mech/LG_s0 --step 61170 --out runs/ptc_mech/lg_s0/u_norm_e30.json
-  python results/ptc_mech/pm_eval_v4.py e2 --variant swap --seed 0 --step 61170 --out runs/ptc_mech/e2/C_s0_swap_e30.npz
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_eval_v4.py lnp --e2 runs/ptc_mech/e2/C_s0_swap_e30.npz
+usage (cwd dino_wm, env sourced):
+  python experiments/ablations/ptc_mech/pm_eval_v4.py eval --row F2c --run train_runs/ptc_mech/F2c_s0 --step 61170 --out runs/ptc_mech/eval/F2c_s0_e30.npz
+  python experiments/ablations/ptc_mech/pm_eval_v4.py unorm --run train_runs/ptc_mech/LG_s0 --step 61170 --out runs/ptc_mech/lg_s0/u_norm_e30.json
+  python experiments/ablations/ptc_mech/pm_eval_v4.py e2 --variant swap --seed 0 --step 61170 --out runs/ptc_mech/e2/C_s0_swap_e30.npz
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_eval_v4.py lnp --e2 runs/ptc_mech/e2/C_s0_swap_e30.npz
 """
 import argparse
 import hashlib
@@ -132,7 +132,7 @@ def cmd_e2(a):
     out = Path(a.out)
     if out.exists():
         raise SystemExit(f"{out} exists: never overwritten")
-    sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+    sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
     import m4_train as MT
     MT.swap()
     import lc6p_eval as E

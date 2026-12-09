@@ -1,5 +1,5 @@
-"""In-range rollout quality in the DINOv2 token space: the shared measures (design results/lab/design/20261202_inrange_rollout_quality/design.md 4-6, 12, 13;
-Engineer criteria results/lab/shared/engineer/20261202_inrange_rollout_quality.md; Coder 2026-12-02). numpy, scipy.
+"""In-range rollout quality in the DINOv2 token space: the shared measures (design docs/design/20261202_inrange_rollout_quality/design.md 4-6, 12, 13;
+Engineer criteria extra/lab/shared/engineer/20261202_inrange_rollout_quality.md; Coder 2026-12-02). numpy, scipy.
 
 Regions (4.1, C4): the real frame k's cloth mask (cloth_size_eval2.objects of to_u8 of the frame) cut into 14 x 14 cells of 16 x 16 pixels.
   C_k cloth cells: the cloth pixel fraction of the cell >= 0.25. B_k background cells: no cloth pixel in the cell and in its 8 neighbours inside the grid.

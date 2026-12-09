@@ -1,4 +1,4 @@
-"""PT-C mechanism, F1: how much of the real token acceleration a velocity-squared term explains (design results/lab/design/20261208_ptc_mechanism/design.md
+"""PT-C mechanism, F1: how much of the real token acceleration a velocity-squared term explains (design docs/design/20261208_ptc_mechanism/design.md
 14.2, 17.3, 17.5; checks V-sg, V-ridge, V-pca (14.6, 17.4); Lab's order 2026-12-08; Coder). CPU, numpy only, no model. dino_wm env.
 
 Data (14.2, 17.5). Every trajectory is in the standardized token space of its condition; model frames are raw 0, 5, .., 60 for cloth (13 frames) and every
@@ -36,7 +36,7 @@ Commands (outputs never overwritten; runs/ptc_mech/f1/):
   diff  dR2_vel(cloth mid4) - dR2_vel(parabola), the two bootstraps paired by draw (independent episode sets) -> f1/diff.json
 No value is printed by run (keys and counts only).
 usage:
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_f1.py run --cond mid4 [--threads 8] [--max_fit N --max_val N --out_dir DIR]
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_f1.py run --cond mid4 [--threads 8] [--max_fit N --max_val N --out_dir DIR]
 """
 import argparse
 import hashlib
@@ -230,7 +230,7 @@ def pw_sources(max_fit=0, max_val=0):
             if a <= i < b:
                 return (np.asarray(arr[i - a], np.float32) - mu) / sd, None
         raise SystemExit(f"parabola train video {i} is not in the stored pieces")
-    sys.path.insert(0, str(ROOT / "results" / "phyworld"))
+    sys.path.insert(0, str(ROOT / "extra" / "phyworld"))
     from make_report import groups
     params = np.load(PW_PARAMS)["params"]
     rc, vc = groups(params)

@@ -8,7 +8,7 @@
 # Settings: SS_ROOT ($DINO_WORK), SS_DATA ($DATA/data/sand_sim), SS_OUT ($SS_ROOT/runs/sand_sim/gen), SS_SPLITS, SS_N (per split,
 #   default the S counts; SS_FULL=1 for the full counts), SS_WORKERS, SS_TAG (gpu index), SS_PER (20), SS_PY (python of the dino_wm env),
 #   SS_PYFLEX ($SS_ROOT/tools/pyflex_sand/PyFleX), SS_SETTLE (gen_sand's default), SS_JITTER (jitter fraction, default 0.2). ffmpeg must be on PATH.
-# usage: tmux new -d -s sand-gen 'CUDA_VISIBLE_DEVICES=0 EGL_GPU=0 bash <root>/results/sand_sim/run_gen_sand.sh gen 2>&1 | tee -a <log>'
+# usage: tmux new -d -s sand-gen 'CUDA_VISIBLE_DEVICES=0 EGL_GPU=0 bash <root>/experiments/sand_sim/run_gen_sand.sh gen 2>&1 | tee -a <log>'
 ROOT=${SS_ROOT:-$DINO_WORK}
 MODE=${1:-}
 DATA=${SS_DATA:-$DATA/data/sand_sim}

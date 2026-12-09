@@ -1,6 +1,6 @@
-"""Long u(k) figure v2: same data and drawing as results/paper_figures/mid4/fig_u_k_long.py; only the legend names change to
+"""Long u(k) figure v2: same data and drawing as figures/mid4/fig_u_k_long.py; only the legend names change to
 DINO-WM (teacher-forced), DINO-WM (autoregressive), Ours (autoregressive). The original script and its outputs are not changed.
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_u_k_long_v2.py --out <stem>
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B figures/main/fig_u_k_long_v2.py --out <stem>
 """
 import sys
 from pathlib import Path

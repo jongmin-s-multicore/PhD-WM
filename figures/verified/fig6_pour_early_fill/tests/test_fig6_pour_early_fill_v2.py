@@ -5,8 +5,8 @@
   4 names and colors: legend Real, Enc-Dec, DINO-WM, Ours (no PT-C); DINO-WM = the grey and Ours = the teal of figures 3, 4 (mid4 figcommon ROWS B and C), DINO-WM solid;
     no orange (#b8722c) anywhere in the json; Enc-Dec is lighter and thinner than DINO-WM and not solid
   5 a changed pinned sha256 (the v1 json copied with one byte changed and named in SUMS) stops; a v1 figure json naming another values json stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python -B results/paper_figures/20261209_verified/fig6_pour_early_fill/tests/test_fig6_pour_early_fill_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python -B figures/20261209_verified/fig6_pour_early_fill/tests/test_fig6_pour_early_fill_v2.py
 """
 import json
 import os
@@ -21,8 +21,8 @@ FIG = HERE.parent
 ROOT = FIG.parents[3]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
 SCRIPT = FIG / "fig6_pour_early_fill_v2.py"
-EF = ROOT / "results" / "ptc_other" / "early_fill"
-MID4 = ROOT / "results" / "paper_figures" / "mid4"
+EF = ROOT / "experiments" / "ptc_other" / "early_fill"
+MID4 = ROOT / "figures" / "mid4"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="fig6_", dir=base))
 ENV = dict(os.environ, CUDA_VISIBLE_DEVICES="", DINO_WORK=str(ROOT), OMP_NUM_THREADS="4")

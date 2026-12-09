@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# cloth mid4 follow-up, Part 1: training of PT-C mid4 seed S (design results/lab/design/20261207_cloth_mid4_followup/design.md, 3, 7, 8; Lab 2026-12-07;
+# cloth mid4 follow-up, Part 1: training of PT-C mid4 seed S (design docs/design/20261207_cloth_mid4_followup/design.md, 3, 7, 8; Lab 2026-12-07;
 # Coder). The passed run_m4_stage1.sh (SHA256SUMS_m4_stage1 bf51f619) is not changed: its inputs (actions, cache, stats, V-cache) are made already
 # (runs/cloth_mid4/stage1/STAGE1_DONE) and are used as they are; this script runs only its steps 5 and 6 for another seed, with the outputs named _s<S>.
 # Run by Hardware in tmux, the card per design 7.3 (C seed 1 on GPU 1, C seed 2 on GPU 0):
-#   tmux new -d -s m4-c-s1 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/cloth_mid4/run_m4_c_seed.sh 1 2>&1 | tee -a $DINO_WORK/runs/cloth_mid4/stage1_s1/train.log'
+#   tmux new -d -s m4-c-s1 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/experiments/cloth_mid4/run_m4_c_seed.sh 1 2>&1 | tee -a $DINO_WORK/runs/cloth_mid4/stage1_s1/train.log'
 # Steps (each is skipped when its output exists, so the script can be started again):
 #   0 sha256 of the code (SHA256SUMS_m4_c_seed, SHA256SUMS_m4_stage1, phdwm's SHA256SUMS_stage0 / stage1); the inputs of stage 1 are there
 #   1 bench, 500 steps of PT arm C (the training's arm; m4_train_v2.py bench)  -> runs/cloth_mid4/stage1_s<S>/bench.json
@@ -18,7 +18,7 @@ SEED=${1:?seed (1, 2, ...)}
 case "$SEED" in ''|*[!0-9]*) echo "seed must be a number" >&2; exit 1 ;; esac
 [ "$SEED" -eq 0 ] && { echo "seed 0 is the passed run (train_runs/cloth_mid4/PTC_s0); its check is m4_train_v2.py check200" >&2; exit 1; }
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/cloth_mid4
+HERE=$W/experiments/cloth_mid4
 OUT=$W/runs/cloth_mid4/stage1_s$SEED
 RUN=$W/train_runs/cloth_mid4/PTC_s$SEED
 PY=${M4_PY:-python}
@@ -26,14 +26,14 @@ mkdir -p "$OUT"
 fail() { echo "[$(date -u +%FT%TZ)] FAILED: $1"; echo "$1" > "$OUT/STAGE1_FAILED"; exit 1; }
 log() { echo "[$(date -u +%FT%TZ)] [s$SEED] $*"; }
 [ -e "$OUT/STAGE1_DONE" ] && { log "done already"; exit 0; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 
 log "0 code check"
 (cd "$HERE" && sha256sum -c SHA256SUMS_m4_c_seed SHA256SUMS_m4_stage1 >/dev/null) || fail "0 sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 [ -e "$W/runs/cloth_mid4/stage1/STAGE1_DONE" ] || fail "0 the inputs of stage 1 (runs/cloth_mid4/stage1/STAGE1_DONE) are not there"
 [ -e "$W/train_runs/cloth_mid4/PTC_s0/config.json" ] || fail "0 no PTC_s0/config.json (V-seed's reference)"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")

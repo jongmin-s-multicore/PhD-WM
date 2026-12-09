@@ -1,5 +1,5 @@
-"""PT-C mechanism, row F2c: the F2b form with the size of the Gamma term limited (design results/lab/design/20261208_ptc_mechanism/design.md 37, de14bab1;
-Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests, c.json and checks), cwd thread0-clothsize with repro/env.sh sourced.
+"""PT-C mechanism, row F2c: the F2b form with the size of the Gamma term limited (design docs/design/20261208_ptc_mechanism/design.md 37, de14bab1;
+Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests, c.json and checks), cwd dino_wm with repro/env.sh sourced.
 
 pm_f2.py (passed, not changed) is the base: the mid4 setup, F2b's model (PT-B of the seed, then g and C at 0 and W by torch's default init, in that order),
 velocity, gamma and the leapfrog lines of its step. F2c's step is that step with the F2b force f = g - Gamma replaced by
@@ -21,10 +21,10 @@ Recorded about the limit (37.3, command gstats, per checkpoint): the evaluation 
   s = the share of components with |Gamma_raw| > 2c, the Gamma term's share of the force |lambda D1| / (|dV/dq| + |g| + |lambda D1|) (median).
 Commands:
   train, bench (lambda held at 1), c (c.json), info, vreduce (V-reduce-F2c), vramp (V-ramp), vc (V-c), vpair (V-pair-F2c), vcap (V-cap), gstats
-usage (cwd thread0-clothsize, env sourced):
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_f2c.py c --out runs/ptc_mech/f2c_s0/c.json
-  PM_F2C_DEVICES=1,2 python results/ptc_mech/pm_f2c.py bench --steps 500 --out runs/ptc_mech/f2c_s0/bench.json
-  PM_F2C_DEVICES=1,2 python results/ptc_mech/pm_f2c.py train --seed 0 [--resume]
+usage (cwd dino_wm, env sourced):
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_f2c.py c --out runs/ptc_mech/f2c_s0/c.json
+  PM_F2C_DEVICES=1,2 python experiments/ablations/ptc_mech/pm_f2c.py bench --steps 500 --out runs/ptc_mech/f2c_s0/bench.json
+  PM_F2C_DEVICES=1,2 python experiments/ablations/ptc_mech/pm_f2c.py train --seed 0 [--resume]
 """
 import argparse
 import hashlib

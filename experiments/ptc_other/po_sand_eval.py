@@ -1,5 +1,5 @@
-"""PT-C on other datasets, ACWM-Phys Push Sand: the evaluation of PT-C sand and the baseline DINO-WM (design results/lab/design/20261208_ptc_other_datasets/
-design.md 4.1, 6, 12.1-12.2, 15; Lab 2026-12-08; Coder). dino_wm env, GPU (host1's card; CPU for tests), cwd thread0-clothsize (the DINO-WM checkout).
+"""PT-C on other datasets, ACWM-Phys Push Sand: the evaluation of PT-C sand and the baseline DINO-WM (design docs/design/20261208_ptc_other_datasets/
+design.md 4.1, 6, 12.1-12.2, 15; Lab 2026-12-08; Coder). dino_wm env, GPU (host1's card; CPU for tests), cwd dino_wm (the DINO-WM checkout).
 
 Episodes: the baseline's ind_test (group "ind") and ood_test (group "ood") through the October quant tool's path (load_acwm_phys_split with the baseline's
   transform and dataset cells), the first --eps of each (100 as October). Model frames raw 0, 5, .., 60 (13); actions: the dataset's normalized actions
@@ -24,10 +24,10 @@ vrepro (12.2.1): the baseline evaluated the October way (rollout from the real f
   October values of results/acwm_phys/sand_h1f5_quant.json (PO_SAND_QUANT; px_curve model and recon, group "all"); passed when every |r - r_stored| <= 0.01 (k = 1..12;
   the card's difference is written: largest difference) -> <PO_RUNS>/sand/vrepro.json
 Outputs are never overwritten. Nothing but paths and counts is printed.
-usage (cwd thread0-clothsize, env sourced; PO_SAND_STORE, PO_SAND_BASE as for po_sand.py):
-  python results/ptc_other/po_sand_eval.py eval --row PTC --run train_runs/ptc_other/PTC_sand_s0 --step 61170 [--device cuda] [--eps 100] [--bs 10]
-  python results/ptc_other/po_sand_eval.py eval --row DINOWM [--epoch 18]
-  python results/ptc_other/po_sand_eval.py vrepro [--epoch 18]
+usage (cwd dino_wm, env sourced; PO_SAND_STORE, PO_SAND_BASE as for po_sand.py):
+  python experiments/ptc_other/po_sand_eval.py eval --row PTC --run train_runs/ptc_other/PTC_sand_s0 --step 61170 [--device cuda] [--eps 100] [--bs 10]
+  python experiments/ptc_other/po_sand_eval.py eval --row DINOWM [--epoch 18]
+  python experiments/ptc_other/po_sand_eval.py vrepro [--epoch 18]
 """
 import argparse
 import hashlib
@@ -124,9 +124,9 @@ def cmd_eval(a):
     if a.row == "PTC":
         import po_sand_train as PT
         PT.swap()
-        sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+        sys.path.insert(0, str(ROOT / "phdwm" / "core"))
         import lc6p_train as TR
-        sys.path.insert(0, str(ROOT / "results" / "lehami_cloth"))
+        sys.path.insert(0, str(ROOT / "extra" / "lehami_cloth"))
         import lc_eval as LE
         run = Path(a.run)
         rcfg = json.load(open(run / "config.json"))

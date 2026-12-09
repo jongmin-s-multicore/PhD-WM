@@ -94,7 +94,7 @@ def t1():
 
 def make_clustered_work(wroot: Path, n_eps: int = 16) -> Path:
     wroot.mkdir(parents=True)
-    for name in ("results", "thread0-clothsize", "lehami"):
+    for name in ("results", "dino_wm", "lehami"):
         (wroot / name).symlink_to((PILOT_WORK / name).resolve(), target_is_directory=True)
     data = wroot / "data_ssd" / "cloth_mid4"
     cache = data / "cache"
@@ -291,7 +291,7 @@ def t4_pinned_real_queries_with_and_without_evaltok():
 
     ext_work = TD / "outside_no_evaltok"
     ext_work.mkdir()
-    for name in ("results", "thread0-clothsize", "lehami", "runs"):
+    for name in ("results", "dino_wm", "lehami", "runs"):
         (ext_work / name).symlink_to((PILOT_WORK / name).resolve(), target_is_directory=True)
     (ext_work / "data_ssd").mkdir()
     (ext_work / "data_ssd" / "cloth_mid4").symlink_to((PILOT_WORK / "data_ssd" / "cloth_mid4").resolve(), target_is_directory=True)

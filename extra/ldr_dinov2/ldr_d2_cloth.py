@@ -1,6 +1,6 @@
-"""LDR on frozen DINOv2, row D2-cloth: LDR's integrator with PT-C's network on the mid4 cloth tokens (design results/lab/design/20261208_ldr_dinov2/design.md
+"""LDR on frozen DINOv2, row D2-cloth: LDR's integrator with PT-C's network on the mid4 cloth tokens (design docs/design/20261208_ldr_dinov2/design.md
 2, 3.1, 3.5, 4.3, 15.2; the user's request for the cloth baseline, Lab 2026-12-08; Coder2). dino_wm env, GPU (CPU for tests, units and checks), cwd
-thread0-clothsize with repro/env.sh sourced.
+dino_wm with repro/env.sh sourced.
 
 The dynamics are LDR's public code itself (the user's word in the Coder2 session, 2026-12-08 ~16:0xZ, "LDR 써"): every rollout and one step here calls
 LDR.rollout of the public repository <LDR_REPO>/ldr/model.py unchanged (Adobe Research License, noncommercial research only; no line of it is copied, bytecode
@@ -30,10 +30,10 @@ Commands:
   train    the lc6p_train command for D2c (and <out>/mid4_inputs.json as m4_train)
   vrecipe  the run's config.json against C mid4 seed 0's: only the row's fields differ; action embedding, core and the input Linear bit-equal to C's
   eval     --step S: pm_eval eval of one checkpoint;  vframe --step S [--png DIR]: pm_eval vframe;  vframe_eye --step S: pm_eval_v3 vframe_eye
-usage (cwd thread0-clothsize, env sourced):
-  CUDA_VISIBLE_DEVICES= python results/ldr_dinov2/ldr_d2_cloth.py units
-  python results/ldr_dinov2/ldr_d2_cloth.py train --seed 0 [--resume]
-  python results/ldr_dinov2/ldr_d2_cloth.py eval --step 61170
+usage (cwd dino_wm, env sourced):
+  CUDA_VISIBLE_DEVICES= python extra/ldr_dinov2/ldr_d2_cloth.py units
+  python extra/ldr_dinov2/ldr_d2_cloth.py train --seed 0 [--resume]
+  python extra/ldr_dinov2/ldr_d2_cloth.py eval --step 61170
 """
 import hashlib
 import json
@@ -46,7 +46,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
 import ldr_d2 as D2  # noqa: E402  (passed, unchanged: gate, start_state)
 
 ARM = "D2c"
@@ -358,7 +358,7 @@ def cmd_vrecipe(a):
 
 def eval_module():
     """pm_eval (passed) with the row D2c: its setup imports this module and lc6p_eval, whose run_batch becomes d2c_run_batch"""
-    sys.path.insert(0, str(ROOT / "results" / "ptc_mech"))
+    sys.path.insert(0, str(ROOT / "experiments" / "ablations" / "ptc_mech"))
     import pm_eval_v3 as V3                       # eval, vframe (pm_eval's) and vframe_eye
     V1 = V3.V1
     V1.ROWS[ARM] = "ldr_d2_cloth"

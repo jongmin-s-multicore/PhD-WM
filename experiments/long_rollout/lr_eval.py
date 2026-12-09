@@ -1,5 +1,5 @@
 """Long rollout: frames, tokens and pixel counts of the long episodes, the 50-step rollouts of C, M, B, the quantities of design 4-6 and the videos
-(design results/lab/design/20261208_long_rollout/design.md 2-7, 12, 13; Lab 2026-12-08; Coder). dino_wm env, cwd thread0-clothsize with repro/env.sh sourced.
+(design docs/design/20261208_long_rollout/design.md 2-7, 12, 13; Lab 2026-12-08; Coder). dino_wm env, cwd dino_wm with repro/env.sh sourced.
 
 Model frames: raw 0, 5, ..., 275 (56 frames, RAW). k = 1 ... 50 is model frame 3 + k (design 3); the rollouts give frames 4-53.
 Every passed module is imported unchanged: cloth_mid4/m4_mtrain_v2.setup (m4_train.swap: the mid4 token statistics and raw-action file; arm M), lc6p_common
@@ -40,11 +40,11 @@ report (CPU) design 4-6 and 12 for every size with the files present: P_roll(k),
        values.json, tables.md (never overwritten). The verdict sentences are the Designer's and the sealed reading is the Analyst's.
 video  (CPU) design 7: rows 0-1 of a420, ind, a010: GT | B (seed 2) | C (seed 1) | M (seed 1) (the seeds of the mid4 follow-up videos), frames 0-53, drawn
        from the eval files' video tokens; PNG of k = 9, 25, 50. <LR_RUNS>/videos/.
-usage (cwd thread0-clothsize, env sourced):
-  python $DINO_WORK/results/long_rollout/lr_eval.py prep [--sizes ...] [--device cuda] [--workers 8]
-  python $DINO_WORK/results/long_rollout/lr_eval.py eval --row C --seed 0 [--device cuda]
-  CUDA_VISIBLE_DEVICES= python $DINO_WORK/results/long_rollout/lr_eval.py report
-  CUDA_VISIBLE_DEVICES= python $DINO_WORK/results/long_rollout/lr_eval.py video
+usage (cwd dino_wm, env sourced):
+  python $DINO_WORK/experiments/long_rollout/lr_eval.py prep [--sizes ...] [--device cuda] [--workers 8]
+  python $DINO_WORK/experiments/long_rollout/lr_eval.py eval --row C --seed 0 [--device cuda]
+  CUDA_VISIBLE_DEVICES= python $DINO_WORK/experiments/long_rollout/lr_eval.py report
+  CUDA_VISIBLE_DEVICES= python $DINO_WORK/experiments/long_rollout/lr_eval.py video
 """
 import argparse
 import glob
@@ -60,7 +60,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
 LR_DATA = Path(os.environ.get("LR_DATA") or "$DATA/data/cloth_sim_long/gen")
 LR_STORE = Path(os.environ.get("LR_STORE") or ROOT / "data_ssd" / "long_rollout")
 LR_RUNS = Path(os.environ.get("LR_RUNS") or ROOT / "runs" / "long_rollout")
@@ -103,7 +103,7 @@ def env_setup():
     import m4_mtrain_v2 as T
     P, LT, MM = T.setup()
     TC = P.dino_env()
-    sys.path.insert(0, str(P.ROOT / "results" / "phdwm"))
+    sys.path.insert(0, str(P.ROOT / "phdwm" / "core"))
     import lc6p_train as TR
     return P, TR, MM, TC, T
 
@@ -290,7 +290,7 @@ class Row:
             self.mean, self.std = torch.tensor(rec["mean"]), torch.tensor(rec["std"])
             self.st = TR.Standardize(self.cfg["kind"], dev)
             self.MM = MM
-            sys.path.insert(0, str(P.ROOT / "results" / "lehami_cloth"))
+            sys.path.insert(0, str(P.ROOT / "extra" / "lehami_cloth"))
             import lc_eval as LE
             self.LE = LE
         else:
@@ -620,7 +620,7 @@ def tables(V):
 def cmd_video(a):
     import torch
     P, TR, MM, TC, T = env_setup()
-    sys.path.insert(0, str(P.ROOT / "results" / "video_tools"))
+    sys.path.insert(0, str(P.ROOT / "experiments" / "video_tools"))
     import vt_cloth as VT
     import lc6p_decoder as D
     import lc6p_vread as VR

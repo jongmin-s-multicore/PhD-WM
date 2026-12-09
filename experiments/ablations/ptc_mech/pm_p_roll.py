@@ -1,5 +1,5 @@
 """PT-C mechanism, candidate P: the rollouts again with their tokens, V-rerun, and M3's oracle rollouts (design
-results/lab/design/20261208_ptc_mechanism/design.md 29.1, 29.5, 29.7, 51; Lab's order 2026-12-08; Coder). dino_wm env, CPU, one condition per process
+docs/design/20261208_ptc_mechanism/design.md 29.1, 29.5, 29.7, 51; Lab's order 2026-12-08; Coder). dino_wm env, CPU, one condition per process
 (mid4 runs under m4_mtrain_v2's mid4 swap; nine does not).
 
 Rows (29.1, 51.11): label -> checkpoint
@@ -30,7 +30,7 @@ Commands:
           real tokens; C: differences of lehami p_interp_series (fd_dt 1) of the real frames (51.1, 51.2). -> p/m3/<row>.npz (px/<variant>/<set> (20, 13),
           z1/<variant>/ind and z1/copy/ind (20, 13); variants orig, w, r0..r4) and p/m3/<row>.json (random_dirs_sha256, w sha256)
   voracle V-oracle (29.7): with the replacement's real value set to the model's own value, the oracle rollout is bit-equal to the plain rollout (one row, a420)
-usage: CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_p_roll.py roll --cond mid4 --row C_s0 [--threads 8] [--workers 4] [--max_eps N --out DIR]
+usage: CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_p_roll.py roll --cond mid4 --row C_s0 [--threads 8] [--workers 4] [--max_eps N --out DIR]
 """
 import argparse
 import hashlib
@@ -120,9 +120,9 @@ def setup(cond):
         if _S["cond"] != cond:
             raise SystemExit("one condition per process")
         return _S
-    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
-    sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
-    sys.path.insert(0, str(ROOT / "results" / "ptc_split"))
+    sys.path.insert(0, str(ROOT / "phdwm" / "core"))
+    sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
+    sys.path.insert(0, str(ROOT / "experiments" / "ablations" / "ptc_split"))
     sys.path.insert(0, str(HERE))
     if cond == "mid4":
         import pm_cpu as PC

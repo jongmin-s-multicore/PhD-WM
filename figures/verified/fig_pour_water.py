@@ -1,5 +1,5 @@
 """Paper figure 2 of 2026-12-09 verified results: ACWM-Phys Pour Water (box band, steps 50-59).
-Values are read strictly from the sealed reading JSON results/lab/analysis/ptc_other_datasets/po_read_20261209T015658Z.json (sha8 80d40a6d).
+Values are read strictly from the sealed reading JSON docs/analysis/ptc_other_datasets/po_read_20261209T015658Z.json (sha8 80d40a6d).
 Layout:
   (a) Retention R-bar of DINO-WM vs PT-C (seed 0) with Real = 1 reference line, for Both rollout (verdict) and one-step (narrative)
       across High water (judged, n=24) and Low water (secondary, n=26).
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import figcommon as F  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-SEALED = F.ROOT / "results" / "lab" / "analysis" / "ptc_other_datasets" / "po_read_20261209T015658Z.json"
+SEALED = F.ROOT / "extra" / "lab" / "analysis" / "ptc_other_datasets" / "po_read_20261209T015658Z.json"
 SEALED_SHA8 = "80d40a6d"
 POUR_KEY = "Pour Water (16, 따로 적는 줄)"
 GROUPS = (("band high", "High water\n(judged)"), ("band low", "Low water\n(secondary)"))

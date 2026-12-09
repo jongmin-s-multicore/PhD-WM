@@ -1,6 +1,6 @@
 """Frames of the long rollout videos without labels, for the appendix figure.
 
-Runs results/long_rollout/lr_eval.py video unchanged (same seeds B s2, C s1, M s1, same decoders and
+Runs experiments/long_rollout/lr_eval.py video unchanged (same seeds B s2, C s1, M s1, same decoders and
 episodes), with the label boxes turned off, and saves the raw frames to out/long_frames.npz.
 CPU only. Check: outside the label boxes the frames equal the published PNGs (runs/long_rollout/videos/png).
 """
@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path("$DINO_WORK")
-sys.path.insert(0, str(ROOT / "results" / "long_rollout"))
-sys.path.insert(0, str(ROOT / "results" / "video_tools"))
+sys.path.insert(0, str(ROOT / "experiments" / "long_rollout"))
+sys.path.insert(0, str(ROOT / "experiments" / "video_tools"))
 import lr_eval as LE  # noqa: E402
 
 FR = {}

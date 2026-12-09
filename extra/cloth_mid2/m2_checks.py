@@ -1,4 +1,4 @@
-"""cloth mid2 (design results/lab/design/20261207_cloth_mid4_followup/design.md 17.2, 17.3, 1c9ccd2f; Lab 2026-12-07; Coder): V-seed-C2 and the B-mid2 command
+"""cloth mid2 (design docs/design/20261207_cloth_mid4_followup/design.md 17.2, 17.3, 1c9ccd2f; Lab 2026-12-07; Coder): V-seed-C2 and the B-mid2 command
 with V-cmd-B2. Standard library; CPU. Prints flags and key names, no value.
 
 vseed2   V-seed-C2: train_runs/cloth_mid2/PTC_s0/config.json against train_runs/cloth_mid4/PTC_s0/config.json: only the keys that follow from the list, the statistics,
@@ -8,15 +8,15 @@ vseed2   V-seed-C2: train_runs/cloth_mid2/PTC_s0/config.json against train_runs/
 bcmd     the B-mid2 command (17.2): the seed-0 command of B (the "seed 0 command:" line of runs/lab/cloth_mid4_seeds03/train.log) split into arguments, with the out
          folder (third positional), --extra_split a080_train,a125_train and --tag mid2 changed; written to <out>/cmd.json (argv, the reference argv, the arguments
          that differ). V-cmd-B2 part 1: only those arguments differ (and --seeds is 0 on both sides).
-         Part 3: the sha256 of predictor_multi.py and predictor_long.py now. B's log holds no sha of them; the log names the work tree thread0-clothsize at
+         Part 3: the sha256 of predictor_multi.py and predictor_long.py now. B's log holds no sha of them; the log names the work tree dino_wm at
          c082eb6 and both files carry uncommitted changes (the --base_train rule B used is in them); their modification times are written next to B's start
          time (17.3: "같지 않으면 차를 적고 Engineer 가 정한다").
 blist    V-cmd-B2 part 2: the list file of predictor_multi.py --list_only (<out dir>/train_cloth_sim_h1f5_mid2_split.json) against the mid4 split file: splits a080_train
          and a125_train with the same train lists (950 each, names in order), no other split, base_train none. Exit 0 / 3 / 2.
 usage:
-  python results/cloth_mid2/m2_checks.py vseed2 --run train_runs/cloth_mid2/PTC_s0 --out runs/cloth_mid2/stage1/v_seed_c2.json
-  python results/cloth_mid2/m2_checks.py bcmd --out runs/cloth_mid2/b_train
-  python results/cloth_mid2/m2_checks.py blist --split runs/cloth_mid2/b_train/out/train_cloth_sim_h1f5_mid2_split.json --out runs/cloth_mid2/b_train/v_cmd_b2.json
+  python extra/cloth_mid2/m2_checks.py vseed2 --run train_runs/cloth_mid2/PTC_s0 --out runs/cloth_mid2/stage1/v_seed_c2.json
+  python extra/cloth_mid2/m2_checks.py bcmd --out runs/cloth_mid2/b_train
+  python extra/cloth_mid2/m2_checks.py blist --split runs/cloth_mid2/b_train/out/train_cloth_sim_h1f5_mid2_split.json --out runs/cloth_mid2/b_train/v_cmd_b2.json
 """
 import argparse
 import hashlib
@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 REF_LOG = Path(os.environ.get("M2_B_LOG") or ROOT / "runs" / "lab" / "cloth_mid4_seeds03" / "train.log")
 SPLIT4 = Path(os.environ.get("M2_MID4_SPLIT") or ROOT / "runs/lab/cloth_mid4_seeds03/train/out/train_cloth_sim_h1f5_mid4_split.json")
-REPO = Path(os.environ.get("M2_REPO") or ROOT / "thread0-clothsize")
+REPO = Path(os.environ.get("M2_REPO") or ROOT / "dino_wm")
 C_KEYS = {"cache_index_sha256", "stats_sha256", "action", "action_pairing", "clips", "train_clips", "val_clips", "started_utc", "device", "host"}
 I_KEYS = {"cache", "cache_index_sha256", "train_list", "V-list", "stats", "stats_sha256", "actions_h5", "actions_h5_sha256", "actions_json_sha256", "utc"}
 NEW = {"--extra_split": "a080_train,a125_train", "--tag": "mid2"}
@@ -140,7 +140,7 @@ def cmd_bcmd(a):
     out = Path(a.out)
     fresh(out / "cmd.json")
     ref = ref_argv()
-    new = mid2_argv(ref, out.resolve() / "out")                     # absolute: the trainer runs with cwd thread0-clothsize
+    new = mid2_argv(ref, out.resolve() / "out")                     # absolute: the trainer runs with cwd dino_wm
     p0, o0 = opt_pairs(ref)
     p1, o1 = opt_pairs(new)
     dpos = [i for i in range(max(len(p0), len(p1))) if (p0[i:i + 1] != p1[i:i + 1])]

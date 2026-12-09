@@ -1,5 +1,5 @@
 #!/bin/bash
-# run_gen_sand.sh: sand_sim generation (gen_sand.py; design results/lab/design/20261209_multi_amount). Coder0, 2026-12-08.
+# run_gen_sand.sh: sand_sim generation (gen_sand.py; design docs/design/20261209_multi_amount). Coder0, 2026-12-08.
 #   smoke  gen_sand.py --smoke (per amount SS_PER episodes) into $SS_OUT/smoke -> checks.json
 #   gen    SS_WORKERS (2) workers with claim files over SS_SPLITS (all 17) into SS_DATA; then status and merge (metadata.pt per split that is complete);
 #          marker $SS_OUT/GEN_DONE_<host>_<tag> ("0 <UTC> complete|partial") or GEN_FAILED_<host>_<tag>
@@ -7,14 +7,14 @@
 # Settings: SS_ROOT ($DINO_WORK), SS_DATA ($DATA/data/sand_sim), SS_OUT ($SS_ROOT/runs/sand_sim/gen), SS_SPLITS, SS_N (per split,
 #   default the S counts; SS_FULL=1 for the full counts), SS_WORKERS, SS_TAG (gpu index), SS_PER (20), SS_PY (python of the dino_wm env),
 #   SS_PYFLEX ($SS_ROOT/tools/pyflex_sand/PyFleX). ffmpeg must be on PATH.
-# usage: tmux new -d -s sand-gen 'CUDA_VISIBLE_DEVICES=0 EGL_GPU=0 bash <root>/results/sand_sim/run_gen_sand.sh gen 2>&1 | tee -a <log>'
+# usage: tmux new -d -s sand-gen 'CUDA_VISIBLE_DEVICES=0 EGL_GPU=0 bash <root>/experiments/sand_sim/run_gen_sand.sh gen 2>&1 | tee -a <log>'
 ROOT=${SS_ROOT:-$DINO_WORK}
 MODE=${1:-}
 DATA=${SS_DATA:-$DATA/data/sand_sim}
 OUT=${SS_OUT:-$ROOT/runs/sand_sim/gen}
 PYBIN=${SS_PY:-$ROOT/envs/dino_wm/bin/python}
 PF=${SS_PYFLEX:-$ROOT/tools/pyflex_sand/PyFleX}
-GEN=$ROOT/results/sand_sim/gen_sand.py
+GEN=$ROOT/experiments/sand_sim/gen_sand.py
 NW=${SS_WORKERS:-2}
 case $MODE in smoke|gen) ;; *) echo "usage: run_gen_sand.sh smoke|gen"; exit 2 ;; esac
 say() { echo "$(date -u +%FT%TZ) $*"; }

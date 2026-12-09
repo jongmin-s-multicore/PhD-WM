@@ -6,8 +6,8 @@ statistics (zeros and ones) and a made-up PT-C run (initial weights of seed 0), 
   3 a stored npz whose z1 is changed in one cell: exit 3 and nothing written; a stored npz with another checkpoint sha256: stops
   4 report on six made-up zroll files: per-row means, zroll / copy3, the per-step means and PT-C - DINO-WM with its bootstrap equal an own computation
   5 run_po_sand_zroll.sh with a fake python: all six rows and report then ZROLL_DONE; a failing row -> STOP_zroll_check; a missing stored npz -> STOP_zroll_eval
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_other/tests/test_po_sand_zroll.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ptc_other/tests/test_po_sand_zroll.py
 """
 import hashlib
 import json
@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="po_sand_zroll_", dir=base))
 STORE, RUNS = TD / "store", TD / "runs"

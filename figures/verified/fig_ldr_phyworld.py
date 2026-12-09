@@ -1,5 +1,5 @@
 """Paper figure 3 of 2026-12-09 verified results: LDR on PhyWorld fast balls (one-step and rollout).
-Values are read strictly from the sealed reading JSON results/lab/analysis/ldr_dinov2/ldr_read_20261209T015613Z.json (sha8 6b43d94f).
+Values are read strictly from the sealed reading JSON docs/analysis/ldr_dinov2/ldr_read_20261209T015613Z.json (sha8 6b43d94f).
 Layout:
   (a) Public LDR checkpoint L0 on the authors' fast-ball clips (|v| > 4, n=88): rollout mean speed (k=1..10) and k=10 speed (n=51)
       against Real = gt_mean_abs (5.291) and the training range upper edge (4.0).
@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import figcommon as F  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-SEALED = F.ROOT / "results" / "lab" / "analysis" / "ldr_dinov2" / "ldr_read_20261209T015613Z.json"
+SEALED = F.ROOT / "extra" / "lab" / "analysis" / "ldr_dinov2" / "ldr_read_20261209T015613Z.json"
 SEALED_SHA8 = "6b43d94f"
 
 

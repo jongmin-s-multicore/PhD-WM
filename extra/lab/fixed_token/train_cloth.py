@@ -1,6 +1,6 @@
-"""FT2: the cloth_sim trainer of the fixed context token design (design 6, 7, 13; Engineer's criteria results/lab/shared/engineer/20261127_fixed_token.md FT2; Coder 2026-11-27).
+"""FT2: the cloth_sim trainer of the fixed context token design (design 6, 7, 13; Engineer's criteria extra/lab/shared/engineer/20261127_fixed_token.md FT2; Coder 2026-11-27).
 
-A new file. The recipe is that of all9-lr (thread0-clothsize/repro/colab/predictor_multi_lr.py, sha256 0cfb332a92577bac..., run with the command of
+A new file. The recipe is that of all9-lr (dino_wm/repro/colab/predictor_multi_lr.py, sha256 0cfb332a92577bac..., run with the command of
 runs/lab/size_law/train/place_all9lr_s1.json): batch 24, 30 epochs of 4,125 optimizer steps (123,750 steps), AdamW predictor 5e-5 and AdamW of the action and
 proprio encoders 5e-4, both x 0.1 once at the start of epoch 16, TF32 and bf16 autocast, the training list of all9-lr (3,781 episodes: 421 of ind_train,
 420 of each of the eight other sizes; read from that run's split file), the action statistics of ind_train, the batch order a permutation of all windows

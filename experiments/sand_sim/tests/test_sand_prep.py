@@ -1,4 +1,4 @@
-"""Test of sand_prep.py and sand_train.py (design 20261209_multi_amount; Coder0 2026-12-08). CPU, dino_wm env, cwd thread0-clothsize: made-up raw splits
+"""Test of sand_prep.py and sand_train.py (design 20261209_multi_amount; Coder0 2026-12-08). CPU, dino_wm env, cwd dino_wm: made-up raw splits
 (65-frame 64 x 64 mp4, (64, 3) actions), two episodes per split. Outputs in a temporary folder. No result value is printed.
   1 SHA256SUMS_sand_prep holds the files
   2 roots / vlist / actions for both rows: symlinked episodes, metadata.pt (float32 (64, 3), source fields), V-list passed, h5 layout and json episodes
@@ -8,8 +8,8 @@
   6 dino_model: a freshly built model's weights saved in predictor_multi's form load strictly, and rollout from one frame of tokens with 9 actions gives (1, 10)
     frames
   7 dec: dec_tokens (14 x 13, 196, 384), dec_frames uint8 (.., 224, 224, 3), index (amount order a050 first), DEC_DONE
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/sand_sim/tests/test_sand_prep.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/sand_sim/tests/test_sand_prep.py
 """
 import json
 import os
@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 SS = HERE.parent
 ROOT = SS.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="sand_prep_", dir=base))
 RAW, STORE = TD / "raw", TD / "store"

@@ -1,9 +1,9 @@
 """Experiment videos on cloth: GT | DINO-WM all9-lr s1 e30 | PT-C s0 e30 | the experiment's arms, a rollout version and a one-step version, with PNG frames of
 steps 4, 8, 12 (the user's rule via Lab, 2026-12-05: every closed experiment gets these videos; Engineer checks the values, Analyst reads the frames). Coder 2026-12-05.
-dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). Pictures only; no verdict uses them.
+dino_wm env, cwd dino_wm with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). Pictures only; no verdict uses them.
 
-Imported unchanged: results/size_dynamics/videos_onestep/onestep_videos.py (OnePT, OneDino, change_rows, sd_compare, SETS, SD_DIRS, SD_FILE),
-results/phdwm/lc6p_videos.py (score412, rel_max, the LC video helpers), results/video_tools/vt_png.py (save_png).
+Imported unchanged: extra/size_dynamics/videos_onestep/onestep_videos.py (OnePT, OneDino, change_rows, sd_compare, SETS, SD_DIRS, SD_FILE),
+phdwm/core/lc6p_videos.py (score412, rel_max, the LC video helpers), experiments/video_tools/vt_png.py (save_png).
 Episodes: onestep_videos.SETS (ln1/a010 rows 0, 50; nine/a026 0; nine/ind 0, 50; nine/a248 0; pr420/a420 0, 50).
 Every model panel is drawn by LC6-patch's shared decoder pair D_(n mod 2) (lc6p_vread.draw); frames 0-3 of a model panel are the real evaluation tokens (DINO-WM:
   its encode_obs of the real frames, as the earlier videos).
@@ -28,7 +28,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "size_dynamics" / "videos_onestep"))
+sys.path.insert(0, str(ROOT / "extra" / "size_dynamics" / "videos_onestep"))
 sys.path.insert(0, str(HERE))
 import onestep_videos as OV  # noqa: E402
 import vt_png  # noqa: E402
@@ -250,7 +250,7 @@ def readme(V_):
     fm = lambda x: "–" if x is None else (f"{x:.1e}" if isinstance(x, float) else str(x))
     pn = V_["panels"][1:]
     L_ = [f"# {V_['title']}", "",
-          f"칸: {' | '.join(V_['panels'])}, 224 px 씩. `results/video_tools/vt_cloth.py` 로 만들었다. 판정에 쓰지 않는 그림이다.", "",
+          f"칸: {' | '.join(V_['panels'])}, 224 px 씩. `experiments/video_tools/vt_cloth.py` 로 만들었다. 판정에 쓰지 않는 그림이다.", "",
           "- `rollout/`: frame 0–3 은 실제, frame 4–12 는 model 이 자기 출력을 이어 쓴 rollout 이다.",
           "- `onestep/`: frame 4–12 는 실제 context 에서 낸 one step 이다. 둘째 줄은 변화 그림이다: |그린 frame k − 실제 frame k−1 을 같은 decoder 로 그린 것|. GT 칸은 실제 변화다.",
           "- 모든 model 칸은 LC6-patch 의 함께 쓰는 decoder 쌍으로 그린다 (episode 번호 n 은 D_(n mod 2)). model 칸의 frame 0–3 은 실제 token 을 그린 것이다 (DINO-WM 은 실제 frame 의 encode_obs).",

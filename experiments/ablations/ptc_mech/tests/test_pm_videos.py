@@ -1,12 +1,12 @@
-"""Test of the mechanism videos (pm_videos.py; design results/lab/design/20261208_ptc_mechanism/design.md 8; Coder 2026-12-08). CPU, small: one episode
+"""Test of the mechanism videos (pm_videos.py; design docs/design/20261208_ptc_mechanism/design.md 8; Coder 2026-12-08). CPU, small: one episode
 per board, drawn from the stored evaluation files. Outputs in a temporary folder. No result value is printed.
   1 SHA256SUMS_pm_videos holds the three files
   2 row_panels: the order of design 8; a row whose label is not in dino_pm.npz goes to "missing" with its reason; an empty pm_runs folder leaves E3-E5 missing
   3 e2_panels stops when an E2 file's meta pair_sha256 differs from the C file
   4 one episode per board: videos.json (boards rows and e2, panels, missing, checkpoints, not_drawn 2.48x), one mp4 and three PNGs per board, the PNGs equal
     to their arrays, the GT px equal to counts.npz, every check key present; a second run into the same folder stops (never overwritten)
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_videos.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_videos.py
 """
 import json
 import os
@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_videos_", dir=base))
 FAILS, N = [], [0]

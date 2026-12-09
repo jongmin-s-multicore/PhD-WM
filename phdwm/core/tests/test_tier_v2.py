@@ -11,7 +11,7 @@ lc6p_train.step_fn like the real bench and returns made-up speeds) and a made-up
   6. run_stage1_v2.sh differs from run_stage1.sh only in the header lines, the start line and the tier call; run with a stand-in python (seed 1, tier.json, PLAN_OK and
      every arm's TRAIN_DONE in place, no tier_seed1.json): lc6p_tier_v2.py is called once with --out tier_seed1.json, lc6p_train.py tier never; the chain ends.
   7. with CUDA only (skipped on the CPU): find_gpu finds this process's GPU by its pid and smi_query reads it (free <= total, this pid listed).
-  CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/phdwm/tests/test_tier_v2.py
+  CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I phdwm/core/tests/test_tier_v2.py
 """
 import difflib
 import json
@@ -185,10 +185,10 @@ def shell():
     check("run_stage1_v2.sh differs from run_stage1.sh only in header lines, the start line and the tier call", ok, f"-{len(removed)} +{len(added)}")
     R = TD / "root"
     S1, TRD = R / "runs" / "phdwm" / "stage1", R / "train_runs" / "phdwm"
-    for d in (S1, R / "runs" / "phdwm" / "stage0", R / "thread0-clothsize" / "repro", R / "bin"):
+    for d in (S1, R / "runs" / "phdwm" / "stage0", R / "dino_wm" / "repro", R / "bin"):
         d.mkdir(parents=True, exist_ok=True)
     (R / "runs" / "phdwm" / "stage0" / "STAGE0_DONE").write_text("x")
-    (R / "thread0-clothsize" / "repro" / "env.sh").write_text("")
+    (R / "dino_wm" / "repro" / "env.sh").write_text("")
     LT.P.write_json(S1 / "tier.json", {"chosen": {"tier": 2, "batch": 12, "clip": 13, "self_fed": 7}})
     (S1 / "PLAN_OK").write_text("x")
     for k in ("PVA", "PVB", "PVC", "PTC", "PTA", "PTB"):

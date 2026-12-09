@@ -3,11 +3,11 @@
 # arm PT-A, which ran out of memory on the RTX 3060 (Hardware 2026-12-08 06:44Z); the bench file is sand/bench_c.json. Everything else is the first version.
 # First version's header:
 # PT-C on other datasets, ACWM-Phys Push Sand: the inputs, the checks and the training of PT-C (sand) on host1's RTX 3060 (design
-# results/lab/design/20261208_ptc_other_datasets/design.md 2, 3, 5, 6, 12.2.3; Lab 2026-12-08; Coder 2026-12-08). The evaluation of the two rows comes in a later
-# file. The LC6-patch files (results/phdwm) are called unchanged; po_sand.py makes the inputs, po_sand_train.py swaps them in. Run by Hardware in tmux:
+# docs/design/20261208_ptc_other_datasets/design.md 2, 3, 5, 6, 12.2.3; Lab 2026-12-08; Coder 2026-12-08). The evaluation of the two rows comes in a later
+# file. The LC6-patch files (phdwm/core) are called unchanged; po_sand.py makes the inputs, po_sand_train.py swaps them in. Run by Hardware in tmux:
 #   tmux new -d -s po-sand 'PO_ROOT=.. PO_SAND_STORE=.. PO_SAND_DATA=.. PO_RUNS=.. PO_TRAIN_RUNS=.. PO_PY=.. FT_REPO_CLOTH=.. LP_ROOT=.. TORCH_HOME=.. \
-#     CUDA_VISIBLE_DEVICES=0 bash <code root>/results/ptc_other/run_po_sand_v2.sh 0 2>&1 | tee -a <log>'
-# Paths (environment): PO_ROOT the code root (results/, thread0-clothsize/); PO_SAND_STORE the inputs (split, actions, cache about 16 GB, statistics);
+#     CUDA_VISIBLE_DEVICES=0 bash <code root>/experiments/ptc_other/run_po_sand_v2.sh 0 2>&1 | tee -a <log>'
+# Paths (environment): PO_ROOT the code root (results/, dino_wm/); PO_SAND_STORE the inputs (split, actions, cache about 16 GB, statistics);
 #   PO_SAND_DATA ACWM-Phys push_sand (ind_train, ind_test, ood_test; else hydra.yaml's data_path); PO_SAND_BASE the baseline run folder with hydra.yaml
 #   (default <root>/train_runs/outputs/train_sand_h1f5); PO_RUNS (default <root>/runs/ptc_other), PO_TRAIN_RUNS (default <root>/train_runs/ptc_other);
 #   FT_REPO_CLOTH the DINO-WM checkout; LP_ROOT the root lc6p_common reads; TORCH_HOME the DINOv2 hub cache; PO_PY the python.

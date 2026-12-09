@@ -1,4 +1,4 @@
-"""multi-amount: descriptive tables over one or two training seeds, sand_sim or water_sim (design results/lab/design/20261209_multi_amount 4, 36.2, 36.3;
+"""multi-amount: descriptive tables over one or two training seeds, sand_sim or water_sim (design docs/design/20261209_multi_amount 4, 36.2, 36.3;
 Lab 2026-12-09; Coder1). The verdicts are the sealed reader's (the Analyst): this report writes no mark and no verdict.
 usage: python ma_report_seeds.py --env sand|water --seed0 <dir> [--seed1 <dir>] --out <dir> [--spill spill.json]      (numpy only; never overwritten)
   <dir> holds eval/<ROW>_e<k>.npz of ma_eval.py / ma_eval_v2.py (sand seed 0: runs/multi_amount/sand, seed 1: runs/multi_amount/sand/seed1).

@@ -1,24 +1,24 @@
-"""sand_sim training of PT-C and the DINO-WM model of the evaluation (design results/lab/design/20261209_multi_amount, 3; Coder0 2026-12-08). dino_wm env, GPU.
+"""sand_sim training of PT-C and the DINO-WM model of the evaluation (design docs/design/20261209_multi_amount, 3; Coder0 2026-12-08). dino_wm env, GPU.
 
-PT-C: results/phdwm/lc6p_train.py (passed, unchanged) with its own commands, after swapping only the data-defined inputs of a row (sand_prep.py):
+PT-C: phdwm/core/lc6p_train.py (passed, unchanged) with its own commands, after swapping only the data-defined inputs of a row (sand_prep.py):
   LC6P_CACHE -> STORE/<row>/cache, LC6P_STATS -> STORE/<row>/token_stats.npz (lc6p_stats.py stats on that cache, unchanged),
   lc6p_common.TRAIN_H5 / TRAIN_JSON -> STORE/<row>/sand_actions.h5 / .json, lc6p_models.ACT_IN 30 -> 15 (3 action dimensions x frameskip 5).
   lc6p_train.action_table z-scores the row's own h5 rows (design 3: the row's training list). The recipe is cloth mid4 C's (PT arm C, clips of 13, 61,170 steps,
   batch 8, AdamW 5e-5 wd 1e-3, warm-up 1 % then cosine, clip 1.0, fp32, checkpoints 53,014 / 55,053 / 57,092 / 59,131 / 61,170).
   Before training, <out>/sand_inputs.json records the swapped inputs and their sha256. check_action_pairing's one-frame-shift test can read false for a dimension
   that is often exactly 0 (the board does not turn while it moves); it is recorded in config.json and does not stop the training.
-DINO-WM: thread0-clothsize/repro/colab/predictor_multi.py (unchanged), the cloth mid4 B recipe (from scratch, batch 24, TF32 + bf16, 15 x 4,125 steps), on
+DINO-WM: dino_wm/repro/colab/predictor_multi.py (unchanged), the cloth mid4 B recipe (from scratch, batch 24, TF32 + bf16, 15 x 4,125 steps), on
   STORE/<row>/slim.pt:
-    cd thread0-clothsize && python repro/colab/predictor_multi.py STORE/<row>/slim.pt STORE/roots <root>/train_runs/multi_amount/DINOWM_sand_<row> \
+    cd dino_wm && python repro/colab/predictor_multi.py STORE/<row>/slim.pt STORE/roots <root>/train_runs/multi_amount/DINOWM_sand_<row> \
         --seeds 0 --devices cuda:0 --token_devices cuda:0,cpu --tf32 --amp --workers 8 --epochs 14,15 --ref_epoch_steps 4125 --val_every 5 \
         --held_out_max 0 --tag <row>
   -> train_sand_sim_h1f5_<row>_s0_ep14.pt, _ep15.pt (predictor, action_encoder, proprio_encoder).
 dino_model(row, weights, device) builds that model (CachedTokens in the encoder's place: its visual input is DINOv2 tokens) and returns (model, action_mean,
   action_std) for the evaluation.
-usage (cwd thread0-clothsize, env sourced; SAND_STORE):
-  python results/sand_sim/sand_train.py train --row single --kind PT --arm C --seed 0 --batch 8 --clip 13 --out train_runs/multi_amount/PTC_sand_single_s0
-  python results/sand_sim/sand_train.py stats --row single           (the token statistics of the row's cache)
-  python results/sand_sim/sand_train.py bench --row single --batch 8 --clip 13 --steps 500 --out runs/sand_sim/bench_ptc_single.json
+usage (cwd dino_wm, env sourced; SAND_STORE):
+  python experiments/sand_sim/sand_train.py train --row single --kind PT --arm C --seed 0 --batch 8 --clip 13 --out train_runs/multi_amount/PTC_sand_single_s0
+  python experiments/sand_sim/sand_train.py stats --row single           (the token statistics of the row's cache)
+  python experiments/sand_sim/sand_train.py bench --row single --batch 8 --clip 13 --steps 500 --out runs/sand_sim/bench_ptc_single.json
 """
 import json
 import os
@@ -128,7 +128,7 @@ def dino_model(row, weights, device):
     m.action_encoder.load_state_dict(W["action_encoder"])
     m.proprio_encoder.load_state_dict(W["proprio_encoder"])
     m = m.to(device)
-    m.eval()                                      # VWorldModel.eval() returns None (thread0-clothsize models/visual_world_model.py)
+    m.eval()                                      # VWorldModel.eval() returns None (dino_wm models/visual_world_model.py)
     return m, S["action_mean"], S["action_std"]
 
 

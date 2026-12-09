@@ -12,8 +12,8 @@
     last_step with LOG_KEYS + grad_norm
   6 run_pm_outside_v2.sh with a fake python for the row modules: F2c not finite at 1,2 -> devices 1,2,3 through pm_f2c_v2.py bench, devices.json attempts
     (2) and f2c_vbench.json (added_device 3); F2c finite at 1,2 -> one attempt; a changed c.json stops the row (OUT_FAILED step 2); E3 end to end
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_outside_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_outside_v2.py
 """
 import hashlib
 import json
@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_outside_v2_", dir=base))
 FAILS, N = [], [0]
@@ -236,7 +236,7 @@ def space(name, c_bytes=None):
     (w / "results").mkdir(parents=True)
     for r in ("ptc_mech", "cloth_mid4", "phdwm", "lehami_diss", "ptc_split"):
         os.symlink(ROOT / "results" / r, w / "results" / r)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     refs = w / "outside_refs"
     refs.mkdir()
     shutil.copyfile(C_REF, refs / "f2c_c.json")

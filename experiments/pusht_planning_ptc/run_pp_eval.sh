@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# PushT planning, PT-C against D-eq: evaluation (design results/lab/design/20261206_pusht_planning_ptc/design.md, 5-9, 15, 16; Coder 2026-12-06).
+# PushT planning, PT-C against D-eq: evaluation (design docs/design/20261206_pusht_planning_ptc/design.md, 5-9, 15, 16; Coder 2026-12-06).
 # Run by Hardware in tmux, one stage per call, after the trainings (it waits for runs/pusht_planning_ptc/stage1/STAGE1_DONE or PTC_DIVERGED):
-#   tmux new -d -s pp-prep 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/pusht_planning_ptc/run_pp_eval.sh prep 2>&1 | tee -a $DINO_WORK/runs/pusht_planning_ptc/eval_prep.log'
-#   tmux new -d -s pp-A    'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/pusht_planning_ptc/run_pp_eval.sh A 2>&1 | tee -a $DINO_WORK/runs/pusht_planning_ptc/eval_A.log'
+#   tmux new -d -s pp-prep 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/experiments/pusht_planning_ptc/run_pp_eval.sh prep 2>&1 | tee -a $DINO_WORK/runs/pusht_planning_ptc/eval_prep.log'
+#   tmux new -d -s pp-A    'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/experiments/pusht_planning_ptc/run_pp_eval.sh A 2>&1 | tee -a $DINO_WORK/runs/pusht_planning_ptc/eval_A.log'
 #   (B, C and report the same way; design 7: the two rows of a cell run in one call, so on one card; cells may use different cards)
 # Stages (each output is skipped when it exists):
 #   prep    goal files A, B, C and A10 (the first 10 of A, for V-pub) (CPU); V-ptc on the trained PT-C; V-pub: plan.py (wrapped, re-seeded) and pp_plan.py --row pub
@@ -17,7 +17,7 @@
 set -u
 STAGE=${1:?stage: prep, A, B, C or report}
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/pusht_planning_ptc
+HERE=$W/experiments/pusht_planning_ptc
 R=$W/runs/pusht_planning_ptc
 TG=$R/targets
 PL=$R/plan

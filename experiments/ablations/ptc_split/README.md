@@ -5,7 +5,7 @@
 - R-TF: PT-C 와 같은 network 와 (q, p) 입력, loss 만 teacher forcing.
 - R-TF-q: q 하나의 입력, teacher forcing, q 의 MSE.
 
-설계는 `results/lab/design/20261202_ptc_recipe_split/design.md` 이다. 10 절까지 있는 판 (b4bf2d9f) 을 읽었다. Engineer 기준은 `results/lab/shared/engineer/20261202_ptc_recipe_split.md` (C1–C10, 10 절을 넣은 판 66b6edbf) 이다. 이 code 로 낸 값은 아직 없다. 시험은 만든 token, cache, decoder, weight 로만 했다.
+설계는 `docs/design/20261202_ptc_recipe_split/design.md` 이다. 10 절까지 있는 판 (b4bf2d9f) 을 읽었다. Engineer 기준은 `extra/lab/shared/engineer/20261202_ptc_recipe_split.md` (C1–C10, 10 절을 넣은 판 66b6edbf) 이다. 이 code 로 낸 값은 아직 없다. 시험은 만든 token, cache, decoder, weight 로만 했다.
 
 ## file
 
@@ -26,8 +26,8 @@
 | `results/lc6_patch/lc6p_eval.py` (Stage 3 v3) | f9e19c50 |
 | `results/lc6_patch/lc6p_report.py` (Stage 3 v3) | 8769c670 |
 | `results/lc6_patch/lc6p_common.py` | c75c5f5f |
-| `results/lehami_phyworld/lh_common.py` | 1f23258f |
-| `results/lehami_cloth/lc_eval.py` | f9a916de |
+| `phdwm/lehami_phyworld/lh_common.py` | 1f23258f |
+| `extra/lehami_cloth/lc_eval.py` | f9a916de |
 
 ## 정한 것
 
@@ -66,36 +66,36 @@
 
 ## 실행 (Hardware, 3 절의 card)
 
-seed 1 은 GPU 0 (RTX 3090 Ti), seed 0 은 GPU 1 (RTX 3090) 이다. 모두 `cd $DINO_WORK/thread0-clothsize && source repro/env.sh` 뒤에 한다.
+seed 1 은 GPU 0 (RTX 3090 Ti), seed 0 은 GPU 1 (RTX 3090) 이다. 모두 `cd $DINO_WORK/dino_wm && source repro/env.sh` 뒤에 한다.
 
 먼저 bench 를 낸다 (batch 8, clip 13. 24 시간을 넘으면 시작하지 않고 Lab 에 알린다):
 
 ```bash
-python $DINO_WORK/results/ptc_split/rs_train.py bench --arm TF --batch 8 --clip 13 --out $DINO_WORK/runs/ptc_split/bench_TF_s1.json
+python $DINO_WORK/experiments/ablations/ptc_split/rs_train.py bench --arm TF --batch 8 --clip 13 --out $DINO_WORK/runs/ptc_split/bench_TF_s1.json
 ```
 
 학습 (TF, TFQ 의 seed 1):
 
 ```bash
-python $DINO_WORK/results/ptc_split/rs_train.py train --kind PT --arm TF --seed 1 --batch 8 --clip 13
+python $DINO_WORK/experiments/ablations/ptc_split/rs_train.py train --kind PT --arm TF --seed 1 --batch 8 --clip 13
 ```
 
 평가 (checkpoint 다섯, 학습한 card 종류):
 
 ```bash
-python $DINO_WORK/results/ptc_split/rs_eval.py --run $DINO_WORK/train_runs/ptc_split/PTTF_s1 --step 61170
+python $DINO_WORK/experiments/ablations/ptc_split/rs_eval.py --run $DINO_WORK/train_runs/ptc_split/PTTF_s1 --step 61170
 ```
 
 report:
 
 ```bash
-CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/ptc_split/rs_report.py
+CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/experiments/ablations/ptc_split/rs_report.py
 ```
 
 ## 시험
 
 ```bash
-cd $DINO_WORK/thread0-clothsize && source repro/env.sh && CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/ptc_split/tests/test_rs.py
+cd $DINO_WORK/dino_wm && source repro/env.sh && CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/experiments/ablations/ptc_split/tests/test_rs.py
 ```
 
 시험 6 (GPU) 은 GPU 가 보일 때만 돈다. Hardware 가 `CUDA_VISIBLE_DEVICES=<card>` 로 한 번 돌린다 (C10).

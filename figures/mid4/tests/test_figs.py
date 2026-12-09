@@ -8,8 +8,8 @@ Only pass / fail is printed (a failing check prints labels, never a value).
     C seed 0's u(k) x d equals the mean of the stored g_by_step PTC_e26..e30 (computed here from runs/cloth_mid4/report/m4_values.json); the input sha256
     list holds every evaluation file
   4 figure 3 (long) on a made-up report_v2 values.json (u_k of 50 steps for C, M, B seeds): kmax 50, the row means equal the seed means
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/paper_figures/mid4/tests/test_figs.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python figures/mid4/tests/test_figs.py
 """
 import hashlib
 import json
@@ -55,7 +55,7 @@ def t1():
     check("1 SHA256SUMS_paper_mid4", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(FIG / "SHA256SUMS_paper_mid4") if l.strip()}
     check("1 SHA256SUMS_paper_mid4 files", names == {"figcommon.py", "fig_size_readout.py", "fig_u_k.py", "tests/test_figs.py", "README.md"}, names)
-    p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_m4_stage2", "SHA256SUMS_m4_f"], cwd=ROOT / "results" / "cloth_mid4", capture_output=True, text=True)
+    p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_m4_stage2", "SHA256SUMS_m4_f"], cwd=ROOT / "experiments" / "cloth_mid4", capture_output=True, text=True)
     check("1 the passed mid4 report sets unchanged", p.returncode == 0, p.stdout[-300:] + p.stderr[-300:])
 
 

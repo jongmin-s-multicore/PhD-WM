@@ -4,8 +4,8 @@ output. No result value is printed.
   2 eval R1 on CPU (--sizes a420,ind --max_eps 2 --bs 2): the file has the keys and shapes of C_s0.npz for those sizes, meta row R1, seed 0, the checkpoint
     of Hardware's list, V-repro against R1_s0_e30 passed within 1e-2 (CPU against the GPU values), code_sha256 of both files
   3 the rows are the same path as C: the rollout of R1 differs from C seed 0's stored rollout (another model), and a changed checkpoint list stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/long_rollout/tests/test_lr_eval_r1.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/long_rollout/tests/test_lr_eval_r1.py
 """
 import json
 import os
@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 LR = HERE.parent
 ROOT = LR.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="lr_eval_r1_", dir=base))
 FAILS, N = [], [0]

@@ -1,4 +1,4 @@
-"""LC6-patch Stage 0: V-read-D, the decoder pair on real tokens (design 5.3, 5.4 G1; Engineer S4; Coder 2026-11-30). dino_wm env, cwd = thread0-clothsize; decoding on
+"""LC6-patch Stage 0: V-read-D, the decoder pair on real tokens (design 5.3, 5.4 G1; Engineer S4; Coder 2026-11-30). dino_wm env, cwd = dino_wm; decoding on
 the GPU (or CPU), counting on the CPU.
 
 For every set of lc_common.SETS (the nine in-range test sets, bn1/a026, the out-of-range sets and their 2.48x partner sets; counts.npz episodes, model frames raw 5k
@@ -10,7 +10,7 @@ cloth_size_eval2.objects (the size test's measure, unchanged).
   P_EncDec(set, D_p) = sum over its episodes and steps 4..12 of px_D<p> / the same sum of the counted real px (counts.npz px/<set>); P_EncDec(set, pair) likewise.
   V-read-D: each decoder's and the pair's value in [0.90, 1.10] (bounds included); the stop rule (design 8) reads the nine in-range sets.
 Outputs (never overwritten): <RUNS>/stage0/vread.npz (px_D0, px_D1, px_pair per set), vread.json (the values, the flags, the episodes drawn, decoders' sha256, device).
-usage (cwd thread0-clothsize, env sourced): python results/phdwm/lc6p_vread.py [--device cuda] [--workers 8] [--max_eps N (tests)] [--out DIR]
+usage (cwd dino_wm, env sourced): python phdwm/core/lc6p_vread.py [--device cuda] [--workers 8] [--max_eps N (tests)] [--out DIR]
 """
 import argparse
 import json

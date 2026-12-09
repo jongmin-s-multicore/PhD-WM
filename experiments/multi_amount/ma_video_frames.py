@@ -1,4 +1,4 @@
-"""sand_sim videos, step 1: the drawn frames of one row (Lab 2026-12-09, the user's request; Coder2). dino_wm env, cwd thread0-clothsize with repro/env.sh
+"""sand_sim videos, step 1: the drawn frames of one row (Lab 2026-12-09, the user's request; Coder2). dino_wm env, cwd dino_wm with repro/env.sh
 sourced, GPU, on the host that evaluated seed 0 (its token cache, checkpoints and measurement decoder).
 
 The rollout is the evaluation's own: ma_eval.py (the file the row files name, imported unchanged) loads the row's last judged checkpoint (PT-C e30, DINO-WM
@@ -8,7 +8,7 @@ GT = the dataset's frames (to_u8), not drawn by a decoder; the model frames 0-3 
 Check against the stored row file <MA_RUNS>/eval/<ROW>_<ckpt>.npz (design 34's limits, ma_vdecode_v2.cell_of): GT counts against px/real, frames 0-3 against
 px/encdec, rollout frames 4-53 against px/roll. The checkpoint, decoder, token statistics, ma_eval.py and sand_train.py must have the sha256 the file records.
 -> <out>/frames_<ROW>.npz + .sha256 (never overwritten). A failed check writes <out>/check_failed_<ROW>.json and exits 3.
-usage: python results/multi_amount/ma_video_frames.py --row PTC_multi --out <MA_RUNS>/videos/frames [--device cuda]
+usage: python experiments/multi_amount/ma_video_frames.py --row PTC_multi --out <MA_RUNS>/videos/frames [--device cuda]
 """
 import argparse
 import json

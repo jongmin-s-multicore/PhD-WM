@@ -1,4 +1,4 @@
-"""Test of D1 (ldr_d1.py, run_ldr_d1.sh; design results/lab/design/20261208_ldr_dinov2/design.md 3.2, 3.5, 9, 15.4, 15.5; Coder 2026-12-08). CPU, small:
+"""Test of D1 (ldr_d1.py, run_ldr_d1.sh; design docs/design/20261208_ldr_dinov2/design.md 3.2, 3.5, 9, 15.4, 15.5; Coder 2026-12-08). CPU, small:
 a made-up PW-patch store (4 videos of 32 frames, as test_ldr_d2.py), batch 2, 2 steps, no DataLoader workers. Outputs in a temporary folder. No result value
 is read.
   1 sha256: pw_patch sets and SHA256SUMS_ldr_d2 unchanged; SHA256SUMS_ldr_d1 holds the new files; bash -n run_ldr_d1.sh
@@ -9,8 +9,8 @@ is read.
   5 training 2 steps of D1 (stored tokens) through pw_train: TRAIN_DONE, config.json has the row and the ldr fields and ldr_d1.py's sha256
   6 run_ldr_d1.sh with a fake python for ldr_d1.py train / dbench (the checks real): D1 -> TRAIN_DONE_D1_s2; a failed bench -> STOP_bench_D1, nothing trained;
     a non-finite loss twice -> DIVERGED_D1_s2 and run_status_D1_s2.json
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ldr_dinov2/tests/test_ldr_d1.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python extra/ldr_dinov2/tests/test_ldr_d1.py
 """
 import json
 import os

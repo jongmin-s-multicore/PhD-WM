@@ -1,5 +1,5 @@
 """cloth mid4 follow-up: the Part 1 report alone (C and the DINO-WM mid4 base B; H-big, H-mid4, the small side), before Part 2 (design
-results/lab/design/20261207_cloth_mid4_followup/design.md section 16, 73421077; Lab 2026-12-07; Coder). numpy, CPU.
+docs/design/20261207_cloth_mid4_followup/design.md section 16, 73421077; Lab 2026-12-07; Coder). numpy, CPU.
 
 The passed m4_report_f.py (SHA256SUMS_m4_f 0be3e41c) and m4_report.py are imported unchanged. Two things differ from m4_report_f.main:
   load    only C's evaluation files (PTC_s<k>_e26..30.npz) and the base's (dino_mid4.npz/.json) are opened. No M file (M_s<k>_e<j>.npz) is opened, listed or
@@ -12,7 +12,7 @@ rows are there (m4_report.weights_pair: a new default_rng(0) per size before any
 only C and B. part1() is the same function for both reports; the test checks the bit equality (tests/test_m4_report_f_p1.py).
 Checks: V-complete on the C rows only; V-card on C's evaluation files and the base (C's training cards listed); the V-seed records of C; 13.1 (C seed 0's
 D_s and marks against the passed report runs/cloth_mid4/report/m4_values.json); the inputs unchanged during the run.
-usage: python results/cloth_mid4/m4_report_f_p1.py --part 1 [--out runs/cloth_mid4/report_f_part1] [--eval runs/cloth_mid4/eval]   (--rows C is the same as --part 1)
+usage: python experiments/cloth_mid4/m4_report_f_p1.py --part 1 [--out runs/cloth_mid4/report_f_part1] [--eval runs/cloth_mid4/eval]   (--rows C is the same as --part 1)
 Outputs (never overwritten): <out>/m4f1_values.json ("part1": the Part 1 values, then the checks), <out>/m4f1_tables.md.
 """
 import argparse
@@ -131,7 +131,7 @@ def main(argv=None):
            "V-card": {"evaluation": ev_cards, "training": tr_cards, "base_evaluation": D.dmeta["device"].get("gpu"),
                       "passed": all("3090 Ti" in (gpu or "") for gpu in list(ev_cards.values()) + [D.dmeta["device"].get("gpu")])},
            "V-seed_records": recs, "seed0_vs_passed_report": seed0,
-           "design": "results/lab/design/20261207_cloth_mid4_followup/design.md (3e8e6502 + 13-16; 16 = 73421077)",
+           "design": "docs/design/20261207_cloth_mid4_followup/design.md (3e8e6502 + 13-16; 16 = 73421077)",
            "inputs_sha256": before, "inputs_unchanged": all(R.sha256(p) == h for p, h in before.items()),
            "code_sha256": {"m4_report_f_p1.py": R.sha256(__file__), "m4_report_f.py": R.sha256(RF.__file__), "m4_report.py": R.sha256(R.__file__)},
            "seconds": round(time.time() - t0, 1)}

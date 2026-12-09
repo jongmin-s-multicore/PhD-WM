@@ -1,4 +1,4 @@
-"""Size as a dynamics parameter: the sums of design results/lab/design/20261202_size_as_dynamics/design.md 3 (Coder 2026-12-02). Pure functions (torch float64 on
+"""Size as a dynamics parameter: the sums of design docs/design/20261202_size_as_dynamics/design.md 3 (Coder 2026-12-02). Pure functions (torch float64 on
 the CPU); sd_run.py gives the tokens, sd_report.py pools the sums.
 
 Per episode (frames standardized with LC6-patch Stage 0's token_stats.npz, one frame = 196 x 384 values as one vector):

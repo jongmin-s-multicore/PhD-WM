@@ -2,8 +2,8 @@
   1 SHA256SUMS_lr_vgen_note holds the three files
   2 note(): new px 108 everywhere vs current episodes 50 and 150 (mean 100): ratio 1.08 passes, cv 0.5, cv / sqrt(4) = 0.25; new 120 fails
   3 main(): made-up counts.npz, prep_a420.npz and prep.json -> vgen_note.json with the size, current set pr420/a420, ratio equal to prep.json's; a second run stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/long_rollout/tests/test_lr_vgen_note.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/long_rollout/tests/test_lr_vgen_note.py
 """
 import json
 import os

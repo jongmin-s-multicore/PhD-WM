@@ -4,8 +4,8 @@
   2 spec_of("E5", "out", <states>) gives runs/ptc_mech/e5_train/cloth_sim_slim_h4.pt and passes the sha256 check; the other row-versions equal version 1's
   3 a missing slim stops (PM_TF_E5_OUT_SLIM to a missing path); a slim with another sha256 stops
   4 version 1's commands pass through (build --help, eval --help, collect --help, choice --help)
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_mech/tests/test_pm_tf_eval_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ablations/ptc_mech/tests/test_pm_tf_eval_v2.py
 """
 import difflib
 import json
@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_tf_eval_v2_", dir=base))
 FAILS, N = [], [0]

@@ -1,7 +1,7 @@
 """PT-C on ACWM-Phys Pour Water: the bench of the arm that is trained, PT-C (as po_sand_bench.py, passed, not changed; Coder 2 2026-12-08). Uses
 po_pour_train.swap() (the Pour Water cache, statistics, actions, ACT_IN 10, the baseline's action normalization, the clip starts PO_POUR_STARTS) and calls
 lc6p_train.bench with kind PT, arm C (three speeds, the peak GPU memory, the projected hours of 61,170 steps; throwaway weights, seed 12345, as lc6p_train.bench).
-usage: PO_POUR_STARTS=240 python results/ptc_other/po_pour_bench.py --out runs/ptc_other/pour/bench_c.json [--batch 8] [--clip 13] [--steps 500] [--workers 6]
+usage: PO_POUR_STARTS=240 python experiments/ptc_other/po_pour_bench.py --out runs/ptc_other/pour/bench_c.json [--batch 8] [--clip 13] [--steps 500] [--workers 6]
        [--device cuda]
 """
 import argparse

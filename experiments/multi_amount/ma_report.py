@@ -1,4 +1,4 @@
-"""multi-amount training on sand_sim: the report (design results/lab/design/20261209_multi_amount/design.md 4, 12.1, 12.2, 14.2, 18; Coder1 2026-12-08).
+"""multi-amount training on sand_sim: the report (design docs/design/20261209_multi_amount/design.md 4, 12.1, 12.2, 14.2, 18; Coder1 2026-12-08).
 Reads the evaluation files <MA_RUNS>/eval/<ROW>_e<k>.npz (ma_eval.py) and writes <MA_RUNS>/report/{values.json, tables.md} (never overwritten). numpy only.
 
 Rows: PTC_single, PTC_multi (checkpoints e26..e30), DINOWM_single, DINOWM_multi (two checkpoints). A row's value is the mean of its checkpoints, draw by draw.

@@ -1,6 +1,6 @@
 """water_sim: pouring water with a Kuka arm in PyFleX (scene 17 yz_FluidPour of the patched cloth build), after the PyFleX example
-test_FluidManip_wKuka.py (design results/lab/design/20261209_multi_amount/design.md 10.3, 12 and 13; Coder1 2026-12-08).
-v2 (after the calibration of results/water_sim/gen): the camera is 0.5 to the left (the tilted cup left the screen), the fluid surface is drawn by default
+test_FluidManip_wKuka.py (design docs/design/20261209_multi_amount/design.md 10.3, 12 and 13; Coder1 2026-12-08).
+v2 (after the calibration of experiments/water_sim/gen): the camera is 0.5 to the left (the tilted cup left the screen), the fluid surface is drawn by default
 (design 13), the cup's pixels are those inside its projected outline, and water outside both vessels is split into settled (below the box rim) and in the air.
 v3 (design 22, step 1): the tilt rate is capped at 0.8 deg per solver step (1.2 before), for a thinner stream.
 

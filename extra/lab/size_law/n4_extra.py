@@ -350,7 +350,7 @@ def training_place(root=ROOT, ep=None):
                                              "driver_version": tg.get("driver_version"), "token_gpu_name": kg.get("name"), "token_gpu_index": kg.get("gpu_index"), "torch": sw.get("torch"), "torchvision": sw.get("torchvision"),
                                              "cuda": sw.get("cuda"), "cudnn": sw.get("cudnn"), "python": sw.get("python"), "tf32": pr.get("tf32"), "bf16_autocast": pr.get("bf16_autocast"), "precision_source": pr.get("source"),
                                              "made_utc": j.get("made_utc"), "chain_sha256": j.get("chain", {}).get("sha256"), "trainer_sha256": j.get("trainer", {}).get("sha256"), "source": os.path.relpath(f, root), "source_sha256": sha(f)}
-    lf = os.path.join(root, "results/lab/cloth_mid4_longer/values/longer.json")
+    lf = os.path.join(root, "extra/lab/cloth_mid4_longer/values/longer.json")
     if os.path.exists(lf):
         tp = json.load(open(lf)).get("training_place", {})
         for key in ("all9_s1", "all9_s2"):

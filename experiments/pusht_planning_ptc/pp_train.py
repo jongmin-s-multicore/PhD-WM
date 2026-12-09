@@ -20,9 +20,9 @@ Outputs of train (never overwritten; --resume continues from last.pt): <out>/con
 bench (AGENTS.md 3.4, design 7 Stage 0): (1) real step/s with the loader, (2) step/s of one batch kept on the device, (3) loader-only batch/s, the peak GPU memory,
   the projected hours; throwaway weights (seed 12345).
 usage (cwd anywhere, CUDA_VISIBLE_DEVICES set):
-  python results/pusht_planning_ptc/pp_train.py train --row ptc --out train_runs/pusht_planning_ptc/PTC_s0 [--resume]
-  python results/pusht_planning_ptc/pp_train.py train --row deq --out train_runs/pusht_planning_ptc/DEQ_s0 [--resume]
-  python results/pusht_planning_ptc/pp_train.py bench --row ptc --steps 500 --out runs/pusht_planning_ptc/stage0/bench_ptc.json
+  python experiments/pusht_planning_ptc/pp_train.py train --row ptc --out train_runs/pusht_planning_ptc/PTC_s0 [--resume]
+  python experiments/pusht_planning_ptc/pp_train.py train --row deq --out train_runs/pusht_planning_ptc/DEQ_s0 [--resume]
+  python experiments/pusht_planning_ptc/pp_train.py bench --row ptc --steps 500 --out runs/pusht_planning_ptc/stage0/bench_ptc.json
 Test hooks: --steps, --ckpt_steps, --max_traj (the first N used trajectories), --device cpu, --workers 0.
 """
 import argparse
@@ -40,7 +40,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import pp_common as P  # noqa: E402
 
-LHP = P.ROOT / "results" / "lehami_phyworld"
+LHP = P.ROOT / "phdwm" / "lehami_phyworld"
 LEHAMI = P.ROOT / "lehami" / "lehami" / "models"
 for _p in (str(LHP), str(LEHAMI)):
     if _p not in sys.path:

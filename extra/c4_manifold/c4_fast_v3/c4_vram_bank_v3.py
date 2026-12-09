@@ -1,6 +1,6 @@
-"""Exact GPU VRAM bank v3 for C4 (Option A; design results/lab/design/20261209_c4_manifold/design.md 11; Lab 2026-12-09; Coder2).
+"""Exact GPU VRAM bank v3 for C4 (Option A; design docs/design/20261209_c4_manifold/design.md 11; Lab 2026-12-09; Coder2).
 
-Passed files in results/c4_manifold/c4_fast/ (SHA256SUMS_c4_fast 4182de8d), results/c4_manifold/c4_fast_v2/
+Passed files in extra/c4_manifold/c4_fast/ (SHA256SUMS_c4_fast 4182de8d), extra/c4_manifold/c4_fast_v2/
 (SHA256SUMS_c4_fast_v2 e3991e6f), and pinned C4 files (thread0-c4-pilot fc3fca0b) are untouched.
 
 Why v3 over c4_vram_bank_v2.py (issue #13 comment 7548221443):

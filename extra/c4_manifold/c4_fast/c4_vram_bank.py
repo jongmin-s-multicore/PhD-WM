@@ -1,4 +1,4 @@
-"""Exact GPU VRAM bank for C4 (Option A; design results/lab/design/20261209_c4_manifold/design.md 11, sha256 deeae281; Lab 2026-12-09; Coder2).
+"""Exact GPU VRAM bank for C4 (Option A; design docs/design/20261209_c4_manifold/design.md 11, sha256 deeae281; Lab 2026-12-09; Coder2).
 
 None of the pinned C4 files (thread0-c4-pilot fc3fca0b: lc6p_c4.py, lc6p_c4_bank.py, c4_vendor/*) are modified.
 This module subclasses _NativeCacheBank so row selection, validation exclusion, eval-overlap rejection and bank.identity

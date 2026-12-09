@@ -1,5 +1,5 @@
 """Push Sand: the rollout token error of PT-C sand and the baseline DINO-WM (Lab 2026-12-08, the user's question whether the rollout error went down; Coder2).
-A narrative quantity added after the verdict values were seen; it gives no mark. dino_wm env, GPU (the card of the passed evaluation), cwd thread0-clothsize
+A narrative quantity added after the verdict values were seen; it gives no mark. dino_wm env, GPU (the card of the passed evaluation), cwd dino_wm
 with repro/env.sh sourced.
 
 The passed po_sand_eval.py (SHA256SUMS_po_sand_eval 70b3e55c) is imported unchanged: baseline, episodes, frames_actions, GROUPS, the encoder, the PT-C model
@@ -16,9 +16,9 @@ report: <PO_RUNS>/sand/zroll/values.json: per row and group the mean over episod
 means of zroll; PT-C = the mean over e26..e30 per episode; the paired difference PT-C - DINO-WM of zroll per group with an episode bootstrap
 (default_rng(0), 10,000, 95 %, ind drawn first, then ood).
 Outputs are never overwritten. Nothing but paths, counts and the check result is printed.
-usage: python results/ptc_other/po_sand_zroll.py eval --row PTC --run train_runs/ptc_other/PTC_sand_s0 --step 61170
-       python results/ptc_other/po_sand_zroll.py eval --row DINOWM
-       python results/ptc_other/po_sand_zroll.py report
+usage: python experiments/ptc_other/po_sand_zroll.py eval --row PTC --run train_runs/ptc_other/PTC_sand_s0 --step 61170
+       python experiments/ptc_other/po_sand_zroll.py eval --row DINOWM
+       python experiments/ptc_other/po_sand_zroll.py report
 """
 import argparse
 import json
@@ -56,9 +56,9 @@ def cmd_eval(a):
     if a.row == "PTC":
         import po_sand_train as PT
         PT.swap()
-        sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+        sys.path.insert(0, str(ROOT / "phdwm" / "core"))
         import lc6p_train as TR
-        sys.path.insert(0, str(ROOT / "results" / "lehami_cloth"))
+        sys.path.insert(0, str(ROOT / "extra" / "lehami_cloth"))
         import lc_eval as LE
         run = Path(a.run)
         rcfg = json.load(open(run / "config.json"))

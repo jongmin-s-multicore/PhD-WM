@@ -1,4 +1,4 @@
-"""Test of the Push Sand part of PT-C on other datasets (po_sand.py, po_sand_train.py, run_po_sand.sh; design results/lab/design/20261208_ptc_other_datasets/
+"""Test of the Push Sand part of PT-C on other datasets (po_sand.py, po_sand_train.py, run_po_sand.sh; design docs/design/20261208_ptc_other_datasets/
 design.md 3, 6, 12.2.3; Coder 2026-12-08). CPU, small (2 or 3 training episodes, four torch threads). The real ACWM-Phys push_sand data, the baseline's
 hydra.yaml and checkpoint, the October token file and cloth mid4 C seed 0's config of this machine; outputs in a temporary store. No result value is read.
   1 sha256: phdwm SHA256SUMS_stage0, _stage1_v3 unchanged; SHA256SUMS_po_sand holds the new files; bash -n
@@ -13,8 +13,8 @@ hydra.yaml and checkpoint, the October token file and cloth mid4 C seed 0's conf
     differences passes, one with parameters - 90 or another batch fails
   8 chain (fake python for po_sand_train only): seed 0 -> SAND_TRAIN_DONE, V-token, V-list, pairing, V-recipe passed; a missing input stops; V-token fails with a
     perturbed reference (nothing trained); V-recipe fails -> the training is stopped, and started again it stops without training
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_other/tests/test_po_sand.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ptc_other/tests/test_po_sand.py
 """
 import hashlib
 import json
@@ -30,9 +30,9 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
-LC = ROOT / "results" / "phdwm"
+LC = ROOT / "phdwm" / "core"
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 REF_C = ROOT / "train_runs" / "cloth_mid4" / "PTC_s0" / "config.json"
 BASE = ROOT / "train_runs" / "outputs" / "train_sand_h1f5"
 DATA = "$DATA/data/acwm_phys/particle/push_sand"

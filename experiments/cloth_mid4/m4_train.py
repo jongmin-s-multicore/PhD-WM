@@ -1,7 +1,7 @@
-"""cloth mid4 PT-C: the LC6-patch trainer on the mid4 list (design results/lab/design/20261206_cloth_mid4_ptc/design.md, 61d991a2, 4; Coder 2026-12-06).
+"""cloth mid4 PT-C: the LC6-patch trainer on the mid4 list (design docs/design/20261206_cloth_mid4_ptc/design.md, 61d991a2, 4; Coder 2026-12-06).
 dino_wm env, GPU (CPU for tests).
 
-results/phdwm/lc6p_train.py (passed, unchanged) is run with its own commands and arguments. Only the three inputs that hold the training list are swapped before
+phdwm/core/lc6p_train.py (passed, unchanged) is run with its own commands and arguments. Only the three inputs that hold the training list are swapped before
 it is imported (design 4: "목록과 통계만 바꿈"):
   LC6P_CACHE   -> <M4_DATA>/cache            (m4_prep.py cache; tokens of the 3,800 mid4 episodes)
   LC6P_STATS   -> <M4_DATA>/token_stats.npz  (lc6p_stats.py stats on that cache, unchanged code)
@@ -9,9 +9,9 @@ it is imported (design 4: "목록과 통계만 바꿈"):
 The recipe is lc6p_train's: PT arm C, clips of 13 starting at raw 0..4, 61,170 steps, batch 8, AdamW lr 5e-5 wd 1e-3, warm-up 1 % then cosine, clip 1.0, fp32,
 weights at 53,014 / 55,053 / 57,092 / 59,131 / 61,170. --out is required (lc6p_train's default would be the nine-size run's folder).
 Before training starts, <out>/mid4_inputs.json records the swapped paths with their sha256 and this file's sha256 (lc6p_train's config.json records the rest).
-usage (cwd thread0-clothsize, env sourced):
-  python results/cloth_mid4/m4_train.py train --kind PT --arm C --seed 0 --batch 8 --clip 13 --out train_runs/cloth_mid4/PTC_s0 [--resume]
-  python results/cloth_mid4/m4_train.py bench --batch 8 --clip 13 --steps 500 --out runs/cloth_mid4/stage1/bench.json
+usage (cwd dino_wm, env sourced):
+  python experiments/cloth_mid4/m4_train.py train --kind PT --arm C --seed 0 --batch 8 --clip 13 --out train_runs/cloth_mid4/PTC_s0 [--resume]
+  python experiments/cloth_mid4/m4_train.py bench --batch 8 --clip 13 --steps 500 --out runs/cloth_mid4/stage1/bench.json
 """
 import hashlib
 import json
@@ -45,7 +45,7 @@ def swap():
             raise SystemExit(f"missing input {p}")
     os.environ["LC6P_CACHE"] = str(CACHE)
     os.environ["LC6P_STATS"] = str(STATS)
-    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+    sys.path.insert(0, str(ROOT / "phdwm" / "core"))
     import lc6p_common as P
     P.TRAIN_H5, P.TRAIN_JSON = H5, H5.with_suffix(".json")
     import lc6p_train as LT
@@ -58,7 +58,7 @@ def inputs_record():
     return {"cache": str(CACHE), "cache_index_sha256": sha256(CACHE / "index.json"), "train_list": idx.get("train_list"), "V-list": idx.get("V-list"),
             "stats": str(STATS), "stats_sha256": sha256(STATS), "actions_h5": str(H5), "actions_h5_sha256": sha256(H5),
             "actions_json_sha256": sha256(H5.with_suffix(".json")), "m4_train_sha256": sha256(__file__),
-            "lc6p_train_sha256": sha256(ROOT / "results" / "phdwm" / "lc6p_train.py"), "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            "lc6p_train_sha256": sha256(ROOT / "phdwm" / "core" / "lc6p_train.py"), "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
 def main(argv=None):

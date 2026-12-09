@@ -1,4 +1,4 @@
-"""Shared pieces of the UWM-JEPA PhyWorld scripts (results/uwm_jepa_phyworld/PLAN.md): paths, the cached DINOv2 CLS input
+"""Shared pieces of the UWM-JEPA PhyWorld scripts (extra/uwm_jepa_phyworld/PLAN.md): paths, the cached DINOv2 CLS input
 of the `frozen` form, the LeWM image encoder of the `joint` form, the learning-rate schedule, and a ridge-probe monitor
 that reads ID training videos only (stage 0b)."""
 import json
@@ -20,7 +20,7 @@ IMAGENET_MEAN, IMAGENET_STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 
 
 def lewm_path():
-    for p in (str(LEWM), str(LEWM / "phyworld"), str(ROOT / "results/phyworld")):
+    for p in (str(LEWM), str(LEWM / "phyworld"), str(ROOT / "extra/phyworld")):
         if p not in sys.path:
             sys.path.insert(0, p)
 

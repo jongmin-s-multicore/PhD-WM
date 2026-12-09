@@ -1,5 +1,5 @@
-"""The measurement decoder of water_sim (multi-amount design results/lab/design/20261209_multi_amount/design.md 1.4, 4.1, 19.2; Lab 2026-12-09; Coder2).
-dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, GPU (CPU for tests).
+"""The measurement decoder of water_sim (multi-amount design docs/design/20261209_multi_amount/design.md 1.4, 4.1, 19.2; Lab 2026-12-09; Coder2).
+dino_wm env, cwd dino_wm with repro/env.sh sourced, GPU (CPU for tests).
 
 The sand decoder's two steps, imported unchanged and pointed at water_sim:
   cache   sand_sim/sand_prep.cmd_dec (SHA256SUMS_sand_prep): the seven splits <MA_RAW>/<a>_dec, model frames raw 0, 5, .., 60 -> <MA_STORE>/dec/
@@ -10,8 +10,8 @@ The sand decoder's two steps, imported unchanged and pointed at water_sim:
           and gains "utc" (the end of training; ma_eval_v2 reads it) and this file's sha256.
 Paths (ma_eval_v2's, never the SAND_* variables): MA_RAW (<root>/data_ssd/water_sim), MA_STORE (<root>/data_ssd/water_sim_train), MA_TRAIN
 (<root>/train_runs/multi_amount); the decoder is <MA_TRAIN>/water_decoder/decoder.pt. Nothing is overwritten.
-usage: python results/multi_amount/water_decoder.py cache [--workers 8] [--device cuda] [--n_dec 150]
-       python results/multi_amount/water_decoder.py train [--resume] [--workers 6] [--device cuda]   (further arguments go to sand_decoder)
+usage: python experiments/multi_amount/water_decoder.py cache [--workers 8] [--device cuda] [--n_dec 150]
+       python experiments/multi_amount/water_decoder.py train [--resume] [--workers 6] [--device cuda]   (further arguments go to sand_decoder)
 """
 import argparse
 import json
@@ -64,7 +64,7 @@ def cmd_cache(rest):
     ap.add_argument("--max_eps", type=int, default=0, help="tests")
     a = ap.parse_args(rest)
     check_splits(RAW, a.n_dec)
-    sys.path.insert(0, str(ROOT / "results" / "sand_sim"))
+    sys.path.insert(0, str(ROOT / "experiments" / "sand_sim"))
     import sand_prep as SP
     SP.RAW, SP.STORE = RAW, STORE
     return SP.cmd_dec(a)
@@ -99,7 +99,7 @@ def check_cache(store):
 
 def cmd_train(rest):
     sys.path.insert(0, str(HERE))
-    sys.path.insert(0, str(ROOT / "results" / "sand_sim"))
+    sys.path.insert(0, str(ROOT / "experiments" / "sand_sim"))
     note = check_cache(STORE)
     print(f"water decoder cache {STORE / 'dec'}: {note}", flush=True)
     import sand_decoder as SD

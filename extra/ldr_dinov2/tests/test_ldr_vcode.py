@@ -3,8 +3,8 @@
   2 ldr_vcode runs, writes v_code.json with D1, D2, passed, the LDR commit and sha256; D1 and D2 pass; the LDR repository has no change afterwards
   3 the check can fail: with our D1 width changed to 0.4 the D1 comparison does not pass; with D2's kappa changed on our side only it does not pass
   4 a second run into the same file stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ldr_dinov2/tests/test_ldr_vcode.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python extra/ldr_dinov2/tests/test_ldr_vcode.py
 """
 import json
 import os

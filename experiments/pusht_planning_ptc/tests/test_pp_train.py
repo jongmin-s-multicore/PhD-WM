@@ -9,7 +9,7 @@ dino_wm env, CPU. Outputs go under a temporary folder (run_test_clean.py). No mo
   6. training both rows (CPU, workers 0): 4 steps straight = 2 steps + --resume to 4 (weights bit equal); config fields; never overwritten; NONFINITE path on a
      forced non-finite loss
   7. run_pp_train.sh: bash -n, steps, sums file names the code
-  (cwd anywhere, source thread0-pusht-lh/repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- $DINO_WORK/envs/dino_wm/bin/python -I $DINO_WORK/results/pusht_planning_ptc/tests/test_pp_train.py
+  (cwd anywhere, source thread0-pusht-lh/repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- $DINO_WORK/envs/dino_wm/bin/python -I $DINO_WORK/experiments/pusht_planning_ptc/tests/test_pp_train.py
 """
 import json
 import os

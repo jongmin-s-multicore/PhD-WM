@@ -4,9 +4,9 @@
 # LC6P_TIER_ONLY=1 ends the chain after step (1) (Lab: the tier step runs without the guard; the chain is then started again under the guard and skips (1)).
 # Nothing else differs. Below: version 1's header.
 # LC6-patch Stage 1 and 2: the bench, the tier, the data checks and the six arms of one seed on one card (design 9, 14; Coder 2026-11-30). dino_wm env, cwd
-# thread0-clothsize. Stage 0 must be done (STAGE0_DONE: the cache and the token statistics). One chain per card (design 9: seed 0 on GPU 1, seed 1 on GPU 0):
-#   tmux new -d -s lc6p-s1-seed0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/phdwm/run_stage1_v3.sh 0 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage1/run_seed0.log'
-#   tmux new -d -s lc6p-s1-seed1 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/phdwm/run_stage1_v3.sh 1 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage1/run_seed1.log'
+# dino_wm. Stage 0 must be done (STAGE0_DONE: the cache and the token statistics). One chain per card (design 9: seed 0 on GPU 1, seed 1 on GPU 0):
+#   tmux new -d -s lc6p-s1-seed0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/phdwm/core/run_stage1_v3.sh 0 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage1/run_seed0.log'
+#   tmux new -d -s lc6p-s1-seed1 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/phdwm/core/run_stage1_v3.sh 1 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage1/run_seed1.log'
 # Steps (a step whose output exists is skipped; the chain can be started again; a stopped arm resumes from its last.pt):
 #   (1) the tier rule on this card (lc6p_train.py tier, PT-A, 100 steps per tier) -> stage1/tier_seed<S>.json. The card should have no other job (the speeds decide the tier).
 #   (2) seed 0's chain waits for both cards' files and writes stage1/tier.json (lc6p_train.py combine: the larger tier number, design 9) and stage1/plan_check.json
@@ -21,7 +21,7 @@ set -euo pipefail
 S=${1:?seed 0 or 1}
 [ "$S" = 0 ] || [ "$S" = 1 ] || { echo "seed must be 0 or 1"; exit 2; }
 R=${LP_ROOT:-${DINO_WORK:?set LP_ROOT or DINO_WORK}}
-D=$R/results/phdwm
+D=$R/phdwm/core
 RUNS=${LC6P_RUNS:-$R/runs/phdwm}
 TR=${LC6P_TRAIN_RUNS:-$R/train_runs/phdwm}
 W=${LC6P_WORKERS:-6}
@@ -29,7 +29,7 @@ S1=$RUNS/stage1
 mkdir -p $S1 $TR
 echo "lc6p stage1 (v3) seed $S start $(date -u +%FT%TZ) GPU ${CUDA_VISIBLE_DEVICES:-none}"
 [ -e $RUNS/stage0/STAGE0_DONE ] || { echo "Stage 0 is not done ($RUNS/stage0/STAGE0_DONE missing)"; exit 2; }
-cd $R/thread0-clothsize
+cd $R/dino_wm
 set +u; source repro/env.sh; set -u
 nvidia-smi --query-gpu=index,name,memory.used,utilization.gpu --format=csv,noheader -i ${CUDA_VISIBLE_DEVICES:-0} || true
 

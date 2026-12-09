@@ -5,8 +5,8 @@ Only pass / fail is printed.
   3 figure 1 v2: the other rows equal the v1 figure's json exactly; r1_check passed; R-TF has the 11 sizes; R-TF in range equals exp(mean ln(roll/enc-dec
     sums)) computed here from the npz and vread.npz; out of range u = g / d equals the Designer's r1_calc.json (u of R1 at 4.2, 2.00, 2.48) within 1e-9
   4 figure 3 v2: the other rows equal the v1 json; R-TF u(k) for 4.2 and 2.48 equals -ln(sum roll / sum enc-dec) / d per step computed here
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/paper_figures/mid4/tests/test_figs_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python figures/mid4/tests/test_figs_v2.py
 """
 import json
 import os
@@ -24,7 +24,7 @@ ROOT = FIG.parents[2]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
 R1DIR = ROOT / "runs" / "ptc_mech" / "eval"
 VREAD = ROOT / "runs" / "phdwm" / "stage0" / "vread.npz"
-DCALC = ROOT / "results" / "lab" / "design" / "20261208_ptc_mechanism" / "designer_calc" / "r1_calc.json"
+DCALC = ROOT / "extra" / "lab" / "design" / "20261208_ptc_mechanism" / "designer_calc" / "r1_calc.json"
 M4F = ROOT / "runs" / "cloth_mid4" / "report_f" / "m4f_values.json"
 LABEL = "R-TF (PT-C form, teacher forcing; seed 0)"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
@@ -50,7 +50,7 @@ def t1():
     check("1 sha256 of the v2 set and the passed v1 set", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(FIG / "SHA256SUMS_paper_mid4_v2") if l.strip()}
     check("1 SHA256SUMS_paper_mid4_v2 files", names == {"r1row.py", "fig_size_readout_v2.py", "fig_u_k_v2.py", "tests/test_figs_v2.py", "README_v2.md"}, names)
-    p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_m4_stage2", "SHA256SUMS_m4_f"], cwd=ROOT / "results" / "cloth_mid4", capture_output=True, text=True)
+    p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_m4_stage2", "SHA256SUMS_m4_f"], cwd=ROOT / "experiments" / "cloth_mid4", capture_output=True, text=True)
     check("1 the passed mid4 report sets unchanged", p.returncode == 0)
 
 

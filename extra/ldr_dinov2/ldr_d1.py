@@ -1,5 +1,5 @@
 """LDR on frozen DINOv2, row D1 on PhyWorld: LDR's structured latent (keypoints read from the DINOv2 tokens) with LDR's integrator and a token decoder
-(design results/lab/design/20261208_ldr_dinov2/design.md 3.2, 3.5, 15.4, 15.5; Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests).
+(design docs/design/20261208_ldr_dinov2/design.md 3.2, 3.5, 15.4, 15.5; Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests).
 
 Written from the design's equations (12.3: no LDR code is copied here; the V-code comparison with LDR's own rollout (15.6) is the command vcode, which imports
 the public code unchanged and is not run before the user's approval in the Coder session). PW-patch's trainer (results/pw_patch/pw_train.py, passed) runs with
@@ -27,8 +27,8 @@ Commands: train, bench (pw_train's, --arm D1); vinit (V-init-D1: at the initial 
   relative 1e-6, and the decoder gives q_ref bit for bit); vgauss (the 56 -> 14 map against a direct sum, and the sigma floor); vsa (V-sa, 9: softmax sums,
   mu in [-1, 1], sigma > 0, peaks, a drawn ball within one patch); dbench (pw_train.bench with arm D1, --tokens stored | on-the-fly); vcode (15.6, LDR's _residual set to f's weights: not run before approval).
 usage (cwd results/pw_patch's root env, PW_* set):
-  python results/ldr_dinov2/ldr_d1.py train --kind PT --arm D1 --seed 2 --batch 4 --clip 14 --tokens stored --out <train_runs>/D1_s2 [--resume]
-  CUDA_VISIBLE_DEVICES= python results/ldr_dinov2/ldr_d1.py vinit --out runs/ldr/d1_vinit.json
+  python extra/ldr_dinov2/ldr_d1.py train --kind PT --arm D1 --seed 2 --batch 4 --clip 14 --tokens stored --out <train_runs>/D1_s2 [--resume]
+  CUDA_VISIBLE_DEVICES= python extra/ldr_dinov2/ldr_d1.py vinit --out runs/ldr/d1_vinit.json
 """
 import json
 import math

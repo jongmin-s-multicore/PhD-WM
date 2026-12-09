@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# PT-C mechanism, rows R1 / R1b seed S (teacher forcing on mid4; design results/lab/design/20261208_ptc_mechanism/design.md 27.1, 27.5, 27.6, 93670f55; Lab and
+# PT-C mechanism, rows R1 / R1b seed S (teacher forcing on mid4; design docs/design/20261208_ptc_mechanism/design.md 27.1, 27.5, 27.6, 93670f55; Lab and
 # Designer 2026-12-08; Coder). Uses the mid4 inputs of cloth mid4 stage 1 as C did.
 # Run by Hardware in tmux on GPU 0 (an RTX 3090 Ti, 27.5; another card stops the script):
-#   tmux new -d -s pm-r1-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/ptc_mech/run_pm_r1.sh R1 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/r1_s0/train.log'
+#   tmux new -d -s pm-r1-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_r1.sh R1 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/r1_s0/train.log'
 # Steps (each skipped when its output exists):
 #   0 sha256 of the code (SHA256SUMS_pm_r1; ptc_split's rs_train.py and rs_models.py lines of SHA256SUMS; cloth_mid4 SHA256SUMS_m4_stage1; phdwm stage0 /
 #     stage1); the card
@@ -18,7 +18,7 @@ SEED=${2:?seed}
 case "$ROW" in R1|R1b) ;; *) echo "row must be R1 or R1b" >&2; exit 1 ;; esac
 case "$SEED" in ''|*[!0-9]*) echo "seed must be a number" >&2; exit 1 ;; esac
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 LOW=$(echo "$ROW" | tr 'A-Z' 'a-z')
 OUT=$W/runs/ptc_mech/${LOW}_s$SEED
 SH=$W/runs/ptc_mech/r1
@@ -30,14 +30,14 @@ fail() { echo "[$(date -u +%FT%TZ)] FAILED: $1"; echo "$1" > "$OUT/R1_FAILED"; e
 log() { echo "[$(date -u +%FT%TZ)] [$ROW s$SEED] $*"; }
 [ -e "$OUT/R1_DONE" ] && { log "done already"; exit 0; }
 [ -e "$OUT/R1_DIVERGED" ] && { log "diverged (counts as a failed gate)"; exit 2; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_r1 >/dev/null) || fail "0 sha256"
-(cd "$W/results/ptc_split" && grep -E ' (rs_train|rs_models)\.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 rs_train.py / rs_models.py sha256"
-(cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
+(cd "$W/experiments/ablations/ptc_split" && grep -E ' (rs_train|rs_models)\.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 rs_train.py / rs_models.py sha256"
+(cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 [ -e "$W/runs/cloth_mid4/stage1/STAGE1_DONE" ] || fail "0 the mid4 inputs (runs/cloth_mid4/stage1/STAGE1_DONE) are not there"
 REF=$W/train_runs/cloth_mid4/PTC_s$SEED; [ "$ROW" = R1b ] && REF=$W/train_runs/ptc_mech/E3_s$SEED
 [ -e "$REF/config.json" ] || fail "0 no $REF/config.json (V-pair's reference)"

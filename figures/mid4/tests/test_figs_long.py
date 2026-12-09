@@ -3,8 +3,8 @@
   2 the figure from report_v2/values.json: png, pdf, json; the 4.2 and 2.48 rows equal the means of the three seeds' u_k of the report (computed here), 50 steps;
     gate_failed_rows are B in W2 and C in W3 as counted here from the report's G-long; the json holds the values file's sha256
   3 a values file whose sha256 is not the one in the list stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/paper_figures/mid4/tests/test_figs_long.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python figures/mid4/tests/test_figs_long.py
 """
 import hashlib
 import json

@@ -6,8 +6,8 @@ of memory on the RTX 3060; Coder 2026-12-08). CPU, small (3 training episodes). 
     --kind PT --arm C; the bench's model has the trained arm's parameter count (cloth C - 100)
   3 run_po_sand_v2.sh with a fake python for po_sand_bench.py and po_sand_train.py: seed 0 -> bench_c.json from po_sand_bench (no bench.json), then training,
     SAND_TRAIN_DONE; a store whose earlier steps are done is not made again; a failed bench -> STOP_bench, nothing trained
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_other/tests/test_po_sand_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ptc_other/tests/test_po_sand_v2.py
 """
 import json
 import os
@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 REF_C = ROOT / "train_runs" / "cloth_mid4" / "PTC_s0" / "config.json"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="po_sand_v2_", dir=base))
@@ -70,7 +70,7 @@ def t2():
         if rc != 0:
             check(f"2 prep {cmd[0]}", False, out[-300:])
             return
-    rc, out = run(["-I", ROOT / "results/phdwm/lc6p_stats.py", "stats", "--out", STORE / "token_stats.npz"], env=dict(ENV, LC6P_CACHE=str(STORE / "cache")))
+    rc, out = run(["-I", ROOT / "phdwm/core/lc6p_stats.py", "stats", "--out", STORE / "token_stats.npz"], env=dict(ENV, LC6P_CACHE=str(STORE / "cache")))
     rc, out = run(["-I", PO / "po_sand_bench.py", "--out", TD / "bench_c.json", "--batch", "2", "--steps", "1", "--workers", "0", "--device", "cpu"])
     b = load(TD / "bench_c.json") if (TD / "bench_c.json").exists() else {}
     train_line = [l for l in open(PO / "run_po_sand_v2.sh") if "po_sand_train.py train" in l]

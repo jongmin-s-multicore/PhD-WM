@@ -6,11 +6,11 @@
 #      (the Engineer reads it), as run_lr_eval.sh does.
 # Markers: <OUT>/R1V2_DONE or R1V2_FAILED ("<rc> <UTC> ..."). OUT = runs/long_rollout.
 # usage (tmux; card 0 is the 3090 Ti that made R1_s0.npz):
-#   tmux new -d -s lr-r1v2 'CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/long_rollout/run_lr_eval_r1_v2.sh 2>&1 | tee -a $DINO_WORK/runs/long_rollout/eval_r1_v2.log'
+#   tmux new -d -s lr-r1v2 'CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/long_rollout/run_lr_eval_r1_v2.sh 2>&1 | tee -a $DINO_WORK/runs/long_rollout/eval_r1_v2.log'
 # Settings: LR_WORKERS (8), LR_PY (python).
 ROOT=${LR_ROOT:-$DINO_WORK}
 OUT=${LR_RUNS:-$ROOT/runs/long_rollout}
-LR=$ROOT/results/long_rollout
+LR=$ROOT/experiments/long_rollout
 EV=$LR/lr_eval_r1_v2.py
 REF=$OUT/eval/R1_s0.npz
 CHK=$OUT/r1_v2_check
@@ -21,7 +21,7 @@ for s in SHA256SUMS_lr_eval SHA256SUMS_lr_eval_r1 SHA256SUMS_lr_eval_r1_v2; do
   (cd $LR && sha256sum -c --quiet $s) || fail 6 "code differs from $s"
 done
 [ "$(sha256sum $REF | cut -c1-8)" = e24c8c50 ] || fail 6 "R1_s0.npz is not e24c8c50"
-if [ -z "${LR_SKIP_ENV:-}" ]; then cd $ROOT/thread0-clothsize && source repro/env.sh > /dev/null 2>&1; fi
+if [ -z "${LR_SKIP_ENV:-}" ]; then cd $ROOT/dino_wm && source repro/env.sh > /dev/null 2>&1; fi
 PYBIN=${LR_PY:-python}
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-8}
 say "run_lr_eval_r1_v2: GPU ${CUDA_VISIBLE_DEVICES-unset}, lr_eval_r1_v2.py $(sha256sum $EV | cut -c1-16)"

@@ -3,7 +3,7 @@ and ran out of memory on host1's RTX 3060 12 GB at batch 8, clip 13; Coder 2026-
 this file uses its swap() (the Push Sand cache, statistics, actions, ACT_IN 20, the baseline's action normalization) and calls lc6p_train.bench with kind PT,
 arm C (three speeds, the peak GPU memory, the projected hours of 61,170 steps; throwaway weights, seed 12345, as lc6p_train.bench).
 For reference: cloth mid4 C seed 0 peaked at 3.7 GiB (train_runs/cloth_mid4/PTC_s0/log.jsonl, RTX 3090 Ti, batch 8, clip 13).
-usage: python results/ptc_other/po_sand_bench.py --out runs/ptc_other/sand/bench_c.json [--batch 8] [--clip 13] [--steps 500] [--workers 6] [--device cuda]
+usage: python experiments/ptc_other/po_sand_bench.py --out runs/ptc_other/sand/bench_c.json [--batch 8] [--clip 13] [--steps 500] [--workers 6] [--device cuda]
 """
 import argparse
 import json

@@ -1,5 +1,5 @@
-"""PT-C mechanism, row LG: a DeLaN-form Lagrangian step on the token state, trained as C (design results/lab/design/20261208_ptc_mechanism/design.md 34, 35,
-852c5338 and later; Lab, Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd thread0-clothsize with repro/env.sh sourced.
+"""PT-C mechanism, row LG: a DeLaN-form Lagrangian step on the token state, trained as C (design docs/design/20261208_ptc_mechanism/design.md 34, 35,
+852c5338 and later; Lab, Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd dino_wm with repro/env.sh sourced.
 
 The dissipative design's dh_models.py (v_and_core: V and the V transformer's output tokens h from one pass) and pm_f2.py (the mid4 setup and the model module of
 lc6p_train) are imported unchanged; lc6p_models.py, LeHami's ham_flow.py, lc6p_train.py and m4_train.py too.
@@ -33,10 +33,10 @@ Commands:
            for a checkpoint (--run, --step) or the initial model (--init)
   vpair    V-pair-LG (34.5): the run's config against C mid4 seed S's (there is no PT-B run on the mid4 list): only arm, parameters, code_sha256, row, r, mass,
            tau, integration and the time and card keys may differ; the shared tensors equal; mid4_inputs.json equal but utc
-usage (cwd thread0-clothsize, env sourced):
-  PM_LG_R=16 python results/ptc_mech/pm_lg.py bench --steps 500 --out runs/ptc_mech/lg_s0/bench_r16.json
-  python results/ptc_mech/pm_lg.py train --seed 0 [--resume]
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_lg.py {info|vreduce|vel} --out F ;  python results/ptc_mech/pm_lg.py vspd --run DIR --step N --out F
+usage (cwd dino_wm, env sourced):
+  PM_LG_R=16 python experiments/ablations/ptc_mech/pm_lg.py bench --steps 500 --out runs/ptc_mech/lg_s0/bench_r16.json
+  python experiments/ablations/ptc_mech/pm_lg.py train --seed 0 [--resume]
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_lg.py {info|vreduce|vel} --out F ;  python experiments/ablations/ptc_mech/pm_lg.py vspd --run DIR --step N --out F
 """
 import argparse
 import json

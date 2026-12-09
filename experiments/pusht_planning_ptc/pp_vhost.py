@@ -10,11 +10,11 @@ cgate     design 7's rule for cell C, read from the RUNS folder given (--plan RU
 cards     design 18.1: every plan/<cell>_<row> of the RUNS folder has a host.json whose card name contains --card, with the --chunk rollout chunk and
           the --torch version. Exit 0 when so, 3 when not (the report is not made). Prints the problems, no value.
 usage (run_pp_eval_v2.sh calls these):
-  python results/pusht_planning_ptc/pp_vhost.py versions --out runs/pusht_planning_ptc_3060/vhost/<host>/versions.json
-  python results/pusht_planning_ptc/pp_vhost.py compare --dirs runs/pusht_planning_ptc_3060/vhost/host2/pub runs/pusht_planning_ptc_3060/vhost/host4/pub
+  python experiments/pusht_planning_ptc/pp_vhost.py versions --out runs/pusht_planning_ptc_3060/vhost/<host>/versions.json
+  python experiments/pusht_planning_ptc/pp_vhost.py compare --dirs runs/pusht_planning_ptc_3060/vhost/host2/pub runs/pusht_planning_ptc_3060/vhost/host4/pub
          --out runs/pusht_planning_ptc_3060/vhost/v_host.json
-  python results/pusht_planning_ptc/pp_vhost.py cgate --plan runs/pusht_planning_ptc_3060/plan
-  python results/pusht_planning_ptc/pp_vhost.py cards --plan runs/pusht_planning_ptc_3060/plan --card "RTX 3060" --chunk 150 --torch 2.3.0+cu121
+  python experiments/pusht_planning_ptc/pp_vhost.py cgate --plan runs/pusht_planning_ptc_3060/plan
+  python experiments/pusht_planning_ptc/pp_vhost.py cards --plan runs/pusht_planning_ptc_3060/plan --card "RTX 3060" --chunk 150 --torch 2.3.0+cu121
 """
 import argparse
 import json

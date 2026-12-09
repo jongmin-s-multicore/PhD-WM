@@ -1,6 +1,6 @@
 """PT-C on other datasets, ACWM-Phys Pour Water: the evaluation of PT-C pour and the baseline DINO-WM train_pw_h1f5 (design
-results/lab/design/20261208_ptc_other_datasets/design.md 16.3, 16.5, 17; Lab 2026-12-08; Coder 2 2026-12-08). dino_wm env, GPU (the host's card; CPU for tests),
-cwd thread0-clothsize (the DINO-WM checkout). Follows po_sand_eval.py (passed, not changed).
+docs/design/20261208_ptc_other_datasets/design.md 16.3, 16.5, 17; Lab 2026-12-08; Coder 2 2026-12-08). dino_wm env, GPU (the host's card; CPU for tests),
+cwd dino_wm (the DINO-WM checkout). Follows po_sand_eval.py (passed, not changed).
 
 October code used (FT_REPO_CLOTH/repro/eval/eval_pour_water.py, the hanbin5/water branch's blob e92fb6a9, imported unchanged as E): water_mask (HSV hue 98-110,
   saturation > 70, value > 100), band_count (the box-floor band x 140-310, y 225-300 of 360 px, scaled to the frame size), to_u8, water_px_frame0 (W0 = water
@@ -30,10 +30,10 @@ vrepro (design 16.5, 17): the baseline the October way (eval_pour_water.py M3: r
   (PO_POUR_OCT: sets/<split>/m3_fill/<group>/model_px[0], the same checkpoint and episodes); passed when every |here - stored| / stored <= 0.02. The real and
   encoder-decoder fills beside them (gt_px, recon_px; no rule) -> <PO_RUNS>/pour/vrepro.json
 Outputs are never overwritten. Nothing but paths and counts is printed.
-usage (cwd thread0-clothsize, env sourced; PO_POUR_STORE, PO_POUR_BASE, PO_POUR_DATA as for po_pour.py):
-  python results/ptc_other/po_pour_eval.py eval --row PTC --run train_runs/ptc_other/PTC_pour_s0 --step 61170 [--device cuda] [--eps 50] [--bs 4]
-  python results/ptc_other/po_pour_eval.py eval --row DINOWM [--epoch 6]
-  python results/ptc_other/po_pour_eval.py vrepro [--epoch 6]
+usage (cwd dino_wm, env sourced; PO_POUR_STORE, PO_POUR_BASE, PO_POUR_DATA as for po_pour.py):
+  python experiments/ptc_other/po_pour_eval.py eval --row PTC --run train_runs/ptc_other/PTC_pour_s0 --step 61170 [--device cuda] [--eps 50] [--bs 4]
+  python experiments/ptc_other/po_pour_eval.py eval --row DINOWM [--epoch 6]
+  python experiments/ptc_other/po_pour_eval.py vrepro [--epoch 6]
 """
 import argparse
 import json
@@ -154,9 +154,9 @@ def cmd_eval(a):
     if a.row == "PTC":
         import po_pour_train as PT
         PT.swap()
-        sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+        sys.path.insert(0, str(ROOT / "phdwm" / "core"))
         import lc6p_train as TR
-        sys.path.insert(0, str(ROOT / "results" / "lehami_cloth"))
+        sys.path.insert(0, str(ROOT / "extra" / "lehami_cloth"))
         import lc_eval as LE
         run = Path(a.run)
         rcfg = json.load(open(run / "config.json"))

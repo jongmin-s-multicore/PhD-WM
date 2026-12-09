@@ -1,4 +1,4 @@
-"""LDR on frozen DINOv2: the PhyWorld evaluation of D2, D2-TF and D1 (design results/lab/design/20261208_ldr_dinov2/design.md 3.1-3.3, 4.1, 9; Lab 2026-12-08;
+"""LDR on frozen DINOv2: the PhyWorld evaluation of D2, D2-TF and D1 (design docs/design/20261208_ldr_dinov2/design.md 3.1-3.3, 4.1, 9; Lab 2026-12-08;
 Coder2). dino_wm env, GPU (CPU for tests), PW-patch's paths (pw_common: PW_ROOT, PW_STORE, PW_DATA, PW_RUNS, PW_DEC, PW_DINO, LH_ROOT, TORCH_HOME).
 
 PW-patch's passed evaluation (pw_eval_v2.py) is run with its own arguments, readings, probe and file layout; only the model, the two predictions and the file
@@ -15,9 +15,9 @@ D1's checks (4.1), at step 61,170, written as <runs>/D1_s<S>_{vkp,vdec}.json wit
         G1 (fast mean >= 4.7, slope >= 0.7) and ID (2.30-2.70, slope >= 0.8), both on the real frames (the one-step slot holds the real readings)
   vdec  the real frames' s drawn by D1's decoder (the AE path, q_ref = frame 3) read by the measurement decoder: G1 (fast mean >= 4.7, slope >= 0.7) on those
         frames (they sit in the recon slot of the parabola file; frames 0-3 hold the real frames' encoder-decoder readings)
-usage: python results/ldr_dinov2/ldr_pw_eval.py eval --run <train_runs>/D2_s2 --out <runs>/eval
-       python results/ldr_dinov2/ldr_pw_eval.py vkp --run <train_runs>/D1_s2 --out <runs>/D1_s2_vkp.json
-       python results/ldr_dinov2/ldr_pw_eval.py vdec --run <train_runs>/D1_s2 --out <runs>/D1_s2_vdec.json
+usage: python extra/ldr_dinov2/ldr_pw_eval.py eval --run <train_runs>/D2_s2 --out <runs>/eval
+       python extra/ldr_dinov2/ldr_pw_eval.py vkp --run <train_runs>/D1_s2 --out <runs>/D1_s2_vkp.json
+       python extra/ldr_dinov2/ldr_pw_eval.py vdec --run <train_runs>/D1_s2 --out <runs>/D1_s2_vdec.json
 """
 import argparse
 import hashlib

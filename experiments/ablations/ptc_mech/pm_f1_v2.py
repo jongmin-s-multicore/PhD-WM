@@ -1,4 +1,4 @@
-"""PT-C mechanism, F1 v2: u = the actions of the two steps around frame k (design results/lab/design/20261208_ptc_mechanism/design.md 50, which replaces
+"""PT-C mechanism, F1 v2: u = the actions of the two steps around frame k (design docs/design/20261208_ptc_mechanism/design.md 50, which replaces
 49.1; 49.2-49.5 and 14.2, 17.3 unchanged; Engineer's point, Lab 2026-12-08; Coder). pm_f1.py (passed, SHA256SUMS_pm_f1 6af3f7dc) is used unchanged; this
 file only changes the action input of a sample and the output folder.
 
@@ -9,7 +9,7 @@ file only changes the action input of a sample and the output folder.
   Output folder: runs/ptc_mech/f1_v2/ (pm_f1's runs/ptc_mech/f1/ is not written or read; design 50: v1 outputs are not used). The json gains
   "u_rule" and "u_columns"; code_sha256 holds pm_f1.py and pm_f1_v2.py.
 Commands as pm_f1.py: run --cond mid4|nine|parabola, vsg, diff.
-usage: CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_f1_v2.py run --cond mid4 [--threads 8]
+usage: CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_f1_v2.py run --cond mid4 [--threads 8]
 """
 import importlib.util
 import json

@@ -1,4 +1,4 @@
-"""Test of the outside E5 run (pm_e5_out.py, run_pm_e5_outside.sh, outside_e5/*.template; design results/lab/design/20261208_ptc_mechanism/design.md 20; Coder
+"""Test of the outside E5 run (pm_e5_out.py, run_pm_e5_outside.sh, outside_e5/*.template; design docs/design/20261208_ptc_mechanism/design.md 20; Coder
 2026-12-08). CPU, small (two real a060_train episodes for the token wrapper; the DINOv2 encoder of B's slim on the CPU; four torch threads, no workers). A
 made-up outside DINO_WORK in a temporary folder (run_test_clean.py, disk) holds links to this machine's files. No result value is read or printed.
   1 the passed files used are unchanged (SHA256SUMS_pm_train1, cloth_mid2 SHA256SUMS_m2_train); SHA256SUMS_pm_e5_out holds the new files; the templates have
@@ -13,7 +13,7 @@ made-up outside DINO_WORK in a temporary folder (run_test_clean.py, disk) holds 
     $HOME in text files, refuses a missing file and an existing folder
   6 tokref reads the sample frames of a memmap token store (rows bit-equal)
   7 run_pm_e5_outside.sh refuses a RUN_ID with other characters, a missing dataset, and two visible cards
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_e5_out.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_e5_out.py
 """
 import json
 import os
@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 PMD = HERE.parent
 ROOT = PMD.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_e5_out_", dir=base))
 FAILS, N = [], [0]
@@ -50,11 +50,11 @@ def run(args, env, cwd=REPO):
 
 
 def outside():
-    """a made-up outside DINO_WORK: results (links), thread0-clothsize (link), the shipped inputs (links), a data root holding cloth_sim (link)"""
+    """a made-up outside DINO_WORK: results (links), dino_wm (link), the shipped inputs (links), a data root holding cloth_sim (link)"""
     (OW / "results").mkdir(parents=True)
     for name in ("ptc_mech", "cloth_mid2"):
         os.symlink(ROOT / "results" / name, OW / "results" / name)
-    os.symlink(REPO, OW / "thread0-clothsize")
+    os.symlink(REPO, OW / "dino_wm")
     (OW / "runs/cloth_size/slim").mkdir(parents=True)
     os.symlink(ROOT / "runs/cloth_size/slim/cloth_sim_slim.pt", OW / "runs/cloth_size/slim/cloth_sim_slim.pt")
     sp = OW / "runs/lab/cloth_mid4_seeds03/train/out"
@@ -66,7 +66,7 @@ def outside():
 
 
 def t1():
-    for d, files in ((PMD, ["SHA256SUMS_pm_train1", "SHA256SUMS_pm_e5_out"]), (ROOT / "results/cloth_mid2", ["SHA256SUMS_m2_train"])):
+    for d, files in ((PMD, ["SHA256SUMS_pm_train1", "SHA256SUMS_pm_e5_out"]), (ROOT / "extra/cloth_mid2", ["SHA256SUMS_m2_train"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PMD / "SHA256SUMS_pm_e5_out") if l.strip()}
@@ -226,7 +226,7 @@ def t7(env):
     fake = TD / "fakepy"
     fake.write_text(FAKE.replace("__PY__", str(PY)))
     fake.chmod(0o755)
-    sh = str(OW / "results/ptc_mech/run_pm_e5_outside.sh")
+    sh = str(OW / "experiments/ablations/ptc_mech/run_pm_e5_outside.sh")
     p = subprocess.run(["bash", sh], capture_output=True, text=True, env=dict(env, RUN_ID="me@example", PM_PY=str(fake)))
     check("7 RUN_ID with other characters refused", p.returncode != 0 and "RUN_ID" in p.stderr, p.stderr[-200:])
     p = subprocess.run(["bash", sh], capture_output=True, text=True, env=dict(env, RUN_ID="t1", PM_PY=str(fake), DATASET_DIR=str(TD / "nodata")))

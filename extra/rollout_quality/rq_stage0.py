@@ -1,5 +1,5 @@
-"""In-range rollout quality, Stage 0: V-enc, the four ladders and the checks of 5.3 on real frames (design results/lab/design/20261202_inrange_rollout_quality/design.md
-5, 9, 12, 13; Engineer criteria results/lab/shared/engineer/20261202_inrange_rollout_quality.md; Coder 2026-12-02). dino_wm env, cwd thread0-clothsize with
+"""In-range rollout quality, Stage 0: V-enc, the four ladders and the checks of 5.3 on real frames (design docs/design/20261202_inrange_rollout_quality/design.md
+5, 9, 12, 13; Engineer criteria extra/lab/shared/engineer/20261202_inrange_rollout_quality.md; Coder 2026-12-02). dino_wm env, cwd dino_wm with
 repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=), torch threads --threads (default 6). No model value. Values go to files only.
 
 Frames: the nine in-range test sets (nine/<size>), the counts.npz episodes 0..99 in order, model steps k = 4..12 (raw 5k), the token path of lc6p_evaltok (imported
@@ -18,7 +18,7 @@ y = the Stage 0 evaluation tokens (data_ssd/phdwm/evaltok, float16 -> float32). 
   judge    pools per size (rq_common.pooled; swap over the paired cells), the swap shortage (paired cells < half), V-blur, V-swap, V-erase (5.3 with V-enc's
            D_all mean), the V-sep table (mean |ln(px_ladder / px_pair)|) -> <out>/stage0.json, stage0.md. A non-finite ladder value stops the judge (design 14:
            a code error)
-usage (cwd thread0-clothsize, source repro/env.sh): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/rollout_quality/rq_stage0.py venc|ladders|judge
+usage (cwd dino_wm, source repro/env.sh): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/extra/rollout_quality/rq_stage0.py venc|ladders|judge
         [--out runs/rollout_quality/stage0] [--threads 6] [--sets nine/ind,...] [--max_eps N (tests)] [--workers 6]
 """
 import argparse
@@ -35,7 +35,7 @@ sys.path.insert(0, str(HERE))
 import rq_common as Q  # noqa: E402
 
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
 import lc6p_common as P  # noqa: E402
 
 OUT = Path(os.environ.get("RQ_RUNS") or ROOT / "runs" / "rollout_quality") / "stage0"

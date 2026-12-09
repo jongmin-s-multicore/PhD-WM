@@ -1,9 +1,9 @@
 #!/bin/bash
 # LDR on frozen DINOv2, PhyWorld rows D2, D2-TF (and D2-raw when the card is free) on host2's RTX 3060, after PT-C seeds 2 and 3 of the other-datasets chain
-# (design results/lab/design/20261208_ldr_dinov2/design.md 3.1, 3.3, 3.5, 9, 13.4, 15; Lab 2026-12-08; Coder 2026-12-08). The PW-patch store of host2 (its
+# (design docs/design/20261208_ldr_dinov2/design.md 3.1, 3.3, 3.5, 9, 13.4, 15; Lab 2026-12-08; Coder 2026-12-08). The PW-patch store of host2 (its
 # own tokens, host4's statistics: other-datasets run_po_pw.sh) and PW-patch's trainer (passed, unchanged) through ldr_d2.py. Run by Hardware in tmux:
 #   tmux new -d -s ldr-pw 'PW_ROOT=.. LH_ROOT=.. PW_DATA=.. PW_STORE=.. PW_RUNS=.. PW_TRAIN_RUNS=.. PW_PY=.. CUDA_VISIBLE_DEVICES=0 \
-#     bash <code root>/results/ldr_dinov2/run_ldr_pw.sh 2 D2 D2TF 2>&1 | tee -a <log>'
+#     bash <code root>/extra/ldr_dinov2/run_ldr_pw.sh 2 D2 D2TF 2>&1 | tee -a <log>'
 # Arguments: the seed (2: PT-C seed 2 is the pair), then the rows in order (D2, D2TF, D2raw).
 # Paths: PW-patch's (pw_common), PW_PY; LDR_RUNS (default PW_ROOT/runs/ldr/pw) for this chain's files; LDR_D2_UNITS (default PW_ROOT/runs/ldr/d2_units.json).
 # Steps (a step whose output exists is skipped; a failed check writes LDR_RUNS/STOP_<what> and stops, exit 3):

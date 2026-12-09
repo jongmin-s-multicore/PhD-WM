@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# cloth mid4 follow-up, Part 2, version 2: the row M (DINO-WM's predictor trained the PT-C way; design results/lab/design/20261207_cloth_mid4_followup/design.md,
+# cloth mid4 follow-up, Part 2, version 2: the row M (DINO-WM's predictor trained the PT-C way; design docs/design/20261207_cloth_mid4_followup/design.md,
 # 5.1, 7, 8, 13.3, 14.3; Lab 2026-12-07; Coder). Version 1 (run_m4_m_seed.sh, SHA256SUMS_m4_m 56556759) is not changed and not used: design 14.3 puts
 # proprio_encoder(0) into every step of M's training and evaluation (m4_mtrain_v2.py / m4_mmodel_v2.py). The steps, names and markers are version 1's.
 # Run by Hardware in tmux.
 #   checks  once, on GPU 0 (RTX 3090 Ti, design 13.3): runs/cloth_mid4/mtrain_checks/ info.json (parameter counts, B's proprio), v_loss.json (V-loss-M, CPU),
 #           v_form.json (V-form-M, B = mid4 s1 epoch 15, nine/ind rows 0-7 and nine/a248 rows 0-3, steps 4 and 8, 1e-5); CHECKS_DONE when both pass
-#     tmux new -d -s m4-m-checks 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/cloth_mid4/run_m4_m_seed_v2.sh checks 2>&1 | tee -a $DINO_WORK/runs/cloth_mid4/mtrain_checks.log'
+#     tmux new -d -s m4-m-checks 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/cloth_mid4/run_m4_m_seed_v2.sh checks 2>&1 | tee -a $DINO_WORK/runs/cloth_mid4/mtrain_checks.log'
 #   S       training of M seed S (0, 1, 2) on the card of the C run of the same seed (design 7.2), after CHECKS_DONE and once the C run of seed S has its
 #           config.json (V-way-M's reference):
-#     tmux new -d -s m4-m-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/cloth_mid4/run_m4_m_seed_v2.sh 0 2>&1 | tee -a $DINO_WORK/runs/cloth_mid4/mtrain_s0/train.log'
+#     tmux new -d -s m4-m-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/cloth_mid4/run_m4_m_seed_v2.sh 0 2>&1 | tee -a $DINO_WORK/runs/cloth_mid4/mtrain_s0/train.log'
 #     1 bench, 500 steps of M (m4_mtrain_v2.py bench)            -> runs/cloth_mid4/mtrain_s<S>/bench.json
 #     2 training                                              -> train_runs/cloth_mid4/M_s<S>
 #       as soon as its config.json is written: V-way-M against train_runs/cloth_mid4/PTC_s<S> (and V-order) -> mtrain_s<S>/v_way.json; a failed V-way-M stops
@@ -18,17 +18,17 @@
 set -u
 WHAT=${1:?checks or a seed}
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/cloth_mid4
+HERE=$W/experiments/cloth_mid4
 CK=$W/runs/cloth_mid4/mtrain_checks
 PY=${M4_PY:-python}
 log() { echo "[$(date -u +%FT%TZ)] [M $WHAT] $*"; }
-cd "$W/thread0-clothsize" || { echo "no thread0-clothsize" >&2; exit 1; }
+cd "$W/dino_wm" || { echo "no dino_wm" >&2; exit 1; }
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || { echo "repro/env.sh" >&2; exit 1; }
 export OMP_NUM_THREADS=8
 sums() {
   (cd "$HERE" && sha256sum -c SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage1 >/dev/null) || return 1
-  (cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || return 1
+  (cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || return 1
 }
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 

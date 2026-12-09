@@ -10,8 +10,8 @@
 # Markers <ROOT>/runs/sand_sim/train/<ROW>_<WHAT>_DONE or _FAILED; ptc and dino with a seed other than 0: <ROW>_<WHAT>_s<seed>_DONE or _FAILED.
 # Seed 0 uses the same commands, folders and markers as run_sand_train.sh.
 # Settings: SS_ROOT ($DINO_WORK), SAND_RAW (generated splits), SAND_STORE (<ROOT>/data_ssd/sand_sim_train), SS_PY (python), SS_REDUCED=1
-#   (600 / 200 x 3, design 14.2), SS_SKIP_ENV=1 (do not source thread0-clothsize/repro/env.sh).
-# usage: tmux new -d -s sand-ptc-multi-s1 'CUDA_VISIBLE_DEVICES=0 bash <root>/results/sand_sim/run_sand_train_v2.sh multi ptc 1 2>&1 | tee -a <log>'
+#   (600 / 200 x 3, design 14.2), SS_SKIP_ENV=1 (do not source dino_wm/repro/env.sh).
+# usage: tmux new -d -s sand-ptc-multi-s1 'CUDA_VISIBLE_DEVICES=0 bash <root>/experiments/sand_sim/run_sand_train_v2.sh multi ptc 1 2>&1 | tee -a <log>'
 ROOT=${SS_ROOT:-$DINO_WORK}
 ROW=${1:-}; WHAT=${2:-}; SEED=${3:-${SS_SEED:-0}}
 case $ROW in single|multi) ;; *) echo "usage: run_sand_train_v2.sh single|multi ptc|dino|prep|dec [seed]"; exit 2 ;; esac
@@ -20,9 +20,9 @@ case $WHAT in ptc|dino|prep|dec) ;; *) echo "usage: run_sand_train_v2.sh single|
 OUT=$ROOT/runs/sand_sim/train; mkdir -p "$OUT"
 export SAND_STORE=${SAND_STORE:-$ROOT/data_ssd/sand_sim_train}
 STORE=$SAND_STORE
-if [ -z "${SS_SKIP_ENV:-}" ]; then cd $ROOT/thread0-clothsize && source repro/env.sh > /dev/null 2>&1; fi
+if [ -z "${SS_SKIP_ENV:-}" ]; then cd $ROOT/dino_wm && source repro/env.sh > /dev/null 2>&1; fi
 PYBIN=${SS_PY:-python}
-SD=$ROOT/results/sand_sim
+SD=$ROOT/experiments/sand_sim
 RED=(); [ -n "${SS_REDUCED:-}" ] && RED=(--reduced)
 say() { echo "$(date -u +%FT%TZ) $*"; }
 MARK=$OUT/${ROW}_${WHAT}
@@ -46,7 +46,7 @@ ptc)
   $PYBIN $SD/sand_train.py train --row $ROW --kind PT --arm C --seed $SEED --batch 8 --clip 13 --out "$RUN" "${RESUME[@]}" || fail "PT-C training" ;;
 dino)
   [ -e "$STORE/$ROW/slim.pt" ] || fail "run prep first"
-  cd $ROOT/thread0-clothsize && $PYBIN repro/colab/predictor_multi.py $STORE/$ROW/slim.pt $STORE/roots $ROOT/train_runs/multi_amount/DINOWM_sand_$ROW$DSUF \
+  cd $ROOT/dino_wm && $PYBIN repro/colab/predictor_multi.py $STORE/$ROW/slim.pt $STORE/roots $ROOT/train_runs/multi_amount/DINOWM_sand_$ROW$DSUF \
     --seeds $SEED --devices cuda:0 --token_devices cuda:0,cpu --tf32 --amp --workers 8 --epochs 14,15 --ref_epoch_steps 4125 --val_every 5 --held_out_max 0 --tag $ROW \
     || fail "DINO-WM training" ;;
 esac

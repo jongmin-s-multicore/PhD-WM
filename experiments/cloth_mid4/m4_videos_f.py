@@ -1,11 +1,11 @@
-"""cloth mid4 follow-up videos: GT | DINO-WM mid4 (B) | M | PT-C mid4 (C) (design results/lab/design/20261207_cloth_mid4_followup/design.md, 9; Lab 2026-12-07;
-Coder). dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). Pictures only; no verdict uses them.
+"""cloth mid4 follow-up videos: GT | DINO-WM mid4 (B) | M | PT-C mid4 (C) (design docs/design/20261207_cloth_mid4_followup/design.md, 9; Lab 2026-12-07;
+Coder). dino_wm env, cwd dino_wm with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). Pictures only; no verdict uses them.
 
-results/video_tools/vt_cloth.py (make: rollout and one-step versions, PNG of steps 4, 8, 12 with sha256, half_speed/, grid.mp4, 3 fps, small labels, the shared
+experiments/video_tools/vt_cloth.py (make: rollout and one-step versions, PNG of steps 4, 8, 12 with sha256, half_speed/, grid.mp4, 3 fps, small labels, the shared
 decoder pair D_(n mod 2)) is imported unchanged, after m4_mtrain_v2.setup() (m4_train.swap: the mid4 statistics and action file; lc6p_models.build gives MModel for
 arm M). The B panel follows m4_videos.py's lines (passed, not changed; its classes live inside its main, so they are written again here).
 Panels (labels in English):
-  DINO-WM mid4 (B)  epoch 15 of the seed of the earlier videos (results/cloth_mid4/videos_seed0/videos.json "checkpoints", mid4_s2_e15: design 9); checks against
+  DINO-WM mid4 (B)  epoch 15 of the seed of the earlier videos (experiments/cloth_mid4/videos_seed0/videos.json "checkpoints", mid4_s2_e15: design 9); checks against
                     dino_mid4.npz as in m4_videos.py
   M                 train_runs/cloth_mid4/M_s<k> weights_step61170 (m4_mmodel_v2.run_batch: the rollout from the real frame 3, the one step from the real frame k - 1);
                     checks against runs/cloth_mid4/eval/M_s<k>_e30.npz (roll_mean, px, z1)
@@ -13,7 +13,7 @@ Panels (labels in English):
   k = 1 (seed 0 when the seed-1 run of M or C has no step 61,170 or no evaluation file; design 9).
 Episodes (design 9 = the earlier design 8): rows 0 and 50 of the six out-of-range sets and row 0 of nine/a060, nine/ind, nine/a160.
 File names carry the seeds: every mp4 and png is renamed <stem>_Bs<b>_MCs<k><ext> and every path in videos.json and README.md follows (designs 13.5 / 19.5's rule).
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/cloth_mid4/m4_videos_f.py [--out results/cloth_mid4/videos_followup]
+usage (cwd dino_wm, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/experiments/cloth_mid4/m4_videos_f.py [--out experiments/cloth_mid4/videos_followup]
        [--seed 1] [--threads 6]
 """
 import argparse
@@ -107,7 +107,7 @@ def main(argv=None):
     if (Path(a.out) / "videos.json").exists():
         raise SystemExit(f"{a.out}/videos.json exists: never overwritten")
     P, LT, MM = T.setup()
-    sys.path.insert(0, str(P.ROOT / "results" / "video_tools"))
+    sys.path.insert(0, str(P.ROOT / "experiments" / "video_tools"))
     import vt_cloth as VT
     import lc6p_models as LM
     OV, torch, EV = VT.OV, VT.torch, VT.EV
@@ -122,7 +122,7 @@ def main(argv=None):
         def __init__(self):
             import hydra
             P.dino_env()
-            sys.path.insert(0, str(P.ROOT / "results" / "lehami_lcfs"))
+            sys.path.insert(0, str(P.ROOT / "extra" / "lehami_lcfs"))
             from cloth_size_eval import load_model
             from datasets.acwm_phys_dset import ACWMPhysDataset
             import lcfs_dino_eval as LF

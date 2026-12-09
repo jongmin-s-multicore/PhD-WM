@@ -2,7 +2,7 @@
 
 `gen/` 의 calibration 뒤 바꾼 것: 카메라를 왼쪽으로 0.5 (기울인 컵이 화면 밖으로 나갔다), 기본 렌더링은 수면 (설계 13절), 컵 pixel 은 화면에 비친 컵 윤곽 안, 두 용기 밖의 물을 가라앉은 것 (상자 테두리 아래) 과 공중에 있는 것으로 나눠 센다. 장면과 action 법은 같다.
 
-설계 `results/lab/design/20261209_multi_amount/design.md` 10.3, 12절. PyFleX 예제 `test_FluidManip_wKuka.py` (scene 17) 의 장면을 patch 판 PyFleX (`tools/pyflex_cloth`) 에서 만든다. 형식은 sand_sim (Coder0) 과 같다.
+설계 `docs/design/20261209_multi_amount/design.md` 10.3, 12절. PyFleX 예제 `test_FluidManip_wKuka.py` (scene 17) 의 장면을 patch 판 PyFleX (`tools/pyflex_cloth`) 에서 만든다. 형식은 sand_sim (Coder0) 과 같다.
 
 | file | 내용 |
 |---|---|

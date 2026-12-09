@@ -1,5 +1,5 @@
-"""Tests of the PT-C recipe split code (rs_models.py, rs_train.py, rs_eval.py, rs_report.py; design results/lab/design/20261202_ptc_recipe_split/design.md 2, 4, 5,
-9, 10; Engineer criteria C1-C10; Coder 2026-12-02). dino_wm env, cwd thread0-clothsize with repro/env.sh sourced. Made-up tokens, cache, decoders and weights
+"""Tests of the PT-C recipe split code (rs_models.py, rs_train.py, rs_eval.py, rs_report.py; design docs/design/20261202_ptc_recipe_split/design.md 2, 4, 5,
+9, 10; Engineer criteria C1-C10; Coder 2026-12-02). dino_wm env, cwd dino_wm with repro/env.sh sourced. Made-up tokens, cache, decoders and weights
 (LC6-patch's tests' helpers); made-up evaluation files for the report. No result value is printed or kept.
   1. models: R-TF's initial weights = PT-C's of the seed (every tensor); R-TF-q's shared part (action embedding, core) = PT-C's; R-TF-q's Linear 394 -> 394 and
      394 -> 384; its q' does not depend on p and p is carried through
@@ -13,7 +13,7 @@
   5. rs_report: split_mark every branch (gate not passed -> 읽지 않음, 참 with max(0.15, 2N), 거짓, 가를 수 없음, the reverse sentence, a missing seed); the report end to
      end on made-up files (all arms equal -> D = 0 -> 거짓; R-TF seed 1 diverged -> 읽지 않음; a missing file stops; never overwritten)
   6. GPU (only when a card is visible; Hardware runs it): R-TF and R-TF-q train 3 steps and rs_eval runs on the card, finite outputs
-  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/ptc_split/tests/test_rs.py
+  (cwd dino_wm, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/experiments/ablations/ptc_split/tests/test_rs.py
 """
 import hashlib
 import json

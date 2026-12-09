@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# PT-C mechanism, row LG seed S (design results/lab/design/20261208_ptc_mechanism/design.md 34, 35; Lab, Designer 2026-12-08; Coder). Uses the mid4 inputs of
+# PT-C mechanism, row LG seed S (design docs/design/20261208_ptc_mechanism/design.md 34, 35; Lab, Designer 2026-12-08; Coder). Uses the mid4 inputs of
 # cloth mid4 stage 1 as C did. Run by Hardware in tmux on the RTX 3090 Ti (34.4: GPU 0, after R1b, before T1-p8):
-#   tmux new -d -s pm-lg-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/ptc_mech/run_pm_lg.sh 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/lg_s0/train.log'
+#   tmux new -d -s pm-lg-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_lg.sh 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/lg_s0/train.log'
 # Steps (each skipped when its output exists):
 #   0 sha256 of the code (SHA256SUMS_pm_lg, SHA256SUMS_pm_f2, lehami_diss dh_models.py, cloth_mid4 SHA256SUMS_m4_stage1, phdwm stage0 / stage1); the card
 #   1 pm_lg.py info, vreduce (V-reduce-LG) and vel (V-EL) on the CPU -> runs/ptc_mech/lg/{info,v_reduce,v_el}.json; all must pass
@@ -17,7 +17,7 @@ set -u
 SEED=${1:?seed}
 case "$SEED" in ''|*[!0-9]*) echo "seed must be a number" >&2; exit 1 ;; esac
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 OUT=$W/runs/ptc_mech/lg_s$SEED
 SH=$W/runs/ptc_mech/lg
 RJ=$OUT/r.json
@@ -31,14 +31,14 @@ log() { echo "[$(date -u +%FT%TZ)] [LG s$SEED] $*"; }
 [ -e "$OUT/LG_DIVERGED" ] && { log "diverged (counts as a failed gate)"; exit 2; }
 [ -e "$OUT/LG_SKIPPED" ] && { log "skipped: no r within $LIMIT_H hours (34.4; tell Lab)"; exit 3; }
 [ -e "$OUT/LG_VPAIR_FAILED" ] && { log "V-pair failed before (LG_VPAIR_FAILED): not trained again; tell Engineer"; exit 1; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_lg SHA256SUMS_pm_f2 >/dev/null) || fail "0 sha256"
-(cd "$W/results/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 dh_models.py sha256"
-(cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
+(cd "$W/extra/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 dh_models.py sha256"
+(cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 [ -e "$W/runs/cloth_mid4/stage1/STAGE1_DONE" ] || fail "0 the mid4 inputs (runs/cloth_mid4/stage1/STAGE1_DONE) are not there"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 case "$gpu" in *"3090 Ti"*) ;; *) fail "0 LG trains on the RTX 3090 Ti (34.4); card: $gpu" ;; esac

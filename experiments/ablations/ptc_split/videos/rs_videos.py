@@ -1,7 +1,7 @@
 """PT-C recipe split cloth videos: GT | DINO-WM all9-lr s1 e30 | PT-C s1 e30 | R-TF s1 e30 | R-TF-q s1 e30, rollout and one-step versions with PNG frames of
 steps 4, 8, 12 (Lab 2026-12-05 after the verdict was sealed: seed 1 is the seed H-p read and all three arms were evaluated on GPU 0; the video rule of the
-user via Lab 2026-12-05). Pictures only; no verdict uses them. dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU. Coder 2026-12-05.
-results/video_tools/vt_cloth.py makes the videos (passed): the eight episodes, the shared decoder pair, the two versions, PNGs, videos.json, README.
+user via Lab 2026-12-05). Pictures only; no verdict uses them. dino_wm env, cwd dino_wm with repro/env.sh sourced, CPU. Coder 2026-12-05.
+experiments/video_tools/vt_cloth.py makes the videos (passed): the eight episodes, the shared decoder pair, the two versions, PNGs, videos.json, README.
 The three PT panels are vt_cloth.PTRef with a model builder (vt_cloth._BuiltPT, lc6p_videos.PTArm's lines; the rollout and one step are lc6p_eval's
 lc_eval.forward("lehami") as in the stored evaluation):
   PT-C   train_runs/phdwm/PTC_s1, builder lc6p_models.build, stored runs/phdwm/eval/PTC_s1_e30.npz
@@ -9,7 +9,7 @@ lc_eval.forward("lehami") as in the stored evaluation):
   R-TF-q train_runs/ptc_split/PTTFQ_s1, builder rs_models.build (arm TFQ = QModel, q only), stored runs/ptc_split/eval/PTTFQ_s1_e30.npz
 Checks (vt_cloth's form, against the stored evaluation of seed 1 on GPU 0): rollout roll_mean (relative) and px/roll; one step z1 over steps 4-12 relative
 <= 1e-3 and px/one. The config's arm and seed are checked (PTRef asserts the arm; this file asserts seed 1 and the stored label).
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/ptc_split/videos/rs_videos.py [--out results/ptc_split/videos/out]
+usage (cwd dino_wm, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/experiments/ablations/ptc_split/videos/rs_videos.py [--out experiments/ablations/ptc_split/videos/out]
 """
 import argparse
 import json
@@ -19,8 +19,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[2])
-sys.path.insert(0, str(ROOT / "results" / "video_tools"))
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+sys.path.insert(0, str(ROOT / "experiments" / "video_tools"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
 sys.path.insert(0, str(HERE.parent))
 import vt_cloth as VT  # noqa: E402
 import lc6p_models as M  # noqa: E402

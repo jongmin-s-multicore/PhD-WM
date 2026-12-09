@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# PT-C mechanism, rows F2a / F2b seed S (PT-B with a velocity-dependent force, trained as C; design results/lab/design/20261208_ptc_mechanism/design.md 14.3,
+# PT-C mechanism, rows F2a / F2b seed S (PT-B with a velocity-dependent force, trained as C; design docs/design/20261208_ptc_mechanism/design.md 14.3,
 # 14.5, 14.6, 9e5a33c5; Lab and Designer 2026-12-08; Coder). Uses the mid4 inputs of cloth mid4 stage 1 (runs/cloth_mid4/stage1/STAGE1_DONE) as C did.
 # Run by Hardware in tmux; the card per design 14.5 (F2b: GPU 0, RTX 3090 Ti; F2a: GPU 1, RTX 3090; another card stops the script):
-#   tmux new -d -s pm-f2b-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/ptc_mech/run_pm_f2.sh F2b 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/f2b_s0/train.log'
-#   tmux new -d -s pm-f2a-s0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/ptc_mech/run_pm_f2.sh F2a 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/f2a_s0/train.log'
+#   tmux new -d -s pm-f2b-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_f2.sh F2b 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/f2b_s0/train.log'
+#   tmux new -d -s pm-f2a-s0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_f2.sh F2a 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/f2a_s0/train.log'
 # Steps (each is skipped when its output exists):
 #   0 sha256 of the code (SHA256SUMS_pm_f2, cloth_mid4's SHA256SUMS_m4_stage1, lehami_diss's SHA256SUMS, phdwm's SHA256SUMS_stage1 / stage0); the card
 #   1 pm_f2.py info, vreduce, vgamma on the CPU (shared by both arms) -> runs/ptc_mech/f2/{info,v_reduce,v_gamma}.json; all must pass
@@ -18,7 +18,7 @@ SEED=${2:?seed (0, 1, ...)}
 case "$ARM" in F2a) CARD0="NVIDIA GeForce RTX 3090" ;; F2b) CARD0="NVIDIA GeForce RTX 3090 Ti" ;; *) echo "arm must be F2a or F2b" >&2; exit 1 ;; esac
 case "$SEED" in ''|*[!0-9]*) echo "seed must be a number" >&2; exit 1 ;; esac
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 LOW=$(echo "$ARM" | tr 'A-Z' 'a-z')
 OUT=$W/runs/ptc_mech/${LOW}_s$SEED
 SH=$W/runs/ptc_mech/f2
@@ -31,15 +31,15 @@ log() { echo "[$(date -u +%FT%TZ)] [$ARM s$SEED] $*"; }
 [ -e "$OUT/F2_DONE" ] && { log "done already"; exit 0; }
 [ -e "$OUT/F2_DIVERGED" ] && { log "diverged (counts as a failed gate)"; exit 2; }
 [ -e "$OUT/F2_OVERTIME" ] && { log "bench over 24 hours: waits for Lab (remove F2_OVERTIME only on Lab's word)"; exit 3; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_f2 >/dev/null) || fail "0 sha256"
-(cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
-(cd "$W/results/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 dh_models.py sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
+(cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
+(cd "$W/extra/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 dh_models.py sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 [ -e "$W/runs/cloth_mid4/stage1/STAGE1_DONE" ] || fail "0 the mid4 inputs (runs/cloth_mid4/stage1/STAGE1_DONE) are not there"
 [ -e "$W/train_runs/cloth_mid4/PTC_s$SEED/config.json" ] || fail "0 no train_runs/cloth_mid4/PTC_s$SEED/config.json (V-one-change's reference)"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")

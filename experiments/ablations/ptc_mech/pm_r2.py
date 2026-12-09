@@ -1,4 +1,4 @@
-"""PT-C mechanism, R2: more seeds for H-p on the nine sizes with the recipe split's code (design results/lab/design/20261208_ptc_mechanism/design.md 27.4,
+"""PT-C mechanism, R2: more seeds for H-p on the nine sizes with the recipe split's code (design docs/design/20261208_ptc_mechanism/design.md 27.4,
 27.5, 28; recipe split design 16.2, 16.3; Lab 2026-12-08; Coder). CPU commands; the evaluations and trainings are rs_eval.py / rs_train.py (passed,
 unchanged), run by run_pm_r2.sh.
 
@@ -6,10 +6,10 @@ unchanged), run by run_pm_r2.sh.
          and the five weights_step*.pt of PTTF_s0 and PTTFQ_s0 against runs/lab/hardware/hf_ptc/ptc_split_s0_weights.sha256 (59856cf7); each weight loads
          with torch.load(weights_only=True) and every tensor is finite -> runs/ptc_mech/r2/v_ckpt_s0.json
   venv   V-env (recipe split 16.3; design 28): one evaluation file of this machine against the A100 evaluation file of the same checkpoint, with
-         results/colab_seeds/venv_compare.py (passed) whose label constants (ARM, SEED, K) are set for the call: the nine sizes' e and E1 within 0.01, the
+         extra/colab_seeds/venv_compare.py (passed) whose label constants (ARM, SEED, K) are set for the call: the nine sizes' e and E1 within 0.01, the
          0.10x u_edge within 0.02. Printed: the path and passed / FAILED only.
-usage: CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_r2.py vckpt --out runs/ptc_mech/r2/v_ckpt_s0.json
-       CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_r2.py venv --arm PTTF --seed 0 --k 26 --vm <this machine's npz> --stored <A100 npz> --out <json>
+usage: CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_r2.py vckpt --out runs/ptc_mech/r2/v_ckpt_s0.json
+       CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_r2.py venv --arm PTTF --seed 0 --k 26 --vm <this machine's npz> --stored <A100 npz> --out <json>
 """
 import argparse
 import hashlib
@@ -70,7 +70,7 @@ def cmd_vckpt(a):
 
 
 def cmd_venv(a):
-    sys.path.insert(0, str(ROOT / "results" / "colab_seeds"))
+    sys.path.insert(0, str(ROOT / "extra" / "colab_seeds"))
     import venv_compare as VC
     VC.ARM, VC.SEED, VC.K = a.arm, a.seed, a.k
     return VC.main(["--vm", a.vm, "--stored", a.stored, "--out", a.out])

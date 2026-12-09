@@ -1,10 +1,10 @@
-"""Paper Figure 6 v2: Pour Water early fill, the curves of results/ptc_other/early_fill/out/fig_pour_early_fill (passed, not changed) with the paper's names and colors
+"""Paper Figure 6 v2: Pour Water early fill, the curves of figures/early_fill/out/fig_pour_early_fill (passed, not changed) with the paper's names and colors
 (Lab and Paper 2026-12-09; Coder2). CPU, numpy + matplotlib. Nothing is computed from the evaluation files: the curves, t_pour medians and theta come from the passed
 v1 figure json (out/fig_pour_early_fill.json) and the group sizes from out/early_fill_values.json; both files are checked against SHA256SUMS_early_fill (sha256).
 Changes against v1 (values unchanged): legend "PT-C" -> "Ours"; DINO-WM = the grey of figures 3, 4, 7 as a solid line; Ours = their teal; no orange; Enc-Dec = a
 lighter, thinner dotted line, so it is not taken for DINO-WM. Real (black solid), the grey band, the t_pour vertical dashed line and the horizontal theta dotted line are as in v1.
 Outputs <out>.png, <out>.pdf, <out>.json (never overwritten).
-usage: python results/paper_figures/20261209_verified/fig6_pour_early_fill/fig6_pour_early_fill_v2.py --out results/paper_figures/20261209_verified/fig6_pour_early_fill/out/fig6_pour_early_fill_v2
+usage: python figures/20261209_verified/fig6_pour_early_fill/fig6_pour_early_fill_v2.py --out figures/20261209_verified/fig6_pour_early_fill/out/fig6_pour_early_fill_v2
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ import figcommon as F  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = F.ROOT
-EF = ROOT / "results" / "ptc_other" / "early_fill"
+EF = ROOT / "experiments" / "ptc_other" / "early_fill"
 SUMS = EF / "SHA256SUMS_early_fill"
 V1_JSON = EF / "out" / "fig_pour_early_fill.json"
 VALUES = EF / "out" / "early_fill_values.json"

@@ -1,8 +1,8 @@
 #!/bin/bash
-# LC6-patch Stage 0 (design 8; Coder 2026-11-30), whole chain on one GPU (dino_wm env, cwd thread0-clothsize). No arm is trained.
-#   tmux new -d -s lc6p-s0 'CUDA_VISIBLE_DEVICES=<GPU> bash $DINO_WORK/results/phdwm/run_stage0.sh 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage0/run.log'
+# LC6-patch Stage 0 (design 8; Coder 2026-11-30), whole chain on one GPU (dino_wm env, cwd dino_wm). No arm is trained.
+#   tmux new -d -s lc6p-s0 'CUDA_VISIBLE_DEVICES=<GPU> bash $DINO_WORK/phdwm/core/run_stage0.sh 2>&1 | tee -a $DINO_WORK/runs/phdwm/stage0/run.log'
 # Steps (a step whose output exists is skipped; the chain can be started again):
-#   (1) token cache: results/lab/fixed_token/train_cloth.py cache <LC6P_CACHE> (unchanged; GPU, about 37 GB on data_ssd)
+#   (1) token cache: extra/lab/fixed_token/train_cloth.py cache <LC6P_CACHE> (unchanged; GPU, about 37 GB on data_ssd)
 #   (2) statistics (lc6p_stats.py stats, CPU) and the V-cache sample (lc6p_stats.py vcache, GPU)
 #   (3) evaluation-set tokens (lc6p_evaltok.py, GPU)
 #   (4) the decoder pair D_0, D_1 (lc6p_decoder.py, GPU, 40,000 steps each)
@@ -12,7 +12,7 @@
 # LC6P_TEST_ARGS (--max_eps N), LC6P_DEC_ARGS (--steps N --max_eps N), LC6P_DINO_ARGS (--models N).
 set -euo pipefail
 R=${LP_ROOT:-${DINO_WORK:?set LP_ROOT or DINO_WORK}}
-D=$R/results/phdwm
+D=$R/phdwm/core
 CACHE=${LC6P_CACHE:-$R/data_ssd/phdwm/cache}
 RUNS=${LC6P_RUNS:-$R/runs/phdwm}
 DEC=${LC6P_DEC:-$R/train_runs/phdwm/decoders}
@@ -21,9 +21,9 @@ STATS=${LC6P_STATS:-$R/data_ssd/phdwm/token_stats.npz}
 DV="--device ${LC6P_DEVICE:-cuda}"
 mkdir -p $RUNS/stage0 $(dirname $CACHE)
 echo "lc6p stage0 start $(date -u +%FT%TZ) GPU ${CUDA_VISIBLE_DEVICES:-none}"
-cd $R/thread0-clothsize
+cd $R/dino_wm
 set +u; source repro/env.sh; set -u
-[ -f $CACHE/CACHE_DONE ] || python $R/results/lab/fixed_token/train_cloth.py cache $CACHE $DV --workers ${LC6P_WORKERS:-8} ${LC6P_CACHE_ARGS:-}
+[ -f $CACHE/CACHE_DONE ] || python $R/extra/lab/fixed_token/train_cloth.py cache $CACHE $DV --workers ${LC6P_WORKERS:-8} ${LC6P_CACHE_ARGS:-}
 [ -f $STATS ] || CUDA_VISIBLE_DEVICES= python $D/lc6p_stats.py stats
 [ -f $RUNS/stage0/v_cache.json ] || python $D/lc6p_stats.py vcache $DV --out $RUNS/stage0/v_cache.json
 [ -f $EVTOK/index.json ] || python $D/lc6p_evaltok.py $DV --workers ${LC6P_WORKERS:-4} ${LC6P_TEST_ARGS:-}

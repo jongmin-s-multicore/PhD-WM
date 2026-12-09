@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# PT-C mechanism, row E5 on a card outside this machine (design results/lab/design/20261208_ptc_mechanism/design.md 20; ptc_cloth/OUTSIDE_RUNS.md of the
+# PT-C mechanism, row E5 on a card outside this machine (design docs/design/20261208_ptc_mechanism/design.md 20; ptc_cloth/OUTSIDE_RUNS.md of the
 # branch hanbin5/ptc-cloth; Lab 2026-12-08; Coder). One card, CUDA_VISIBLE_DEVICES set to it. Run from anywhere:
 #   DINO_WORK=<work folder> DATASET_DIR=<folder holding cloth_sim/> PM_PY=<python> RUN_ID=<your id> CUDA_VISIBLE_DEVICES=0 \
-#     bash $DINO_WORK/results/ptc_mech/run_pm_e5_outside.sh 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e5_out/train.log
+#     bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_e5_outside.sh 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e5_out/train.log
 # PM_TOKEN_DEVICES: where predictor_multi keeps the training tokens (34.6 GB of float16). Default cuda:0,cpu (B's: half on the card, half in host RAM; a 40-48 GB
 # card and 32 GB of free host RAM); cuda:0 on an 80 GB card (all on the card). Only the place changes, not the values (design 20.1).
 # Steps (each skipped when its output exists):
-#   0 sha256 of the code (results/ptc_mech SHA256SUMS_pm_train1, SHA256SUMS_pm_e5_out; results/cloth_mid2 SHA256SUMS_m2_train); the data; the card
+#   0 sha256 of the code (experiments/ablations/ptc_mech SHA256SUMS_pm_train1, SHA256SUMS_pm_e5_out; extra/cloth_mid2 SHA256SUMS_m2_train); the data; the card
 #   1 pm_e5_out.py prep: the reference files from the templates with your paths
 #   2 pm_e5.py slim, cmd, windows, params (V-hist parts 1, 2, 4)
 #   3 the command with --list_only; pm_e5.py vlist (V-hist part 3)
@@ -18,7 +18,7 @@ W=${DINO_WORK:?set DINO_WORK}
 D=${DATASET_DIR:?set DATASET_DIR (the folder that holds cloth_sim/)}
 ID=${RUN_ID:?set RUN_ID (letters, digits, - or _; no e-mail address)}
 case "$ID" in *[!A-Za-z0-9_-]*|'') echo "RUN_ID: letters, digits, - or _ only" >&2; exit 1 ;; esac
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 E=$W/runs/ptc_mech/e5_out
 PY=${PM_PY:-python}
 TOKDEV=${PM_TOKEN_DEVICES:-cuda:0,cpu}
@@ -26,10 +26,10 @@ mkdir -p "$E"
 fail() { echo "[$(date -u +%FT%TZ)] FAILED: $1"; echo "$1" > "$E/E5_FAILED"; exit 1; }
 log() { echo "[$(date -u +%FT%TZ)] [E5 outside] $*"; }
 [ -e "$E/E5_DONE" ] && { log "done already (the upload folder is under $W/upload/runs)"; exit 0; }
-cd "$W/thread0-clothsize" || fail "0 no $W/thread0-clothsize (OUTSIDE_RUNS.md, setup)"
+cd "$W/dino_wm" || fail "0 no $W/dino_wm (OUTSIDE_RUNS.md, setup)"
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-8}
-(cd "$HERE" && sha256sum -c SHA256SUMS_pm_train1 SHA256SUMS_pm_e5_out >/dev/null) || fail "0 sha256 of results/ptc_mech (copy the files unchanged)"
-(cd "$W/results/cloth_mid2" && sha256sum -c SHA256SUMS_m2_train >/dev/null) || fail "0 sha256 of results/cloth_mid2"
+(cd "$HERE" && sha256sum -c SHA256SUMS_pm_train1 SHA256SUMS_pm_e5_out >/dev/null) || fail "0 sha256 of experiments/ablations/ptc_mech (copy the files unchanged)"
+(cd "$W/extra/cloth_mid2" && sha256sum -c SHA256SUMS_m2_train >/dev/null) || fail "0 sha256 of extra/cloth_mid2"
 for s in a060_train a080_train a125_train a160_train ind_train ind_test; do
   [ -e "$D/cloth_sim/$s/metadata.pt" ] || fail "0 no $D/cloth_sim/$s/metadata.pt (download the dataset hanbin5/cloth-sim into $D/cloth_sim)"
 done

@@ -11,8 +11,8 @@ printed (keys, shapes, flags only).
   8 the oracle for C_s0 (one episode) with that w, then m1, m2, m3 on the subset (C_s0; RTF_s0 with a nine probe of 4 rows): json keys, per-seed npz
     keys and shapes, sigma -1 only for a010, the "seeds" field
   9 the oracle's random directions are unit, orthogonal to w and to each other (1e-10), and the same twice
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_p.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_p.py
 """
 import json
 import os
@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_p_", dir=base))
 OUTD = TD / "p"

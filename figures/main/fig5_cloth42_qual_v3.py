@@ -1,9 +1,9 @@
 """Figure (4.2x cloth rollouts) v3: same frames and drawing as
-results/paper_figures/20261209_verified/fig5_cloth42_qual/fig5_cloth42_qual_v2.py; only the column heads change to
+figures/20261209_verified/fig5_cloth42_qual/fig5_cloth42_qual_v2.py; only the column heads change to
 model (training procedure): DINO-WM (teacher-forced), DINO-WM (autoregressive), Ours (autoregressive), Ours (teacher-forced).
 The v2 script and its outputs are not changed.
 usage: CUDA_VISIBLE_DEVICES= LD_LIBRARY_PATH=$HOME/.mujoco/mujoco210/bin:/usr/lib/nvidia _FIG5_LD_READY=1 \
-  envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig5_cloth42_qual_v3.py --out <stem>
+  envs/dino_wm/bin/python -B figures/main/fig5_cloth42_qual_v3.py --out <stem>
 """
 import sys
 from pathlib import Path

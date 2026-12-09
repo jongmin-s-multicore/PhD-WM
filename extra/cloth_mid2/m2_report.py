@@ -1,7 +1,7 @@
-"""cloth mid2 report: Part 3 of the cloth mid4 follow-up (design results/lab/design/20261207_cloth_mid4_followup/design.md 17.4, 17.5, 18.3; Lab 2026-12-07; Coder).
+"""cloth mid2 report: Part 3 of the cloth mid4 follow-up (design docs/design/20261207_cloth_mid4_followup/design.md 17.4, 17.5, 18.3; Lab 2026-12-07; Coder).
 numpy, CPU. Narrative only: no verdict.
 
-Quantities are those of the passed results/cloth_mid4/m4_report.py (imported unchanged): P, P_EncDec, e, E1, R, d, g, u, u_rel, the gate, the band, sw / div / ln.
+Quantities are those of the passed experiments/cloth_mid4/m4_report.py (imported unchanged): P, P_EncDec, e, E1, R, d, g, u, u_rel, the gate, the band, sw / div / ln.
 Part A, inside mid2 (17.4): the module tables of m4_report are set to mid2's before its functions are used:
   IN = nine/a080, nine/ind, nine/a125; G2 tolerance 0.20 on a080 and a125 (the edge sizes), 0.10 on ind; EDGE small nine/a080, large nine/a125;
   OOR = nine/a060 (0.60), nine/a040, nine/a026, ln1/a010 (small side), nine/a160 (1.60), nine/a200, nine/a248, pr420/a420 (large side).
@@ -27,7 +27,7 @@ Part B, across 9 -> 4 -> 2 (17.5, 18.3): Δg_s = g_s(DINO-WM row) - g_s(PT-C row
     else "차의 순서가 크기를 좁힌 차례와 같지 않다" (not monotone) or "구간이 겹친다" (monotone, bands too close).
   Clues written with it (17.5 and the Coder's records): the training paths, precision, steps and cards of the rows.
 Checks: V-complete (every row's files and sets), V-card (C-mid2 and B-mid2 evaluations on an RTX 3090 Ti; training cards listed), V-read-D, the inputs unchanged.
-usage: python results/cloth_mid2/m2_report.py --out runs/cloth_mid2/report
+usage: python extra/cloth_mid2/m2_report.py --out runs/cloth_mid2/report
 Outputs (never overwritten): <out>/m2_values.json, <out>/m2_tables.md.
 """
 import argparse
@@ -41,7 +41,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
 import m4_report as R  # noqa: E402
 
 KS = (26, 27, 28, 29, 30)
@@ -59,7 +59,7 @@ LESS, MORE, SAME, UNDEC = R.LESS, R.MORE, R.SAME, R.UNDEC
 S_UP = "학습 크기를 좁힐수록 PT-C 와 DINO-WM 의 차가 크다 (서술, 조건마다 seed 하나, 세 점)"
 S_DOWN = "학습 크기를 좁힐수록 차가 작다 (서술, 조건마다 seed 하나, 세 점)"
 S_ORDER, S_OVER, S_SIGN = "차의 순서가 크기를 좁힌 차례와 같지 않다", "구간이 겹친다", "Δg 의 부호가 조건 사이에서 바뀐다"
-CLUES = ["넷과 둘의 DINO-WM 행은 같은 thread0-clothsize/repro/colab/predictor_multi.py 와 정밀도 (TF32, bf16 autocast, --tf32 --amp) 로 61,875 step 학습했다",
+CLUES = ["넷과 둘의 DINO-WM 행은 같은 dino_wm/repro/colab/predictor_multi.py 와 정밀도 (TF32, bf16 autocast, --tf32 --amp) 로 61,875 step 학습했다",
          "아홉의 DINO-WM 행 (all9-lr) 은 predictor_multi_lr.py (lr 을 낮추는 판) 로 30 epoch (123,750 step) 학습했고, 정밀도는 TF32 와 bf16 autocast, 학습 card 는 "
          "RTX 3090 Ti 다 (runs/lab/size_law/train/place_all9lr_s{1,2}.json)",
          "넷의 B 는 seed 셋의 평균이고 둘의 B-mid2 는 seed 하나다",
@@ -326,7 +326,7 @@ def main(argv=None):
          "rows": {"nine": "DINO-WM all9-lr s1, s2 e26-30; PT-C LC6-patch s0 e26-30", "four": "B mid4 seeds 1-3 (five run-checkpoints); C seed 0",
                   "two": "B-mid2 s0 e14, e15; C-mid2 s0 e26-30", "four C seeds beside": sorted(side_c)},
          "bootstrap": "18.3: default_rng(0) per condition, size and quantity; the out-of-range set only; 10,000 draws; row 0 = point value",
-         "design": "results/lab/design/20261207_cloth_mid4_followup/design.md 17 (1c9ccd2f), 18.3", "inputs_sha256": before,
+         "design": "docs/design/20261207_cloth_mid4_followup/design.md 17 (1c9ccd2f), 18.3", "inputs_sha256": before,
          "inputs_unchanged": all(R.sha256(p) == h for p, h in before.items()), "code_sha256": {"m2_report.py": R.sha256(__file__), "m4_report.py": R.sha256(R.__file__)},
          "seconds": round(time.time() - t0, 1)}
     out.mkdir(parents=True, exist_ok=True)

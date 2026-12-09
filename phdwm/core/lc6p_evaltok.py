@@ -1,11 +1,11 @@
-"""LC6-patch Stage 0: tokens of the evaluation sets (design 5.1, 5.2; Coder 2026-11-30). dino_wm env, cwd = thread0-clothsize, GPU.
+"""LC6-patch Stage 0: tokens of the evaluation sets (design 5.1, 5.2; Coder 2026-11-30). dino_wm env, cwd = dino_wm, GPU.
 
 Sets: every lc_common.SETS key (the nine in-range test sets, ln1/a020, a015, a010, bn1/a026, pr350/a350, a248, pr420/a420, a248), the episodes of
 runs/lehami_cloth/prep/counts.npz names/<set> in that order (the first 100 of each set, the LC evaluation's), all 65 raw frames: the token path of the cache
 (lc6p_common: the all9-lr dataset transform, Resize 196, the config's DINOv2, float16; train_cloth.py's Frames loader).
 Writes <EVTOK>/<set with / as __>_tokens.npy (episodes, 65, 196, 384) float16 and index.json (names, episode numbers, device, code and counts sha256). A set whose
 file exists is skipped; index.json is written at the end.
-usage (cwd thread0-clothsize, env sourced): python results/phdwm/lc6p_evaltok.py [--device cuda] [--workers 4] [--max_eps N (tests)] [--out DIR]
+usage (cwd dino_wm, env sourced): python phdwm/core/lc6p_evaltok.py [--device cuda] [--workers 4] [--max_eps N (tests)] [--out DIR]
 """
 import argparse
 import os

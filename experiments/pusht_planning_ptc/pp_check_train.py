@@ -8,8 +8,8 @@ deqloss   V-deq-loss: one batch of 8 D-eq windows (drawn with default_rng(0) fro
           VWorldModel.forward's z_loss on the images of the same frames, with the same weights (pp_models.DEq seed 0, the public proprio encoder, the public
           DINOv2; decoder none), both in eval mode (dropout off). Passed when |a - b| / |b| <= 1e-3 (design 8). A non-trivial check: a second D-eq with seed 1
           gives another loss (recorded).
-usage (cwd anywhere): python results/pusht_planning_ptc/pp_check_train.py vcache --out runs/pusht_planning_ptc/stage0/v_cache.json [--device cuda]
-                      python results/pusht_planning_ptc/pp_check_train.py deqloss --out runs/pusht_planning_ptc/stage0/v_deq_loss.json [--device cuda]
+usage (cwd anywhere): python experiments/pusht_planning_ptc/pp_check_train.py vcache --out runs/pusht_planning_ptc/stage0/v_cache.json [--device cuda]
+                      python experiments/pusht_planning_ptc/pp_check_train.py deqloss --out runs/pusht_planning_ptc/stage0/v_deq_loss.json [--device cuda]
 Never overwritten. Only differences and flags are printed.
 """
 import argparse

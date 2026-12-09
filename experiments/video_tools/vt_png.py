@@ -2,7 +2,7 @@
 lossless PNG, the same panel layout as the video frame (the one-step version with its second row); the PNG pixels equal the array given to the mp4 writer; the
 sha256 of every PNG is recorded). Coder 2026-12-05.
 
-tap(MV, steps=(4, 8, 12)) wraps MV.write_mp4 (results/lehami_phyworld/videos/make_videos.py, imported by every video script) in this process only: after the mp4 is
+tap(MV, steps=(4, 8, 12)) wraps MV.write_mp4 (phdwm/lehami_phyworld/videos/make_videos.py, imported by every video script) in this process only: after the mp4 is
 written, a call with repeat == 1 whose file is not grid.mp4 also writes <mp4 dir>/png/<stem>_step<kk>.png for each step (frame index = model step), reads every PNG
 back and checks it equals the array bit for bit. Half-speed and grid files get no PNG. The returned dict collects {relative path: {"sha256", "equal"}}; write(out, rec)
 puts it in <out>/pngs.json (never overwritten).

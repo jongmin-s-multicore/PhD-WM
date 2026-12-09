@@ -1,7 +1,7 @@
 """Paper figure 4 v3 (u(k) for the 4.2 and 2.48 cloth): fig_u_k.py --source mid4 (passed, not changed) plus the R-TF row with three seeds (Paper 2026-12-09; Coder2).
 R-TF (R1 seeds 0, 1, 2) is drawn as the other rows are: one thin line per seed and the mean of the seeds as a thick line with markers. Legend names: PT-C -> "Ours",
 M -> "DINO-WM, rollout-trained", R-TF -> "Ours, teacher-forced"; DINO-WM and Real unchanged. The values of B, M, C are those of v1 / v2. R-TF: r1row_v3.py.
-usage: python results/paper_figures/mid4/fig_u_k_v3.py --out results/paper_figures/mid4/out/fig_u_k_v3
+usage: python figures/mid4/fig_u_k_v3.py --out figures/mid4/out/fig_u_k_v3
 """
 import argparse
 import json

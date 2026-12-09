@@ -1,5 +1,5 @@
-"""LeHami on cloth with a dissipative (D) or forced (F) Hamiltonian step (design results/lab/design/20261202_lehami_dissipative_cloth/design.md 2, 11; Engineer
-criteria results/lab/shared/engineer/20261202_lehami_dissipative_cloth.md C1-C10; Coder 2026-12-02). lc6p_models.py and LeHami's ham_flow.py are imported unchanged.
+"""LeHami on cloth with a dissipative (D) or forced (F) Hamiltonian step (design docs/design/20261202_lehami_dissipative_cloth/design.md 2, 11; Engineer
+criteria extra/lab/shared/engineer/20261202_lehami_dissipative_cloth.md C1-C10; Coder 2026-12-02). lc6p_models.py and LeHami's ham_flow.py are imported unchanged.
 
 Arms (PT only, PT-B's quadratic T and V transformer):
   D   p <- e^(-gamma/2) p, one leapfrog step, p <- e^(-gamma/2) p (conformal symplectic Strang form); gamma = softplus(theta) (384, shared by every token),

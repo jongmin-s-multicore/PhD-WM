@@ -1,7 +1,7 @@
-"""PT-C mechanism: evaluation of the self-fed rows and the V-frame check (design results/lab/design/20261208_ptc_mechanism/design.md 4.1, 6.1, 14.3, 16.1 V-frame,
-16.6, e9d4740e and later; Lab 2026-12-08; Coder). dino_wm env, cwd = thread0-clothsize, GPU (RTX 3090 Ti for the verdict, design 6.1, V-card).
+"""PT-C mechanism: evaluation of the self-fed rows and the V-frame check (design docs/design/20261208_ptc_mechanism/design.md 4.1, 6.1, 14.3, 16.1 V-frame,
+16.6, e9d4740e and later; Lab 2026-12-08; Coder). dino_wm env, cwd = dino_wm, GPU (RTX 3090 Ti for the verdict, design 6.1, V-card).
 
-eval  one run-checkpoint of a self-fed row with results/phdwm/lc6p_eval.py (passed, unchanged), after the row's setup:
+eval  one run-checkpoint of a self-fed row with phdwm/core/lc6p_eval.py (passed, unchanged), after the row's setup:
         E3       pm_e3.setup()   (m4_train.swap: mid4 statistics and actions; arm E3 = rs_models.QModel; lc6p_eval's lehami forward)
         F2a/F2b  pm_f2.setup()   (arm F2a / F2b = PT-B with the F2 force; lc6p_eval's lehami forward)
         E6       pm_e6.setup()   (arm E6 = EModel) and lc6p_eval.run_batch -> m4_mmodel_v2.run_batch (M's rollout and one step, as m4_meval.py)
@@ -27,12 +27,12 @@ vcheck  the code's counts of the vsample PNGs (with the closing) against the Eng
       frames); passed when all agree; without C it does not pass (design 26; --need_c false only for a partial look).
 collect the vframe files of a folder into components.npz (n/<label>/<size>, n_real/<size>) and components.json (share and passed per label, auto_used:
       false when design 24 drops the automatic part).
-usage (cwd thread0-clothsize, env sourced):
-  python results/ptc_mech/pm_eval.py eval --row E3 --run train_runs/ptc_mech/E3_s0 --step 61170 --out runs/ptc_mech/eval/E3_s0_e30.npz
-  python results/ptc_mech/pm_eval.py vframe --row F2b --run train_runs/ptc_mech/F2b_s0 --step 61170 --out_dir runs/ptc_mech/vframe [--png runs/ptc_mech/vframe_png/F2b_s0_e30]
-  python results/ptc_mech/pm_eval.py vsample --out runs/ptc_mech/vcheck_frames
-  python results/ptc_mech/pm_eval.py vcheck --sample_dir runs/ptc_mech/vcheck_frames --human_a <eye counts A> --human_b <eye counts B> --out runs/ptc_mech/vframe/v_check.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_eval.py collect --dir runs/ptc_mech/vframe
+usage (cwd dino_wm, env sourced):
+  python experiments/ablations/ptc_mech/pm_eval.py eval --row E3 --run train_runs/ptc_mech/E3_s0 --step 61170 --out runs/ptc_mech/eval/E3_s0_e30.npz
+  python experiments/ablations/ptc_mech/pm_eval.py vframe --row F2b --run train_runs/ptc_mech/F2b_s0 --step 61170 --out_dir runs/ptc_mech/vframe [--png runs/ptc_mech/vframe_png/F2b_s0_e30]
+  python experiments/ablations/ptc_mech/pm_eval.py vsample --out runs/ptc_mech/vcheck_frames
+  python experiments/ablations/ptc_mech/pm_eval.py vcheck --sample_dir runs/ptc_mech/vcheck_frames --human_a <eye counts A> --human_b <eye counts B> --out runs/ptc_mech/vframe/v_check.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_eval.py collect --dir runs/ptc_mech/vframe
 """
 import argparse
 import importlib
@@ -98,7 +98,7 @@ def components(mask, min_share=MIN_SHARE, close=CLOSE_ITERS):
 
 def masks(u8):
     """cloth masks (n, h, w) of uint8 frames (cloth_size_eval2.objects, the size test's measure)"""
-    ev = str(ROOT / "thread0-clothsize" / "repro" / "eval")
+    ev = str(ROOT / "dino_wm" / "repro" / "eval")
     if ev not in sys.path:
         sys.path.insert(0, ev)
     from cloth_size_eval2 import objects
@@ -212,7 +212,7 @@ def cmd_vsample(a):
     import hashlib
     import numpy as np
     from PIL import Image
-    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+    sys.path.insert(0, str(ROOT / "phdwm" / "core"))
     import lc6p_train as TR                        # no mid4 swap: the LC6-patch inputs (nine-size statistics and actions), as PT-B was trained and evaluated
     import lc6p_eval as E
     P, torch = TR.P, TR.torch
@@ -277,7 +277,7 @@ def cmd_vsample_c(a):
     import hashlib
     import numpy as np
     from PIL import Image
-    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+    sys.path.insert(0, str(ROOT / "phdwm" / "core"))
     import lc6p_train as TR                        # no mid4 swap: the LC6-patch inputs
     import lc6p_eval as E
     P, torch = TR.P, TR.torch
@@ -356,7 +356,7 @@ def cmd_vcheck(a):
     bad = [f for f, h in vs["png_sha256"].items() if hashlib.sha256((sd / f).read_bytes()).hexdigest() != h]
     if bad:
         raise SystemExit(f"PNG sha256 differs from vsample.json: {bad[:3]}")
-    sys.path.insert(0, str(ROOT / "thread0-clothsize" / "repro" / "eval"))
+    sys.path.insert(0, str(ROOT / "dino_wm" / "repro" / "eval"))
     hum = {"A": human_counts(a.human_a), "B": human_counts(a.human_b)}
     if a.human_c:
         vc = json.load(open(sd / "vsample_c.json"))

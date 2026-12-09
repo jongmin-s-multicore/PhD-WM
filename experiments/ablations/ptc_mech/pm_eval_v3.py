@@ -1,5 +1,5 @@
 """PT-C mechanism: evaluation, version 3: the frames of the eye check of V-frame and the reading of two eye records (design
-results/lab/design/20261208_ptc_mechanism/design.md 32, 33; Engineer and Lab 2026-12-08; Coder). dino_wm env, cwd = thread0-clothsize.
+docs/design/20261208_ptc_mechanism/design.md 32, 33; Engineer and Lab 2026-12-08; Coder). dino_wm env, cwd = dino_wm.
 
 Version 2 (pm_eval_v2.py, which runs version 1 pm_eval.py with the rows R1, R1b) is imported unchanged; every command of it stays. Added:
   vframe_eye     (GPU) one run-checkpoint: the rollout of row 0 of nine/ind, nine/a060, nine/a160 (1.00, 0.60, 1.60; lc6p_eval's frames, actions,
@@ -10,16 +10,16 @@ Version 2 (pm_eval_v2.py, which runs version 1 pm_eval.py with the rows R1, R1b)
   eye_template   (CPU) an empty eye record in the list form for one row and seed and one person, for whoever wants one: the 45 frames (checkpoints 26-30 x
                  1.00, 0.60, 1.60 x steps 6, 9, 12), each {"ckpt", "size", "step", "mark": null, "real_two_pieces": null}; marks are "조각남", "번짐",
                  "꼴을 지킴". The person fills it, writes "locked_utc" and tells Lab the file and its sha256.
-  eye_read       (CPU) the two records of a row and seed, each in the list form or the row form (the Analyst's file results/lab/analysis/ptc_mechanism/
+  eye_read       (CPU) the two records of a row and seed, each in the list form or the row form (the Analyst's file docs/analysis/ptc_mechanism/
                  vframe_eye.json: {"<ROW>": {"locked_utc", "checkpoints": {"<ROW>_s<S>_eNN": {"pass", "frames": {"<size>_step<ss>": {...}}}}}}; the
-                 Engineer's results/lab/shared/engineer/vframe_eye2_<ROW>_s<S>.json in either form) -> the checkpoint passes (design 32: a checkpoint fails when 2 or more of the three step-12 frames are
+                 Engineer's extra/lab/shared/engineer/vframe_eye2_<ROW>_s<S>.json in either form) -> the checkpoint passes (design 32: a checkpoint fails when 2 or more of the three step-12 frames are
                  "조각남" or "번짐"; a "조각남" whose Enc-Dec frame is two pieces (real_two_pieces true) is not counted), per person; agreement (design 33):
                  the five checkpoint passes equal in both records -> those values; any difference -> "읽지 못함 (두 눈 셈이 다름)"; the share of frames
                  with the same mark is written as narrative; a stated "pass" of the row form that differs from the rule is listed. The row's gate also needs G1-G3 (not here).
-usage (cwd thread0-clothsize, env sourced):
-  python results/ptc_mech/pm_eval_v3.py vframe_eye --row F2b --run train_runs/ptc_mech/F2b_s0 --step 61170 --out runs/ptc_mech/vframe_eye
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_eval_v3.py eye_template --row F2b --seed 0 --by Engineer --out runs/ptc_mech/vframe_eye/records/F2b_s0_engineer.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_eval_v3.py eye_read --row F2b --seed 0 --a <Engineer's record> --b <Analyst's record> --out runs/ptc_mech/vframe_eye/F2b_s0_eye.json
+usage (cwd dino_wm, env sourced):
+  python experiments/ablations/ptc_mech/pm_eval_v3.py vframe_eye --row F2b --run train_runs/ptc_mech/F2b_s0 --step 61170 --out runs/ptc_mech/vframe_eye
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_eval_v3.py eye_template --row F2b --seed 0 --by Engineer --out runs/ptc_mech/vframe_eye/records/F2b_s0_engineer.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_eval_v3.py eye_read --row F2b --seed 0 --a <Engineer's record> --b <Analyst's record> --out runs/ptc_mech/vframe_eye/F2b_s0_eye.json
 """
 import argparse
 import hashlib
@@ -137,7 +137,7 @@ def passes(rec):
 def normalize(path, row, seed):
     """a record in either form -> {"by", "row", "seed", "locked_utc", "frames": [...], "stated_pass": {ckpt: bool} or None}
     list form (eye_template): {"row", "seed", "by", "locked_utc", "frames": [{"ckpt", "size", "step", "mark", "real_two_pieces"}]}
-    row form (the Analyst's results/lab/analysis/ptc_mechanism/vframe_eye.json): {"<ROW>": {"locked_utc", "checkpoints": {"<ROW>_s<S>_eNN": {"pass",
+    row form (the Analyst's docs/analysis/ptc_mechanism/vframe_eye.json): {"<ROW>": {"locked_utc", "checkpoints": {"<ROW>_s<S>_eNN": {"pass",
         "frames": {"<size>_step<ss>": {"mark", "real_two_pieces"}}}}}}"""
     j = json.load(open(path))
     if isinstance(j.get("frames"), list):

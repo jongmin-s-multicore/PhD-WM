@@ -1,7 +1,7 @@
 """LC cloth comparison videos: GT | DINO-WM (all9-lr) | LeWM | LeHami A | LeHami B (LeHami's request 2026-11-28, the user's "Cloth도 비교용 영상 보내줘"; Coder 2026-11-28).
-dino_wm env, cwd = thread0-clothsize (for cloth_size_eval2.objects, the size test's cloth pixel count), CPU.
+dino_wm env, cwd = dino_wm (for cloth_size_eval2.objects, the size test's cloth pixel count), CPU.
 
-Panels (224 px each, no gaps; label_box, border and write_mp4 of results/lehami_phyworld/videos/make_videos.py, imported unchanged):
+Panels (224 px each, no gaps; label_box, border and write_mp4 of phdwm/lehami_phyworld/videos/make_videos.py, imported unchanged):
   GT        the real frames raw 0, 5, ..., 60 of data_ssd/lehami_cloth/eval_sets.h5 (the frames the LC evaluation encoded); label "GT · <range> <size>x"
   DINO-WM   all9-lr seed 1, epoch 30 (runs/lehami_cloth/videos/dino_frames.npz of dino_frames.py: its rollout from step 0, drawn by its own decoder)
   LeWM, LeHami A, LeHami B   the LC run-checkpoints LeWM_s0_e30, K5A_s0_e30, K5B_s0_e30 (seed 0, last checkpoint; K5 = LeWM seed 0's encoder frozen): their
@@ -19,8 +19,8 @@ Decoder share (Engineer 20261128_lehami_cloth_check.md 5): the measurement decod
   the model's score in the README table (decoder share; not used for the border).
 Checks (in videos.json): the GT counts equal runs/lehami_cloth/prep/counts.npz; the GT frames against dino_frames.npz's real frames (largest |difference|);
   dino_frames.py's checks; the decoders' train.json (alignment check passed).
-Writes results/lehami_cloth/videos/*.mp4, half_speed/*.mp4, videos.json, README.md.
-usage (cwd thread0-clothsize, env sourced): python /home/hanbin5/Research/machine/results/lehami_cloth/videos/make_cloth_videos.py [--out DIR] [--half_speed]
+Writes extra/lehami_cloth/videos/*.mp4, half_speed/*.mp4, videos.json, README.md.
+usage (cwd dino_wm, env sourced): python $DINO_WORK/extra/lehami_cloth/videos/make_cloth_videos.py [--out DIR] [--half_speed]
 """
 import argparse
 import json
@@ -33,8 +33,8 @@ import numpy as np
 ROOT = "/home/hanbin5/Research/machine"
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(ROOT, "results/lehami_cloth"))
-sys.path.insert(0, os.path.join(ROOT, "results/lehami_phyworld/videos"))
+sys.path.insert(0, os.path.join(ROOT, "extra/lehami_cloth"))
+sys.path.insert(0, os.path.join(ROOT, "phdwm/lehami_phyworld/videos"))
 sys.path.insert(0, os.getcwd())
 sys.path.insert(0, os.path.join(os.getcwd(), "repro", "eval"))
 import make_videos as MV  # noqa: E402
@@ -95,7 +95,7 @@ def main(argv=None, objects=None):
     if os.path.exists(os.path.join(a.out, "videos.json")):
         raise SystemExit(f"{a.out}/videos.json exists: the videos are never overwritten (choose another --out)")
     if objects is None:
-        from cloth_size_eval2 import objects  # the size test's measure (dino_wm env, cwd = thread0-clothsize)
+        from cloth_size_eval2 import objects  # the size test's measure (dino_wm env, cwd = dino_wm)
     import h5py
     t0 = time.time()
     MV.FPS, MV.HOLD = FPS, HOLD

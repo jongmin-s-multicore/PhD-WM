@@ -1,12 +1,12 @@
 """water_sim: the training lists, action files, token caches and slim files of PT-C and DINO-WM, and the decoder cache (design
-results/lab/design/20261209_multi_amount, 1.3, 1.4, 3; Lab 2026-12-09; Coder0). dino_wm env; the cache and dec steps need a GPU.
-A copy of results/sand_sim/sand_prep.py (passed) in which only the dataset's names and paths differ (diff the two files).
+docs/design/20261209_multi_amount, 1.3, 1.4, 3; Lab 2026-12-09; Coder0). dino_wm env; the cache and dec steps need a GPU.
+A copy of experiments/sand_sim/sand_prep.py (passed) in which only the dataset's names and paths differ (diff the two files).
 Passed code is imported unchanged: phdwm/lc6p_common (dino_env, encoder_and_resize, encode), fixed_token/train_cloth (load_cfg: the cloth slim cfg with the
 DINOv2 encoder and default_transform 224), datasets.acwm_phys_dset.ACWMPhysDataset, cloth_size_eval.to_u8.
 
 Rows (design 1.4, S): single = a100_train episodes 0-899; multi = a075_train 0-299, a100_train 0-299, a150_train 0-299 (V-list: multi's 1.0 = single's first 300).
 --reduced: single 600 and multi 200 x 3 (as for sand_sim; not used unless Lab says so).
-STORE (WATER_STORE, default <root>/data_ssd/water_sim_train); RAW (WATER_RAW, default <root>/data_ssd/water_sim) the generated splits (results/water_sim).
+STORE (WATER_STORE, default <root>/data_ssd/water_sim_train); RAW (WATER_RAW, default <root>/data_ssd/water_sim) the generated splits (experiments/water_sim).
 
   roots --row R    STORE/roots/water_R/ind_train/: the row's episodes as episode_00000.mp4 ... (symlinks into RAW) and metadata.pt (video_path, actions float32
                    (64, 3), length 65, amount, n_particles, source_split, source_name). Both recipes read this root's ind_train (action statistics from the row's
@@ -22,7 +22,7 @@ STORE (WATER_STORE, default <root>/data_ssd/water_sim_train); RAW (WATER_RAW, de
                    val_names = the first 20 (monitoring only); model_name train_water_sim_h1f5
   dec              (GPU) STORE/dec: dec_tokens.npy (E x 13, 196, 384) float16, dec_frames.npy (E x 13, 224, 224, 3) uint8 (to_u8 of the transformed frames),
                    model frames raw 0, 5, ..., 60, index.json, DEC_DONE; episodes: the seven <size>_dec splits, a050 first, number order
-Outputs are never overwritten. usage (cwd thread0-clothsize, env sourced): python results/water_sim/water_prep.py <cmd> [--row single|multi] [--reduced]
+Outputs are never overwritten. usage (cwd dino_wm, env sourced): python experiments/water_sim/water_prep.py <cmd> [--row single|multi] [--reduced]
   [--workers 8] [--device cuda] [--max_eps N (tests)]
 """
 import argparse
@@ -39,7 +39,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("WATER_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 RAW = Path(os.environ.get("WATER_RAW") or ROOT / "data_ssd" / "water_sim")
 STORE = Path(os.environ.get("WATER_STORE") or ROOT / "data_ssd" / "water_sim_train")
-LC6P = ROOT / "results" / "phdwm"
+LC6P = ROOT / "phdwm" / "core"
 ROWS = {"single": (("a100_train", 900),), "multi": (("a075_train", 300), ("a100_train", 300), ("a150_train", 300))}
 REDUCED = {"single": (("a100_train", 600),), "multi": (("a075_train", 200), ("a100_train", 200), ("a150_train", 200))}
 AMOUNTS = ("a050", "a075", "a100", "a125", "a150", "a200", "a300")

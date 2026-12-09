@@ -1,5 +1,5 @@
 """sand_sim: the training lists, action files, token caches and slim files of PT-C and DINO-WM, and the decoder cache (design
-results/lab/design/20261209_multi_amount, 1.3, 1.4, 3, 5, 14.2, 19.2; Lab 2026-12-08; Coder0). dino_wm env; the cache and dec steps need a GPU.
+docs/design/20261209_multi_amount, 1.3, 1.4, 3, 5, 14.2, 19.2; Lab 2026-12-08; Coder0). dino_wm env; the cache and dec steps need a GPU.
 Passed code is imported unchanged: phdwm/lc6p_common (dino_env, encoder_and_resize, encode), fixed_token/train_cloth (load_cfg: the cloth slim cfg with the
 DINOv2 encoder and default_transform 224), datasets.acwm_phys_dset.ACWMPhysDataset, cloth_size_eval.to_u8.
 
@@ -20,7 +20,7 @@ STORE (SAND_STORE, default <root>/data_ssd/sand_sim_train); RAW (SAND_RAW, defau
                    val_names = the first 20 (monitoring only); model_name train_sand_sim_h1f5
   dec              (GPU) STORE/dec: dec_tokens.npy (E x 13, 196, 384) float16, dec_frames.npy (E x 13, 224, 224, 3) uint8 (to_u8 of the transformed frames),
                    model frames raw 0, 5, ..., 60, index.json, DEC_DONE; episodes: the seven <size>_dec splits, a050 first, number order (Coder2's decoder)
-Outputs are never overwritten. usage (cwd thread0-clothsize, env sourced): python results/sand_sim/sand_prep.py <cmd> [--row single|multi] [--reduced]
+Outputs are never overwritten. usage (cwd dino_wm, env sourced): python experiments/sand_sim/sand_prep.py <cmd> [--row single|multi] [--reduced]
   [--workers 8] [--device cuda] [--max_eps N (tests)]
 """
 import argparse
@@ -37,7 +37,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("SAND_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 RAW = Path(os.environ.get("SAND_RAW") or "$DATA/data/sand_sim")
 STORE = Path(os.environ.get("SAND_STORE") or ROOT / "data_ssd" / "sand_sim_train")
-LC6P = ROOT / "results" / "phdwm"
+LC6P = ROOT / "phdwm" / "core"
 ROWS = {"single": (("a100_train", 900),), "multi": (("a075_train", 300), ("a100_train", 300), ("a150_train", 300))}
 REDUCED = {"single": (("a100_train", 600),), "multi": (("a075_train", 200), ("a100_train", 200), ("a150_train", 200))}
 AMOUNTS = ("a050", "a075", "a100", "a125", "a150", "a200", "a300")

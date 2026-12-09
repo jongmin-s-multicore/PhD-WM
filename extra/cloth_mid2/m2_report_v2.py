@@ -1,4 +1,4 @@
-"""cloth mid2 report, version 2 (design results/lab/design/20261207_cloth_mid4_followup/design.md 17.4, 17.5, 18 (9ff023a9); Engineer 29, Lab 2026-12-07; Coder).
+"""cloth mid2 report, version 2 (design docs/design/20261207_cloth_mid4_followup/design.md 17.4, 17.5, 18 (9ff023a9); Engineer 29, Lab 2026-12-07; Coder).
 numpy, CPU. Narrative only. m2_report.py (version 1, with Engineer, not changed) is imported for part A (inside mid2, 17.4), the draws and g; part B follows 18:
   gates of every condition's rows (18.1, 18.4), each with the tool of its own design:
     nine  LC6-patch's gate (lc6p_report.dec_parts / lc6p_stage0.rows with lc_analyze.in_range_gate, passed files): the run-checkpoints that pass are used
@@ -13,7 +13,7 @@ numpy, CPU. Narrative only. m2_report.py (version 1, with Engineer, not changed)
     counts.npz's names in order; its json has max_eps 0; rows = episodes: no names are stored, so this is the code's rule, written as such); px/real and
     P_EncDec of every condition are counts.npz's and vread.npz's (one file each), so they are equal and P_EncDec cancels in Δg.
   The bootstrap is 18.3's (m2_report.weights_oor: a new default_rng(0) per condition, size and quantity, the out-of-range set only).
-usage: python results/cloth_mid2/m2_report_v2.py --out runs/cloth_mid2/report
+usage: python extra/cloth_mid2/m2_report_v2.py --out runs/cloth_mid2/report
 Outputs (never overwritten): <out>/m2_values.json, <out>/m2_tables.md.
 """
 import argparse
@@ -40,7 +40,7 @@ def use_mid4_tables():
 
 
 def gates_nine(a, vread, counts):
-    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+    sys.path.insert(0, str(ROOT / "phdwm" / "core"))
     import lc6p_report as LR
     arr = dict(np.load(a.dino_c4, allow_pickle=False))
     dmeta = json.load(open(Path(a.dino_c4).with_suffix(".json")))
@@ -284,7 +284,7 @@ def main(argv=None):
          "rows": {c: G[c]["labels"] for c in G}, "four C seeds beside": sorted(side),
          "bootstrap": "18.3: default_rng(0) per condition, size and quantity; the out-of-range set only; 10,000 draws; row 0 = point value",
          "sentences": "18.5: rollout only; 18.6: the point value's sign, 0 in neither side",
-         "design": "results/lab/design/20261207_cloth_mid4_followup/design.md 17 (1c9ccd2f), 18, 19 (9ff023a9)", "inputs_sha256": before,
+         "design": "docs/design/20261207_cloth_mid4_followup/design.md 17 (1c9ccd2f), 18, 19 (9ff023a9)", "inputs_sha256": before,
          "inputs_unchanged": all(R.sha256(p) == h for p, h in before.items()),
          "code_sha256": {"m2_report_v2.py": R.sha256(__file__), "m2_report.py": R.sha256(V1.__file__), "m4_report.py": R.sha256(R.__file__)},
          "seconds": round(time.time() - t0, 1)}

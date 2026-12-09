@@ -6,7 +6,7 @@ the Designer's. Inputs are only read; an existing output is never overwritten.
 cloth (parts part_<arm>_s<seed>_<cond>.npz of eval_cloth.py, labels <arm>_s<seed>_e<epoch>; --cloth_dirs d1,d2: the first file of a name wins)
   conds  nine (the nine <size>_test sets, --swap a060,a160, --train_tokens), ln1 (cloth_sim_ladder a020, a015, a010 _test_n1, --oor a010=a026), bn1 (a026, ind, a248
          _test_n1), pr350 (cloth_sim_pairs sets/p350: a350, a248), pr420 (cloth_sim_pairs_42 sets/p420: a420, a248)
-  measures (the size test's, imported unchanged): results/lab/size_law/n3_stats.py label_draws (P_roll, PE_roll, g_roll, P_1, g_one, E1; the bootstrap W =
+  measures (the size test's, imported unchanged): extra/lab/size_law/n3_stats.py label_draws (P_roll, PE_roll, g_roll, P_1, g_one, E1; the bootstrap W =
          weights(n, size): the same draws for every arm), n4_core.py classify_u (kept, clamped, partial, undetermined), large_42/analyze_large42.py pair_label (g_rel of a pair
          with one draw for both sets, sgn -1). Small side: u_edge = g_roll(size) / d, d = |ln(R(size) / R(a026))| (R: Real pixels, steps 1-12, episode mean), u_rel = (g(size) - g(a026 of
          bn1, same label)) / d. Large side: u_rel = g_rel / d, d = |ln(R(size) / R(a248))| of the pair. Seed value: the draw mean over the epochs; arm value: over the seeds.
@@ -15,7 +15,7 @@ cloth (parts part_<arm>_s<seed>_<cond>.npz of eval_cloth.py, labels <arm>_s<seed
          2..12; rho(k) per step (narrative). Out of range: ln(S_oor / S_own) / ln(R_a026 / R_a010) on the a010 set (narrative).
   rules (11.2, 11.3, 11.5): see stage_c(), hyp_cloth(), d_rule() below; thresholds compared with <, <=, >=, > exactly.
 PhyWorld (eval_<tag>.npz of eval_phyworld.py in <phy_root>/<arm>_s<seed>/eval_step<N>/ or given by --phy name=path)
-  measurement: results/phyworld/make_report.py analyse() (calibration from the real frames, velocity and radius per frame); the swap kinds are measured with the same
+  measurement: extra/phyworld/make_report.py analyse() (calibration from the real frames, velocity and radius per frame); the swap kinds are measured with the same
          expressions (measure_kind, checked against analyse in the tests). one step: per video the mean over the frames 3..12 of the one-step value; rollout k: frame k + 2.
   u = (m_recon - m_pred) / (m_recon - edge), m = the group mean over the videos (NaN-aware), recon = Enc->Dec of the same frames; edges fast 3.970, slow 1.015,
          large 1.393, small 0.710; groups: velocity on radius-ID videos, radius on velocity-ID videos. Bootstrap per group: W (2001, n) row 0 ones, multinomial counts
@@ -38,10 +38,10 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("FT_ROOT", os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
-SIZE_LAW = os.path.join(ROOT, "results", "lab", "size_law")
+SIZE_LAW = os.path.join(ROOT, "extra", "lab", "size_law")
 sys.path.insert(0, SIZE_LAW)
 sys.path.insert(0, os.path.join(SIZE_LAW, "large_42"))
-sys.path.insert(0, os.path.join(ROOT, "results", "phyworld"))
+sys.path.insert(0, os.path.join(ROOT, "extra", "phyworld"))
 import n3_stats as S  # noqa: E402
 import n4_core as K  # noqa: E402
 import analyze_large42 as L42  # noqa: E402

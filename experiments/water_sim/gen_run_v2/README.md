@@ -13,16 +13,16 @@
 
 ## 실행
 
-host 에 `results/water_sim/{gen_v5,gen_run_v2}` 를 복사한다. 앞 run 의 `data_ssd/water_sim` 이 있는 host (host2) 에서는 학습 split 을 이어 쓴다.
+host 에 `experiments/water_sim/{gen_v5,gen_run_v2}` 를 복사한다. 앞 run 의 `data_ssd/water_sim` 이 있는 host (host2) 에서는 학습 split 을 이어 쓴다.
 
 ```
-tmux new -d -s water-gen 'WS_ROOT=<root> bash <root>/results/water_sim/gen_run_v2/run_water_gen_v2.sh'
+tmux new -d -s water-gen 'WS_ROOT=<root> bash <root>/experiments/water_sim/gen_run_v2/run_water_gen_v2.sh'
 ```
 
 ## 시험
 
 ```
-CUDA_VISIBLE_DEVICES= PYTHONPATH=runs/water_sim/pybullet_dep systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B results/water_sim/gen_run_v2/tests/test_water_gen_run_v2.py
+CUDA_VISIBLE_DEVICES= PYTHONPATH=runs/water_sim/pybullet_dep systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B experiments/water_sim/gen_run_v2/tests/test_water_gen_run_v2.py
 ```
 
 `tests/test_precheck_long.py` 도 같은 방법이다.

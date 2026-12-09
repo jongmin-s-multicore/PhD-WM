@@ -1,4 +1,4 @@
-"""analyze_n3.py: the values of the second round of the size conservation law test (design results/lab/design/20261124_size_law_next/design.md 5-9, request N4; Coder 2026-11-24). CPU, numpy.
+"""analyze_n3.py: the values of the second round of the size conservation law test (design docs/design/20261124_size_law_next/design.md 5-9, request N4; Coder 2026-11-24). CPU, numpy.
 A new, self-contained file: the first round's analyze_law.py is closed on the arms of the first round (its part-name table). The measure kernel is n3_stats.py (the first round's definitions, checked against law.json by a0_all9.py),
 the decision rules are n4_core.py (pure functions, hand-tested). Nothing is written but the three outputs below (an existing output is never overwritten); the inputs are only read.
 Numbers and marks (true / false / undetermined, kept / partial / clamped, filled / partial / not_filled); the sentences of the verdict are the Designer's.
@@ -7,7 +7,7 @@ Inputs (evaluation parts `part_<arm>_s<seed>_<cond>.npz`, searched in the folder
   the first round  runs/lab/size_law/eval/        all9 ln1 ln3 ln1s4 bn1 bn1s4 bn3 (seeds 1, 2; epochs 26-30), ind ln1 (seeds 0-2; 10, 15), ends2 ln1 nine (seeds 1, 2; 15, 26-30)
   the second round runs/lab/size_law/eval_n/      all9lr ln1 ln3 ln1s4 bn1 bn1s4 bn3 lg1 lg1s4 nine, all9 lg1, ind lg1, ends2k400 ends2lr ends2k100 nine
   the explicit-state model runs/lab/size_law/pc/eval/   pctrue pcread (seeds 0, 1; labels e16000, e20000) ln1 bn1 lg1, pcread nine_sigma
-Output (--out_dir, default results/lab/size_law/values_n): n_values.json (every number with its band: value, lo, hi, nan_draws), tables_n.md, figures_n/*.png (--no_figures: none), n_run.json (time, versions).
+Output (--out_dir, default extra/lab/size_law/values_n): n_values.json (every number with its band: value, lo, hi, nan_draws), tables_n.md, figures_n/*.png (--no_figures: none), n_run.json (time, versions).
 usage: python analyze_n3.py [--eval_dirs d1,d2,d3] [--out_dir D] [--final_large values/final_large.json] [--no_figures] [--only A,C,D]
 The selftest is test_n4.py (hand inputs through the same functions).
 """

@@ -3,8 +3,8 @@
   2 a float32 step differing by 1e-7 (below lr_eval's 1e-6) is counted here; an equal step is not; the six dims only (pick columns 3, 7 ignored)
   3 main() on a made-up size: keys, shapes, windows (steps 20, 100, 200 -> shares 1/45, 1/80, 1/125), recount_equals_json true and exit 0; a json with a wrong
     clipped_steps gives exit 1 with the file written; a second run stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/long_rollout/tests/test_lr_clip_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/long_rollout/tests/test_lr_clip_v2.py
 """
 import json
 import os

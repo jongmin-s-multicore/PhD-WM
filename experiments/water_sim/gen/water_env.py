@@ -1,5 +1,5 @@
 """water_sim: pouring water with a Kuka arm in PyFleX (scene 17 yz_FluidPour of the patched cloth build), after the PyFleX example
-test_FluidManip_wKuka.py (design results/lab/design/20261209_multi_amount/design.md 10.3 and 12; Coder1 2026-12-08).
+test_FluidManip_wKuka.py (design docs/design/20261209_multi_amount/design.md 10.3 and 12; Coder1 2026-12-08).
 
 One amount = the number of 13 x 13 particle layers in the pouring cup (AMOUNT_LAYERS); the cup (height 2.2, same for every amount) and the 3,125 particles in
 the catching box are fixed. The pouring cup turns about a pivot H/8 above its centre (the spout then lands inside the box at every angle); the pivot moves in x and z (random walk, |delta| <= 0.01 per solver

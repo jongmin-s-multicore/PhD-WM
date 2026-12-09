@@ -11,8 +11,8 @@
     "U 없음"
   6 run_pm_eval_v4.sh e2 0 and unorm 0 with a fake python for pm_eval_v4.py e2 / lnp / unorm and the card: the files and the markers E2_C_s0_DONE,
     UNORM_LG_s0_DONE; a card that is not an RTX 3090 Ti stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_eval_v4.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_eval_v4.py
 """
 import hashlib
 import json
@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_eval_v4_", dir=base))
 FAILS, N = [], [0]
@@ -163,7 +163,7 @@ def root(name):
     w = TD / name
     (w / "runs").mkdir(parents=True)
     os.symlink(ROOT / "results", w / "results")
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     (w / "train_runs/ptc_mech/LG_s0").mkdir(parents=True)
     (w / "train_runs/ptc_mech/LG_s0/TRAIN_DONE").write_text("x")
     fake = w / "fakepy"

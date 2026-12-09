@@ -1,4 +1,4 @@
-"""LC analysis (notes/lehami.md "## LC", sha256 a28c5d1e66a0c6c3; results/lab/design/20261128_lehami_cloth_measure/measure.md, 43fd3bb025fd25b2 = 0871b89a +
+"""LC analysis (notes/lehami.md "## LC", sha256 a28c5d1e66a0c6c3; docs/design/20261128_lehami_cloth_measure/measure.md, 43fd3bb025fd25b2 = 0871b89a +
 the 08:05:39Z change: a probe pair per run-checkpoint; Coder 2026-11-28). CPU, numpy. Numbers and marks; the verdict sentences are LeHami's.
 
 Inputs (read only): runs/lehami_cloth/prep/counts.npz (lc_prep.py: Real pixels), runs/lehami_cloth/eval/<arm>_s<seed>_e<k>.npz (lc_eval.py; arm LeWM, K5A,
@@ -35,7 +35,7 @@ Hypotheses (note LC 619218fb, with the reading additions (1)-(3)): H-LC1 one or 
 Narrative: per-step g_roll(k), g_one(k) at 0.10x and 4.2x, 0.20 / 0.15x, e and E1 of the nine sizes, the out-of-range E1, steps 1-2 only (P, g, u_edge),
   raw-1 one step (g over steps 1-12), the probe R2 on the in-range test frames, P_EncProbe of a probe fitted on the in-range frames only, F_out.
 Outputs (never overwritten): <out_dir>/lc_values.json, lc_tables.md.
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I lc_analyze.py [--eval_dir runs/lehami_cloth/eval] [--out_dir results/lehami_cloth/out]
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I lc_analyze.py [--eval_dir runs/lehami_cloth/eval] [--out_dir extra/lehami_cloth/out]
 """
 import argparse
 import glob
@@ -50,7 +50,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = "/home/hanbin5/Research/machine"
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(ROOT, "results", "lab", "fixed_token"))
+sys.path.insert(0, os.path.join(ROOT, "extra", "lab", "fixed_token"))
 import lc_common as LC  # noqa: E402
 import analyze_ft as A  # noqa: E402  (also puts size_law, large_42 on the path)
 

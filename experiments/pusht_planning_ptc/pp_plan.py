@@ -24,7 +24,7 @@ Rows (design 3, 5.1):
   frames of the executed actions. Every row encodes observations with the public model's DINOv2 and fixed proprio encoder (V-obj).
 Outputs (never overwritten): <out>/plan.npz (per episode: success, action_len, end_state, block_ok, block_px_err, block_angle_err_deg, agent_px_err, actions
   normalized (n, T, 10), iteration success counts) and <out>/plan.json (config, counts, V-hist log of episode 0, V-obj, timings, device, sha256 of the inputs).
-usage (cwd anywhere): python results/pusht_planning_ptc/pp_plan.py --row ptc --targets runs/pusht_planning_ptc/targets/targets_A.pkl --max_iter 10
+usage (cwd anywhere): python experiments/pusht_planning_ptc/pp_plan.py --row ptc --targets runs/pusht_planning_ptc/targets/targets_A.pkl --max_iter 10
          --out runs/pusht_planning_ptc/plan/A_ptc [--run train_runs/pusht_planning_ptc/PTC_s0] [--n N (tests)] [--opt_steps K (tests)] [--exact (pub only)]
 """
 import argparse
@@ -89,7 +89,7 @@ class Models:
         if row == "ptc":
             import pp_models as M
             import pp_train as T
-            sys.path.insert(0, str(P.ROOT / "results" / "lehami_cloth"))
+            sys.path.insert(0, str(P.ROOT / "extra" / "lehami_cloth"))
             import lc_eval as LE
             self.LE = LE
             self.ptc = M.PTC(None)

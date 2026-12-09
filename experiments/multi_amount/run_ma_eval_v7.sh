@@ -3,15 +3,15 @@
 # From v6: the second argument is the training seed (default 0) and MA_ENV is sand (default) or water. Seed 0 uses v6's folders, names and markers. Seed k
 # (k >= 1): rows PTC_<env>_<cell>_s<k> and DINOWM_<env>_<cell>_s<k>; outputs in <MA_RUNS>/seed<k>/ (eval/, report/; prep and decoder are relative links to
 # the seed-0 folders: the same test set and measurement decoder); markers <MA_RUNS>/<stage>_s<k>_DONE / _FAILED. prep and encdec are shared: seed 0 only.
-# Run every stage and every seed on ONE machine. cwd thread0-clothsize with repro/env.sh sourced, then:
-#   CUDA_VISIBLE_DEVICES=<g> bash $DINO_WORK/results/multi_amount/run_ma_eval_v7.sh <stage> [seed]
+# Run every stage and every seed on ONE machine. cwd dino_wm with repro/env.sh sourced, then:
+#   CUDA_VISIBLE_DEVICES=<g> bash $DINO_WORK/experiments/multi_amount/run_ma_eval_v7.sh <stage> [seed]
 #   prep      tokens, real pixels, edge of every test episode (no decoder)
 #   encdec    the measurement decoder's pixels and V-decode by design 34 (needs <MA_TRAIN>/<env>_decoder/decoder.pt)
 #   rows      every row-checkpoint of the seed with the decoder: PT-C e26-e30 of the runs with TRAIN_DONE, DINO-WM e14, e15 of the weights present; existing
 #             files are skipped
 #   tokens    the same without the decoder (design 23)
 #   report    sand: ma_report_v4.py -> <seed folder>/report/ (one seed). water: no report script yet (stops)
-# On a host without mujoco_py / gym: MA_PY=results/ptc_other/py_with_stubs.sh PO_STUB_REAL_PY=<the env's python>.
+# On a host without mujoco_py / gym: MA_PY=experiments/ptc_other/py_with_stubs.sh PO_STUB_REAL_PY=<the env's python>.
 # Env: DINO_WORK (or LP_ROOT), MA_ENV, MA_RAW / MA_STORE (or SAND_RAW / SAND_STORE for sand), MA_RUNS, MA_TRAIN, MA_DEC, MA_TRAIN_MODULE, MA_PY (default python).
 set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1
@@ -42,7 +42,7 @@ trap on_exit EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
-(cd "$D" && sha256sum -c --quiet SHA256SUMS_ma_eval && sha256sum -c --quiet SHA256SUMS_ma_eval_v6 && sha256sum -c --quiet SHA256SUMS_ma_eval_v7) || fail "sha256 of results/multi_amount"
+(cd "$D" && sha256sum -c --quiet SHA256SUMS_ma_eval && sha256sum -c --quiet SHA256SUMS_ma_eval_v6 && sha256sum -c --quiet SHA256SUMS_ma_eval_v7) || fail "sha256 of experiments/multi_amount"
 echo "ma $MA_ENV seed $SEED $STAGE start $(date -u +%FT%TZ) host $(hostname) GPU ${CUDA_VISIBLE_DEVICES:-none}"
 case $STAGE in prep|encdec) [ "$SEED" = 0 ] || fail "$STAGE is shared by the seeds: run it without a seed" ;; esac
 if [ "$SEED" != 0 ]; then

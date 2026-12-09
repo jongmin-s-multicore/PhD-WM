@@ -1,4 +1,4 @@
-"""PT-C mechanism, candidate P: the size probe and V-probe, M1, M2, M3's numbers, V-accel (design results/lab/design/20261208_ptc_mechanism/design.md 29.2-29.7,
+"""PT-C mechanism, candidate P: the size probe and V-probe, M1, M2, M3's numbers, V-accel (design docs/design/20261208_ptc_mechanism/design.md 29.2-29.7,
 51; Lab's order 2026-12-08; Coder). numpy (torch only for lehami's p_interp_series), CPU. Reads pm_p_roll.py's outputs under runs/ptc_mech/p/.
 
 probe --cond mid4|nine (29.2, 51.3-51.5)
@@ -31,7 +31,7 @@ m3 (29.5, 51.8): from p/m3/<row>.npz of B, M, C: u(4.2) = g / d with g = -ln(sum
   m4_report.e1_of of z1 / copy before and with w. Row value = the mean over its seeds. -> p/m3.json
 vaccel (29.7): the second difference and the p_interp_series difference are exact on a known quadratic sequence (relative 1e-10) -> p/v_accel.json
 Outputs are never overwritten. No value is printed.
-usage: CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_p.py probe --cond mid4 [--threads 8]
+usage: CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_p.py probe --cond mid4 [--threads 8]
 """
 import argparse
 import hashlib
@@ -363,7 +363,7 @@ def cmd_m2(a):
 # ------------------------------------------------------------------------------------------------ M3, V-accel
 def cmd_m3(a):
     fj = fresh(OUT / "m3.json")
-    sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+    sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
     import m4_report as MR
     vr = np.load(VREAD)
     d = d_of("pr420/a420")

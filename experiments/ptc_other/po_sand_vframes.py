@@ -1,5 +1,5 @@
-"""Push Sand videos, step 1: the drawn frames (design results/lab/design/20261208_ptc_other_datasets/design.md 7; Lab 2026-12-08, the user's request
-"Push Sand Table 및 영상"; Coder2). dino_wm env, GPU of the evaluation (host0), cwd thread0-clothsize with repro/env.sh sourced.
+"""Push Sand videos, step 1: the drawn frames (design docs/design/20261208_ptc_other_datasets/design.md 7; Lab 2026-12-08, the user's request
+"Push Sand Table 및 영상"; Coder2). dino_wm env, GPU of the evaluation (host0), cwd dino_wm with repro/env.sh sourced.
 
 The passed po_sand_eval.py (SHA256SUMS_po_sand_eval 70b3e55c) is imported unchanged: baseline, episodes, frames_actions, the encoder and the same rollout /
 one-step calls. Episodes: the first 3 of ind_test and the first 5 of ood_test in the dataset's order (all inside the first 100 that the evaluation and the
@@ -14,7 +14,7 @@ Writes <PO_RUNS>/sand/vframes/frames.npz (uint8 (8, 13, 224, 224, 3) per key, pl
 The episodes are run as the first batch of 10 of each split, as the evaluation ran them (bs 10), and the picked ones are taken from it, so that the
 numbers are the evaluation's. Check: the sand pixel counts of the drawn rollout and one-step frames equal the stored evaluation's px/roll and px/one of the same
 episodes (e30 and DINOWM) within 1 pixel per frame (same card); else nothing is written, exit 3. Only counts of frames, paths and pass / fail are printed.
-usage: python results/ptc_other/po_sand_vframes.py --run <PO_TRAIN_RUNS>/PTC_sand_s0 [--device cuda]
+usage: python experiments/ptc_other/po_sand_vframes.py --run <PO_TRAIN_RUNS>/PTC_sand_s0 [--device cuda]
 """
 import argparse
 import json
@@ -71,9 +71,9 @@ def main(argv=None):
     bm, bcfg, bck = SE.baseline(dev, a.epoch)
     import po_sand_train as PT
     PT.swap()
-    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+    sys.path.insert(0, str(ROOT / "phdwm" / "core"))
     import lc6p_train as TR
-    sys.path.insert(0, str(ROOT / "results" / "lehami_cloth"))
+    sys.path.insert(0, str(ROOT / "extra" / "lehami_cloth"))
     import lc_eval as LE
     run = Path(a.run)
     rcfg = json.load(open(run / "config.json"))

@@ -7,8 +7,8 @@ random output layers, saved as step 61,170). The real measurement decoder is use
   3 eval D2 and D1 (--max-videos 12 --fit-videos 40): files D2_s2_e30_{dec,probe,e1,video}.npz and D1_s2_...; pw_report.judge reads the dec files
   4 vkp and vdec on the D1 run: json with passed (true or false) and the gate numbers' keys
   5 a D2 run whose config records another units sha256 stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ldr_dinov2/tests/test_ldr_pw_eval.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python extra/ldr_dinov2/tests/test_ldr_pw_eval.py
 """
 import hashlib
 import json

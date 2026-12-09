@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gen_sand.py: sand_sim, PyFleX sand pushed by a board, several amounts (design results/lab/design/20261209_multi_amount/design.md 1, 3, 10.2, 11, 12.1-12.5;
+"""gen_sand.py: sand_sim, PyFleX sand pushed by a board, several amounts (design docs/design/20261209_multi_amount/design.md 1, 3, 10.2, 11, 12.1-12.5;
 Lab 2026-12-08; Coder0). The scene is yz_GranularManip (scene 18) of the patched copy tools/pyflex_sand (granularmanip.patch: the 7-argument Initialize; a particle
 grid dim_x x dim_y x dim_z with a jitter instead of the example's box mesh). Needs a GPU for the EGL rendering.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PushT planning, PT-C against D-eq, on the RTX 3060 of the super hosts: version 2 of run_pp_eval.sh (design results/lab/design/20261206_pusht_planning_ptc/
+# PushT planning, PT-C against D-eq, on the RTX 3060 of the super hosts: version 2 of run_pp_eval.sh (design docs/design/20261206_pusht_planning_ptc/
 # design.md section 18, 647f8ce8; Lab 2026-12-07; Coder). The passed run_pp_eval.sh (SHA256SUMS_pp_eval 1b98c5be) is not changed; this file calls the same
 # passed python files with the same command lines. What is new: the RUNS folder and the row are arguments, the interpreter comes from PP_PY or an env file,
 # every stage that plans checks the card kind and torch, every row gets a host.json, V-host (18.4) and the card check before the report (18.1).
@@ -15,7 +15,7 @@
 #                          (plan.npz, plan.json as before, plus host.json). C first reads RUNS/plan/B_deq and B_ptc (a row with >= 3 successes, design 7),
 #                          else writes RUNS/C_SKIPPED. CELL_<X>_DONE when every row of the cell is in RUNS/plan.
 #          report          (CPU) the card check (every row's host.json: card kind PP_CARD, chunk PP_CHUNK, torch 2.3.0+cu121; RUNS/cards.json), then
-#                          pp_report.py (RUNS/report) and pp_videos.py (results/pusht_planning_ptc/videos_<name of RUNS>), all inputs from RUNS.
+#                          pp_report.py (RUNS/report) and pp_videos.py (experiments/pusht_planning_ptc/videos_<name of RUNS>), all inputs from RUNS.
 # environment:
 #   PP_ENV_FILE  sourced first when set (a host's file may set DINO_WORK, PP_PY, PP_REPO, DINO_CKPT, PP_TRAIN, PP_STATS, PP_PUB, PP_CACHE, ...)
 #   PP_PY        the interpreter (default $DINO_WORK/envs/dino_wm/bin/python; on the super hosts $HOST_WORK/pusht/envs/dino_wm_pusht/bin/python)

@@ -1,4 +1,4 @@
-"""LDR on frozen DINOv2, row L0: the public LDR checkpoint, evaluated per clip (design results/lab/design/20261208_ldr_dinov2/design.md 3.4, 9, 13.1-13.3,
+"""LDR on frozen DINOv2, row L0: the public LDR checkpoint, evaluated per clip (design docs/design/20261208_ldr_dinov2/design.md 3.4, 9, 13.1-13.3,
 88ce5eb2; Lab and Designer 2026-12-08; Coder). The LDR env (LDR/.venv: torch 2.4.0, imageio + imageio-ffmpeg, opencv, pandas, h5py; the release's
 environment.yml pins); GPU or CPU.
 
@@ -20,9 +20,9 @@ l0_clips.npz (360 clips in splits/parabola.json's order):
   x_pred, x_gt_read, x_gt_sim (360, 32): ball x in the rollout frames, in the decoded ground-truth frames (both by evaluate_xy) and the simulator's
   v_pred_x, v_gt_read_x, v_gt_sim_x (360, 10): v_k as above; empty_pred (360, 32) bool: prediction frames with an empty mask (x = 10)
   eval_abs_pos, eval_rad (360,): the clip's pos and radius error (unsigned); eval_x_vel (360, 31): evaluate_xy's x_vel as returned, NaN padded
-usage: LDR/.venv/bin/python results/ldr_dinov2/ldr_l0.py eval --ckpt <256x256/single_task/parabola.pt> --eval_data <eval/parabola.hdf5>
+usage: LDR/.venv/bin/python extra/ldr_dinov2/ldr_l0.py eval --ckpt <256x256/single_task/parabola.pt> --eval_data <eval/parabola.hdf5>
            --split <splits/parabola.json> --out_dir runs/ldr/l0 [--train_data <train/parabola.hdf5>] [--a0_train_n 1000] [--device cuda] [--ldr_repo DIR]
-       LDR/.venv/bin/python results/ldr_dinov2/ldr_l0.py report --out_dir runs/ldr/l0
+       LDR/.venv/bin/python extra/ldr_dinov2/ldr_l0.py report --out_dir runs/ldr/l0
 """
 import argparse
 import hashlib

@@ -1,6 +1,6 @@
-"""cloth mid4 PT-C: the inputs of the training (design results/lab/design/20261206_cloth_mid4_ptc/design.md, 61d991a2; 4, 7; Coder 2026-12-06). dino_wm env.
+"""cloth mid4 PT-C: the inputs of the training (design docs/design/20261206_cloth_mid4_ptc/design.md, 61d991a2; 4, 7; Coder 2026-12-06). dino_wm env.
 
-The LC6-patch trainer (results/phdwm/lc6p_train.py, passed, unchanged) reads three things that hold the nine-size list: the token cache (LC6P_CACHE), the token
+The LC6-patch trainer (phdwm/core/lc6p_train.py, passed, unchanged) reads three things that hold the nine-size list: the token cache (LC6P_CACHE), the token
 statistics (LC6P_STATS) and the raw-action file all9_train.h5 / .json (lc6p_common.TRAIN_H5 / TRAIN_JSON). This file makes the mid4 versions of the cache and of
 the raw-action file; the statistics are made by lc6p_stats.py stats with LC6P_CACHE set to the new cache (unchanged code).
 
@@ -9,12 +9,12 @@ Training list (V-list): runs/lab/cloth_mid4_seeds03/train/out/train_cloth_sim_h1
   splits.<size>_train.train in the order of extra_split (a060, a080, a125, a160). Checked: 950 per split, 3,800 in all, no repeat, every episode number mod 40 in
   0..18 (the file's remainders), and the counts equal summary.per_split.
 
-actions  <M4_DATA>/mid4_actions.h5 (+ .json): the layout of results/lehami_cloth/lc_convert.py without the pixels: action (N, 6) float32, row t = frame t and the
+actions  <M4_DATA>/mid4_actions.h5 (+ .json): the layout of extra/lehami_cloth/lc_convert.py without the pixels: action (N, 6) float32, row t = frame t and the
          action from frame t to t + 1, dims 0, 1, 2, 4, 5, 6 of the raw metadata actions (ACWMPhysDataset action_format "raw"), the last row of an episode NaN;
          ep_idx, step_idx, ep_len, ep_offset. The json has the episodes (split, name) in the list order, the mean / std of the non-NaN rows (population std;
          lc6p_train.action_table makes its own z-score from the h5 at training time), V-list, the sha256 of the split files and of every metadata.pt, this code's sha256.
 cache    <M4_DATA>/cache: train_tokens.npy (frames, 196, 384) float16, train_actions.npy, index.json, CACHE_DONE, the format of
-         results/lab/fixed_token/train_cloth.py cmd_cache (the LC6-patch cache): the same cfg (cloth_sim_slim.pt), dataset transform, Resize 196, dinov2_vits14,
+         extra/lab/fixed_token/train_cloth.py cmd_cache (the LC6-patch cache): the same cfg (cloth_sim_slim.pt), dataset transform, Resize 196, dinov2_vits14,
          .half(), batches of 256 frames (lc6p_common.encode), the action statistics of ind_train (checked against the slim's), train_actions.npy = the dataset's
          normalized actions. Episodes that are in the LC6-patch cache (same split and video name) are copied from it (design 4: not encoded again); their actions must
          equal the cache's bit for bit. Each episode's index entry has "source": "phdwm_cache" or "encoded". No valid set: lc6p_train reads only the train set.
@@ -23,10 +23,10 @@ vcache   design 7 V-cache: per size the first and the middle episode of the enco
          cache rows (must be bit equal). The re-encoded sample is bit equal only on the card kind that made the rows: the LC6-patch cache was made on an
          RTX 3090 Ti, so the cache and vcache commands are run on that card kind (GPU 0) for one card kind in the whole cache (a CPU re-encode of a GPU row differs
          in about half of the cells, up to 0.17, seen in the test).
-usage (cwd thread0-clothsize, env sourced):
-  python results/cloth_mid4/m4_prep.py actions [--workers 12]
-  python results/cloth_mid4/m4_prep.py cache [--workers 8] [--device cuda]
-  python results/cloth_mid4/m4_prep.py vcache --out runs/cloth_mid4/stage1/v_cache.json [--device cuda]
+usage (cwd dino_wm, env sourced):
+  python experiments/cloth_mid4/m4_prep.py actions [--workers 12]
+  python experiments/cloth_mid4/m4_prep.py cache [--workers 8] [--device cuda]
+  python experiments/cloth_mid4/m4_prep.py vcache --out runs/cloth_mid4/stage1/v_cache.json [--device cuda]
 Test hook: --max_per_split N (actions, cache): the first N copied and the first N encoded episodes of every split (V-list is then recorded but not required).
 Outputs are never overwritten.
 """
@@ -42,7 +42,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-LC6P = ROOT / "results" / "phdwm"
+LC6P = ROOT / "phdwm" / "core"
 sys.path.insert(0, str(LC6P))
 import lc6p_common as P  # noqa: E402
 
@@ -154,7 +154,7 @@ def cmd_actions(a):
     side = {"episodes": [{"split": sp, "name": n} for sp, n in lst], "action_dims": DIMS, "action_mean": ok.mean(0).tolist(), "action_std": ok.std(0).tolist(),
             "V-list": vl, "max_per_split": a.max_per_split, "h5_sha256": P.sha256(out),
             "metadata_sha256": {sp: P.sha256(os.path.join(CLOTH, sp, "metadata.pt")) for sp in sorted({s for s, _ in lst})},
-            "layout": "results/lehami_cloth/lc_convert.py without pixels", "code_sha256": P.sha256(__file__), "torch": torch.__version__,
+            "layout": "extra/lehami_cloth/lc_convert.py without pixels", "code_sha256": P.sha256(__file__), "torch": torch.__version__,
             "made_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": round(time.time() - t0, 1)}
     P.write_json(str(out).replace(".h5", ".json"), side)
     print(f"wrote {out}: {E} episodes, V-list {'passed' if vl['passed'] else 'FAILED'}, {time.time() - t0:.0f}s", flush=True)

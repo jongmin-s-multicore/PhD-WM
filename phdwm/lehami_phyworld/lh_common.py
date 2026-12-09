@@ -51,7 +51,7 @@ FD_DT = 1.0
 
 def setup_paths():
     """Put the LeHami package (models/lehami as `lehami`), le-wm-phyworld (jepa, module, utils) and the old report code on sys.path."""
-    for p in (ROOT / "results" / "phyworld", LEWM / "phyworld", LEWM, LEHAMI / "lehami" / "models"):
+    for p in (ROOT / "extra" / "phyworld", LEWM / "phyworld", LEWM, LEHAMI / "lehami" / "models"):
         if str(p) not in sys.path:
             sys.path.insert(0, str(p))
 

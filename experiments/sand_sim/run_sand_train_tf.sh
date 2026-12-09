@@ -6,8 +6,8 @@
 # Steps: 1 info and V-tf on the CPU (skipped when passed); then a 500-step bench -> bench.json (skipped when it exists); 2 training -> train_runs/multi_amount/PTCTF_sand_<row>_s<seed> (--resume from last.pt); as soon as
 #   config.json is written: V-pair; a failure stops the training. A non-finite loss is not run again.
 # Markers <ROOT>/runs/sand_sim/train/<row>_ptctf_{DONE,FAILED,DIVERGED}; a seed other than 0: <row>_ptctf_s<seed>_*. Check files in <ROOT>/runs/sand_sim/train_tf/<row>_s<seed>/.
-# Settings as run_sand_train.sh: SS_ROOT, SAND_STORE, SS_PY, SS_SKIP_ENV=1 (then cwd is thread0-clothsize with the env set).
-# usage: tmux new -d -s sand-ptctf-multi 'CUDA_VISIBLE_DEVICES=0 bash <root>/results/sand_sim/run_sand_train_tf.sh multi 0 2>&1 | tee -a <log>'
+# Settings as run_sand_train.sh: SS_ROOT, SAND_STORE, SS_PY, SS_SKIP_ENV=1 (then cwd is dino_wm with the env set).
+# usage: tmux new -d -s sand-ptctf-multi 'CUDA_VISIBLE_DEVICES=0 bash <root>/experiments/sand_sim/run_sand_train_tf.sh multi 0 2>&1 | tee -a <log>'
 ROOT=${SS_ROOT:-$DINO_WORK}
 ROW=${1:-}; SEED=${2:-${SS_SEED:-0}}
 case $ROW in single|multi) ;; *) echo "usage: run_sand_train_tf.sh single|multi [seed]"; exit 2 ;; esac
@@ -15,9 +15,9 @@ case $ROW in single|multi) ;; *) echo "usage: run_sand_train_tf.sh single|multi 
 OUT=$ROOT/runs/sand_sim/train; CHK=$ROOT/runs/sand_sim/train_tf/${ROW}_s$SEED; mkdir -p "$OUT" "$CHK"
 export SAND_STORE=${SAND_STORE:-$ROOT/data_ssd/sand_sim_train}
 STORE=$SAND_STORE
-if [ -z "${SS_SKIP_ENV:-}" ]; then cd $ROOT/thread0-clothsize && source repro/env.sh > /dev/null 2>&1; fi
+if [ -z "${SS_SKIP_ENV:-}" ]; then cd $ROOT/dino_wm && source repro/env.sh > /dev/null 2>&1; fi
 PYBIN=${SS_PY:-python}
-SD=$ROOT/results/sand_sim
+SD=$ROOT/experiments/sand_sim
 RUN=$ROOT/train_runs/multi_amount/PTCTF_sand_${ROW}_s$SEED
 REF=${SS_PTC_REF:-$ROOT/train_runs/multi_amount/PTC_sand_${ROW}_s$SEED}
 MARK=$OUT/${ROW}_ptctf; [ "$SEED" != 0 ] && MARK=${MARK}_s$SEED
@@ -27,7 +27,7 @@ passed() { grep -q '"passed": true' "$1"; }
 [ -e "${MARK}_DONE" ] && { say "done already"; exit 0; }
 [ -e "${MARK}_DIVERGED" ] && { say "diverged (not run again)"; exit 2; }
 say "run_sand_train_tf $ROW seed $SEED: GPU ${CUDA_VISIBLE_DEVICES-unset}, store $STORE, code $(sha256sum $SD/sand_train_tf.py $SD/sand_train.py | cut -c1-16 | tr '\n' ' ')"
-(cd "$ROOT/results/ptc_split" && grep -E ' (rs_train|rs_models)\.py$' SHA256SUMS | sha256sum -c - > /dev/null) || fail "rs_train.py / rs_models.py sha256"
+(cd "$ROOT/experiments/ablations/ptc_split" && grep -E ' (rs_train|rs_models)\.py$' SHA256SUMS | sha256sum -c - > /dev/null) || fail "rs_train.py / rs_models.py sha256"
 [ -e "$STORE/$ROW/token_stats.npz" ] || fail "run prep first (run_sand_train.sh $ROW prep)"
 [ -e "$REF/config.json" ] && [ -e "$REF/sand_inputs.json" ] || fail "no config.json and sand_inputs.json of the PT-C run for V-pair: $REF (SS_PTC_REF)"
 for c in info vtf; do

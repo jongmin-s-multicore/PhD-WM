@@ -11,8 +11,8 @@ and key names are printed, never a value.
   5 bit for bit (one small input each, --eps 2, CPU): po_sand_eval.py eval --row DINOWM and vrepro, po_pour_eval.py eval --row DINOWM and vrepro, run by the
     env's python and by the shim: every npz array has the same sha256 and the npz meta / the vrepro json are equal except "seconds" and time keys (both runs read one statistics
     file, whose path is in the meta)
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_other/tests/test_run_with_stubs.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ptc_other/tests/test_run_with_stubs.py
 """
 import hashlib
 import json
@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 SHIM = PO / "py_with_stubs.sh"
 WRAP = PO / "run_with_stubs.py"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())

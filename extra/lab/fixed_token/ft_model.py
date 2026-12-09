@@ -1,4 +1,4 @@
-"""FT1: the model of the fixed context token design (results/lab/design/20261126_fixed_context_token/design.md 6.1-6.3; Coder 2026-11-27).
+"""FT1: the model of the fixed context token design (docs/design/20261126_fixed_context_token/design.md 6.1-6.3; Coder 2026-11-27).
 
 One module for both data sets (cloth_sim and PhyWorld parabola). DINO-WM with a one-frame window (num_hist 1, num_pred 1) and the DINOv2
 patch tokens given (the frozen encoder runs outside: a token cache for cloth_sim, the GPU encoder for PhyWorld).

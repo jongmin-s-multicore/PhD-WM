@@ -8,7 +8,7 @@ card; without it the check is as before; Coder1 2026-12-08). CPU, bash only (a f
       PM_ANY_CARD=0,  "NVIDIA GeForce RTX 3090"    -> fail
       PM_ANY_CARD=1,  "NVIDIA GeForce RTX 3090"    -> goes on; any_card.log has one line with the card, the stage and the script name
       PM_ANY_CARD=1,  "NVIDIA GeForce RTX 3060"    -> goes on; any_card.log has the second line
-usage: CUDA_VISIBLE_DEVICES= python3 results/ptc_mech/tests/test_pm_any_card.py
+usage: CUDA_VISIBLE_DEVICES= python3 experiments/ablations/ptc_mech/tests/test_pm_any_card.py
 """
 import difflib
 import os

@@ -2,7 +2,7 @@
 # Push Sand rollout token error (po_sand_zroll.py; Lab 2026-12-08; Coder2). Run by Hardware on the host of the passed Push Sand evaluation (host0), the same
 # card, with the same environment variables as run_po_sand_eval_v2.sh (PO_ROOT, PO_SAND_STORE, PO_SAND_DATA, PO_SAND_BASE, PO_RUNS, PO_TRAIN_RUNS, PO_PY,
 # FT_REPO_CLOTH, LP_ROOT, TORCH_HOME, CUDA_VISIBLE_DEVICES; py_with_stubs.sh as PO_PY if the host uses it):
-#   tmux new -d -s po-sand-zroll '<env> bash <code root>/results/ptc_other/run_po_sand_zroll.sh 0 2>&1 | tee -a <log>'
+#   tmux new -d -s po-sand-zroll '<env> bash <code root>/experiments/ptc_other/run_po_sand_zroll.sh 0 2>&1 | tee -a <log>'
 # Needs the stored evaluation PO_RUNS/sand/eval/{DINOWM_sand,PTC_sand_s<S>_e26..30}.npz. Output PO_RUNS/sand/zroll/*.npz and values.json; end mark
 # sand/ZROLL_DONE; a failed check or a code file that differs writes sand/STOP_zroll_<what> and stops (exit 3). Existing outputs are skipped.
 set -euo pipefail

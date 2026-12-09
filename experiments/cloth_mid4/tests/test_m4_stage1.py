@@ -1,4 +1,4 @@
-"""Test of the cloth mid4 stage 1 code (m4_prep.py, m4_train.py, run_m4_stage1.sh; Coder 2026-12-06). dino_wm env, CPU, cwd thread0-clothsize with repro/env.sh
+"""Test of the cloth mid4 stage 1 code (m4_prep.py, m4_train.py, run_m4_stage1.sh; Coder 2026-12-06). dino_wm env, CPU, cwd dino_wm with repro/env.sh
 sourced. Everything is written under a temporary folder (TMPDIR, run_test_clean.py). No result value is printed: only flags, counts and differences.
   1. V-list on the real split files: 950 per split, 3,800, number mod 40 in 0..18, seeds 0/3 and 1/2 files equal
   2. actions (max 2 per split and kind): layout (65 rows per episode, last NaN, ep_offset), raw dims 0 1 2 4 5 6 of metadata equal to the rows, list order
@@ -8,7 +8,7 @@ sourced. Everything is written under a temporary folder (TMPDIR, run_test_clean.
   5. lc6p_stats.py stats (unchanged) on the cache, then m4_train.py train 2 steps (CPU): lc6p_train's action pairing passes, mid4_inputs.json, the stats and cache of
      the run are the mid4 ones; --out required; bench refuses without the inputs
   6. run_m4_stage1.sh: bash -n, and every python step names a file of SHA256SUMS_m4_stage1
-  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/cloth_mid4/tests/test_m4_stage1.py
+  (cwd dino_wm, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/experiments/cloth_mid4/tests/test_m4_stage1.py
 """
 import json
 import os
@@ -110,7 +110,7 @@ def main():
     check("4. vcache: encoded sample bit equal on the same device, copied episodes equal the LC6-patch rows", bool(ok), e[-300:] if rc else "")
 
     env2 = dict(env, LC6P_CACHE=str(cdir))
-    rc, o, e = run([ROOT / "results/phdwm/lc6p_stats.py", "stats", "--out", td / "token_stats.npz"], env2)
+    rc, o, e = run([ROOT / "phdwm/core/lc6p_stats.py", "stats", "--out", td / "token_stats.npz"], env2)
     env3 = dict(env, M4_CACHE=str(cdir), M4_STATS=str(td / "token_stats.npz"), M4_ACTIONS=str(h5p))
     out = td / "run"
     rc3, o3, e3 = run([M4 / "m4_train.py", "train", "--kind", "PT", "--arm", "C", "--seed", "0", "--batch", "2", "--clip", "13", "--steps", "2", "--ckpt_steps", "2",

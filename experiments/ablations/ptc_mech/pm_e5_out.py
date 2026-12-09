@@ -1,4 +1,4 @@
-"""PT-C mechanism, row E5 trained on a card outside this machine (design results/lab/design/20261208_ptc_mechanism/design.md 20, 827daea4; Lab 2026-12-08;
+"""PT-C mechanism, row E5 trained on a card outside this machine (design docs/design/20261208_ptc_mechanism/design.md 20, 827daea4; Lab 2026-12-08;
 Coder). dino_wm env; GPU on the outside card for train, CPU for the rest. See ptc_cloth/OUTSIDE_RUNS.md (branch hanbin5/ptc-cloth).
 
 The training is B's predictor_multi.py main (not changed) with the command that pm_e5.py cmd (passed, SHA256SUMS_pm_train1) builds from B's seed-0 command line,
@@ -18,9 +18,9 @@ Commands:
   initref (this machine, CPU) the sha256 of E5's initial weights for seed 0 built with pm_e5.build_cpu after torch.manual_seed(0) (predictor_multi's order)
   tokref  (this machine) --tokens <a token store> : the sample frames of this machine's E5 tokens (the memmap file of pm_e5_mm.py) to npz, for V-out-token
 usage (outside; the folders as in OUTSIDE_RUNS.md):
-  python results/ptc_mech/pm_e5_out.py prep --ref $DINO_WORK/runs/ptc_mech/e5_out/ref
-  python results/ptc_mech/pm_e5_out.py train --cmd $DINO_WORK/runs/ptc_mech/e5_out/cmd.json --run $DINO_WORK/runs/ptc_mech/e5_out
-  python results/ptc_mech/pm_e5_out.py pack --run $DINO_WORK/runs/ptc_mech/e5_out --out $DINO_WORK/upload/runs/E5_<card>_<id>
+  python experiments/ablations/ptc_mech/pm_e5_out.py prep --ref $DINO_WORK/runs/ptc_mech/e5_out/ref
+  python experiments/ablations/ptc_mech/pm_e5_out.py train --cmd $DINO_WORK/runs/ptc_mech/e5_out/cmd.json --run $DINO_WORK/runs/ptc_mech/e5_out
+  python experiments/ablations/ptc_mech/pm_e5_out.py pack --run $DINO_WORK/runs/ptc_mech/e5_out --out $DINO_WORK/upload/runs/E5_<card>_<id>
 """
 import argparse
 import hashlib
@@ -35,7 +35,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-COLAB = ROOT / "thread0-clothsize" / "repro" / "colab"
+COLAB = ROOT / "dino_wm" / "repro" / "colab"
 TEMPLATES = Path(os.environ.get("PM_OUT_TEMPLATES") or HERE / "outside_e5")
 SAMPLE_EPISODES = (0, 950, 1900, 2850)      # positions in the training list: the first episode of a060, a080, a125, a160 (950 each, in that order)
 SAMPLE_FRAMES = (0, 32)

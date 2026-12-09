@@ -1,5 +1,5 @@
 """v3 (Lab 2026-12-09; Coder1): v2 plus the rows PTCTF_single, PTCTF_multi (PT-C-TF, teacher forcing; Coder0's names): runs PTCTF_<env>_<cell>_s<seed> with
-PT-C's files and checkpoint steps, config arm "TF", the model built by results/ptc_split/rs_models.build (PT-C's network). Evaluated as a PT-C row (same
+PT-C's files and checkpoint steps, config arm "TF", the model built by experiments/ablations/ptc_split/rs_models.build (PT-C's network). Evaluated as a PT-C row (same
 statistics, actions and rollout). The runner (run_ma_eval_v8.sh) calls this file for the PTCTF rows only.
 Every file also holds the motion of design 38.3 (raw un-standardized token space, as design 23): move/pred/<a> (n, 55) = ||z^_k - z^_{k-1}||^2 of the rollout
 tokens (z^_3 = the real frame 3), move/real/<a> (n, 55) = ||z_k - z_{k-1}||^2 of the real tokens, summed over patches and channels; NaN before frame 4.
@@ -11,13 +11,13 @@ v2 of ma_eval.py (Lab 2026-12-09; Coder1): a training seed, and water_sim. The c
     encdec and the measurement decoder are shared by the seeds (read from <MA_RUNS>).
   - MA_ENV = sand (default) | water. water: raw splits MA_RAW (default <root>/data_ssd/water_sim), store MA_STORE (<root>/data_ssd/water_sim_train), decoder
     <MA_TRAIN>/water_decoder/decoder.pt, training module <MA_TRAIN_MODULE, default water_train> (swap(cell), dino_model(cell, weights, dev)) in
-    results/water_sim; the pixel count is water_env's water colour rule; clip/<a> = per model step the share of its solver steps with the pouring cup's pivot x
+    experiments/water_sim; the pixel count is water_env's water colour rule; clip/<a> = per model step the share of its solver steps with the pouring cup's pivot x
     at a limit (design 26; recomputed from the episode's seed and checked against its stored actions). sand takes SAND_RAW and SAND_STORE as before.
   - encdec writes V-decode by design 34 (every frame |A - B| <= 10 px and the sums within 1e-3), not bit equality.
   - meta: code_sha256 names ma_eval_v2.py; "seed" is added for k > 0 only; "env" for water only.
 
-multi-amount training on sand_sim: the evaluation of the four rows (design results/lab/design/20261209_multi_amount/design.md 3, 4, 12, 18; Coder1 2026-12-08).
-dino_wm env, cwd thread0-clothsize with repro/env.sh sourced.
+multi-amount training on sand_sim: the evaluation of the four rows (design docs/design/20261209_multi_amount/design.md 3, 4, 12, 18; Coder1 2026-12-08).
+dino_wm env, cwd dino_wm with repro/env.sh sourced.
 
 prep  (GPU, once, no decoder) every test episode of <SAND_RAW>/<a>_test (metadata order; --eps for the reduction of design 14.2): model frames raw 0, 5, .., 270 (55) through
       ACWMPhysDataset(default_transform 224), their cache-path tokens (lc6p_common.encode, float16) -> <MA_RUNS>/prep/tok_<a>.npy; real = sand pixels
@@ -66,14 +66,14 @@ DEC = Path(os.environ.get("MA_DEC") or TRAIN / f"{ENV}_decoder" / "decoder.pt")
 TRAIN_MODULE = os.environ.get("MA_TRAIN_MODULE") or f"{ENV}_train"
 AMOUNTS = ("a050", "a075", "a100", "a125", "a150", "a200", "a300")
 ROWS = ("PTC_single", "PTC_multi", "DINOWM_single", "DINOWM_multi", "PTCTF_single", "PTCTF_multi")
-SPLIT = ROOT / "results" / "ptc_split"  # rs_models (PT-C-TF)
+SPLIT = ROOT / "experiments" / "ablations" / "ptc_split"  # rs_models (PT-C-TF)
 T, FS, C4 = 55, 5, 4
 RAW = [FS * t for t in range(T)]
 PTC_STEPS = {"e26": 53014, "e27": 55053, "e28": 57092, "e29": 59131, "e30": 61170}
 DINO_CKPTS = ("e14", "e15")
 BS_TOK = 55
-ST_FILE = ROOT / "results" / f"{ENV}_sim" / f"{TRAIN_MODULE}.py"
-WATER_GEN = ROOT / "results" / "water_sim" / "gen_v5"
+ST_FILE = ROOT / "experiments" / f"{ENV}_sim" / f"{TRAIN_MODULE}.py"
+WATER_GEN = ROOT / "experiments" / "water_sim" / "gen_v5"
 ONE_CHUNK = 64  # one-step windows per forward call
 
 
@@ -114,7 +114,7 @@ def training():
 
 
 def water_mask(img):
-    """water_env.water_mask (results/water_sim/gen_v5): the blue of the water"""
+    """water_env.water_mask (experiments/water_sim/gen_v5): the blue of the water"""
     a = np.asarray(img).astype(np.int16)
     return (a[..., 2] - a[..., 0] > 40) & (a[..., 2] - a[..., 1] > 5)
 
@@ -156,8 +156,8 @@ def save_npz(p, arr):
 
 # ------------------------------------------------------------------ shared pieces
 def add_paths():
-    for d in ("phdwm", f"{ENV}_sim", "lehami_cloth"):
-        q = str(ROOT / "results" / d)
+    for d in ("phdwm/core", f"experiments/{ENV}_sim", "extra/lehami_cloth"):
+        q = str(ROOT / d)
         if q not in sys.path:
             sys.path.insert(0, q)
 
@@ -167,7 +167,7 @@ def lab_env():
     add_paths()
     import lc6p_common as P
     P.dino_env()
-    sys.path.append(str(ROOT / "results" / "sand_sim"))  # edge_touch (and gen_sand) live there for both datasets
+    sys.path.append(str(ROOT / "experiments" / "sand_sim"))  # edge_touch (and gen_sand) live there for both datasets
     import edge_touch as E
     if ENV == "water":
         import types

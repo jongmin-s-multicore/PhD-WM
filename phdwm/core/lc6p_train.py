@@ -18,11 +18,11 @@ Bench (design 9, A8): N steps of PT-A on this card: (1) real step/s with the loa
 Outputs of train (never overwritten; --resume continues from last.pt): <out>/config.json (arm, kind, seed, tier, recipe, the sha256 of the stats, cache index, h5 and
   code, the shared weights' sha256, GPU, host), log.jsonl (every train record also has the host's free memory, Shmem, the RssShmem of the process and its
   workers (Engineer A9) and the GPU peak), weights_step<N>.pt, last.pt every 5,000 steps, TRAIN_DONE; NONFINITE and an exit on a non-finite loss.
-usage (cwd thread0-clothsize, env sourced):
-  python results/phdwm/lc6p_train.py train --kind PT --arm A --seed 0 --batch 24 --clip 13 [--out DIR] [--resume]
-  python results/phdwm/lc6p_train.py bench --batch 24 --clip 13 [--steps 100] --out bench.json
-  python results/phdwm/lc6p_train.py tier --out tier.json [--limit_hours 24] [--steps 100]
-  python results/phdwm/lc6p_train.py combine --tiers tier_s0.json tier_s1.json --out tier.json   (design 9: the larger tier number of the two cards)
+usage (cwd dino_wm, env sourced):
+  python phdwm/core/lc6p_train.py train --kind PT --arm A --seed 0 --batch 24 --clip 13 [--out DIR] [--resume]
+  python phdwm/core/lc6p_train.py bench --batch 24 --clip 13 [--steps 100] --out bench.json
+  python phdwm/core/lc6p_train.py tier --out tier.json [--limit_hours 24] [--steps 100]
+  python phdwm/core/lc6p_train.py combine --tiers tier_s0.json tier_s1.json --out tier.json   (design 9: the larger tier number of the two cards)
 """
 import argparse
 import json
@@ -38,7 +38,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lc6p_common as P  # noqa: E402
 
-LHP = P.ROOT / "results" / "lehami_phyworld"
+LHP = P.ROOT / "phdwm" / "lehami_phyworld"
 sys.path.insert(0, str(LHP))
 import torch  # noqa: E402
 

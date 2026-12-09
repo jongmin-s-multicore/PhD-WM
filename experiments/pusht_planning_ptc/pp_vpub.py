@@ -8,8 +8,8 @@ compare  that dump against pp_plan.py --row pub --exact on the same goal file: p
          replay of each side's actions from the start state up to its action_len, the evaluator's rule) must be equal; the largest |difference| of the actions and
          of the end states are written. Passed when every episode is equal (design 8: "성공 여부, 끝 상태").
 usage (cwd anywhere, source thread0-pusht-lh/repro/env.sh; the same DINO_WM_* environment for both sides):
-  python results/pusht_planning_ptc/pp_vpub.py ref --targets runs/pusht_planning_ptc/targets/targets_A10.pkl --out runs/pusht_planning_ptc/vpub/ref
-  python results/pusht_planning_ptc/pp_vpub.py compare --ref runs/pusht_planning_ptc/vpub/ref --mine runs/pusht_planning_ptc/vpub/mine --out runs/pusht_planning_ptc/vpub/v_pub.json
+  python experiments/pusht_planning_ptc/pp_vpub.py ref --targets runs/pusht_planning_ptc/targets/targets_A10.pkl --out runs/pusht_planning_ptc/vpub/ref
+  python experiments/pusht_planning_ptc/pp_vpub.py compare --ref runs/pusht_planning_ptc/vpub/ref --mine runs/pusht_planning_ptc/vpub/mine --out runs/pusht_planning_ptc/vpub/v_pub.json
 """
 import argparse
 import json

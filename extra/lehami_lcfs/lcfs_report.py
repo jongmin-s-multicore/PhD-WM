@@ -2,10 +2,10 @@
 
 Steps 4-12 (decision (2)): the judgement code is not edited. At run time this script loads two copies with the step lists changed and checks the number of
   every replacement (a different count stops the script):
-  results/lab/size_law/n3_stats.py   ROLL = 1..12 -> 4..12 (P_roll, PE_roll, g_roll, d = R over the same steps), ONE = 2..12 -> 4..12 (P_1, g_one), and the E1
+  extra/lab/size_law/n3_stats.py   ROLL = 1..12 -> 4..12 (P_roll, PE_roll, g_roll, d = R over the same steps), ONE = 2..12 -> 4..12 (P_1, g_one), and the E1
                                      slices z1[:, 1:13], copy[:, 1:13] -> [:, 4:13] (2 replacements). It is put in sys.modules as "n3_stats" before anything
                                      imports it, so analyze_ft, analyze_large42, analyze_n3 and n4_core use it.
-  results/lehami_cloth/lc_analyze.py the V-pos sums and P_EncProbe of the in-range-only probe, [:, 1:13] -> [:, 4:13] (4 replacements); loaded as lc_analyze_fs.
+  extra/lehami_cloth/lc_analyze.py the V-pos sums and P_EncProbe of the in-range-only probe, [:, 1:13] -> [:, 4:13] (4 replacements); loaded as lc_analyze_fs.
   Not changed (narrative only): lc_analyze.steps_table (steps 1-12; steps 1-3 are the given frames at c = 4, so g_roll = 0 there and g_one is NaN), short_length
   (steps 1-2: not written to the tables), analyze_large42.label_draws_w's own E1 slice (lc_analyze's large side reads only g_rel and g_rel_one).
 Arms (judged; seeds 0, 1; k = 26..30): LeWMfs (runs/lehami_lcfs/eval/LeWMfs_s<sd>_e<k>.npz), LHfsA, LHfsB (LHfs<A>_s<sd>_e<k>.npz): lc_analyze.checkpoint_parts +
@@ -22,9 +22,9 @@ H-FS1 (LeWM): 맞음 = LeWMfs passes the gate (ten run-checkpoints, G1-G3 all); 
 H-FS2 (LeHami): read only when LeWMfs passes the gate (else 읽지 않음). 맞음 = LHfsA or LHfsB passes the gate; 반박 = both have ten run-checkpoints and each has
   at most 5 passing G2; else 가르지 못함.
 Narrative: per arm and row G1-G3 counts, the median e (all run-checkpoints x nine sizes, and per size), the 4.2x u_rel class, the step tables; LC's e of the same
-  arm (results/lehami_cloth/out/lc_values.json: LeWM, K5A, K5B; steps 1-12 at c = 1) next to it.
+  arm (extra/lehami_cloth/out/lc_values.json: LeWM, K5A, K5B; steps 1-12 at c = 1) next to it.
 Outputs (never overwritten): <out>/lcfs_values.json, lcfs_tables.md. Nothing but the paths is printed.
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/lehami_lcfs/lcfs_report.py [--eval_dir runs/lehami_lcfs/eval] [--out results/lehami_lcfs/out]
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I extra/lehami_lcfs/lcfs_report.py [--eval_dir runs/lehami_lcfs/eval] [--out extra/lehami_lcfs/out]
 """
 import argparse
 import glob
@@ -41,8 +41,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-N3 = ROOT / "results" / "lab" / "size_law" / "n3_stats.py"
-LCA = ROOT / "results" / "lehami_cloth" / "lc_analyze.py"
+N3 = ROOT / "extra" / "lab" / "size_law" / "n3_stats.py"
+LCA = ROOT / "extra" / "lehami_cloth" / "lc_analyze.py"
 DESIGN = "notes/lehami.md ## LC-fs (with the Coder's questions (1)-(5), 2026-11-29)"
 ARMS = ("LeWMfs", "LHfsA", "LHfsB")
 LC_SAME = {"LeWMfs": "LeWM", "LHfsA": "K5A", "LHfsB": "K5B"}
@@ -226,7 +226,7 @@ def main(argv=None):
     ap.add_argument("--eval_dir", default=str(ROOT / "runs" / "lehami_lcfs" / "eval"))
     ap.add_argument("--counts", default=str(ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"))
     ap.add_argument("--lc_eval_dir", default=str(ROOT / "runs" / "lehami_cloth" / "eval"))
-    ap.add_argument("--lc_values", default=str(ROOT / "results" / "lehami_cloth" / "out" / "lc_values.json"))
+    ap.add_argument("--lc_values", default=str(ROOT / "extra" / "lehami_cloth" / "out" / "lc_values.json"))
     ap.add_argument("--status", default=str(ROOT / "runs" / "lehami_lcfs" / "run_status.json"))
     ap.add_argument("--out", default=str(HERE / "out"))
     a = ap.parse_args(argv)

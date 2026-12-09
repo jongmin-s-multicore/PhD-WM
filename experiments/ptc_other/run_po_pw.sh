@@ -1,9 +1,9 @@
 #!/bin/bash
 # PT-C on other datasets, PhyWorld: PW-patch's PT-C (tier 2: batch 4, clip 14, 61,170 steps, fp32) for new seeds on host2 with tokens made on host2 by
-# PW-patch's code (design results/lab/design/20261208_ptc_other_datasets/design.md 2, 3, 5, 6, 12.2.3; Lab 2026-12-08; Coder 2026-12-08). PW-patch's passed
+# PW-patch's code (design docs/design/20261208_ptc_other_datasets/design.md 2, 3, 5, 6, 12.2.3; Lab 2026-12-08; Coder 2026-12-08). PW-patch's passed
 # files (results/pw_patch) are called unchanged; the new checks are po_pw.py. The host's dino_wm env, GPU (host2's RTX 3060). Run by Hardware in tmux:
 #   tmux new -d -s po-pw 'PW_ROOT=.. LH_ROOT=.. PW_DATA=.. PW_STORE=.. PW_RUNS=.. PW_TRAIN_RUNS=.. PW_PY=.. CUDA_VISIBLE_DEVICES=0 \
-#     bash <code root>/results/ptc_other/run_po_pw.sh 2 3 2>&1 | tee -a <log>'
+#     bash <code root>/experiments/ptc_other/run_po_pw.sh 2 3 2>&1 | tee -a <log>'
 # Paths: PW-patch's variables (pw_common.py: PW_ROOT, PW_DATA, PW_STORE, PW_RUNS, PW_TRAIN_RUNS, PW_DEC, PW_DINO, PW_THREAD0, LH_ROOT, TORCH_HOME), PW_PY.
 # Before it (Hardware) in PO_IN (default PW_RUNS/other/in), copied from host4 / the lab machine:
 #   host4_vtoken.npz      po_pw.py vtoken-pick --out host4_vtoken.npz run on host4 (PW-patch's eval_tokens.npy)

@@ -10,8 +10,8 @@ public LDR code is called (the user's choice in the Coder2 session). No result v
   5 a training of 2 steps (batch 2, 4 clips) through the lc6p_train command: config.json records the row, A, kappa_0, the units and the public code; the
     keys that differ from C mid4 seed 0's config are the row's, the test's size keys and time / device; the weights load
   6 eval, vframe, vframe_eye of that run's weights (named as step 61,170) with --max_eps 2 on CPU: the files are written, eval has the C files' keys
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ldr_dinov2/tests/test_ldr_d2_cloth.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python extra/ldr_dinov2/tests/test_ldr_d2_cloth.py
 """
 import json
 import os
@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 LD = HERE.parent
 ROOT = LD.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 UNITS = ROOT / "runs" / "ldr" / "d2_cloth" / "d2_cloth_units.json"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="ldr_d2c_", dir=base))

@@ -1,11 +1,11 @@
-"""sand_sim: how often the real sand mask reaches the image border (design results/lab/design/20261209_multi_amount, 18; Designer 2026-12-08; Coder0). CPU.
+"""sand_sim: how often the real sand mask reaches the image border (design docs/design/20261209_multi_amount, 18; Designer 2026-12-08; Coder0). CPU.
 
 Per test episode and per window the share of the window's model frames whose sand mask (gen_sand.sand_mask, design 12.5) has a pixel in the outer 2 px band of the
 512 x 512 frame. Model frames are raw frames 5 (3 + k): W1 k 1-9 (raw 20-60), W2 k 10-25 (65-140), W3 k 26-50 (145-265) (frameskip 5, real frames 0-3 before k = 1).
 Per amount and window the median over episodes; note = true when the median is over 0.50 ("화면 끝에 닿은 모래가 많다"; for W1 of 1.0 or 2.0 also in the verdict
 sentence). The evaluation code imports edge_shares(); this command writes the table of a data folder.
 Output (never overwritten): <--out> {sizes: {<size>: {episodes, per_episode {W: [..]}, median {W}, note {W}}}, rule, data, code_sha256, utc}.
-usage: python results/sand_sim/edge_touch.py <data dir> --out <json> [--sizes a100,...] [--max_eps N]
+usage: python experiments/sand_sim/edge_touch.py <data dir> --out <json> [--sizes a100,...] [--max_eps N]
 """
 import argparse
 import hashlib

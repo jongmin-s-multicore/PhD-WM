@@ -1,4 +1,4 @@
-"""PT-C mechanism, candidate P v2: V-rerun as design 52 says, and M1-M3 on the rows that pass it (design results/lab/design/20261208_ptc_mechanism/design.md 29,
+"""PT-C mechanism, candidate P v2: V-rerun as design 52 says, and M1-M3 on the rows that pass it (design docs/design/20261208_ptc_mechanism/design.md 29,
 51, 52; Engineer, Designer, Lab 2026-12-08; Coder). pm_p_roll.py and pm_p.py (passed, SHA256SUMS_pm_p da0dbe30) are used unchanged.
 
 vrerun2 (52): per row and set, against the stored evaluation of the same checkpoint (pm_p_roll.STORED; rows 0-19, steps 4-12):
@@ -18,7 +18,7 @@ vrerun2 (52): per row and set, against the stored evaluation of the same checkpo
 m1, m2, m3 (v2): pm_p's commands on the readable rows only (pm_p_roll.ROWS and pm_p.SEEDS filtered). The json gains "seeds" (the readable seeds per row),
   "seeds_design" (29.1's), "unreadable" {row: "읽지 못함 (check: V-rerun)"}; a row whose every seed is unreadable has rows[row] = {"unreadable": ...}.
 oracles: prints the readable rows among B_s1..3, M_s0..2, C_s0..2 (for the runner's M3 loop).
-usage: CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_p_v2.py vrerun2
+usage: CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_p_v2.py vrerun2
 """
 import json
 import os

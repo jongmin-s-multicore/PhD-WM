@@ -11,7 +11,7 @@
   8. design 14: clips of 10 start at raw 0-19; the cache-h5 action pairing (the cache's actions back to raw = the h5 raw actions); the NaN count of the loss steps is 0 and
      logged; the core with the mask buffer = thread0's ViTPredictor: bit for bit on the CPU, within 1e-5 x max(1, |out|) on a GPU with TF32 off (skipped without
      CUDA); the plan check (lc6p_check_plan.py) on the made-up cache. The leapfrog is compared in float32 bit for bit: the flow casts q, p, u to float32 itself.
-  CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/phdwm/tests/test_stage1.py
+  CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I phdwm/core/tests/test_stage1.py
 """
 import json
 import os

@@ -2,8 +2,8 @@
 GT | DINO-WM | M | PT-C | R-TF on the same episode and same seed (Lab & Paper 2026-12-09; Coder2).
 
 Environment: envs/dino_wm/bin/python (CPU only, CUDA_VISIBLE_DEVICES='').
-Passed parent files in results/paper_figures/20261209_verified/ (SHA256SUMS_paper_20261209) and
-results/ptc_mech/pm_videos.py are untouched.
+Passed parent files in figures/20261209_verified/ (SHA256SUMS_paper_20261209) and
+experiments/ablations/ptc_mech/pm_videos.py are untouched.
 
 Data & integrity checks:
   - Draws strictly from the Engineer-verified stored rollout tokens (`video_tokens/pr420/a420/<row>`)
@@ -62,7 +62,7 @@ def _ensure_startup_ld() -> None:
 
 if __name__ == "__main__":
     _ensure_startup_ld()
-for _p in (str(VERIFIED_DIR), str(ROOT / "results" / "video_tools")):
+for _p in (str(VERIFIED_DIR), str(ROOT / "experiments" / "video_tools")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 

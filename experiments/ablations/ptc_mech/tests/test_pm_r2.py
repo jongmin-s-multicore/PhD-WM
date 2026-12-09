@@ -2,13 +2,13 @@
   1 SHA256SUMS_pm_r2 holds the new files; the recipe split, colab_seeds and LC6-patch sets unchanged; bash -n
   2 vckpt on the real Colab fetch copy: passed, twelve files listed and equal, ten weights loaded and finite
   3 venv routes the label: an A100 file against itself passes with zero differences; the json has venv_compare's keys
-  4 run_pm_r2.sh in a made-up work root (results, thread0-clothsize, runs/lab, runs/phdwm and
+  4 run_pm_r2.sh in a made-up work root (results, dino_wm, runs/lab, runs/phdwm and
     runs/lehami_cloth linked read only) with a fake python for rs_eval.py / rs_train.py:
     s0 -> ten evaluations from the fetch copy's runs into eval_s0_here, seven V-env records (real, on copies of the A100 files), R2_S0_DONE;
     a V-env record that did not pass -> STOP_venv; s3 -> TF and TFQ trained with seed 3 and five evaluations each, R2_S3_DONE; a non-finite loss twice
     -> DIVERGED_PTTF_s3 and TFQ goes on
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_r2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_r2.py
 """
 import json
 import os
@@ -86,7 +86,7 @@ def root(name):
     w = TD / name
     (w / "runs").mkdir(parents=True)
     os.symlink(ROOT / "results", w / "results")
-    os.symlink(ROOT / "thread0-clothsize", w / "thread0-clothsize")
+    os.symlink(ROOT / "dino_wm", w / "dino_wm")
     for r in ("lab", "phdwm", "lehami_cloth"):                      # read only: the fetch copy, vread.npz, counts.npz
         os.symlink(ROOT / "runs" / r, w / "runs" / r)
     fake = w / "fakepy"

@@ -4,7 +4,7 @@ Panels GT | DINO-WM single | DINO-WM multi | PT-C single | PT-C multi, 224 px ea
 panel's top left (po_sand_videos.label_box). The GT box also says the amount and the step: "GT 2.0x input" for frames 0-3, then "GT 2.0x k=12 W2"
 (W1 k 1-9, W2 10-25, W3 26-50). Half speed: 3 fps with every frame twice (po_sand_videos.write_mp4), the last frame held.
 Outputs (never overwritten): <out>/<amount>_<episode>.mp4 (five), grid.mp4 (the five stacked), png/<name>_k<09|25|50>.png, videos.json, README.md.
-usage: python results/multi_amount/ma_video.py --frames <MA_RUNS>/sand/videos/frames --out <MA_RUNS>/sand/videos
+usage: python experiments/multi_amount/ma_video.py --frames <MA_RUNS>/sand/videos/frames --out <MA_RUNS>/sand/videos
 """
 import argparse
 import json

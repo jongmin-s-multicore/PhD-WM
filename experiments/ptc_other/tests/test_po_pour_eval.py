@@ -11,8 +11,8 @@ initial weights of seed 0). No result value is printed.
   5 run_po_pour_eval.sh with a fake python for po_pour_eval.py: V-repro passed -> DINOWM and the five PT-C checkpoints, POUR_EVAL_DONE; V-repro not passed ->
     STOP_vrepro, nothing evaluated; no TRAIN_DONE -> STOP_train after DINOWM; a first stop trained again (run_status with an empty "diverged") is evaluated;
     a diverged seed -> POUR_EVAL_DIVERGED_s0, only DINOWM
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python -I results/ptc_other/tests/test_po_pour_eval.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python -I experiments/ptc_other/tests/test_po_pour_eval.py
 """
 import json
 import os
@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 OCT = ROOT / "results" / "pour_water" / "h1f5_ep6.json"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="po_pour_eval_", dir=base))

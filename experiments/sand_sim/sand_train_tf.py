@@ -1,7 +1,7 @@
 """sand_sim: the row PT-C-TF, PT-C's network trained with teacher forcing (Lab 2026-12-09, the user's request; design
-results/lab/design/20261209_multi_amount 38; Coder0). dino_wm env, GPU (CPU for tests and checks).
+docs/design/20261209_multi_amount 38; Coder0). dino_wm env, GPU (CPU for tests and checks).
 
-The cloth row R1's way (results/ptc_mech/pm_r1.py; recipe split design 2, R-TF): results/ptc_split/rs_train.py and rs_models.py (passed) are run unchanged after
+The cloth row R1's way (experiments/ablations/ptc_mech/pm_r1.py; recipe split design 2, R-TF): experiments/ablations/ptc_split/rs_train.py and rs_models.py (passed) are run unchanged after
 sand_train.swap(row) (the row's cache, token statistics and actions, ACT_IN 15):
   rs_train.patch() points lc6p_train's model module at rs_models and the loss of arm TF at rs_train.tf_loss. For frame k = 4..10 the input is the real frame k - 1
   (q, and p = the causal SG of the real frames k - 4 .. k - 1) and the target is frame k; the terms and weights are PT-C's. Everything else is lc6p_train's as in
@@ -19,7 +19,7 @@ Commands:
   vpair --run RUN --ref PTC_RUN --out FILE   RUN against the sand PT-C run of the same row and seed: config.json differs only in arm, split_arm, row, momentum_weight,
                                         code_sha256, the time, device and host; the shared tensors, seed and parameter count are equal; sand_inputs.json is equal but
                                         utc and code_sha256
-usage (cwd thread0-clothsize, env sourced; SAND_STORE): python results/sand_sim/sand_train_tf.py <cmd> ...
+usage (cwd dino_wm, env sourced; SAND_STORE): python experiments/sand_sim/sand_train_tf.py <cmd> ...
 """
 import argparse
 import json
@@ -42,7 +42,7 @@ def setup(row):
         assert _S["row"] == row
         return _S["P"], _S["LT"], _S["RT"]
     P, LT, M = ST.swap(row)
-    sys.path.insert(0, str(SP.ROOT / "results" / "ptc_split"))
+    sys.path.insert(0, str(SP.ROOT / "experiments" / "ablations" / "ptc_split"))
     import rs_train as RT
     assert RT.T1 is LT and RT.M0 is M, "rs_train must use the swapped lc6p_train"
     RT.patch()

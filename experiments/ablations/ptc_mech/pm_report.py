@@ -1,8 +1,8 @@
-"""PT-C mechanism: the marks of the new rows against their reference rows (design results/lab/design/20261208_ptc_mechanism/design.md 4.1, 13.4, 14.3, 16.1,
+"""PT-C mechanism: the marks of the new rows against their reference rows (design docs/design/20261208_ptc_mechanism/design.md 4.1, 13.4, 14.3, 16.1,
 16.2, 20.4, 21; Lab 2026-12-08; Coder). numpy, CPU. Values and marks; the candidates' verdicts (5.2, 14.3, 16.5) also need the CPU rows (E1, E2, E7, F1, T2)
 and come in the report's next version; the sentences of result.md are the Designer's.
 
-The passed mid4 reports are imported unchanged and their quantities are used as they are (results/cloth_mid4/m4_report.py, SHA256SUMS_m4_stage2;
+The passed mid4 reports are imported unchanged and their quantities are used as they are (experiments/cloth_mid4/m4_report.py, SHA256SUMS_m4_stage2;
 m4_report_f.py, SHA256SUMS_m4_f): u (rollout) = g / d with g = -ln(P_roll / P_EncDec) on the large side and d = |ln(R_s / R_edge)|, the gate 6.1 per
 run-checkpoint (G1, G2, G3 on the five in-range sets), V-read-D, and the bootstrap of 13.1 (per out-of-range size a new default_rng(0), the out-of-range set
 first, then its edge set; the same draws for every run-checkpoint of every row).
@@ -24,7 +24,7 @@ Marks (4.1), per size, rollout u: D_X = u(X) - u(ref), the interval from the dra
   "가르지 못함"     otherwise; "읽지 않음 (<reason>)" when the row is not read (gate, divergence, missing files, V-card) or the size fails V-read-D.
 Sizes: 4.2 (pr420/a420, the verdict size), 2.00 (nine/a200) and 2.48 (nine/a248) as narrative.
 Notes written with the marks (21, 20.4): E4 also changes the position embedding (none) and the width (96, 0.55 x the parameters); E5's training card and torch.
-usage: python results/ptc_mech/pm_report.py --out runs/ptc_mech/report
+usage: python experiments/ablations/ptc_mech/pm_report.py --out runs/ptc_mech/report
 Outputs (never overwritten): <out>/values.json (marks, gates, values, narrative, checks) and <out>/tables.md.
 """
 import argparse
@@ -38,7 +38,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
 import m4_report as R  # noqa: E402  (passed, SHA256SUMS_m4_stage2)
 import m4_report_f as F  # noqa: E402  (passed, SHA256SUMS_m4_f)
 

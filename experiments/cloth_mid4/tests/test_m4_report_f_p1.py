@@ -7,7 +7,7 @@ the made-up evaluation folder holds links to the passed C seed 0 files under C s
     report's "part1" (json values); the full report's V-complete fails (M seeds 1, 2 missing) while Part 1's passes
   4 contents: no D_way / D_form / M key in "part1", 5.4's word empty with the 16.4 note, H-share absent, the tables have no H-share line and an empty 5.4 line; 13.1 passed;
     --rows C gives the same "part1"; no --part / --rows refused; an existing output refused
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/cloth_mid4/tests/test_m4_report_f_p1.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I experiments/cloth_mid4/tests/test_m4_report_f_p1.py
 """
 import json
 import os

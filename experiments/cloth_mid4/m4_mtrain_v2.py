@@ -1,12 +1,12 @@
 """cloth mid4 follow-up, Part 2, version 2: training of the row M and its checks with proprio_encoder(0) at every step (design
-results/lab/design/20261207_cloth_mid4_followup/design.md, 5.1, 8, 13, 14.3 (29cbf6f2); Lab 2026-12-07; Coder). dino_wm env, GPU (CPU for tests).
+docs/design/20261207_cloth_mid4_followup/design.md, 5.1, 8, 13, 14.3 (29cbf6f2); Lab 2026-12-07; Coder). dino_wm env, GPU (CPU for tests).
 
 Version 1 (m4_mtrain.py, SHA256SUMS_m4_m 56556759, not changed) is imported and run with three of its names replaced:
   setup        lc6p_models.build -> MModel for arm M (as before); lh_common.lehami_loss -> m4_mmodel_v2.m_loss for MModel (proprio_encoder(0) at every step)
   code_record  also the sha256 of m4_mmodel_v2.py and of this file (m_inputs.json)
   cmd_vloss    V-loss-M of version 1 and, added by 14.3: on the same weights and batch the proprio input of steps 5-10 is bit equal to proprio_encoder(0)
 The commands, arguments and outputs are version 1's (train, bench, info, vway, vform, vloss); vform looks at one steps only and is not touched by 14.3.
-usage (cwd thread0-clothsize, env sourced): python results/cloth_mid4/m4_mtrain_v2.py {train --seed S | bench ... | info ... | vway ... | vform ... | vloss ...}
+usage (cwd dino_wm, env sourced): python experiments/cloth_mid4/m4_mtrain_v2.py {train --seed S | bench ... | info ... | vway ... | vform ... | vloss ...}
 """
 import json
 import sys

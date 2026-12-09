@@ -1,12 +1,12 @@
-"""PT-C recipe split: evaluation of one R-TF or R-TF-q run-checkpoint (design results/lab/design/20261202_ptc_recipe_split/design.md 4, 10; Engineer criteria C6;
-Coder 2026-12-02). dino_wm env, GPU of the card kind that trained the run (CPU for tests), cwd thread0-clothsize with repro/env.sh sourced.
+"""PT-C recipe split: evaluation of one R-TF or R-TF-q run-checkpoint (design docs/design/20261202_ptc_recipe_split/design.md 4, 10; Engineer criteria C6;
+Coder 2026-12-02). dino_wm env, GPU of the card kind that trained the run (CPU for tests), cwd dino_wm with repro/env.sh sourced.
 
 lc6p_eval.py (passed, LC6-patch Stage 3 v3) is imported unchanged; its model module becomes a view of rs_models (build with TF and TFQ). Everything else is
 lc6p_eval's: the evaluation tokens, the standardization, the actions, lc_eval.forward("lehami") for the rollout (from the real frames 0-3) and the one step (real
 k - 4 .. k - 1 -> k), the shared decoder pair, the file layout (z1, z1/copy, roll_mean, one_mean, px/roll, px/one, video tokens), so lc6p_report's functions read it.
 For R-TF-q the predictor reads q alone (rs_models.QPredictor): the rollout depends on the real frame 3 only and the one step on the real frame k - 1 only; z1 is in
 the standardized 196-token latent (design 10).
-usage: python results/ptc_split/rs_eval.py --run train_runs/ptc_split/PTTFQ_s1 --step 61170 [--out FILE] [--device cuda] (lc6p_eval's arguments)
+usage: python experiments/ablations/ptc_split/rs_eval.py --run train_runs/ptc_split/PTTFQ_s1 --step 61170 [--out FILE] [--device cuda] (lc6p_eval's arguments)
 """
 import os
 import sys
@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
 sys.path.insert(0, str(HERE))
 import lc6p_eval as EV  # noqa: E402
 import rs_models as R  # noqa: E402

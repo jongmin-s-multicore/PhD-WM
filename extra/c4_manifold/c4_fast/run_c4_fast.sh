@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# C4 Option A (Exact GPU VRAM bank) outside / Colab G4 runner (design results/lab/design/20261209_c4_manifold/design.md 6, 8, 11;
+# C4 Option A (Exact GPU VRAM bank) outside / Colab G4 runner (design docs/design/20261209_c4_manifold/design.md 6, 8, 11;
 # Lab 2026-12-09; Coder2). Zero pinned C4 files (fc3fca0b) are modified.
 #
 # Modes:
@@ -12,14 +12,14 @@
 #
 # Usage (96 GB GPU: PRO 6000 or Colab G4):
 #   DINO_WORK=<c4 work folder> C4_PY=<python 3.12 with torch 2.7.1 cuda> RUN_ID=<id> CUDA_VISIBLE_DEVICES=0 \
-#     bash $DINO_WORK/results/c4_manifold/c4_fast/run_c4_fast.sh <profile|train>
+#     bash $DINO_WORK/extra/c4_manifold/c4_fast/run_c4_fast.sh <profile|train>
 # If mid4 cache is not built yet, also pass DATASET_DIR=<folder holding cloth_sim/> and PREP_PY=<dino_wm python or C4_PY>.
 set -euo pipefail
 
 MODE=${1:?usage: run_c4_fast.sh <profile|train>}
 case "$MODE" in profile|train) ;; *) echo "mode must be profile or train: $MODE" >&2; exit 2 ;; esac
 
-W=${DINO_WORK:?set DINO_WORK (the C4 work root holding results/, thread0-clothsize/, lehami/)}
+W=${DINO_WORK:?set DINO_WORK (the C4 work root holding results/, dino_wm/, lehami/)}
 PY=${C4_PY:-python}
 ID=${RUN_ID:-local}
 case "$ID" in *[!A-Za-z0-9_-]*|'') echo "RUN_ID: letters, digits, - or _ only" >&2; exit 2 ;; esac
@@ -56,7 +56,7 @@ if [ ! -e "$M4_DATA/cache/CACHE_DONE" ]; then
   [ -e "$REFS/inputs.json" ] || fail "1 no $REFS/inputs.json"
   PPY=${PREP_PY:-$PY}
   log "1 building mid4 token cache in $M4_DATA via pm_outside.py prep"
-  (cd "$W/thread0-clothsize" && FT_DATA=$D PM_DATA=$D DINO_WORK=$W $PPY -I "$W/results/ptc_mech/pm_outside.py" prep --refdir "$REFS" --workers "$WORKERS") \
+  (cd "$W/dino_wm" && FT_DATA=$D PM_DATA=$D DINO_WORK=$W $PPY -I "$W/experiments/ablations/ptc_mech/pm_outside.py" prep --refdir "$REFS" --workers "$WORKERS") \
     || fail "1 pm_outside.py prep"
 fi
 

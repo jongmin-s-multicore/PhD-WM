@@ -1,11 +1,11 @@
-"""Push Sand videos, step 2: mp4 from the drawn frames of po_sand_vframes.py (design results/lab/design/20261208_ptc_other_datasets/design.md 7; Lab
+"""Push Sand videos, step 2: mp4 from the drawn frames of po_sand_vframes.py (design docs/design/20261208_ptc_other_datasets/design.md 7; Lab
 2026-12-08; Coder2). numpy + OpenCV + ffmpeg, CPU, any machine. No value is computed.
 Panels GT | DINO-WM | PT-C, native 224 px side by side with no gaps; the only text is a small black box with white text at each panel's top left (the formula
 of the lab's videos): "GT InD" / "GT OoD", "DINO-WM", "PT-C". 13 frames at 3 fps with the last frame held for 3 frames; half_speed/ repeats every frame.
 Boards: rollout/ (rollout of steps 4-12) and one_step/ (one-step predictions); frames 0-3 of the model panels are the decoded real frames in both.
 Outputs (never overwritten): <out>/<board>/<group>_<episode>.mp4, half_speed/, grid.mp4 (all eight episodes stacked), png/<name>_step<04|08|12>.png;
 <out>/videos.json (inputs, sha256) and README.md.
-usage: python results/ptc_other/po_sand_videos.py --frames <PO_RUNS>/sand/vframes/frames.npz --out runs/ptc_other/sand/videos
+usage: python experiments/ptc_other/po_sand_videos.py --frames <PO_RUNS>/sand/vframes/frames.npz --out runs/ptc_other/sand/videos
 """
 import argparse
 import hashlib

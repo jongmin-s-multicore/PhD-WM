@@ -1,4 +1,4 @@
-"""V-decode again by design 34 (results/lab/design/20261209_multi_amount: a pixel tolerance in place of the bit equality of 5, because the float32 round
+"""V-decode again by design 34 (docs/design/20261209_multi_amount: a pixel tolerance in place of the bit equality of 5, because the float32 round
 trip of the standardization changed a pixel), with the size of every difference written. Coder1 2026-12-09. ma_eval.py, encdec.npz and vdecode.json are read, never changed; no row file depends on this.
 
 For every amount, the first two episodes, with each cell's token statistics: the cached tokens standardized and turned back (exactly ma_eval.cmd_encdec's

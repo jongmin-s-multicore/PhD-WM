@@ -1,4 +1,4 @@
-"""Long rollout report, version 2 (design results/lab/design/20261208_long_rollout/design.md 4, after the Engineer's note of 2026-12-08 on d(k); Coder0).
+"""Long rollout report, version 2 (design docs/design/20261208_long_rollout/design.md 4, after the Engineer's note of 2026-12-08 on d(k); Coder0).
 Prepared before the Designer's answer; it is used only when the Designer changes R_s(k) from the episode sum to the episode mean.
 
 lr_eval.py (SHA256SUMS_lr_eval dbec2615, passed) is imported unchanged; only its quantities() is replaced, and the report is written to <LR_RUNS>/report_v2/:
@@ -7,7 +7,7 @@ lr_eval.py (SHA256SUMS_lr_eval dbec2615, passed) is imported unchanged; only its
   d(k)      = |ln(R_s(k) / R_edge(k))|: with equal episode numbers this is version 1's d; with n_s != n_e version 1 adds ln(n_s / n_e).
 Every other rule (windows, G-long, V-read-long, V-real, marks, V-cont, copy) is version 1's. values.json gets "version" and "d_rule" and the sha256 of both files.
 prep, eval and video are version 1's (python lr_eval.py prep|eval|video); this file has the report only.
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python $DINO_WORK/results/long_rollout/lr_eval_v2.py report
+usage (cwd dino_wm, env sourced): CUDA_VISIBLE_DEVICES= python $DINO_WORK/experiments/long_rollout/lr_eval_v2.py report
 """
 import json
 import sys

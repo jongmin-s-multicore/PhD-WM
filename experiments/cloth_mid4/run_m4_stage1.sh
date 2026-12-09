@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# cloth mid4 PT-C, stage 1: the training inputs, the checks and the training (design results/lab/design/20261206_cloth_mid4_ptc/design.md, 4, 7, 11; Coder 2026-12-06).
+# cloth mid4 PT-C, stage 1: the training inputs, the checks and the training (design docs/design/20261206_cloth_mid4_ptc/design.md, 4, 7, 11; Coder 2026-12-06).
 # Run by Hardware in tmux, on the card picked for the whole cloth mid4 run (cache, training and both evaluations on one card kind, V-card). The cache and
 # V-cache steps need an RTX 3090 Ti (the card kind of the LC6-patch cache whose 800 episodes are copied), so the run is meant for GPU 0:
-#   tmux new -d -s m4-stage1 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/cloth_mid4/run_m4_stage1.sh 2>&1 | tee -a $DINO_WORK/runs/cloth_mid4/stage1/stage1.log'
+#   tmux new -d -s m4-stage1 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/cloth_mid4/run_m4_stage1.sh 2>&1 | tee -a $DINO_WORK/runs/cloth_mid4/stage1/stage1.log'
 # Steps (each is skipped when its output exists, so the script can be started again):
 #   0 sha256 check of the code (SHA256SUMS_m4_stage1)
 #   1 m4_prep.py actions (CPU)                 -> data_ssd/cloth_mid4/mid4_actions.h5/.json, V-list must pass
@@ -15,7 +15,7 @@
 # Markers in runs/cloth_mid4/stage1/: STAGE1_DONE (trained), STAGE1_DIVERGED, STAGE1_FAILED (with the step).
 set -u
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/cloth_mid4
+HERE=$W/experiments/cloth_mid4
 OUT=$W/runs/cloth_mid4/stage1
 DATA=$W/data_ssd/cloth_mid4
 RUN=$W/train_runs/cloth_mid4/PTC_s0
@@ -23,13 +23,13 @@ mkdir -p "$OUT"
 fail() { echo "[$(date -u +%FT%TZ)] FAILED: $1"; echo "$1" > "$OUT/STAGE1_FAILED"; exit 1; }
 log() { echo "[$(date -u +%FT%TZ)] $*"; }
 [ -e "$OUT/STAGE1_DONE" ] && { log "stage 1 is done"; exit 0; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 
 log "0 code check"
 (cd "$HERE" && sha256sum -c SHA256SUMS_m4_stage1) || fail "0 sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 gpu=$(python -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 log "card: $gpu (CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-})"
 
@@ -44,7 +44,7 @@ if [ ! -e "$DATA/cache/CACHE_DONE" ]; then
 fi
 if [ ! -e "$DATA/token_stats.npz" ]; then
   log "3 stats"
-  LC6P_CACHE="$DATA/cache" CUDA_VISIBLE_DEVICES= python -I "$W/results/phdwm/lc6p_stats.py" stats --out "$DATA/token_stats.npz" || fail "3 stats"
+  LC6P_CACHE="$DATA/cache" CUDA_VISIBLE_DEVICES= python -I "$W/phdwm/core/lc6p_stats.py" stats --out "$DATA/token_stats.npz" || fail "3 stats"
 fi
 if [ ! -e "$OUT/v_cache.json" ]; then
   case "$gpu" in *"3090 Ti"*) ;; *) fail "4 V-cache must run on an RTX 3090 Ti (card: $gpu)";; esac

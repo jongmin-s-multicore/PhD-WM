@@ -33,7 +33,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = Path("/home/hanbin5/Research/machine")
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "results" / "lehami_phyworld"))
+sys.path.insert(0, str(ROOT / "phdwm" / "lehami_phyworld"))
 import lc_common as L  # noqa: E402
 import lh_common as C  # noqa: E402  (setup_paths: le-wm-phyworld, its phyworld/, the LeHami package)
 import torch  # noqa: E402

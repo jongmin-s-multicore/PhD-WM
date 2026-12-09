@@ -46,7 +46,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
 import lc6p_common as P  # noqa: E402
 
 C = slice(4, 13)
@@ -135,7 +135,7 @@ def main():
     data = {"C": {}}
     states = {r: {} for r in NEW}
     eye1 = json.load(open(a.eye)) if reg(a.eye) else {}
-    eye2_dir = Path(a.eye2_dir) if a.eye2_dir else ROOT / "results" / "lab" / "shared" / "engineer"
+    eye2_dir = Path(a.eye2_dir) if a.eye2_dir else ROOT / "extra" / "lab" / "shared" / "engineer"
     cfiles = {f"C_s{s}_e{k}": E4M / f"PTC_s{s}_e{k}.npz" for s in (0, 1, 2) for k in KS}
     data["C"] = load_c(cfiles)
     seed_files = {}

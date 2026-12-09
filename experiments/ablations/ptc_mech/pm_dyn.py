@@ -1,6 +1,6 @@
 """The learned dynamics of the fully trained PT-C (inference only): E1 velocities, E2 removing p, E3 scaling p, E4 SG reset, E5 persistence (plan
-results/lab/design/20261208_ptc_dynamics/plan.md, ebdc8fa8, sections 1-5, 9, 12; Lab and Designer 2026-12-08; Coder1). dino_wm env, CPU
-(CUDA_VISIBLE_DEVICES=), cwd thread0-clothsize with repro/env.sh sourced; eight torch threads. The passed pm_p_roll.py (setup("mid4"), load_set, Row, rollout,
+docs/design/20261208_ptc_dynamics/plan.md, ebdc8fa8, sections 1-5, 9, 12; Lab and Designer 2026-12-08; Coder1). dino_wm env, CPU
+(CUDA_VISIBLE_DEVICES=), cwd dino_wm with repro/env.sh sourced; eight torch threads. The passed pm_p_roll.py (setup("mid4"), load_set, Row, rollout,
 draw_px; SHA256SUMS_pm_p) and pm_p.py (d_of, VREAD) are imported unchanged.
 
 Names: q = the visual latent (the standardized DINOv2 patch tokens, C's mid4 statistics), p = the dynamic latent. PT-C's step (lc6p_models.FreePredictor):
@@ -40,10 +40,10 @@ summary  reads every row's npz -> runs/ptc_mech/dyn/summary.json: per seed and t
   sum |v_pred| / sum |v_GT|; E3 displacement ratio, cos, deviation by step; E5 persistence MSE beside the OL MSE of C, B, M; u(4.2x) of orig, pers0, sg
   (pm_p's u = -ln(sum px / sum px_pair) / d, frames 4-12).
 Nothing but paths, keys and pass flags is printed.
-usage (cwd thread0-clothsize, env sourced):
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_dyn.py roll --row C_s0 [--threads 8] [--workers 4] [--max_eps N --sets ind,a420 --out DIR]
+usage (cwd dino_wm, env sourced):
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_dyn.py roll --row C_s0 [--threads 8] [--workers 4] [--max_eps N --sets ind,a420 --out DIR]
   (V-hook against the stored P tokens is a pass condition only with all 20 episodes; with --max_eps it is recorded)
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_dyn.py summary [--out DIR]
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_dyn.py summary [--out DIR]
 """
 import argparse
 import hashlib

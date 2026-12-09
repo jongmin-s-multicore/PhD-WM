@@ -1,4 +1,4 @@
-"""Test of sand_train_tf.py and run_sand_train_tf.sh (design 20261209_multi_amount 38; Coder0 2026-12-09). CPU, dino_wm env, cwd thread0-clothsize: made-up
+"""Test of sand_train_tf.py and run_sand_train_tf.sh (design 20261209_multi_amount 38; Coder0 2026-12-09). CPU, dino_wm env, cwd dino_wm: made-up
 a100_train episodes (65-frame 64 x 64 mp4), outputs in a temporary folder. No result value is printed (parameter counts, shapes and pass flags only).
   1 SHA256SUMS_sand_train_tf, SHA256SUMS_sand_prep, ptc_split's rs_train.py / rs_models.py lines; bash -n
   2 the row's inputs (sand_prep roots, actions, cache; sand_train stats) and the sand PT-C reference run of seed 0 (3 steps)
@@ -8,8 +8,8 @@ a100_train episodes (65-frame 64 x 64 mp4), outputs in a temporary folder. No re
   5 V-pair fails against a PT-C of seed 1 and against a reference with another lr; train refuses --arm C and --kind PV
   6 the runner with a fake python: missing PT-C reference fails before anything runs; a failing V-pair stops the training and writes FAILED; seed 1 uses
     PTCTF_sand_<row>_s1 and <row>_ptctf_s1_*; last.pt gives --resume; NONFINITE gives DIVERGED; bad row / seed exit 2
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=10G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/sand_sim/tests/test_sand_train_tf.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=10G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/sand_sim/tests/test_sand_train_tf.py
 """
 import json
 import os
@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 SS = HERE.parent
 ROOT = SS.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 TD = Path(tempfile.mkdtemp(prefix="sand_tf_", dir=os.environ.get("TMPDIR") or None))
 RAW, STORE = TD / "raw", TD / "store"
 WROOT = TD / "root"                     # the runner's root: its own runs/ and train_runs/, the code through links
@@ -75,7 +75,7 @@ def t1():
         check(f"1 {s}", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(SS / "SHA256SUMS_sand_train_tf") if l.strip()}
     check("1 files", names == {"sand_train_tf.py", "run_sand_train_tf.sh", "tests/test_sand_train_tf.py", "README_sand_train_tf.md"}, names)
-    p = subprocess.run(["bash", "-c", "grep -E ' (rs_train|rs_models)\\.py$' SHA256SUMS | sha256sum -c -"], cwd=ROOT / "results" / "ptc_split", capture_output=True, text=True)
+    p = subprocess.run(["bash", "-c", "grep -E ' (rs_train|rs_models)\\.py$' SHA256SUMS | sha256sum -c -"], cwd=ROOT / "experiments" / "ablations" / "ptc_split", capture_output=True, text=True)
     check("1 rs_train.py and rs_models.py unchanged; bash -n", p.returncode == 0 and p.stdout.count(": OK") == 2
           and subprocess.run(["bash", "-n", str(SS / "run_sand_train_tf.sh")]).returncode == 0, p.stdout + p.stderr)
 
@@ -160,7 +160,7 @@ m = R.build("PT", "TF", None); m.load_state_dict(a, strict=True)
 M.build("PT", "C", None).load_state_dict(a, strict=True)
 print("RESULT " + json.dumps({"arm": m.arm, "keys": sorted(a) == sorted(b), "differ": any(not torch.equal(a[k], b[k]) for k in a)}))
 '''
-    x = res(run([SS, ROOT / "results/ptc_split", WROOT / "train_runs/multi_amount/PTCTF_sand_single_s0/weights_step3.pt",
+    x = res(run([SS, ROOT / "experiments/ablations/ptc_split", WROOT / "train_runs/multi_amount/PTCTF_sand_single_s0/weights_step3.pt",
                  WROOT / "train_runs/multi_amount/PTC_sand_single_s0/weights_step3.pt"], code))
     check("4 weights load into both builders; same keys as PT-C, other values", x.get("arm") == "TF" and x.get("keys") is True and x.get("differ") is True, x)
 

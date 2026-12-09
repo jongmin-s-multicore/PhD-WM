@@ -15,7 +15,7 @@ weights with a config whose action record is the mid2 one; M4_DATA is a temporar
   6 m2_videos on one episode (nine/ind row 0): panels GT | DINO-WM mid2 | PT-C mid2, names _s0, json paths exist
   7 run_m2_eval.sh with a fake interpreter: merge's ckpt_tools command lines, eval refused on a card other than the RTX 3090 Ti, the C-mid2 m4_eval lines and the
     B-mid2 line with the mid2 environment, report and videos lines; a diverged C-mid2 is not evaluated
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/cloth_mid2/tests/test_m2_eval.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I extra/cloth_mid2/tests/test_m2_eval.py
 """
 import json
 import os
@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 CODE = HERE.parent
 ROOT = CODE.parents[1]
 REAL_PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-M4R = ROOT / "results" / "cloth_mid4"
+M4R = ROOT / "experiments" / "cloth_mid4"
 EV4 = ROOT / "runs" / "cloth_mid4" / "eval"
 ST4 = ROOT / "runs" / "lab" / "cloth_mid4_seeds03" / "train" / "out"
 REF0 = ROOT / "train_runs" / "cloth_mid4" / "PTC_s0"
@@ -76,7 +76,7 @@ def check(name, cond, detail=""):
 
 
 def env_sourced(**kw):
-    src = subprocess.run(["bash", "-c", f'source "{ROOT}/thread0-clothsize/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
+    src = subprocess.run(["bash", "-c", f'source "{ROOT}/dino_wm/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
     e = dict(x.split("=", 1) for x in src.stdout.split("\0") if "=" in x)
     e.update(CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="6")
     e.update({k: str(v) for k, v in kw.items()})
@@ -84,7 +84,7 @@ def env_sourced(**kw):
 
 
 def py(args, env, timeout=3600):
-    return subprocess.run([str(REAL_PY), "-I"] + [str(x) for x in args], capture_output=True, text=True, env=env, cwd=ROOT / "thread0-clothsize", timeout=timeout)
+    return subprocess.run([str(REAL_PY), "-I"] + [str(x) for x in args], capture_output=True, text=True, env=env, cwd=ROOT / "dino_wm", timeout=timeout)
 
 
 MAKE_C = r'''
@@ -132,7 +132,7 @@ def main():
         ok = all(r.returncode == 0 for r in prep + mg) and mc.returncode == 0 and json.load(open(TD / "mc.json"))["passed"]
         cmp_ = py(["-c", f'''
 import sys, torch
-sys.path.insert(0, "{ROOT / 'thread0-clothsize'}")
+sys.path.insert(0, "{ROOT / 'dino_wm'}")
 a = torch.load("{DT}/outputs/train_cloth_sim_h1f5_mid2_s0/checkpoints/model_15.pth", map_location="cpu", weights_only=False)
 b = torch.load("{base_env["DINO_TRAIN"]}/outputs/train_cloth_sim_h1f5_mid4_s0/checkpoints/model_15.pth", map_location="cpu", weights_only=False)
 print("EQ", all(torch.equal(v, b[k].state_dict()[n]) for k in ("predictor", "action_encoder", "proprio_encoder") for n, v in a[k].state_dict().items()))
@@ -264,10 +264,10 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
         check("6 videos: panels, _s0 names, json paths", bool(ok), rv.stderr[-500:] if rv.returncode else "")
 
         W_ = TD / "w"
-        for d in ("results/cloth_mid2", "results/cloth_mid4"):
+        for d in ("extra/cloth_mid2", "experiments/cloth_mid4"):
             (W_ / d).mkdir(parents=True)
-        for src, dst, ss in ((CODE, W_ / "results/cloth_mid2", ("SHA256SUMS_m2_eval", "SHA256SUMS_m2_train")),
-                             (M4R, W_ / "results/cloth_mid4", ("SHA256SUMS_m4_stage2", "SHA256SUMS_m4_stage1", "SHA256SUMS_m4_f"))):
+        for src, dst, ss in ((CODE, W_ / "extra/cloth_mid2", ("SHA256SUMS_m2_eval", "SHA256SUMS_m2_train")),
+                             (M4R, W_ / "experiments/cloth_mid4", ("SHA256SUMS_m4_stage2", "SHA256SUMS_m4_stage1", "SHA256SUMS_m4_f"))):
             for s_ in ss:
                 shutil.copy2(src / s_, dst / s_)
                 for line in (src / s_).read_text().splitlines():
@@ -276,8 +276,8 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
                     shutil.copy2(src / f, dst / f)
         for d in ("phdwm", "video_tools", "size_dynamics"):
             os.symlink(ROOT / "results" / d, W_ / "results" / d)
-        (W_ / "thread0-clothsize/repro").mkdir(parents=True)
-        (W_ / "thread0-clothsize/repro/env.sh").write_text("true\n")
+        (W_ / "dino_wm/repro").mkdir(parents=True)
+        (W_ / "dino_wm/repro/env.sh").write_text("true\n")
         rw = W_ / "runs/cloth_mid2"
         (rw / "b_train").mkdir(parents=True)
         (rw / "b_train/BTRAIN_DONE").write_text("x")
@@ -290,7 +290,7 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
         log = TD / "fake.jsonl"
         base = {k: v for k, v in os.environ.items() if not k.startswith(("DINO_", "M4_", "M2_", "FAKE_"))}
         base.update(DINO_WORK=str(W_), DINO_TRAIN=str(W_ / "train_runs"), M2_PY=str(fake), FAKE_LOG=str(log), CUDA_VISIBLE_DEVICES="")
-        sh = lambda st, **kw: subprocess.run(["bash", str(W_ / "results/cloth_mid2/run_m2_eval.sh"), st], capture_output=True, text=True, env=dict(base, **kw),  # noqa: E731
+        sh = lambda st, **kw: subprocess.run(["bash", str(W_ / "extra/cloth_mid2/run_m2_eval.sh"), st], capture_output=True, text=True, env=dict(base, **kw),  # noqa: E731
                                              timeout=600)
         r1 = sh("merge")
         calls = [json.loads(x) for x in log.read_text().splitlines()]
@@ -313,8 +313,8 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
         ok &= len(ev_b) == 1 and ev_b[0]["argv"][2:] == ["eval", "--out", str(rw / "eval"), "--workers", "8"] and all(c["env"] == envw for c in ev_c + ev_b)
         r4, r5 = sh("report"), sh("videos")
         calls = [json.loads(x) for x in log.read_text().splitlines()]
-        ok &= r4.returncode == 0 and r5.returncode == 0 and calls[-2]["argv"][1:] == [str(W_ / "results/cloth_mid2/m2_report.py"), "--out", str(rw / "report")]
-        ok &= calls[-1]["argv"][1:] == [str(W_ / "results/cloth_mid2/m2_videos.py"), "--out", str(W_ / "results/cloth_mid2/videos_s0"), "--threads", "6"]
+        ok &= r4.returncode == 0 and r5.returncode == 0 and calls[-2]["argv"][1:] == [str(W_ / "extra/cloth_mid2/m2_report.py"), "--out", str(rw / "report")]
+        ok &= calls[-1]["argv"][1:] == [str(W_ / "extra/cloth_mid2/m2_videos.py"), "--out", str(W_ / "extra/cloth_mid2/videos_s0"), "--threads", "6"]
         shutil.rmtree(rw / "eval")
         (rw / "EVAL_DONE").unlink()
         (rw / "stage1").mkdir()

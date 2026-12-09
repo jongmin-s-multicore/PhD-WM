@@ -1,11 +1,11 @@
 #!/bin/bash
 # PT-C on other datasets, ACWM-Phys Pour Water: the inputs, the checks and the training of PT-C (pour) on an RTX 3060 host (design
-# results/lab/design/20261208_ptc_other_datasets/design.md 16 and 17, with 3, 6, 12.2.3; Lab 2026-12-08; Coder 2 2026-12-08). Follows run_po_sand_v2.sh (passed,
-# not changed); the evaluation of the two rows is run_po_pour_eval.sh. The LC6-patch files (results/phdwm) are called unchanged; po_pour.py makes the inputs,
+# docs/design/20261208_ptc_other_datasets/design.md 16 and 17, with 3, 6, 12.2.3; Lab 2026-12-08; Coder 2 2026-12-08). Follows run_po_sand_v2.sh (passed,
+# not changed); the evaluation of the two rows is run_po_pour_eval.sh. The LC6-patch files (phdwm/core) are called unchanged; po_pour.py makes the inputs,
 # po_pour_train.py swaps them in. Run by Hardware in tmux:
 #   tmux new -d -s po-pour 'PO_ROOT=.. PO_POUR_STORE=.. PO_POUR_DATA=.. PO_POUR_BASE=.. PO_RUNS=.. PO_TRAIN_RUNS=.. PO_PY=.. FT_REPO_CLOTH=.. LP_ROOT=.. \
-#     TORCH_HOME=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/results/ptc_other/run_po_pour.sh 0 2>&1 | tee -a <log>'
-# Paths (environment): PO_ROOT the code root (results/, thread0-clothsize/); PO_POUR_STORE the inputs (split, actions, cache about 40 GB, statistics);
+#     TORCH_HOME=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/experiments/ptc_other/run_po_pour.sh 0 2>&1 | tee -a <log>'
+# Paths (environment): PO_ROOT the code root (results/, dino_wm/); PO_POUR_STORE the inputs (split, actions, cache about 40 GB, statistics);
 #   PO_POUR_DATA ACWM-Phys particle/pour_water (ind_train, ind_test, ood_test; else hydra.yaml's data_path); PO_POUR_BASE the baseline run folder with hydra.yaml
 #   (default <root>/train_runs/outputs/train_pw_h1f5); PO_RUNS (default <root>/runs/ptc_other), PO_TRAIN_RUNS (default <root>/train_runs/ptc_other);
 #   FT_REPO_CLOTH the DINO-WM checkout; LP_ROOT the root lc6p_common reads; TORCH_HOME the DINOv2 hub cache; PO_PY the python.

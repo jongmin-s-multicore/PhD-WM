@@ -10,7 +10,7 @@ Version 1's test (tests/test_m2_eval.py) covers the unchanged files (merge, m2_d
   4 18.6: a point value 0 counts in neither sign; a sign change is written first; 17.5's other words
   5 V-same-set fails on a file whose stored names are out of order and on a PT-C file whose meta has names_equal false (small made-up files)
   6 run_m2_eval_v2.sh with a fake interpreter: the report stage runs m2_report_v2.py; the sums of version 2 are checked
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/cloth_mid2/tests/test_m2_eval_v2.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I extra/cloth_mid2/tests/test_m2_eval_v2.py
 """
 import json
 import os
@@ -39,14 +39,14 @@ def check(name, cond, detail=""):
 
 
 def env_sourced():
-    src = subprocess.run(["bash", "-c", f'source "{ROOT}/thread0-clothsize/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
+    src = subprocess.run(["bash", "-c", f'source "{ROOT}/dino_wm/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
     e = dict(x.split("=", 1) for x in src.stdout.split("\0") if "=" in x)
     e.update(CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="6")
     return e
 
 
 def py(args, env, timeout=3600):
-    return subprocess.run([str(REAL_PY), "-I"] + [str(x) for x in args], capture_output=True, text=True, env=env, cwd=ROOT / "thread0-clothsize", timeout=timeout)
+    return subprocess.run([str(REAL_PY), "-I"] + [str(x) for x in args], capture_output=True, text=True, env=env, cwd=ROOT / "dino_wm", timeout=timeout)
 
 
 def main():
@@ -190,10 +190,10 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
         check("5 V-same-set: out-of-order names and names_equal false fail", bool(ok))
 
         W_ = TD / "w"
-        (W_ / "results/cloth_mid2").mkdir(parents=True)
-        (W_ / "results/cloth_mid4").mkdir(parents=True)
-        for src, dst, ss in ((CODE, W_ / "results/cloth_mid2", ("SHA256SUMS_m2_eval_v2", "SHA256SUMS_m2_eval", "SHA256SUMS_m2_train")),
-                             (ROOT / "results/cloth_mid4", W_ / "results/cloth_mid4", ("SHA256SUMS_m4_stage2", "SHA256SUMS_m4_stage1", "SHA256SUMS_m4_f"))):
+        (W_ / "extra/cloth_mid2").mkdir(parents=True)
+        (W_ / "experiments/cloth_mid4").mkdir(parents=True)
+        for src, dst, ss in ((CODE, W_ / "extra/cloth_mid2", ("SHA256SUMS_m2_eval_v2", "SHA256SUMS_m2_eval", "SHA256SUMS_m2_train")),
+                             (ROOT / "experiments/cloth_mid4", W_ / "experiments/cloth_mid4", ("SHA256SUMS_m4_stage2", "SHA256SUMS_m4_stage1", "SHA256SUMS_m4_f"))):
             for s_ in ss:
                 shutil.copy2(src / s_, dst / s_)
                 for line in (src / s_).read_text().splitlines():
@@ -202,8 +202,8 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
                     shutil.copy2(src / fn, dst / fn)
         for d in ("phdwm", "video_tools", "size_dynamics"):
             os.symlink(ROOT / "results" / d, W_ / "results" / d)
-        (W_ / "thread0-clothsize/repro").mkdir(parents=True)
-        (W_ / "thread0-clothsize/repro/env.sh").write_text("true\n")
+        (W_ / "dino_wm/repro").mkdir(parents=True)
+        (W_ / "dino_wm/repro/env.sh").write_text("true\n")
         (W_ / "runs/cloth_mid2").mkdir(parents=True)
         (W_ / "runs/cloth_mid2/EVAL_DONE").write_text("x")
         fake = TD / "bin" / "python"
@@ -213,11 +213,11 @@ json.dump(m, open("{evr}/dino_mid2.json", "w"))
         fake.chmod(0o755)
         base = {k: v for k, v in os.environ.items() if not k.startswith(("DINO_", "M4_", "M2_"))}
         base.update(DINO_WORK=str(W_), M2_PY=str(fake), CUDA_VISIBLE_DEVICES="")
-        r6 = subprocess.run(["bash", str(W_ / "results/cloth_mid2/run_m2_eval_v2.sh"), "report"], capture_output=True, text=True, env=base, timeout=600)
+        r6 = subprocess.run(["bash", str(W_ / "extra/cloth_mid2/run_m2_eval_v2.sh"), "report"], capture_output=True, text=True, env=base, timeout=600)
         ok = r6.returncode == 0 and "m2_report_v2.py --out" in log.read_text() and "m2_report.py" not in log.read_text()
-        (W_ / "results/cloth_mid2/m2_report_v2.py").write_text("changed\n")
+        (W_ / "extra/cloth_mid2/m2_report_v2.py").write_text("changed\n")
         (W_ / "runs/cloth_mid2/REPORT_DONE").unlink(missing_ok=True)
-        r7 = subprocess.run(["bash", str(W_ / "results/cloth_mid2/run_m2_eval_v2.sh"), "report"], capture_output=True, text=True, env=base, timeout=600)
+        r7 = subprocess.run(["bash", str(W_ / "extra/cloth_mid2/run_m2_eval_v2.sh"), "report"], capture_output=True, text=True, env=base, timeout=600)
         ok &= r7.returncode != 0 and "sha256" in (W_ / "runs/cloth_mid2/M2_FAILED").read_text()
         check("6 run_m2_eval_v2.sh: report runs m2_report_v2.py; a changed v2 file is refused", bool(ok), r6.stdout[-200:] + r7.stdout[-200:])
     except Exception as e:  # noqa: BLE001

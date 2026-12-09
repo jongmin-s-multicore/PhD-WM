@@ -9,8 +9,8 @@ pp_train.Items("ptc", "train", max_traj=200). This file splits that read from th
            picked indices (any other index raises). The computation, the tolerance (1e-4) and the json written are pp_check_eval's.
 The test (tests/test_pp_eval_v3.py) runs pp_check_eval.py on the cache and this file on the npz on this machine and compares the two json files (bit equal rows).
 usage:
-  CUDA_VISIBLE_DEVICES= python results/pusht_planning_ptc/pp_vptc_npz.py extract --out runs/pusht_planning_ptc/checks/vptc_clips.npz [--clips 8]
-  python results/pusht_planning_ptc/pp_vptc_npz.py vptc --clips_npz runs/pusht_planning_ptc_3060/vptc_clips/vptc_clips.npz --out .../v_ptc.json
+  CUDA_VISIBLE_DEVICES= python experiments/pusht_planning_ptc/pp_vptc_npz.py extract --out runs/pusht_planning_ptc/checks/vptc_clips.npz [--clips 8]
+  python experiments/pusht_planning_ptc/pp_vptc_npz.py vptc --clips_npz runs/pusht_planning_ptc_3060/vptc_clips/vptc_clips.npz --out .../v_ptc.json
          [--run train_runs/pusht_planning_ptc/PTC_s0] [--device cuda] [--clips 8] [--init]
 """
 import argparse

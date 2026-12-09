@@ -1,4 +1,4 @@
-"""cloth mid4 follow-up, Part 2: training of the row M and its checks (design results/lab/design/20261207_cloth_mid4_followup/design.md, 5.1, 8, 13.2, 13.3;
+"""cloth mid4 follow-up, Part 2: training of the row M and its checks (design docs/design/20261207_cloth_mid4_followup/design.md, 5.1, 8, 13.2, 13.3;
 Lab 2026-12-07; Coder). dino_wm env, GPU (CPU for tests).
 
 The training is lc6p_train's (passed, unchanged) on the mid4 inputs (m4_train.swap, passed, unchanged), with two names of the imported modules pointed at M
@@ -19,13 +19,13 @@ Commands:
            standardization; max over episodes and steps of ||z_M - z_B|| / ||z_B|| (196 x 384 visual tokens) <= 1e-5; the parameter counts equal.
   vloss    V-loss-M on one batch of the training clips (seed-0 initial weights): m_loss's frame-4 term is bit equal to the teacher-forcing one step from the real
            frame 3; the frame-5 term equals the step from the frame-4 prediction (self-fed) and not the one from the real frame 4. Exit 0 / 3.
-usage (cwd thread0-clothsize, env sourced):
-  python results/cloth_mid4/m4_mtrain.py train --seed 0 [--resume]
-  python results/cloth_mid4/m4_mtrain.py bench --batch 8 --clip 13 --steps 500 --out runs/cloth_mid4/mtrain_s0/bench.json
-  python results/cloth_mid4/m4_mtrain.py vway --run train_runs/cloth_mid4/M_s0 --out runs/cloth_mid4/mtrain_s0/v_way.json
-  python results/cloth_mid4/m4_mtrain.py vform --out runs/cloth_mid4/mtrain_checks/v_form.json [--device cuda]
-  python results/cloth_mid4/m4_mtrain.py vloss --out runs/cloth_mid4/mtrain_checks/v_loss.json [--device cpu]
-  python results/cloth_mid4/m4_mtrain.py info --out runs/cloth_mid4/mtrain_checks/info.json
+usage (cwd dino_wm, env sourced):
+  python experiments/cloth_mid4/m4_mtrain.py train --seed 0 [--resume]
+  python experiments/cloth_mid4/m4_mtrain.py bench --batch 8 --clip 13 --steps 500 --out runs/cloth_mid4/mtrain_s0/bench.json
+  python experiments/cloth_mid4/m4_mtrain.py vway --run train_runs/cloth_mid4/M_s0 --out runs/cloth_mid4/mtrain_s0/v_way.json
+  python experiments/cloth_mid4/m4_mtrain.py vform --out runs/cloth_mid4/mtrain_checks/v_form.json [--device cuda]
+  python experiments/cloth_mid4/m4_mtrain.py vloss --out runs/cloth_mid4/mtrain_checks/v_loss.json [--device cpu]
+  python experiments/cloth_mid4/m4_mtrain.py info --out runs/cloth_mid4/mtrain_checks/info.json
 """
 import argparse
 import hashlib
@@ -215,7 +215,7 @@ def cmd_vform(a):
     out = Path(a.out)
     if out.exists():
         raise SystemExit(f"{out} exists: never overwritten")
-    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+    sys.path.insert(0, str(ROOT / "phdwm" / "core"))
     import lc6p_common as P
     P.dino_env()
     from cloth_size_eval import ahead

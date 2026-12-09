@@ -1,5 +1,5 @@
-"""multi-amount training on sand_sim: the evaluation of the four rows (design results/lab/design/20261209_multi_amount/design.md 3, 4, 12, 18; Coder1 2026-12-08).
-dino_wm env, cwd thread0-clothsize with repro/env.sh sourced.
+"""multi-amount training on sand_sim: the evaluation of the four rows (design docs/design/20261209_multi_amount/design.md 3, 4, 12, 18; Coder1 2026-12-08).
+dino_wm env, cwd dino_wm with repro/env.sh sourced.
 
 prep  (GPU, once, no decoder) every test episode of <SAND_RAW>/<a>_test (metadata order; --eps for the reduction of design 14.2): model frames raw 0, 5, .., 270 (55) through
       ACWMPhysDataset(default_transform 224), their cache-path tokens (lc6p_common.encode, float16) -> <MA_RUNS>/prep/tok_<a>.npy; real = sand pixels
@@ -45,7 +45,7 @@ RAW = [FS * t for t in range(T)]
 PTC_STEPS = {"e26": 53014, "e27": 55053, "e28": 57092, "e29": 59131, "e30": 61170}
 DINO_CKPTS = ("e14", "e15")
 BS_TOK = 55
-ST_FILE = ROOT / "results" / "sand_sim" / "sand_train.py"
+ST_FILE = ROOT / "experiments" / "sand_sim" / "sand_train.py"
 ONE_CHUNK = 64  # one-step windows per forward call
 
 
@@ -77,8 +77,8 @@ def save_npz(p, arr):
 
 # ------------------------------------------------------------------ shared pieces
 def add_paths():
-    for d in ("phdwm", "sand_sim", "lehami_cloth"):
-        q = str(ROOT / "results" / d)
+    for d in ("phdwm/core", "experiments/sand_sim", "extra/lehami_cloth"):
+        q = str(ROOT / d)
         if q not in sys.path:
             sys.path.insert(0, q)
 

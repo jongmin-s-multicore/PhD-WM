@@ -1,4 +1,4 @@
-"""H-pview v2 (design results/lab/design/20261208_ptc_pview/design.md 2-4, 12; Engineer's record results/lab/shared/engineer/20261208_ptc_pview.md 5;
+"""H-pview v2 (design docs/design/20261208_ptc_pview/design.md 2-4, 12; Engineer's record extra/lab/shared/engineer/20261208_ptc_pview.md 5;
 Coder 2026-12-08). pm_pview.py (SHA256SUMS_pm_pview ed5f0dd5, not passed, not changed) is imported for every helper; prep, roll and video are its commands.
 fit is rewritten here with three changes:
   1 the principal axes (subspace2): subspace iteration with Rayleigh-Ritz on the same basis. Each pass: Z = C Q over the data, B = Q^T Z, the Ritz pairs of
@@ -11,7 +11,7 @@ fit is rewritten here with three changes:
     (the rows are what v1 computed; only the reading changes).
   4 code_sha256 holds pm_pview.py and pm_pview_v2.py.
 Keys and files are v1's (probe.npz/json, q4.npz/json; data_ssd/ptc_pview/probes.npz).
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_pview_v2.py fit [--threads 8]
+usage (cwd dino_wm, env sourced): CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_pview_v2.py fit [--threads 8]
 """
 import sys
 from pathlib import Path

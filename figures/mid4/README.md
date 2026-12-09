@@ -22,7 +22,7 @@ Paper 가 Lab 을 거쳐 부탁한 그림 둘이다. 그림 1 은 2장 주장 3 
 - `--extra <json>` 로 행을 더할 수 있다 (예: R1 이 들어오면 범위 안 R-TF). json 의 꼴은 script 맨 위에 있다. 그 source file 의 sha256 이 맞아야 그린다.
 
 ```
-envs/dino_wm/bin/python results/paper_figures/mid4/fig_size_readout.py --out results/paper_figures/mid4/out/fig_size_readout
+envs/dino_wm/bin/python figures/mid4/fig_size_readout.py --out figures/mid4/out/fig_size_readout
 ```
 
 ## 그림 3
@@ -33,15 +33,15 @@ envs/dino_wm/bin/python results/paper_figures/mid4/fig_size_readout.py --out res
 - 긴 rollout: `--source long --kmax 50` 은 `runs/long_rollout/report_v2/values.json` (lr_eval_v2.py) 의 u_k 를 k = 1..50 으로 그린다. 그 report 가 V 를 넘은 뒤에만 쓴다. 그 u_k 는 step 마다의 d(k) 로 나눈 값이다 (긴 rollout 설계 4, 15절).
 
 ```
-envs/dino_wm/bin/python results/paper_figures/mid4/fig_u_k.py --out results/paper_figures/mid4/out/fig_u_k
-envs/dino_wm/bin/python results/paper_figures/mid4/fig_u_k.py --source long --kmax 50 --out results/paper_figures/mid4/out/fig_u_k_long
+envs/dino_wm/bin/python figures/mid4/fig_u_k.py --out figures/mid4/out/fig_u_k
+envs/dino_wm/bin/python figures/mid4/fig_u_k.py --source long --kmax 50 --out figures/mid4/out/fig_u_k_long
 ```
 
 ## 시험
 
 ```
-CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-  envs/dino_wm/bin/python results/paper_figures/mid4/tests/test_figs.py
+CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+  envs/dino_wm/bin/python figures/mid4/tests/test_figs.py
 ```
 
 1. sha256 과 통과한 mid4 report 묶음이 그대로인지.

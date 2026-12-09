@@ -4,7 +4,7 @@ import os
 import sys
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, os.path.join(os.environ.get("DINO_WORK", "."), "results/paper_figures/mid4"))
+sys.path.insert(0, os.path.join(os.environ.get("DINO_WORK", "."), "figures/mid4"))
 import figcommon  # noqa: F401,E402  (rcParams)
 import matplotlib.pyplot as plt  # noqa: E402
 

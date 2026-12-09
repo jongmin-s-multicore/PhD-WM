@@ -32,8 +32,8 @@
 ## 실행
 
 ```
-CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper_figures/20261209_verified/fig5_cloth42_qual/fig5_cloth42_qual.py --out <새 경로>
-CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper_figures/20261209_verified/fig5_cloth42_qual/fig5_cloth42_qual.py --orientation wide3x5 --out <새 경로>
+CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B figures/20261209_verified/fig5_cloth42_qual/fig5_cloth42_qual.py --out <새 경로>
+CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B figures/20261209_verified/fig5_cloth42_qual/fig5_cloth42_qual.py --orientation wide3x5 --out <새 경로>
 ```
 
 스크립트는 시작할 때 `~/.mujoco/mujoco210/bin` 을 `LD_LIBRARY_PATH` 에 넣고 한 번 다시 실행한다. 이미 만들어 둔 `mujoco_py` 라이브러리를 `ld.so` 가 찾게 하려는 것이다 (프로세스 안에서 환경 변수를 바꾸면 소용이 없다). `--out` 이 이미 있으면 멈춘다.
@@ -41,8 +41,8 @@ CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper_figures/20261209_
 ## 테스트
 
 ```
-CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-  envs/dino_wm/bin/python -B results/paper_figures/20261209_verified/fig5_cloth42_qual/tests/test_fig5_cloth42_qual.py
+CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+  envs/dino_wm/bin/python -B figures/20261209_verified/fig5_cloth42_qual/tests/test_fig5_cloth42_qual.py
 ```
 
 두 배치의 출력, json 항목, 안쪽 픽셀 확인, PDF 글꼴, 덮어쓰기 거부, 틀린 sha 거부, `--seed 0`, 잘못된 `--row` 를 확인한다. 값은 출력하지 않는다. 22/22 통과.

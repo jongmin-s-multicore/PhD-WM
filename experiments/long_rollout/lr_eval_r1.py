@@ -1,5 +1,5 @@
-"""Long rollout: the narrative row R1 (the long-rollout design results/lab/design/20261208_long_rollout/design.md 3: R1 seed 0, PT-C form trained with teacher
-forcing, from the real frames 0-3; Lab through Hardware 2026-12-08; Coder2). dino_wm env, GPU, cwd thread0-clothsize with repro/env.sh sourced.
+"""Long rollout: the narrative row R1 (the long-rollout design docs/design/20261208_long_rollout/design.md 3: R1 seed 0, PT-C form trained with teacher
+forcing, from the real frames 0-3; Lab through Hardware 2026-12-08; Coder2). dino_wm env, GPU, cwd dino_wm with repro/env.sh sourced.
 
 lr_eval.py (SHA256SUMS_lr_eval dbec2615, passed) is imported unchanged and its eval command runs as for row C, with the row "R1" (seed 0):
   model    train_runs/ptc_mech/R1_s0 step 61,170 (the mid4 token statistics and actions; config arm "TF": rs_models builds lc6p_models' PT-C network for TF,
@@ -8,7 +8,7 @@ lr_eval.py (SHA256SUMS_lr_eval dbec2615, passed) is imported unchanged and its e
   V-repro  the same 5 episodes of pr420/a420, steps 4-12, against the stored R1 evaluation runs/ptc_mech/eval/R1_s0_e30.npz (roll_mean), relative 1e-2
 Output <LR_RUNS>/eval/R1_s0.npz (never overwritten), the keys of C's file; meta code_sha256 holds lr_eval.py and this file. The report (lr_eval_v2.py) is not
 changed: R1 is narrative and it does not read this file.
-usage: python results/long_rollout/lr_eval_r1.py [--sizes ...] [--device cuda] [--workers 8] [--bs 10] [--max_eps 0] [--out ...]
+usage: python experiments/long_rollout/lr_eval_r1.py [--sizes ...] [--device cuda] [--workers 8] [--bs 10] [--max_eps 0] [--out ...]
 """
 import json
 import os
@@ -42,7 +42,7 @@ class R1Row(E.Row):
         import torch
         assert row == "R1" and seed == 0
         self.row, self.seed, self.dev, self.P, self.torch = "C", seed, dev, P, torch          # roll() takes C's lehami path
-        sys.path.insert(0, str(ROOT / "results" / "ptc_split"))
+        sys.path.insert(0, str(ROOT / "experiments" / "ablations" / "ptc_split"))
         import rs_models
         self.cfg = json.load(open(R1_RUN / "config.json"))
         assert (self.cfg["kind"], self.cfg["arm"], self.cfg["seed"]) == ("PT", "TF", 0), "not the R1 run"
@@ -61,7 +61,7 @@ class R1Row(E.Row):
         self.mean, self.std = torch.tensor(rec["mean"]), torch.tensor(rec["std"])
         self.st = TR.Standardize("PT", dev)
         self.MM = MM
-        sys.path.insert(0, str(P.ROOT / "results" / "lehami_cloth"))
+        sys.path.insert(0, str(P.ROOT / "extra" / "lehami_cloth"))
         import lc_eval as LE
         self.LE = LE
 

@@ -10,7 +10,7 @@ Tests:
   6. SHA256SUMS_early_fill verification and stored Pour Water inputs untouched.
 Usage:
   CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 \
-    python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B results/ptc_other/early_fill/tests/test_early_fill.py
+    python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B figures/early_fill/tests/test_early_fill.py
 """
 import json
 import os

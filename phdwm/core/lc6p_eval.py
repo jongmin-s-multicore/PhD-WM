@@ -1,4 +1,4 @@
-"""LC6-patch Stage 3: evaluation of one arm run-checkpoint (design 5.1, 5.2, 5.5; Engineer E1, E2; Coder 2026-11-30). dino_wm env, cwd = thread0-clothsize, GPU (CPU for
+"""LC6-patch Stage 3: evaluation of one arm run-checkpoint (design 5.1, 5.2, 5.5; Engineer E1, E2; Coder 2026-11-30). dino_wm env, cwd = dino_wm, GPU (CPU for
 tests); counting on the CPU. Writes values to a file only; nothing is printed but progress and the path.
 
 Model: lc6p_models.build(kind, arm) with the strict weights of <run>/weights_step<N>.pt (kind, arm, seed from <run>/config.json). Label <kind><arm>_s<seed>_e<k>,
@@ -20,7 +20,7 @@ Per set (arrays (episodes, 13), NaN at steps 0-3 unless said):
   video_tokens/<set>/<row> (13, n, 384) float16: the de-standardized rollout of rows 0 and 50 of nine/ind, ln1/a010, pr420/a420, steps 0-3 the real tokens
 Checks in meta: the names of every set equal in counts.npz, the token index and eval_sets.h5; the action statistics equal the run's record; the weights' and inputs' sha256.
 Output (never overwritten): <out> (default <RUNS>/eval/<label>.npz) with meta (json).
-usage (cwd thread0-clothsize, env sourced): python results/phdwm/lc6p_eval.py --run train_runs/phdwm/PTA_s0 --step 61170 [--out FILE] [--device cuda]
+usage (cwd dino_wm, env sourced): python phdwm/core/lc6p_eval.py --run train_runs/phdwm/PTA_s0 --step 61170 [--out FILE] [--device cuda]
          [--bs 20] [--workers 8] [--max_eps N (tests)]
 """
 import argparse
@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lc6p_train as TR  # noqa: E402  (lc6p_common, lc6p_models, lh_common, torch)
 
 P, M, C, torch = TR.P, TR.M, TR.C, TR.torch
-sys.path.insert(0, str(P.ROOT / "results" / "lehami_cloth"))
+sys.path.insert(0, str(P.ROOT / "extra" / "lehami_cloth"))
 import lc_eval as LE  # noqa: E402  (forward, unchanged)
 
 C4, T13 = 4, 13

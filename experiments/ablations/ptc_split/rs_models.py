@@ -1,5 +1,5 @@
-"""PT-C recipe split: the arms R-TF and R-TF-q next to LC6-patch's (design results/lab/design/20261202_ptc_recipe_split/design.md 2; Engineer criteria
-results/lab/shared/engineer/20261202_ptc_recipe_split.md C2-C4; Coder 2026-12-02). lc6p_models.py (passed) is imported unchanged.
+"""PT-C recipe split: the arms R-TF and R-TF-q next to LC6-patch's (design docs/design/20261202_ptc_recipe_split/design.md 2; Engineer criteria
+extra/lab/shared/engineer/20261202_ptc_recipe_split.md C2-C4; Coder 2026-12-02). lc6p_models.py (passed) is imported unchanged.
 
   TF   R-TF: lc6p_models.build("PT", "C", seed) itself (FreePredictor on [q_i, p_i, e(u)]); only the loss differs (rs_train.tf_loss), so its initial weights are
        bit-equal to PT-C's of the seed (every tensor).

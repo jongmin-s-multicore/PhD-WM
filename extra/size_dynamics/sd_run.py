@@ -1,6 +1,6 @@
 """Size as a dynamics parameter: the one steps of one run-checkpoint again on the CPU, with the real action and with the pair episode's action, and the sums of
-sd_core (design results/lab/design/20261202_size_as_dynamics/design.md 2-4, 8; Engineer criteria results/lab/shared/engineer/20261202_size_as_dynamics.md C1-C10;
-Coder 2026-12-02). dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=), torch threads --threads (default 6, 4-8).
+sd_core (design docs/design/20261202_size_as_dynamics/design.md 2-4, 8; Engineer criteria extra/lab/shared/engineer/20261202_size_as_dynamics.md C1-C10;
+Coder 2026-12-02). dino_wm env, cwd dino_wm with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=), torch threads --threads (default 6, 4-8).
 Values go to files only; nothing but progress and paths is printed.
 
   run --kind dino --label all9lr_s1_e30
@@ -27,7 +27,7 @@ Values go to files only; nothing but progress and paths is printed.
         step) of ||Delta~||^2 of the real tokens (episodes 0..n-1, sd_core.step_sums); V-floor passes when that mean >= 100 E_n -> <out>/floor.json, floor.npz
   plan  the time rule of design 8 from the bench files (PT-A, PT-B, PT-C s0 e30 and DINO-WM s1 e30, episodes 100): estimate = 10 (t_A + t_B + t_C) + 10 t_D;
         above 24 CPU hours -> PT e30 only and 50 episodes per set -> <out>/plan.json (the rule does not change after the bench)
-usage (cwd thread0-clothsize, source repro/env.sh): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/size_dynamics/sd_run.py run --kind dino --label all9lr_s1_e30
+usage (cwd dino_wm, source repro/env.sh): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/extra/size_dynamics/sd_run.py run --kind dino --label all9lr_s1_e30
         ... sd_run.py floor [--out runs/size_dynamics] [--eps 100]; ... sd_run.py plan
         [--out runs/size_dynamics/run] [--threads 6] [--eps 100] [--max_eps N (tests)]
 """
@@ -45,8 +45,8 @@ sys.path.insert(0, str(HERE))
 import sd_core as S  # noqa: E402
 
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
-sys.path.insert(0, str(ROOT / "results" / "rollout_quality"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
+sys.path.insert(0, str(ROOT / "extra" / "rollout_quality"))
 import lc6p_common as P  # noqa: E402
 import rq_stage1 as RS  # noqa: E402  (diverged, dino_label; unchanged)
 
@@ -103,7 +103,7 @@ def run_dino(a, com):
     import hydra
     import torch
     P.dino_env()
-    sys.path.insert(0, str(ROOT / "results" / "lehami_lcfs"))
+    sys.path.insert(0, str(ROOT / "extra" / "lehami_lcfs"))
     from cloth_size_eval import ahead, load_model
     from datasets.acwm_phys_dset import ACWMPhysDataset
     from eval_acwm_phys import Episode, OBS_HW

@@ -7,7 +7,7 @@ For every size with <LR_STORE>/prep_<size>.npz it writes, beside lr_eval's V-gen
   cv_over_sqrtN  cv_current / sqrt(N), N = the new set's made episodes (the scale of the sampling error of the new mean)
   ratio_equals_prep_json  the ratio recomputed here equals prep.json's (relative 1e-12), when prep.json is there
 Output (never overwritten): <LR_RUNS>/vgen_note.json.
-usage: CUDA_VISIBLE_DEVICES= python $DINO_WORK/results/long_rollout/lr_vgen_note.py
+usage: CUDA_VISIBLE_DEVICES= python $DINO_WORK/experiments/long_rollout/lr_vgen_note.py
 """
 import json
 import os

@@ -1,4 +1,4 @@
-"""PT-C mechanism, candidate P v3: pm_p_v2.py with design 53's rule for the family value (design results/lab/design/20261208_ptc_mechanism/design.md 52, 53;
+"""PT-C mechanism, candidate P v3: pm_p_v2.py with design 53's rule for the family value (design docs/design/20261208_ptc_mechanism/design.md 52, 53;
 Designer 2026-12-08; Coder). pm_p_roll.py, pm_p.py (da0dbe30) and pm_p_v2.py (494f27f2) are used unchanged.
 
 53: a seed whose V-rerun (52) fails is not read (as v2). The family value of B and C needs two or more readable seeds; with one or none, rows[B or C] is
@@ -7,7 +7,7 @@ Designer 2026-12-08; Coder). pm_p_roll.py, pm_p.py (da0dbe30) and pm_p_v2.py (49
 The json of m1, m2, m3 is v2's with: "seeds" = the readable seeds of every row (their per_seed entries and, for m1, m1_<row>.npz exist; m3: the seeds in a
   value, as its per_seed), "seeds_in_value" = the seeds the family value is the mean of, "family_min_seeds" = {"B": 2, "C": 2, "other": 1}.
 Commands: m1, m2, m3, oracles (as pm_p_v2.py); vrerun2 is pm_p_v2.py's.
-usage: CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_p_v3.py m1
+usage: CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_p_v3.py m1
 """
 import json
 import sys

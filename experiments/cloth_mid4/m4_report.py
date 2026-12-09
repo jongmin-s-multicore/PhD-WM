@@ -1,4 +1,4 @@
-"""cloth mid4: report of PT-C-mid4 against DINO-WM mid4 (design results/lab/design/20261206_cloth_mid4_ptc/design.md, e28e65c2: 5, 6, 7, 13, 14; Coder 2026-12-06).
+"""cloth mid4: report of PT-C-mid4 against DINO-WM mid4 (design docs/design/20261206_cloth_mid4_ptc/design.md, e28e65c2: 5, 6, 7, 13, 14; Coder 2026-12-06).
 numpy, CPU. Values and marks only; the verdict sentences are the Designer's.
 
 Inputs: runs/cloth_mid4/eval/PTC_s0_e<26..30>.npz (m4_eval.py = lc6p_eval), runs/cloth_mid4/eval/dino_mid4.npz/.json (m4_dino_eval.py), the shared decoder's reading
@@ -6,7 +6,7 @@ Inputs: runs/cloth_mid4/eval/PTC_s0_e<26..30>.npz (m4_eval.py = lc6p_eval), runs
   (PT-C "학습 발산"), the training config (card), and for the narrative the nine-size rows (runs/phdwm/eval/PTC_s0_e*.npz, runs/phdwm/stage0/dino_c4.npz).
 Steps 4..12 (model frames after the real frames 0..3). Sums over episodes and steps; bootstrap weights W (draws x episodes) are multinomial counts.
   P_roll = Sw(roll) / Sw(real), P_1 = Sw(one) / Sw(real), P_EncDec = Sw(px_pair) / Sw(real)   (shared decoder; own decoder for V-bridge-D: recon_own)
-  e = |ln(P_roll / P_EncDec)|;  E1 = mean over episodes of nanmean(z1[i, 4:13]) / nanmean(copy[i, 4:13]) (results/lab/size_law/n3_stats.py with steps 4..12),
+  e = |ln(P_roll / P_EncDec)|;  E1 = mean over episodes of nanmean(z1[i, 4:13]) / nanmean(copy[i, 4:13]) (extra/lab/size_law/n3_stats.py with steps 4..12),
       z1 and copy in the PT-C-mid4 standardized space (PT-C: lc6p_eval's z1 with the mid4 statistics; DINO-WM: z1_std)
   R = (1/n) sum over episodes of the steps' Real pixels; d = |ln(R_s / R_edge)|, edge set nine/a060 (small side), nine/a160 (large side)
   g = ln(P / P_EncDec) on the small side, -ln(P / P_EncDec) on the large side; u = g / d; u_rel = (g(s) - g(edge)) / d
@@ -30,7 +30,7 @@ Narrative: g_roll(k), g_one(k) per step (2.48, 0.26, 4.2, 0.10); e and E1 of the
   apart); u and u_rel of every size; the nine-size rows' g and u (same sets and d) at 2.48 and 0.26.
 Checks: V-complete, V-card (PT-C training, PT-C evaluation and DINO-WM evaluation on one card kind), V-bridge-D (DINO-WM own vs shared decoder at 2.48, 0.26:
   |u_own - u_shared| <= 0.10 and the same class, per base value), V-pred and V-list from dino_mid4.json, inputs unchanged during the run.
-usage: python results/cloth_mid4/m4_report.py --out runs/cloth_mid4/report [--eval runs/cloth_mid4/eval]
+usage: python experiments/cloth_mid4/m4_report.py --out runs/cloth_mid4/report [--eval runs/cloth_mid4/eval]
 Outputs (never overwritten): <out>/m4_values.json, <out>/m4_tables.md.
 """
 import argparse
@@ -415,7 +415,7 @@ def main(argv=None):
     V["V-pred"] = D.dmeta["checks"].get("V-pred")
     V["V-list_s2_epoch14"] = D.dmeta.get("V-list_s2_epoch14")
     V["nine_size_rows"] = nine_size_rows(D, a.lc6p_eval, a.dino_c4)
-    V["design"] = "results/lab/design/20261206_cloth_mid4_ptc/design.md (e28e65c2)"
+    V["design"] = "docs/design/20261206_cloth_mid4_ptc/design.md (e28e65c2)"
     V["inputs_sha256"] = before
     V["inputs_unchanged"] = all(sha256(p) == h for p, h in before.items())
     V["code_sha256"] = sha256(__file__)

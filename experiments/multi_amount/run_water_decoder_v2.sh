@@ -1,8 +1,8 @@
 #!/bin/bash
-# water_sim measurement decoder, v2 of run_water_decoder.sh (Coder2 2026-12-09): the decoder cache is Coder0's (results/water_sim: "run_water_train.sh multi dec",
+# water_sim measurement decoder, v2 of run_water_decoder.sh (Coder2 2026-12-09): the decoder cache is Coder0's (experiments/water_sim: "run_water_train.sh multi dec",
 # water_prep.py dec). This runner never makes a cache: without <MA_STORE>/dec/DEC_DONE it stops. It also checks --n_dec (150) episodes per decoder split.
 # Run by Hardware in tmux, one GPU:
-#   CUDA_VISIBLE_DEVICES=<g> bash results/multi_amount/run_water_decoder_v2.sh
+#   CUDA_VISIBLE_DEVICES=<g> bash experiments/multi_amount/run_water_decoder_v2.sh
 # -> <MA_TRAIN>/water_decoder/decoder.pt, train.json, DECODER_DONE (resumes from last.pt). About 2 h on the 3090 Ti (cloth's decoder; sand's took 5.4 h on a 3060).
 # V-decode (design 34) is written by "run_ma_eval_v7.sh encdec" with MA_ENV=water, not here.
 # Paths: DINO_WORK (default: two levels up), MA_STORE (default <root>/data_ssd/water_sim_train: the same folder as water_prep's WATER_STORE), MA_RAW,
@@ -26,10 +26,10 @@ mkdir -p $OUT
 stop() { echo "$1" > $OUT/STOP; echo "stop: $1"; exit 3; }
 echo "water decoder start $(date -u +%FT%TZ) host $(hostname) GPU ${CUDA_VISIBLE_DEVICES:-none}"
 (cd $D && sha256sum -c --quiet SHA256SUMS_water_decoder SHA256SUMS_water_decoder_v2 SHA256SUMS_sand_decoder) || stop "code sha256 (water, sand decoder)"
-(cd $R/results/sand_sim && sha256sum -c --quiet SHA256SUMS_sand_prep) || stop "code sha256 (sand_prep)"
-(cd $R/results/phdwm && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage3_v3) || stop "phdwm sha256"
-if [ "${WD_NO_ENV:-}" != 1 ]; then cd $R/thread0-clothsize; set +u; source repro/env.sh > /dev/null 2>&1; set -u; fi
-[ -e $STORE/dec/DEC_DONE ] || stop "no $STORE/dec/DEC_DONE (make it with results/water_sim/run_water_train.sh multi dec)"
+(cd $R/experiments/sand_sim && sha256sum -c --quiet SHA256SUMS_sand_prep) || stop "code sha256 (sand_prep)"
+(cd $R/phdwm/core && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage3_v3) || stop "phdwm sha256"
+if [ "${WD_NO_ENV:-}" != 1 ]; then cd $R/dino_wm; set +u; source repro/env.sh > /dev/null 2>&1; set -u; fi
+[ -e $STORE/dec/DEC_DONE ] || stop "no $STORE/dec/DEC_DONE (make it with experiments/water_sim/run_water_train.sh multi dec)"
 $PY - $STORE/dec/index.json ${WD_N_DEC:-150} <<'PY' || stop "the cache does not hold ${WD_N_DEC:-150} episodes per decoder split"
 import collections, json, sys
 n = collections.Counter(e["split"] for e in json.load(open(sys.argv[1]))["episodes"])

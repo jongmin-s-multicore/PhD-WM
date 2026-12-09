@@ -1,4 +1,4 @@
-"""cloth mid2 (cloth mid4 follow-up Part 3, design results/lab/design/20261207_cloth_mid4_followup/design.md section 17.1, 1c9ccd2f; Lab 2026-12-07; Coder):
+"""cloth mid2 (cloth mid4 follow-up Part 3, design docs/design/20261207_cloth_mid4_followup/design.md section 17.1, 1c9ccd2f; Lab 2026-12-07; Coder):
 the training inputs of C-mid2 chosen from the mid4 ones. numpy (+ h5py, torch for the mean token); CPU. Nothing is encoded and the token cache is not copied.
 
 mid2 list: the episodes of the mid4 list (data_ssd/cloth_mid4/cache/index.json, af8deff4) whose split is a080_train or a125_train, in the mid4 order (950 + 950).
@@ -16,7 +16,7 @@ Commands (each writes into M2_DATA = data_ssd/cloth_mid2 and never overwrites):
   vlist    v_list2.json: V-list-2 (17.1): the list part again, and 64 frames drawn with default_rng(0) from the mid2 episodes read through the mid2 index against
            the same episode and frame read through the mid4 index from the mid4 cache file (bit equal); the cache files are the mid4 cache's (links resolved).
   all      list, actions, cache, stats, vlist in order (each skipped when its output exists).
-usage (any cwd): python results/cloth_mid2/m2_prep.py all
+usage (any cwd): python extra/cloth_mid2/m2_prep.py all
 Test hooks: M2_DATA, M2_MID4_DATA, M2_MID4_SPLIT (environment).
 """
 import argparse
@@ -125,7 +125,7 @@ def cmd_actions(a):
     ok = act[~np.isnan(act).any(1)]
     side = {"episodes": [{"split": s, "name": n} for s, n in lst], "action_dims": j4["action_dims"], "action_mean": ok.mean(0).tolist(), "action_std": ok.std(0).tolist(),
             "V-list": json.load(open(M2 / "mid2_list.json"))["V-list-2 (list)"], "h5_sha256": sha256(out), "source": str(M4 / "mid4_actions.h5"),
-            "source_sha256": sha256(M4 / "mid4_actions.h5"), "layout": "m4_prep.py actions (results/lehami_cloth/lc_convert.py without pixels)",
+            "source_sha256": sha256(M4 / "mid4_actions.h5"), "layout": "m4_prep.py actions (extra/lehami_cloth/lc_convert.py without pixels)",
             "code_sha256": sha256(__file__), "made_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     write_json(M2 / "mid2_actions.json", side)
     print(f"wrote {out}: {E} episodes", flush=True)

@@ -1,6 +1,6 @@
 # PT-C recipe split 영상 (Coder, 2026-12-05)
 
-실험 영상 규칙 (사용자의 지시, Lab 2026-12-05) 에 따른 PT-C split 의 천 영상이다. Lab 이 판정을 봉인한 뒤 부탁했다. 판정에 쓰지 않는 그림이다. 만드는 법은 `results/video_tools/README.md` 에 있다.
+실험 영상 규칙 (사용자의 지시, Lab 2026-12-05) 에 따른 PT-C split 의 천 영상이다. Lab 이 판정을 봉인한 뒤 부탁했다. 판정에 쓰지 않는 그림이다. 만드는 법은 `experiments/video_tools/README.md` 에 있다.
 
 - 칸: GT | DINO-WM all9-lr s1 e30 | PT-C s1 e30 | R-TF s1 e30 | R-TF-q s1 e30.
 - seed 1 을 쓴다. H-p 를 읽은 seed 이고, 세 arm 이 모두 GPU 0 (RTX 3090 Ti) 에서 평가됐다 (Lab 의 말).
@@ -19,7 +19,7 @@
 - episode 는 다른 영상과 같은 여덟이다. 판은 `rollout/` 과 `onestep/` 이고 (onestep 의 둘째 줄은 변화 그림), 각 `png/` 에 step 4, 8, 12 를 둔다.
 
 ```bash
-cd $DINO_WORK/thread0-clothsize && source repro/env.sh && CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/ptc_split/videos/rs_videos.py --threads 8
+cd $DINO_WORK/dino_wm && source repro/env.sh && CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/experiments/ablations/ptc_split/videos/rs_videos.py --threads 8
 ```
 
 ## 시험
@@ -39,7 +39,7 @@ cd $DINO_WORK/thread0-clothsize && source repro/env.sh && CUDA_VISIBLE_DEVICES= 
    - 덮어쓰지 않는다.
 
 ```bash
-cd $DINO_WORK/thread0-clothsize && source repro/env.sh && CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/ptc_split/videos/tests/test_rs_videos.py
+cd $DINO_WORK/dino_wm && source repro/env.sh && CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/experiments/ablations/ptc_split/videos/tests/test_rs_videos.py
 ```
 
 Sums: `SHA256SUMS`.

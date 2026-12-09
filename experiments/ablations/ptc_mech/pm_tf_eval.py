@@ -1,5 +1,5 @@
-"""PT-C mechanism: evaluation of the teacher-forcing rows E5 (history 4), E4 (local conv) and the outside E5 (design results/lab/design/20261208_ptc_mechanism/
-design.md 4.1, 6.1, 15, 20.5, 21; Lab 2026-12-08; Coder). dino_wm env, cwd = thread0-clothsize, GPU (RTX 3090 Ti, 6.1); counting on the CPU.
+"""PT-C mechanism: evaluation of the teacher-forcing rows E5 (history 4), E4 (local conv) and the outside E5 (design docs/design/20261208_ptc_mechanism/
+design.md 4.1, 6.1, 15, 20.5, 21; Lab 2026-12-08; Coder). dino_wm env, cwd = dino_wm, GPU (RTX 3090 Ti, 6.1); counting on the CPU.
 
 build   the evaluation checkpoint of one row-version in train.py's format with ckpt_tools.build (repro/colab/ckpt_tools.py, not changed): the row's slim (its
         config: E5 num_hist 4, E4 the conv predictor target), the predictor_multi.py states of epochs 14 and 15 (steps 57,750 and 61,875) and the decoder of the
@@ -7,7 +7,7 @@ build   the evaluation checkpoint of one row-version in train.py's format with c
         checkpoints/model_{14,15}.pth and hydra.yaml. (ckpt_tools merge cannot take E5: its base predictor has the position table of one frame.) The check:
         the predictor, action and proprio encoder tensors equal the states', the decoder equals the base run's, the config's num_hist and predictor target.
         Versions: E5 mm = runs/ptc_mech/e5_mm (this machine, the disk-token run), E5 out = an outside upload folder (OUTSIDE_RUNS.md), E4 = runs/ptc_mech/e4_train.
-eval    the reading of results/cloth_mid4/m4_dino_eval.py (passed, followed line for line here with the history made general; m4_dino_eval itself asserts
+eval    the reading of experiments/cloth_mid4/m4_dino_eval.py (passed, followed line for line here with the history made general; m4_dino_eval itself asserts
         num_hist 1): every lc_common.SETS key and the counts.npz episodes, frames as m4_dino_eval (eval_acwm_phys.Episode, model frames raw 0, 5, .., 60, the
         12 actions of 30 dims with the ind_train statistics), per episode and checkpoint:
           z_real    encode_obs of the 13 model frames
@@ -21,10 +21,10 @@ collect the label files into runs/ptc_mech/eval/dino_pm.npz and dino_pm.json (th
         z1_std/copy must be equal in every label file).
 choice  eval/e5_choice.json (design 20.5): which E5 version is the verdict's (the one that finished first and passed its checks; the Engineer chooses by the
         files' times before any value is read) and which is the other, with the training card and torch of each; the labels: chosen -> E5, other -> E5alt.
-usage (cwd thread0-clothsize, env sourced):
-  python results/ptc_mech/pm_tf_eval.py build --row E5 --version mm
-  python results/ptc_mech/pm_tf_eval.py eval --row E5 --version mm --label E5 --out runs/ptc_mech/eval/tf
-  python results/ptc_mech/pm_tf_eval.py collect --dir runs/ptc_mech/eval
+usage (cwd dino_wm, env sourced):
+  python experiments/ablations/ptc_mech/pm_tf_eval.py build --row E5 --version mm
+  python experiments/ablations/ptc_mech/pm_tf_eval.py eval --row E5 --version mm --label E5 --out runs/ptc_mech/eval/tf
+  python experiments/ablations/ptc_mech/pm_tf_eval.py collect --dir runs/ptc_mech/eval
 """
 import argparse
 import json
@@ -39,7 +39,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
 C4 = 4
 EPOCHS = (14, 15)
 BASE_RUN = "train_cloth_sim_h1f5"
@@ -71,7 +71,7 @@ def spec_of(row, version, states_dir=""):
 
 
 def repo_paths():
-    for p in (str(ROOT / "thread0-clothsize"), str(ROOT / "thread0-clothsize" / "repro" / "colab"), str(ROOT / "thread0-clothsize" / "repro" / "eval"), str(HERE)):
+    for p in (str(ROOT / "dino_wm"), str(ROOT / "dino_wm" / "repro" / "colab"), str(ROOT / "dino_wm" / "repro" / "eval"), str(HERE)):
         if p not in sys.path:
             sys.path.insert(0, p)
     import pm_e4
@@ -158,8 +158,8 @@ def cmd_eval(a):
     if out.exists():
         raise SystemExit(f"{out} exists: never overwritten")
     P.dino_env()
-    sys.path.insert(0, str(P.ROOT / "results" / "lehami_lcfs"))
-    sys.path.insert(0, str(P.ROOT / "results" / "phdwm"))
+    sys.path.insert(0, str(P.ROOT / "extra" / "lehami_lcfs"))
+    sys.path.insert(0, str(P.ROOT / "phdwm" / "core"))
     from cloth_size_eval import ahead, load_model
     from cloth_size_eval import to_u8
     from datasets.acwm_phys_dset import ACWMPhysDataset
@@ -255,12 +255,12 @@ def cmd_eval(a):
     finally:
         if pool is not None:
             pool.shutdown()
-    meta = {"design": "results/lab/design/20261208_ptc_mechanism/design.md 4.1, 15, 20.5", "row": a.row, "version": a.version, "label": a.label,
+    meta = {"design": "docs/design/20261208_ptc_mechanism/design.md 4.1, 15, 20.5", "row": a.row, "version": a.version, "label": a.label,
             "models": {lab: [v["name"], e] for lab, e in zip(models, EPOCHS)}, "checkpoints": ckpts, "c": C4, "H": H, "frameskip": f,
             "context": "real frames c - H .. c - 1, the window of the last H frames slides (design 15)" if H > 1 else "the real frame 3 alone",
             "checks": checks, "stats": str(P.STATS), "stats_sha256": P.sha256(P.STATS),
             "decoders_sha256": {p: P.sha256(Path(P.DEC) / f"D{p}" / "decoder.pt") for p in (0, 1)}, "device": P.FC.device_record(a.device), "max_eps": a.max_eps,
-            "code_sha256": {"pm_tf_eval.py": P.sha256(__file__), "m4_dino_eval.py (followed)": P.sha256(P.ROOT / "results/cloth_mid4/m4_dino_eval.py"),
+            "code_sha256": {"pm_tf_eval.py": P.sha256(__file__), "m4_dino_eval.py (followed)": P.sha256(P.ROOT / "experiments/cloth_mid4/m4_dino_eval.py"),
                             "lc6p_vread.py": P.sha256(VR.__file__)}, "seconds": round(time.time() - t0, 1)}
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.stem + ".tmp.npz")

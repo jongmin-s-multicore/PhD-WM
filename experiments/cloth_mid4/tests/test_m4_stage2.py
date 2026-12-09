@@ -1,5 +1,5 @@
 """Test of the cloth mid4 stage 2 code (m4_eval.py, m4_dino_eval.py, m4_report.py, m4_videos.py, run_m4_stage2.sh; Coder 2026-12-06). dino_wm env, CPU, cwd
-thread0-clothsize with repro/env.sh sourced. Outputs under a temporary folder (run_test_clean.py). No result value of a real model is printed: flags, counts,
+dino_wm with repro/env.sh sourced. Outputs under a temporary folder (run_test_clean.py). No result value of a real model is printed: flags, counts,
 differences.
   1. m4_eval on a 2-step PT-C run of a tiny mid4 cache (m4_prep, max 1 per split, CPU): lc6p_eval's keys and shapes for 2 episodes of every set, the mid4 statistics
      and raw-action file in meta (action statistics equal the run's config), --out required
@@ -11,7 +11,7 @@ differences.
      "학습 발산"; case E one base seed passes -> 기준 행; V-bridge-D, V-card, classes; never overwritten
   4. m4_videos with --seed 0 on one episode (nine/a248 row 0): videos.json, checks present, PNGs equal
   5. run_m4_stage2.sh: bash -n, steps, sums
-  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/cloth_mid4/tests/test_m4_stage2.py
+  (cwd dino_wm, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/experiments/cloth_mid4/tests/test_m4_stage2.py
 """
 import json
 import os
@@ -49,7 +49,7 @@ def make_inputs(td, env):
         if rc:
             errs.append(e[-500:])
     cdir, h5 = td / "cache_test1", td / "mid4_actions_test1.h5"
-    rc, o, e = run([ROOT / "results/phdwm/lc6p_stats.py", "stats", "--out", td / "token_stats.npz"], dict(env, LC6P_CACHE=str(cdir)))
+    rc, o, e = run([ROOT / "phdwm/core/lc6p_stats.py", "stats", "--out", td / "token_stats.npz"], dict(env, LC6P_CACHE=str(cdir)))
     if rc:
         errs.append(e[-500:])
     env2 = dict(env, M4_CACHE=str(cdir), M4_STATS=str(td / "token_stats.npz"), M4_ACTIONS=str(h5))

@@ -8,8 +8,8 @@
   6 a wrong pinned sha8 (--tamper_check_sha8) stops with a non-zero exit and writes nothing
   7 --row 3 is refused; the rows5x3 layout is not offered (the wide layout is the only one made)
   8 v1's script, test and README and the passed figure folder are untouched: SHA256SUMS_fig5 and SHA256SUMS_paper_20261209 verify
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python -B results/paper_figures/20261209_verified/fig5_cloth42_qual/tests/test_fig5_cloth42_qual_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python -B figures/20261209_verified/fig5_cloth42_qual/tests/test_fig5_cloth42_qual_v2.py
 """
 import json
 import os

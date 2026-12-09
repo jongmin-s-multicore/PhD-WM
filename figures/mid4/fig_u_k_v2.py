@@ -1,6 +1,6 @@
 """Paper figure 3 v2: fig_u_k.py --source mid4 (passed, not changed) plus the R-TF row (R1, one seed) (Paper 2026-12-08; Coder2). R-TF is drawn dashed with open
 diamonds, one line (one seed). R-TF values and their checks: r1row.py. mid4 only (the long-rollout report has no R-TF row).
-usage: python results/paper_figures/mid4/fig_u_k_v2.py --out results/paper_figures/mid4/out/fig_u_k_v2
+usage: python figures/mid4/fig_u_k_v2.py --out figures/mid4/out/fig_u_k_v2
 """
 import argparse
 import json

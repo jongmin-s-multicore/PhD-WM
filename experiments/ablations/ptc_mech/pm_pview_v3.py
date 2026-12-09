@@ -1,4 +1,4 @@
-"""H-pview v3 (design results/lab/design/20261208_ptc_pview/design.md 14, c9472fd0; Engineer 2026-12-08; Coder). pm_pview_v2.py (2ebbd428, passed) and
+"""H-pview v3 (design docs/design/20261208_ptc_pview/design.md 14, c9472fd0; Engineer 2026-12-08; Coder). pm_pview_v2.py (2ebbd428, passed) and
 pm_pview.py are used unchanged; v2's fit runs with its principal-axis function replaced by subspace3:
   1 v2's subspace2 with at most 40 passes; when it has not stopped, the same iteration again from the start with at most 80 passes (design 14: "40 pass 안에
     멈추지 못하면 같은 법으로 80 pass 까지"); if that has not stopped either, the 80th pass's subspace is used and converged is false. The record keeps v2's
@@ -6,7 +6,7 @@ pm_pview.py are used unchanged; v2's fit runs with its principal-axis function r
   2 "explained_ratio": the sum of the 64 Ritz values (sum over the axes of |Xc a_i|^2) over the total variance of the centred data (the sum of squares of
     every centred entry), from one more pass over the rows.
 probe.json and q4.json gain pm_pview_v3.py in code_sha256. Keys and files are v1's and v2's.
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_pview_v3.py fit [--threads 8]
+usage (cwd dino_wm, env sourced): CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_pview_v3.py fit [--threads 8]
 """
 import json
 import os

@@ -8,8 +8,8 @@ stats   from <CACHE>/train_tokens.npy (float16): per dimension (384) the mean an
 V-cache the Engineer's sample (addition 2): for each of the nine sizes, episodes 0 and len // 2 of that size in the cache's training list, all 65 raw frames (1,170
         frames): encoded again by the evaluation path (lc6p_common.eval path = the cache's: dataset transform, Resize 196, the config's encoder, float16) and compared
         with the cache rows: cells that differ, the largest |difference|, the device; the sample list is written.
-usage (cwd thread0-clothsize, env sourced): python results/phdwm/lc6p_stats.py stats [--chunk 2048]
-                                           python results/phdwm/lc6p_stats.py vcache --out runs/phdwm/stage0/v_cache.json [--device cuda]
+usage (cwd dino_wm, env sourced): python phdwm/core/lc6p_stats.py stats [--chunk 2048]
+                                           python phdwm/core/lc6p_stats.py vcache --out runs/phdwm/stage0/v_cache.json [--device cuda]
 """
 import argparse
 import json

@@ -1,4 +1,4 @@
-"""Test of the teacher-forcing evaluation (pm_tf_eval.py, run_pm_tf_eval.sh; design results/lab/design/20261208_ptc_mechanism/design.md 4.1, 6.1, 15, 20.5; Coder
+"""Test of the teacher-forcing evaluation (pm_tf_eval.py, run_pm_tf_eval.sh; design docs/design/20261208_ptc_mechanism/design.md 4.1, 6.1, 15, 20.5; Coder
 2026-12-08). CPU, small (1 episode of 2 sets, four torch threads). The made-up states are the seed-0 initial weights of E5 (history 4) and E4 (conv) built by the
 passed pm_e5.build_cpu / pm_e4.build_cpu from slims made by the passed pm_e5.py / pm_e4.py; a temporary DINO_TRAIN links the base run (its decoder). No trained
 value is read. Outputs go to a temporary folder (run_test_clean.py, disk).
@@ -12,7 +12,7 @@ value is read. Outputs go to a temporary folder (run_test_clean.py, disk).
   5 collect writes dino_pm.npz / .json with both labels; a label file whose px/real differs is refused
   6 choice writes e5_choice.json (labels E5 / E5alt) and is never overwritten
   7 run_pm_tf_eval.sh: eval stops on another card; E5 eval stops without e5_choice.json; build stops without E5_DONE
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_tf_eval.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_tf_eval.py
 """
 import json
 import os
@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_tf_eval_", dir=base))
 FAILS, N = [], [0]
@@ -61,7 +61,7 @@ def load(p):
 
 def t1():
     for d, files in ((PM, ["SHA256SUMS_pm_train1", "SHA256SUMS_pm_e4", "SHA256SUMS_pm_tf_eval"]),
-                     (ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1", "SHA256SUMS_m4_stage2"]), (ROOT / "results/phdwm", ["SHA256SUMS_stage0"])):
+                     (ROOT / "experiments/cloth_mid4", ["SHA256SUMS_m4_stage1", "SHA256SUMS_m4_stage2"]), (ROOT / "phdwm/core", ["SHA256SUMS_stage0"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_tf_eval") if l.strip()}
@@ -106,7 +106,7 @@ import m4_train as MT
 P, _ = MT.swap()
 X.repo_paths()
 P.dino_env()
-sys.path.insert(0, str(P.ROOT / "results" / "lehami_lcfs"))
+sys.path.insert(0, str(P.ROOT / "extra" / "lehami_lcfs"))
 import hydra
 from cloth_size_eval import ahead, load_model
 from datasets.acwm_phys_dset import ACWMPhysDataset
@@ -226,7 +226,7 @@ def t7():
     (w / "results").mkdir(parents=True)
     for name in ("ptc_mech", "cloth_mid4", "phdwm"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     env = dict(ENV, DINO_WORK=str(w), PM_PY=str(fake))
     sh = str(PM / "run_pm_tf_eval.sh")
     msg = lambda: (w / "runs/ptc_mech/TF_FAILED").read_text() if (w / "runs/ptc_mech/TF_FAILED").exists() else ""

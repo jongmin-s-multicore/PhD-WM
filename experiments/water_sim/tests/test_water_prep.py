@@ -1,4 +1,4 @@
-"""Test of water_prep.py, water_train.py and run_water_train.sh (design 20261209_multi_amount; Coder0 2026-12-09). CPU, dino_wm env, cwd thread0-clothsize:
+"""Test of water_prep.py, water_train.py and run_water_train.sh (design 20261209_multi_amount; Coder0 2026-12-09). CPU, dino_wm env, cwd dino_wm:
 made-up raw splits (65-frame 64 x 64 mp4, (64, 3) actions), two or three episodes per split. Outputs in a temporary folder. No result value is printed.
   1 SHA256SUMS_water_train holds the files; water_prep (code), water_train (code) and the runner body equal the passed sand files after the name changes
   2 roots / vlist / actions for both rows: symlinked episodes, metadata.pt (float32 (64, 3), source fields), V-list passed, h5 layout and json episodes
@@ -10,8 +10,8 @@ made-up raw splits (65-frame 64 x 64 mp4, (64, 3) actions), two or three episode
   9 the runner: the commands of ptc and dino equal the sand v2 runner's after the name changes, for seeds 0 and 1 (fake python)
   10 ma_eval_v2.py with MA_ENV=water: its training module, STORE, RAW and run folder names are the ones used here; its PTC and DINOWM rows load the
      made-up run (CPU)
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/water_sim/tests/test_water_prep.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/water_sim/tests/test_water_prep.py
 """
 import json
 import os
@@ -27,11 +27,11 @@ HERE = Path(__file__).resolve().parent
 SS = HERE.parent
 ROOT = SS.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="water_prep_", dir=base))
 RAW, STORE = TD / "raw", TD / "store"
-SAND = ROOT / "results" / "sand_sim"
+SAND = ROOT / "experiments" / "sand_sim"
 FAILS, N = [], [0]
 
 
@@ -246,7 +246,7 @@ def t8():
                              f'if a[0].endswith("water_prep.py") and "roots" in a:\n    a += ["--max_eps", "2"]\nos.execv("{PY}", ["{PY}"] + a)\n')
     kw = dict(WT_ROOT=str(TD / "root8"), WATER_RAW=str(RAW), WATER_STORE=str(st), WT_PY=str(py), WT_SKIP_ENV="1")
     (TD / "root8/results").mkdir(parents=True)
-    (TD / "root8/results/water_sim").symlink_to(SS)
+    (TD / "root8/experiments/water_sim").symlink_to(SS)
     kw["DINO_WORK"] = str(ROOT)
     p = runner(SS / "run_water_train.sh", ["multi", "prep"], **kw)
     outs = ["roots/water_multi/ind_train/metadata.pt", "multi/water_actions.h5", "multi/cache/CACHE_DONE", "multi/token_stats.npz", "multi/slim.pt"]
@@ -260,7 +260,7 @@ def t9():
     got = {}
     for name, script, pre, st_var in (("sand", SAND / "run_sand_train_v2.sh", "SS_", "SAND_STORE"), ("water", SS / "run_water_train.sh", "WT_", "WATER_STORE")):
         root = TD / f"root9_{name}"
-        (root / "thread0-clothsize").mkdir(parents=True)
+        (root / "dino_wm").mkdir(parents=True)
         (root / "results" / f"{name}_sim").mkdir(parents=True)
         for f in ("prep", "train"):
             (root / "results" / f"{name}_sim" / f"{name}_{f}.py").write_text("#\n")
@@ -306,7 +306,7 @@ print("RESULT " + json.dumps({"st": str(E.ST_FILE), "mod": ST.__file__, "store":
             "DINOWM_water_multi", "DINOWM_water_multi_s1"]
     for kind, w in (("PTC", "weights_step61170.pt"), ("DINOWM", "train_water_sim_h1f5_single_s0_ep15.pt")):
         env = dict(ENV, MA_ENV="water", MA_STORE=str(STORE), MA_TRAIN=str(train))
-        p = subprocess.run([str(PY), "-c", code, str(ROOT / "results" / "multi_amount"), kind], cwd=REPO, capture_output=True, text=True, env=env)
+        p = subprocess.run([str(PY), "-c", code, str(ROOT / "experiments" / "multi_amount"), kind], cwd=REPO, capture_output=True, text=True, env=env)
         x = res(p)
         check(f"10 ma_eval_v2 {kind} row loads the water run; names agree", p.returncode == 0 and x.get("dirs") == want and x.get("w") == w and x.get("n") == 3
               and x.get("st") == str(SS / "water_train.py") == x.get("mod") and x.get("store") == str(STORE) == x.get("store2"), x)
@@ -319,7 +319,7 @@ print("RESULT " + json.dumps({"s": [str(E.STORE), str(W.STORE)], "r": [str(E.RAW
 """
     env = {k: v for k, v in ENV.items() if k not in ("WATER_STORE", "WATER_RAW", "MA_STORE", "MA_RAW")}
     env["MA_ENV"] = "water"
-    x = res(subprocess.run([str(PY), "-c", code, str(ROOT / "results" / "multi_amount"), str(SS)], cwd=REPO, capture_output=True, text=True, env=env))
+    x = res(subprocess.run([str(PY), "-c", code, str(ROOT / "experiments" / "multi_amount"), str(SS)], cwd=REPO, capture_output=True, text=True, env=env))
     check("10 default STORE and RAW agree with ma_eval_v2", x.get("s", [0, 1])[0] == x.get("s", [0, 1])[1] and x.get("r", [0, 1])[0] == x.get("r", [0, 1])[1], x)
 
 

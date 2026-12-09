@@ -1,8 +1,8 @@
-"""PT-C mechanism, rows T1q1, T1q8, T1p8: force against time evolution (design results/lab/design/20261208_ptc_mechanism/design.md 16.1, 16.3, 16.6, 9e5a33c5
-and later; Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd thread0-clothsize with repro/env.sh sourced.
+"""PT-C mechanism, rows T1q1, T1q8, T1p8: force against time evolution (design docs/design/20261208_ptc_mechanism/design.md 16.1, 16.3, 16.6, 9e5a33c5
+and later; Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd dino_wm with repro/env.sh sourced.
 
 The 2 x 2 of 16.1 (F2a, the fourth cell, is pm_f2.py's run):
-  T1q1  position-only force, 1 step:  the dissipative design's F arm (results/lehami_diss/dh_models.build("PT", "F"): PT-B with f_i(q, u) = Linear(394, 384)(h_i)
+  T1q1  position-only force, 1 step:  the dissipative design's F arm (extra/lehami_diss/dh_models.build("PT", "F"): PT-B with f_i(q, u) = Linear(394, 384)(h_i)
         added to both kicks, the Linear 0 at first), one leapfrog step per frame
   T1q8  the same model, m substeps per frame
   T1p8  F2a's model (pm_f2.build("PT", "F2a"): f_i = MLP([h_i, p_i])), m substeps per frame
@@ -26,9 +26,9 @@ Commands:
           near 4 per halving (second order); with m = 1 a step equals dh_models.step (T1q1) and pm_f2.step (F2a) bit for bit on real weights and a real batch
   vpair   --a RUN --b RUN: V-pair (16.6): the two configs differ only in arm, row, substeps, dt, checkpointing, time and card; the initial weights
           (shared_tensors_sha256) are equal; the first three batches equal
-usage (cwd thread0-clothsize, env sourced):
-  python results/ptc_mech/pm_t1.py train --row T1q8 --seed 0 [--ckpt] [--resume]
-  python results/ptc_mech/pm_t1.py bench --row T1q8 --m 8 --batch 8 --clip 13 --steps 500 --out runs/ptc_mech/t1q8_s0/bench_m8.json
+usage (cwd dino_wm, env sourced):
+  python experiments/ablations/ptc_mech/pm_t1.py train --row T1q8 --seed 0 [--ckpt] [--resume]
+  python experiments/ablations/ptc_mech/pm_t1.py bench --row T1q8 --m 8 --batch 8 --clip 13 --steps 500 --out runs/ptc_mech/t1q8_s0/bench_m8.json
 """
 import argparse
 import json

@@ -1,7 +1,7 @@
 """Pour Water early-fill shared metrics and paired bootstrap (Coder1 2026-12-09).
 Implements the identical mathematical definitions of:
-  - results/lab/design/20261208_ptc_other_datasets/design.md section 24 (sha256 c0d199bc64840379; descriptive on stored ACWM Pour Water)
-  - results/lab/design/20261209_water_acwm_match/design.md section 22 (sha256 9d0240ee846b33b7; pre-registered H-early on water_acwm_match)
+  - docs/design/20261208_ptc_other_datasets/design.md section 24 (sha256 c0d199bc64840379; descriptive on stored ACWM Pour Water)
+  - docs/design/20261209_water_acwm_match/design.md section 22 (sha256 9d0240ee846b33b7; pre-registered H-early on water_acwm_match)
 
 Definitions (224x224 box-band water pixel counts B_X(ep, k) at model steps k = 0..59; rollout evaluated on k = 4..59):
   - B_end(ep)   = mean_{k=50..59} B_Real(ep, k)

@@ -1,5 +1,5 @@
-"""PT-C mechanism, row E3: PT-C without p, trained as C (design results/lab/design/20261208_ptc_mechanism/design.md 3.2, 7 V-nop, V-one-change, 786b0fe2;
-Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd thread0-clothsize with repro/env.sh sourced.
+"""PT-C mechanism, row E3: PT-C without p, trained as C (design docs/design/20261208_ptc_mechanism/design.md 3.2, 7 V-nop, V-one-change, 786b0fe2;
+Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd dino_wm with repro/env.sh sourced.
 
 C = PT-C mid4 (train_runs/cloth_mid4/PTC_s<seed>, m4_train.py = lc6p_train.py on the mid4 list). E3 runs the same trainer the same way with two things swapped in:
   network  rs_models.QModel(196, seed) (recipe split R-TF-q, passed, not changed): [q_i, e(u)] (384 + 10 = 394) -> Linear(394, 394) -> core -> Linear(394, 384)
@@ -19,12 +19,12 @@ Commands:
           pos_loss bit for bit, and C's default call on the same model would add mom_loss
   vone    V-one-change: E3's config.json against C's of the seed: only arm, parameters, momentum_weight, code_sha256, row, loss and the keys of the time and
           card (started_utc, device, host) may differ; shared_tensors_sha256 must be equal; mid4_inputs.json equal but utc and the code sha256
-usage (cwd thread0-clothsize, env sourced):
-  python results/ptc_mech/pm_e3.py train --seed 0 [--resume]
-  python results/ptc_mech/pm_e3.py bench --batch 8 --clip 13 --steps 500 --out runs/ptc_mech/e3/bench.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e3.py info --seed 0 --out runs/ptc_mech/e3/info.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e3.py vnop --out runs/ptc_mech/e3/v_nop.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e3.py vone --run train_runs/ptc_mech/E3_s0 --out runs/ptc_mech/e3/v_one.json
+usage (cwd dino_wm, env sourced):
+  python experiments/ablations/ptc_mech/pm_e3.py train --seed 0 [--resume]
+  python experiments/ablations/ptc_mech/pm_e3.py bench --batch 8 --clip 13 --steps 500 --out runs/ptc_mech/e3/bench.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e3.py info --seed 0 --out runs/ptc_mech/e3/info.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e3.py vnop --out runs/ptc_mech/e3/v_nop.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e3.py vone --run train_runs/ptc_mech/E3_s0 --out runs/ptc_mech/e3/v_one.json
 """
 import argparse
 import json
@@ -35,7 +35,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
 import m4_train as MT  # noqa: E402  (passed, SHA256SUMS_m4_stage1; only swap and inputs_record are used)
 
 ARM = "E3"
@@ -58,7 +58,7 @@ def setup():
     if _STATE:
         return _STATE["P"], _STATE["LT"], _STATE["R"]
     P, LT = MT.swap()
-    sys.path.insert(0, str(ROOT / "results" / "ptc_split"))
+    sys.path.insert(0, str(ROOT / "experiments" / "ablations" / "ptc_split"))
     import rs_models as R
     M0, C0 = LT.M, LT.C
 

@@ -1,6 +1,6 @@
 """PushT planning videos: Goal | DINO-WM (D-eq) plan | PT-C plan (design 9; Coder 2026-12-06). dino_wm env, CPU (the PushT env). Pictures only; no verdict uses them.
 
-Panels, 224 px each, butted, small labels (label_box and write_mp4 of results/lehami_phyworld/videos/make_videos.py, imported unchanged):
+Panels, 224 px each, butted, small labels (label_box and write_mp4 of phdwm/lehami_phyworld/videos/make_videos.py, imported unchanged):
   Goal      the goal frame of the episode (obs_g of the goal file), held still
   DINO-WM   the env frames of D-eq's executed actions (pp_plan.py plan.npz "actions", normalized model-step actions) replayed in the env from the start state with
             the episode's seed (99 k + 1), every env step; an episode that succeeded stops at its success step (action_len x 5) and holds that frame
@@ -10,7 +10,7 @@ Episodes (design 9): the first 12 of cell A, the first 12 of cell B, the first 8
 Checks (videos.json): the replayed end state equals plan.npz end_state (largest |difference|), the Goal panel equals obs_g.
 Format: 12 fps (plan.py's video rate), the last frame held 1 s, half_speed/ (each frame twice), grid.mp4 (the cell's videos stacked), and a PNG of every episode's
   last frame (lossless, read back equal, sha256).
-usage: CUDA_VISIBLE_DEVICES= python results/pusht_planning_ptc/pp_videos.py --out results/pusht_planning_ptc/videos [--plan runs/pusht_planning_ptc/plan]
+usage: CUDA_VISIBLE_DEVICES= python experiments/pusht_planning_ptc/pp_videos.py --out experiments/pusht_planning_ptc/videos [--plan runs/pusht_planning_ptc/plan]
 Outputs (never overwritten: an existing videos.json stops the run).
 """
 import argparse
@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import pp_common as P  # noqa: E402
 
-sys.path.insert(0, str(P.ROOT / "results" / "lehami_phyworld" / "videos"))
+sys.path.insert(0, str(P.ROOT / "phdwm" / "lehami_phyworld" / "videos"))
 import make_videos as MV  # noqa: E402
 
 FIRST = {"A": 12, "B": 12, "C": 8}

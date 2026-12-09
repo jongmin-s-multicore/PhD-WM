@@ -1,5 +1,5 @@
 """Paper figure 1 of 2026-12-09 verified results: sand_sim multi-amount training (seed 0).
-Values are read strictly from the sealed reading JSON results/lab/analysis/multi_amount/ma_read_20261209T024129Z.json (sha8 5e1552d8).
+Values are read strictly from the sealed reading JSON docs/analysis/multi_amount/ma_read_20261209T024129Z.json (sha8 5e1552d8).
 Layout:
   (a) Rollout retention R-bar in W1 (steps 1-9) across sand amounts (0.5, 0.75, 1.25, 1.5, 2.0, 3.0) for DINO-WM single/multi and PT-C single/multi,
       with Real = 1 reference line and shaded multi training range [0.75, 1.5].
@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import figcommon as F  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-SEALED = F.ROOT / "results" / "lab" / "analysis" / "multi_amount" / "ma_read_20261209T024129Z.json"
+SEALED = F.ROOT / "extra" / "lab" / "analysis" / "multi_amount" / "ma_read_20261209T024129Z.json"
 SEALED_SHA8 = "5e1552d8"
 AMOUNTS = (("a050", 0.50), ("a075", 0.75), ("a125", 1.25), ("a150", 1.50), ("a200", 2.00), ("a300", 3.00))
 WINDOWS = ("W1", "W2", "W3")

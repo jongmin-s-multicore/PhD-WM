@@ -12,7 +12,7 @@ Made-up evaluation files only (the layout of test_rs_v3.py); no result value is 
      "other" -> the H-p sentence; PT-C V-load false -> H-loss seed 2 unread; no V-token json / one failed -> unread; --checks2 missing -> stop;
      four R-TF files with V-ckpt "sha" -> stop; never overwritten; no GPU 1 folders -> seed 2 not finished, two seeds
   7. card notes: a GPU 1 meta of an RTX 3090 Ti or a torch 2.7.1 gives the notes
-  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/ptc_split/tests/test_rs_v4.py
+  (cwd dino_wm, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/experiments/ablations/ptc_split/tests/test_rs_v4.py
 """
 import json
 import os

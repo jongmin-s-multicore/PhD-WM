@@ -1,4 +1,4 @@
-"""Test of gen_sand.py and run_gen_sand.sh (design results/lab/design/20261209_multi_amount, 11, 12; Coder0 2026-12-08). CPU only: pyflex is replaced by a fake
+"""Test of gen_sand.py and run_gen_sand.sh (design docs/design/20261209_multi_amount, 11, 12; Coder0 2026-12-08). CPU only: pyflex is replaced by a fake
 module (a few particles near the centre, a frame with sand-coloured pixels). Needs ffmpeg and torch (dino_wm env). No value of a real run is printed.
   1 SHA256SUMS_gen_sand holds the files; bash -n
   2 amounts: dims within 2 % of amount x 8,000; S counts (1.4) and --full doubles; splits and seeds distinct; 65 / 276 frames, 3 / 13 pushes
@@ -8,8 +8,8 @@ module (a few particles near the centre, a frame with sand-coloured pixels). Nee
   5 generate (fake pyflex, 2 episodes of a100_train, 1 of a050_test): mp4 + json keys, length 65 / 276, actions (T, 3), poses (frames, 3); an unstable
     first attempt is redrawn with seed + 10,000; a second run skips; --status; merge writes metadata.pt (weights_only load, actions float32 tensor)
   6 the sand mask counts the sand colour and not the floor grey or the board grey
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/sand_sim/tests/test_gen_sand.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/sand_sim/tests/test_gen_sand.py
 """
 import json
 import os

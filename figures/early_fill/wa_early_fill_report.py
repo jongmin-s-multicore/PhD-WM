@@ -1,5 +1,5 @@
-"""water_acwm_match section 22 pre-registered H-early report (design results/lab/design/20261209_water_acwm_match/design.md section 22, sha256 9d0240ee846b33b7;
-Lab 2026-12-09; Coder1). CPU, numpy only. Passed files in results/multi_amount/ (ma_report_wm2.py, ma_report_acwm_w2.py) and results/ptc_other/early_fill/early_fill_core.py
+"""water_acwm_match section 22 pre-registered H-early report (design docs/design/20261209_water_acwm_match/design.md section 22, sha256 9d0240ee846b33b7;
+Lab 2026-12-09; Coder1). CPU, numpy only. Passed files in experiments/multi_amount/ (ma_report_wm2.py, ma_report_acwm_w2.py) and figures/early_fill/early_fill_core.py
 are imported unchanged.
 
 Evaluates:
@@ -13,7 +13,7 @@ Evaluates:
       Descriptive: "ind" and "low" groups, and one vs one.
       Gate condition: both rows pass the section 6 ACWM gate (from ma_report_acwm_w2.build) AND the group's V-early-read (with >= 80 % usable rule).
 Usage:
-  CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/ptc_other/early_fill/wa_early_fill_report.py \
+  CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B figures/early_fill/wa_early_fill_report.py \
     --runs runs/multi_amount/wateracwm --far a250 --out runs/multi_amount/wateracwm/report_early_fill
 """
 import argparse
@@ -26,7 +26,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("DINO_WORK") or HERE.parents[2])
-for _p in (str(HERE), str(ROOT / "results" / "multi_amount")):
+for _p in (str(HERE), str(ROOT / "experiments" / "multi_amount")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import early_fill_core as EFC  # noqa: E402
@@ -201,7 +201,7 @@ def main(argv=None):
     verdicts["ACWM high"] = acwm["verdict_high"] if acwm else {"verdict": "읽지 않음 (ACWM 칸 평가 없음)", "mark": None}
 
     res = {
-        "design": "results/lab/design/20261209_water_acwm_match/design.md section 22 (9d0240ee846b33b7)",
+        "design": "docs/design/20261209_water_acwm_match/design.md section 22 (9d0240ee846b33b7)",
         "seed": a.seed,
         "far": a.far,
         "verdicts": verdicts,

@@ -7,8 +7,8 @@
   4 a second run of the runner changes nothing; the defaults are ma_eval_v2's water paths
   5 stops: splits without n_pour (sand_sim has the same split names), a wrong episode count, a cache made from other raw splits, a cache episode that is not
     from a _dec split, MA_ENV=sand, --store
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/multi_amount/tests/test_water_decoder.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/multi_amount/tests/test_water_decoder.py
 """
 import json
 import os
@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 MA = HERE.parent
 ROOT = MA.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="water_dec_", dir=base))
 FAILS, N = [], [0]
@@ -99,8 +99,8 @@ def t1():
     names = {l.split()[1] for l in open(MA / "SHA256SUMS_water_decoder") if l.strip()}
     check("1 SHA256SUMS_water_decoder files",
           names == {"water_decoder.py", "run_water_decoder.sh", "tests/test_water_decoder.py", "README_water_decoder.md"}, names)
-    a = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_sand_prep"], cwd=ROOT / "results" / "sand_sim", capture_output=True)
-    b = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage3_v3"], cwd=ROOT / "results" / "phdwm", capture_output=True)
+    a = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_sand_prep"], cwd=ROOT / "experiments" / "sand_sim", capture_output=True)
+    b = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage3_v3"], cwd=ROOT / "phdwm" / "core", capture_output=True)
     check("1 sand_prep and phdwm sets unchanged", a.returncode == 0 and b.returncode == 0)
     check("1 bash -n", subprocess.run(["bash", "-n", str(MA / "run_water_decoder.sh")]).returncode == 0)
 
@@ -121,7 +121,7 @@ print("RESULT " + json.dumps({"ok": bool(np.array_equal(a(img), b(img)) and 0 < 
 
 
 def t2():
-    r = res(run([MA / "ma_eval_v2.py", ROOT / "results" / "water_sim" / "gen_v5" / "water_env.py"], MASK))
+    r = res(run([MA / "ma_eval_v2.py", ROOT / "experiments" / "water_sim" / "gen_v5" / "water_env.py"], MASK))
     check("2 ma_eval_v2.water_mask = gen_v5 water_env.water_mask", r.get("ok") is True, r)
 
 
@@ -130,8 +130,8 @@ import json, sys
 from pathlib import Path
 import numpy as np
 ma, root, store, out, raw = (Path(x) for x in sys.argv[1:6])
-sys.path.insert(0, str(root / "results" / "phdwm"))
-sys.path.insert(0, str(root / "results" / "sand_sim"))
+sys.path.insert(0, str(root / "phdwm" / "core"))
+sys.path.insert(0, str(root / "experiments" / "sand_sim"))
 import lc6p_common as P
 TC = P.dino_env()
 import lc6p_decoder as D

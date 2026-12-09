@@ -1,7 +1,7 @@
 """LC6-patch Stage 3 report: gates, out-of-range quantities and the hypothesis marks of the twelve arm runs (design 5.4, 5.5, 6 with the 14:42:01Z addition; Engineer
 E3-E6; Coder 2026-11-30). CPU, dino_wm env. Values and marks only; the sentences of the verdict are the Designer's. Nothing but the paths is printed.
 
-Steps 4-12: results/lehami_lcfs/lcfs_report.py is imported unchanged (its copies of n3_stats.py and lc_analyze.py with steps 4..12, Engineer-passed in LC-fs).
+Steps 4-12: extra/lehami_lcfs/lcfs_report.py is imported unchanged (its copies of n3_stats.py and lc_analyze.py with steps 4..12, Engineer-passed in LC-fs).
 Inputs: <RUNS>/eval/<kind><arm>_s<seed>_e<k>.npz (lc6p_eval.py; kinds PT, PV; arms A, B, C; seeds 0, 1; k = 26..30), Stage 0's vread.npz / vread.json (the decoder
   pair on real tokens), dino_c4.npz / dino_c4.json / stage0.json (DINO-WM all9-lr, V-ref), counts.npz, LC's dino_all9lr.npz (the probe's fitting latents),
   stage1/run_status_seed<0,1>.json (Engineer A7).
@@ -21,7 +21,7 @@ Marks (design 6): H-gate, H-token (with the 14:42:01Z rule for diverged seeds), 
   both D < 0.05; read only when X and PT-C pass the gate and the set passes V-read-D. V-ref (stage0.json): G1 or G2 failing -> H-gate, H-form, H-out 가를 수 없음;
   G3 failing -> H-token too.
 Outputs (never overwritten): <out>/lc6p_values.json, lc6p_tables.md.
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/phdwm/lc6p_report.py [--runs runs/phdwm] [--out results/phdwm/out]
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I phdwm/core/lc6p_report.py [--runs runs/phdwm] [--out phdwm/core/out]
 """
 import argparse
 import glob
@@ -37,7 +37,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "results" / "lehami_lcfs"))
+sys.path.insert(0, str(ROOT / "extra" / "lehami_lcfs"))
 import lcfs_report as R  # noqa: E402  (n3_stats and lc_analyze copies with steps 4..12)
 import lc6p_stage0 as S0  # noqa: E402  (the DINO-WM rows, shared decoder)
 
@@ -346,7 +346,7 @@ def main(argv=None):
          "dino": dino, "V-read-D": vr_ok, "V-ref": vref, "narrative": narr, "complete": complete, "diverged": diverged, "first_run_stopped": first,
          "checks": {"V-complete": all(len([1 for v in complete[a].values() if v["complete"]]) == 5 * (2 - len(div[a])) for a in ARMS)}}
     V["checks"]["inputs_same_after"] = before == {p: R.sha256(p) for p in ins}
-    V["meta"] = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "design": "results/lab/design/20261130_phdwm/design.md (5, 6; d93f87c87ce6b58f)",
+    V["meta"] = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "design": "docs/design/20261130_phdwm/design.md (5, 6; d93f87c87ce6b58f)",
                  "steps": {"rollout": S.ROLL, "one_step": S.ONE}, "inputs_sha256": before, "script_sha256": R.sha256(os.path.abspath(__file__)),
                  "lcfs_report_sha256": R.sha256(R.__file__),
                  "probe_fits": {"fit_pair": pc.fit_pair_calls, "fit_rows": pc.rows_calls, "Ridge.fit": pc.fit_calls, "rule": "ProbeFitCache: one fit, reused"}, "seconds": round(time.time() - t0, 1)}

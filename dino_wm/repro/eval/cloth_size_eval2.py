@@ -8,7 +8,7 @@ Keys saved per size (arrays are (episodes, 13): model steps 0..12 of 5 frames, N
 Old keys, unchanged: kf, names, px/{real, recon, <m>}, iou/{recon, <m>}, ahead1/<m>, ahead5/<m>, mse/<m>, mmse/<m>, zr/<m>, z1/copy, z1/<m>.
   ahead1/<m> is the cloth pixel count of the frame predicted from the real frame one model step earlier (index = the predicted step, NaN at step 0).
   z1/copy is mean over patches and dims of (z_k - z_{k-1})^2, z1/<m> is the same for (zhat_k - z_k)^2, zhat_k predicted from the real z_{k-1}.
-New keys (the names of Appendix A.2 of results/lab/design/20261112_cloth_multisize/design.md):
+New keys (the names of Appendix A.2 of docs/design/20261112_cloth_multisize/design.md):
   cx/real, cy/real, cx/recon, cy/recon, cx/<m>, cy/<m>   centre (x, y) of the cloth mask in the 224 x 224 frame: real frame, encoder -> decoder of the
                                                          real frame, rollout from the first real frame. NaN when the mask has fewer than 6 pixels.
   cx1/<m>, cy1/<m>                                       the same for the one-step prediction, index = the predicted step (NaN at step 0)
@@ -16,7 +16,7 @@ New keys (the names of Appendix A.2 of results/lab/design/20261112_cloth_multisi
   bpx1/<m>, bx1/<m>, by1/<m>                             the blue ball in the one-step prediction
   zb/<m>   one step, step k: mean over patches and dims of (zhat_k - z_{k-1}) . (z_k - z_{k-1})
   zc/<m>   one step, step k: mean over patches and dims of (zhat_k - z_{k-1})^2
-  identity (checked by results/lab/cloth_multisize/check_eval.py): z1/<m> = z1/copy - 2 zb/<m> + zc/<m>, and z1/copy is the sum of (z_k - z_{k-1})^2
+  identity (checked by extra/lab/cloth_multisize/check_eval.py): z1/<m> = z1/copy - 2 zb/<m> + zc/<m>, and z1/copy is the sum of (z_k - z_{k-1})^2
 meta (json string): models {label: [name, epoch]}, checkpoints {label: {path, bytes, sha256}}, sizes, H, frameskip, hw, device, gpu_name, torch,
   script_sha256, git_head, args, no_ahead5, max_abs_recon_difference_between_models, elapsed_s.
 

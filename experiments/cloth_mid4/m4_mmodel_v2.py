@@ -1,4 +1,4 @@
-"""cloth mid4 follow-up, Part 2, version 2: the row M with proprio_encoder(0) at every step (design results/lab/design/20261207_cloth_mid4_followup/design.md,
+"""cloth mid4 follow-up, Part 2, version 2: the row M with proprio_encoder(0) at every step (design docs/design/20261207_cloth_mid4_followup/design.md,
 5.1, 8, 14.3 (29cbf6f2); Lab 2026-12-07; Coder). torch.
 
 Version 1 (m4_mmodel.py, SHA256SUMS_m4_m 56556759, not changed) carried the predicted proprio channels into the next step (VWorldModel._rollout). Design 14.3

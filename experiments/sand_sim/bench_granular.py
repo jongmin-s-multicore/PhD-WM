@@ -3,7 +3,7 @@ thread0's FlexEnvWrapper("granular") (dino_wm env, PyFleX with by_granular, a GP
 reset, then PUSHES pushes of env.sample_deform_actions' kind (each push = env.step_multiple with one action, which also renders the frames the dataset keeps);
 the seconds of every push, the number of particles, and the sand pixels (hue 5-30, saturation > 120, value > 60 on the RGB frame) of the first and last frame.
 Output: <out>.json. usage (cwd thread0, `source repro/env.sh`, a GPU):
-  python $DINO_WORK/results/sand_sim/bench_granular.py --out $DINO_WORK/runs/sand_sim/bench_granular.json [--areas 2,5,8] [--pushes 4]
+  python $DINO_WORK/experiments/sand_sim/bench_granular.py --out $DINO_WORK/runs/sand_sim/bench_granular.json [--areas 2,5,8] [--pushes 4]
 """
 import argparse
 import json

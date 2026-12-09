@@ -18,7 +18,7 @@ and makes empty outputs. The passed run_pp_eval.sh runs in the same made-up tree
   8 report: the card check passes and pp_report.py / pp_videos.py get RUNS's folders; a row planned on another card -> the report is refused
   9 on this machine (CPU, the real token cache, dataset and PT-C weights): pp_check_eval.py vptc and pp_vptc_npz.py extract + vptc write the same rows, max_rel
     and passed (bit equal json values; nothing printed but the flag); the stand-in refuses an index it does not hold
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/pusht_planning_ptc/tests/test_pp_eval_v3.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I experiments/pusht_planning_ptc/tests/test_pp_eval_v3.py
 """
 import json
 import os
@@ -86,7 +86,7 @@ def check(name, cond, detail=""):
 
 def make_world():
     W = TD / "w"
-    code = W / "results" / "pusht_planning_ptc"
+    code = W / "experiments" / "pusht_planning_ptc"
     (code / "tests").mkdir(parents=True)
     for sums in ("SHA256SUMS_pp_eval", "SHA256SUMS_pp_train", "SHA256SUMS_pp_eval_v2", "SHA256SUMS_pp_eval_v3"):
         shutil.copy2(PP / sums, code / sums)

@@ -1,4 +1,4 @@
-"""F2c bench v2: pm_f2c.py bench, with the loss terms of the bench's last step added to the record (design results/lab/design/20261208_ptc_mechanism/design.md
+"""F2c bench v2: pm_f2c.py bench, with the loss terms of the bench's last step added to the record (design docs/design/20261208_ptc_mechanism/design.md
 37.2, 47; Designer 2026-12-08: the V-bench record keeps the loss value and whether it is finite; Coder). dino_wm env. pm_f2c.py is used unchanged.
 
 lc6p_train.bench's "finite" is torch.isfinite of the vector of the last step_fn call (the loss terms of C.LOG_KEYS and the grad norm). This module wraps
@@ -7,7 +7,7 @@ lc6p_train.step_fn after pm_f2c.setup() so that vector is kept, and adds to the 
   last_step_of: what the vector is
 No other step value is read during the bench (no extra synchronization), so the bench's step times are those of pm_f2c.py bench.
 usage (run_pm_outside_v2.sh; env as for pm_f2c.py):
-  PM_F2C_DEVICES=1,2 python results/ptc_mech/pm_f2c_v2.py bench --steps 500 --out <json>
+  PM_F2C_DEVICES=1,2 python experiments/ablations/ptc_mech/pm_f2c_v2.py bench --steps 500 --out <json>
 """
 import importlib.util
 import json

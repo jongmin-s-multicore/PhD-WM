@@ -9,7 +9,7 @@ CPU, small. No training run; no loss value is opened (the made-up runs' records 
     cuda_visible_devices aside) and fails on a loss key or a config key
   6 run_m4_c_seed.sh in a made-up DINO_WORK with a fake interpreter: seed 1 -> bench with --arm C, train --seed 1, V-seed passed, STAGE1_DONE in stage1_s1;
     two non-finite runs -> stage1_s2/status.json {"diverged": ["PTC_s2"]}, PTC_s2_try1; a config that fails V-seed stops the training at once; seed 0 refused
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/cloth_mid4/tests/test_m4_c_seed.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I experiments/cloth_mid4/tests/test_m4_c_seed.py
 """
 import json
 import os
@@ -82,7 +82,7 @@ def copy_listed(src, dst, sums):
 def main():
     try:
         p = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_m4_stage1", "SHA256SUMS_m4_c_seed"], cwd=CODE, capture_output=True, text=True)
-        q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "results" / "phdwm", capture_output=True, text=True)
+        q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "phdwm" / "core", capture_output=True, text=True)
         b = subprocess.run(["bash", "-n", str(CODE / "run_m4_c_seed.sh")], capture_output=True, text=True)
         sums = (CODE / "SHA256SUMS_m4_c_seed").read_text()
         check("1 passed files unchanged, bash -n, sums", p.returncode == 0 and q.returncode == 0 and b.returncode == 0
@@ -126,12 +126,12 @@ def main():
         MT.swap = sw
         ok = seen == {"batch": 8, "T": 13, "n": 500, "kind": "PT", "arm": "C"}
         env = dict(os.environ, CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="4")
-        src = subprocess.run(["bash", "-c", f'source "{ROOT}/thread0-clothsize/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
+        src = subprocess.run(["bash", "-c", f'source "{ROOT}/dino_wm/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
         env.update(dict(x.split("=", 1) for x in src.stdout.split("\0") if "=" in x))
         env.update(CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="4")
         r = subprocess.run([str(REAL_PY), "-I", str(CODE / "m4_train_v2.py"), "bench", "--kind", "PT", "--arm", "C", "--batch", "2", "--clip", "13",
                             "--steps", "2", "--workers", "0", "--device", "cpu", "--out", str(TD / "bench_real.json")], capture_output=True, text=True, env=env,
-                           cwd=ROOT / "thread0-clothsize", timeout=1800)
+                           cwd=ROOT / "dino_wm", timeout=1800)
         jb = json.load(open(TD / "bench_real.json")) if r.returncode == 0 else {}
         ok &= r.returncode == 0 and jb.get("arm") == "C" and jb.get("kind") == "PT" and jb.get("finite") is True
         check("3 bench gets the arm and kind; real 2-step CPU bench of arm C", bool(ok), r.stderr[-400:] if r.returncode else "")
@@ -184,16 +184,16 @@ def main():
         check("5 check200: runner stops after the record; comparison equal / loss differs / config differs", bool(ok), how)
 
         W = TD / "w"
-        code = W / "results" / "cloth_mid4"
+        code = W / "experiments" / "cloth_mid4"
         code.mkdir(parents=True)
         for s in ("SHA256SUMS_m4_stage1", "SHA256SUMS_m4_c_seed"):
             copy_listed(CODE, code, s)
-        lc = W / "results" / "phdwm"
+        lc = W / "phdwm" / "core"
         lc.mkdir(parents=True)
         for s in ("SHA256SUMS_stage0", "SHA256SUMS_stage1"):
-            copy_listed(ROOT / "results" / "phdwm", lc, s)
-        (W / "thread0-clothsize" / "repro").mkdir(parents=True)
-        (W / "thread0-clothsize" / "repro" / "env.sh").write_text("true\n")
+            copy_listed(ROOT / "phdwm" / "core", lc, s)
+        (W / "dino_wm" / "repro").mkdir(parents=True)
+        (W / "dino_wm" / "repro" / "env.sh").write_text("true\n")
         (W / "runs" / "cloth_mid4" / "stage1").mkdir(parents=True)
         (W / "runs" / "cloth_mid4" / "stage1" / "STAGE1_DONE").write_text("x\n")
         r0 = W / "train_runs" / "cloth_mid4" / "PTC_s0"

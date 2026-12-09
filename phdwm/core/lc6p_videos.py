@@ -1,8 +1,8 @@
 """LC6-patch cloth videos: GT | DINO-WM all9-lr | PT-A | PT-B | PT-C (LeHami's request for the user, 2026-12-03; Engineer's check list
-results/lab/shared/engineer/20261203_lc6p_videos.md V1-V6; Coder 2026-12-03). dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=)
+extra/lab/shared/engineer/20261203_lc6p_videos.md V1-V6; Coder 2026-12-03). dino_wm env, cwd dino_wm with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=)
 or a GPU (--device). Pictures only; no verdict uses them. The passed LC6-patch files and the LC-long video code are imported unchanged.
 
-Episodes: the LC videos' rule (results/lehami_cloth/videos/make_cloth_videos.py SETS and ROWS, imported unchanged): nine/ind (InD 1.0x), ln1/a010 (OoD 0.10x),
+Episodes: the LC videos' rule (extra/lehami_cloth/videos/make_cloth_videos.py SETS and ROWS, imported unchanged): nine/ind (InD 1.0x), ln1/a010 (OoD 0.10x),
   pr420/a420 (OoD 4.2x), rows 0 and 50 of each set (the six episodes of results/lehami_lclong/decoder_stage/videos_seed0).
 Panels, 224 px each, butted:
   GT        the real frames (eval_sets.h5 pixels at raw 5k, k = 0..12)
@@ -19,7 +19,7 @@ Checks written to videos.json: V3 the GT panel's cloth px = counts.npz px/<set> 
   stage0/dino_c4.npz roll_mean/all9lr_s1_e30/<set>) and the number of steps whose drawn cloth px differs from the stored px/roll (px/roll_shared for DINO-WM), with
   the device of this run (the stored files were made on the training card).
 Outputs (never overwritten: an existing videos.json stops the run): <out>/*.mp4, half_speed/*.mp4, grid.mp4, videos.json, README.md.
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/phdwm/lc6p_videos.py [--out results/phdwm/videos_seed0]
+usage (cwd dino_wm, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/phdwm/core/lc6p_videos.py [--out phdwm/core/videos_seed0]
        [--threads 6] [--device cpu]
 """
 import argparse
@@ -34,7 +34,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "results" / "lehami_cloth" / "videos"))
+sys.path.insert(0, str(ROOT / "extra" / "lehami_cloth" / "videos"))
 import lc6p_eval as EV  # noqa: E402  (lc6p_train, lc6p_models, lc6p_common, lc_eval)
 import make_cloth_videos as MC  # noqa: E402  (SETS, ROWS, FPS, HOLD, cloth_px; make_videos, lc_common)
 
@@ -101,7 +101,7 @@ class DinoArm:
     def __init__(self, dev):
         import hydra
         P.dino_env()
-        sys.path.insert(0, str(ROOT / "results" / "lehami_lcfs"))
+        sys.path.insert(0, str(ROOT / "extra" / "lehami_lcfs"))
         from cloth_size_eval import load_model
         from datasets.acwm_phys_dset import ACWMPhysDataset
         import lcfs_dino_eval as LF

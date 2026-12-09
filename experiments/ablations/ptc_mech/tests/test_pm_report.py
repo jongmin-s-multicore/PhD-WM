@@ -1,4 +1,4 @@
-"""Test of the PT-C mechanism report, marks part (pm_report.py; design results/lab/design/20261208_ptc_mechanism/design.md 4.1, 13.4, 14.3, 16.1; Coder
+"""Test of the PT-C mechanism report, marks part (pm_report.py; design docs/design/20261208_ptc_mechanism/design.md 4.1, 13.4, 14.3, 16.1; Coder
 2026-12-08). CPU. No value of a new run exists or is read: made-up new-row files are copies of the stored C, M and B evaluation files (whose values are already
 known), in a temporary runs folder (run_test_clean.py, disk).
   1 the passed files used are unchanged (cloth_mid4 SHA256SUMS_m4_stage2, SHA256SUMS_m4_f); SHA256SUMS_pm_report holds the new files
@@ -12,7 +12,7 @@ known), in a temporary runs folder (run_test_clean.py, disk).
     - F2b not read (V-card); T1q1 not read (학습 발산); E4 not read (파일 없음); T1q8 and T1p8 not read (파일 없음)
     - the references' seed values: B uses seeds 1, 2, 3; C and M seeds 0-2
   4 the report is never overwritten; tables.md lists every row
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_report.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_report.py
 """
 import json
 import os
@@ -34,7 +34,7 @@ TD = Path(tempfile.mkdtemp(prefix="pm_report_", dir=base))
 FAILS, N = [], [0]
 ENV = dict(os.environ, CUDA_VISIBLE_DEVICES="", DINO_WORK=str(ROOT), OMP_NUM_THREADS="4")
 sys.path.insert(0, str(PM))
-sys.path.insert(0, str(ROOT / "results/cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments/cloth_mid4"))
 
 
 def check(name, ok, info=""):
@@ -45,7 +45,7 @@ def check(name, ok, info=""):
 
 
 def t1():
-    for d, files in ((ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage2", "SHA256SUMS_m4_f"]), (PM, ["SHA256SUMS_pm_report"])):
+    for d, files in ((ROOT / "experiments/cloth_mid4", ["SHA256SUMS_m4_stage2", "SHA256SUMS_m4_f"]), (PM, ["SHA256SUMS_pm_report"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_report") if l.strip()}

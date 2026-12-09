@@ -5,7 +5,7 @@ V-ptc: on training clips (pp_train.Items "ptc", drawn with default_rng(0)), the 
   the planning path (pp_plan.Models.rollout_from with the clip's cached tokens and proprio embeddings of frames 0-3 and the clip's actions of steps 3..9), before the
   turn back to token values. Passed when the largest relative difference ||plan - loss|| / ||loss|| over clips and steps is <= 1e-4. The weights are a trained
   run's (or seed-0 initial weights with --init, for the code test).
-usage: python results/pusht_planning_ptc/pp_check_eval.py vptc --out runs/pusht_planning_ptc/checks/v_ptc.json [--run train_runs/pusht_planning_ptc/PTC_s0]
+usage: python experiments/pusht_planning_ptc/pp_check_eval.py vptc --out runs/pusht_planning_ptc/checks/v_ptc.json [--run train_runs/pusht_planning_ptc/PTC_s0]
        [--device cuda] [--clips 8]
 """
 import argparse

@@ -11,8 +11,8 @@
   7 pack: the upload folder holds the five checkpoints, config, log, inputs, the row's records under runs/, env.txt, SHA256SUMS; no DINO_WORK path in the text
   8 run_pm_outside.sh with a fake python for the row modules: E3 end to end (OUT_DONE, the upload folder); F2c with a bench not finite at 1,2 -> devices 1,2,3;
     LG r 16 over 48 h -> r 4; T1q8 m 8 over -> m 4 and m.json; a failing early check stops the training; a non-finite loss -> OUT_DIVERGED and status.json
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_mech/tests/test_pm_outside.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ablations/ptc_mech/tests/test_pm_outside.py
 """
 import hashlib
 import json
@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_outside_", dir=base))
 FAILS, N = [], [0]
@@ -141,7 +141,7 @@ def fake_root(name):
     (w / "results").mkdir(parents=True)
     for r in ("ptc_mech", "cloth_mid4", "phdwm", "lehami_diss", "ptc_split"):
         os.symlink(ROOT / "results" / r, w / "results" / r)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     return w
 
 

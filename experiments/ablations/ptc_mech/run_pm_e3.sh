@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# PT-C mechanism, row E3 seed S (PT-C without p, trained as C; design results/lab/design/20261208_ptc_mechanism/design.md 3.2, 5.2, 6.1, 7, 786b0fe2;
+# PT-C mechanism, row E3 seed S (PT-C without p, trained as C; design docs/design/20261208_ptc_mechanism/design.md 3.2, 5.2, 6.1, 7, 786b0fe2;
 # Lab and Designer 2026-12-08; Coder). Uses the mid4 inputs of cloth mid4 stage 1 (runs/cloth_mid4/stage1/STAGE1_DONE) as C did.
 # Run by Hardware in tmux on GPU 0 (an RTX 3090 Ti, C seed 0's card, design 6.1; another card stops the script):
-#   tmux new -d -s pm-e3-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/ptc_mech/run_pm_e3.sh 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e3_s0/train.log'
+#   tmux new -d -s pm-e3-s0 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_e3.sh 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/e3_s0/train.log'
 # Steps (each is skipped when its output exists, so the script can be started again):
 #   0 sha256 of the code (SHA256SUMS_pm_train1, cloth_mid4's SHA256SUMS_m4_stage1, ptc_split's rs_models.py (SHA256SUMS), phdwm's SHA256SUMS_stage1 / stage0); the card
 #   1 pm_e3.py info (parameter counts; the shared tensors of E3 and C equal for the seed) and vnop (V-nop) on the CPU   -> info.json, v_nop.json
@@ -16,7 +16,7 @@ set -u
 SEED=${1:?seed (0, 1, ...)}
 case "$SEED" in ''|*[!0-9]*) echo "seed must be a number" >&2; exit 1 ;; esac
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 OUT=$W/runs/ptc_mech/e3_s$SEED
 RUN=$W/train_runs/ptc_mech/E3_s$SEED
 PY=${PM_PY:-python}
@@ -26,15 +26,15 @@ fail() { echo "[$(date -u +%FT%TZ)] FAILED: $1"; echo "$1" > "$OUT/E3_FAILED"; e
 log() { echo "[$(date -u +%FT%TZ)] [E3 s$SEED] $*"; }
 [ -e "$OUT/E3_DONE" ] && { log "done already"; exit 0; }
 [ -e "$OUT/E3_DIVERGED" ] && { log "diverged (design 5.2: counts as a failed gate)"; exit 2; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_train1 >/dev/null) || fail "0 sha256"
-(cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
-(cd "$W/results/ptc_split" && grep ' rs_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 rs_models.py sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
+(cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
+(cd "$W/experiments/ablations/ptc_split" && grep ' rs_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 rs_models.py sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 [ -e "$W/runs/cloth_mid4/stage1/STAGE1_DONE" ] || fail "0 the mid4 inputs (runs/cloth_mid4/stage1/STAGE1_DONE) are not there"
 [ -e "$W/train_runs/cloth_mid4/PTC_s$SEED/config.json" ] || fail "0 no train_runs/cloth_mid4/PTC_s$SEED/config.json (V-one-change's reference)"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")

@@ -6,8 +6,8 @@
   3 the whole small pipeline (prep of v1, fit of v2; one fit episode per size, two per read set): the four outputs; probe.json pca.{q,p} has converged,
     passes, min_cos, max_ritz_change, rows; "excluded" has fit_rows, fit_rows_excluded_px, tau_frames_excluded_px; q4.json tau_frames_excluded_px; the row
     files rows_q.npy and rows_p.npy have fit_rows - fit_rows_excluded_px rows; code_sha256 has both files
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_pview_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_pview_v2.py
 """
 import json
 import os
@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_pview_v2_", dir=base))
 OUTD, STORE = TD / "out", TD / "store"

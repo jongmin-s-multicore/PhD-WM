@@ -1,4 +1,4 @@
-"""Test of row LG (pm_lg.py, run_pm_lg.sh; design results/lab/design/20261208_ptc_mechanism/design.md 34, 35; Coder 2026-12-08). CPU, small (batch 2, 2 steps,
+"""Test of row LG (pm_lg.py, run_pm_lg.sh; design docs/design/20261208_ptc_mechanism/design.md 34, 35; Coder 2026-12-08). CPU, small (batch 2, 2 steps,
 no DataLoader workers, four torch threads); the real mid4 cache. Outputs go to a temporary folder. No result value is read.
   1 the passed files used are unchanged (SHA256SUMS_pm_f2; lehami_diss dh_models.py; cloth_mid4 SHA256SUMS_m4_stage1; phdwm stage0 / stage1);
     SHA256SUMS_pm_lg holds the new files; bash -n run_pm_lg.sh
@@ -12,8 +12,8 @@ no DataLoader workers, four torch threads); the real mid4 cache. Outputs go to a
   8 run_pm_lg.sh with a fake python for bench, train, vspd and vpair: r 16 over 48 h and r 4 within -> r.json r 4, V-pair during training, V-spd x 5, LG_DONE;
     all over 48 h -> r.json skipped, LG_SKIPPED, nothing trained; V-pair fails -> training stopped, LG_VPAIR_FAILED; non-finite -> status.json, LG_DIVERGED;
     another card stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_mech/tests/test_pm_lg.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ablations/ptc_mech/tests/test_pm_lg.py
 """
 import json
 import os
@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_lg_", dir=base))
 FAILS, N = [], [0]
@@ -60,12 +60,12 @@ def load(p):
 
 
 def t1():
-    for d, files in ((PM, ["SHA256SUMS_pm_f2", "SHA256SUMS_pm_lg"]), (ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1"]),
-                     (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"])):
+    for d, files in ((PM, ["SHA256SUMS_pm_f2", "SHA256SUMS_pm_lg"]), (ROOT / "experiments/cloth_mid4", ["SHA256SUMS_m4_stage1"]),
+                     (ROOT / "phdwm/core", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
-    line = [l for l in open(ROOT / "results/lehami_diss/SHA256SUMS") if l.strip().endswith(" dh_models.py")]
-    p = subprocess.run(["sha256sum", "-c", "-"], cwd=ROOT / "results/lehami_diss", input="".join(line), capture_output=True, text=True)
+    line = [l for l in open(ROOT / "extra/lehami_diss/SHA256SUMS") if l.strip().endswith(" dh_models.py")]
+    p = subprocess.run(["sha256sum", "-c", "-"], cwd=ROOT / "extra/lehami_diss", input="".join(line), capture_output=True, text=True)
     check("1 dh_models.py unchanged", len(line) == 1 and p.returncode == 0)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_lg") if l.strip()}
     check("1 SHA256SUMS_pm_lg files", names == {"pm_lg.py", "run_pm_lg.sh", "tests/test_pm_lg.py", "README_pm_lg.md"}, names)
@@ -180,7 +180,7 @@ def space(name):
         (w / sub).mkdir(parents=True, exist_ok=True)
     for r in ("ptc_mech", "cloth_mid4", "phdwm", "lehami_diss"):
         os.symlink(ROOT / "results" / r, w / "results" / r)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     (w / "runs/cloth_mid4/stage1/STAGE1_DONE").write_text("x\n")
     for c in ("info", "v_reduce", "v_el"):
         (w / "runs/ptc_mech/lg" / f"{c}.json").write_text(json.dumps({"passed": True}))

@@ -3,7 +3,7 @@ imported and run with one change: the slim of the outside E5 ("E5", "out") is th
 Engineer used for 20.3's strict load and initref), not runs/ptc_mech/e5_mm/cloth_sim_slim_h4.pt (that folder exists only when the memmap E5 ran here; it did not).
 PM_TF_E5_OUT_SLIM overrides the path. Before any command uses the outside E5, the slim must exist and its sha256 must be SLIM_SHA256; otherwise the command stops.
 Every other row-version, command, argument and output is version 1's.
-usage (cwd thread0-clothsize, env sourced): python results/ptc_mech/pm_tf_eval_v2.py {build|eval|collect|choice} ... (as pm_tf_eval.py)
+usage (cwd dino_wm, env sourced): python experiments/ablations/ptc_mech/pm_tf_eval_v2.py {build|eval|collect|choice} ... (as pm_tf_eval.py)
 """
 import hashlib
 import os

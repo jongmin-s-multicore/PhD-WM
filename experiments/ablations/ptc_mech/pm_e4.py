@@ -1,6 +1,6 @@
 """PT-C mechanism, row E4: DINO-WM's predictor with a 3 x 3 local convolution in place of attention, trained with B's trainer and command (design
-results/lab/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7 V-conv, 9e5a33c5; Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests),
-cwd thread0-clothsize with repro/env.sh sourced.
+docs/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7 V-conv, 9e5a33c5; Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests),
+cwd dino_wm with repro/env.sh sourced.
 
 The network is the October conv predictor (thread0-predfno/models/pred_variants.py, OperatorPredictor with op "conv"; copied byte for byte here as
 predfno_pred_variants.py, sha256 dafeb3d5): the ViT's block layout (pre-LayerNorm residual blocks, depth 6, MLP 2048, dropout 0.1, final LayerNorm, absolute
@@ -19,13 +19,13 @@ Commands:
   params   parameter counts of E4 and B (predictor, action and proprio encoders) and one CPU forward pass of E4
   vconv    V-conv (CPU): one LocalConv layer's output at a token does not change when a token outside its 3 x 3 neighbourhood changes, and does change for a
            neighbour; the receptive field of the whole predictor (tokens whose input reaches one output token, from autograd); block count
-  train    --cmd <cmd.json> [--disk_tokens <folder>]: predictor_multi.main with the command (results/ptc_mech on sys.path for the hydra target)
-usage (cwd thread0-clothsize, env sourced):
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e4.py slim --out runs/ptc_mech/e4_train
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e4.py cmd --out runs/ptc_mech/e4_train
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e4.py params --slim runs/ptc_mech/e4_train/cloth_sim_slim_conv.pt --out runs/ptc_mech/e4_train/params.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e4.py vconv --out runs/ptc_mech/e4_train/v_conv.json
-  python results/ptc_mech/pm_e4.py train --cmd runs/ptc_mech/e4_train/cmd.json --disk_tokens runs/ptc_mech/e4_train/tokens
+  train    --cmd <cmd.json> [--disk_tokens <folder>]: predictor_multi.main with the command (experiments/ablations/ptc_mech on sys.path for the hydra target)
+usage (cwd dino_wm, env sourced):
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e4.py slim --out runs/ptc_mech/e4_train
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e4.py cmd --out runs/ptc_mech/e4_train
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e4.py params --slim runs/ptc_mech/e4_train/cloth_sim_slim_conv.pt --out runs/ptc_mech/e4_train/params.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e4.py vconv --out runs/ptc_mech/e4_train/v_conv.json
+  python experiments/ablations/ptc_mech/pm_e4.py train --cmd runs/ptc_mech/e4_train/cmd.json --disk_tokens runs/ptc_mech/e4_train/tokens
 """
 import argparse
 import importlib.util
@@ -39,7 +39,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid2"))
+sys.path.insert(0, str(ROOT / "extra" / "cloth_mid2"))
 import m2_checks as MC  # noqa: E402  (passed; its command helpers only)
 
 B_LOG = Path(os.environ.get("PM_B_LOG") or ROOT / "runs/lab/cloth_mid4_seeds03/train.log")
@@ -56,12 +56,12 @@ def utc():
 
 
 def pred_variants():
-    """the October module, loaded from the byte copy (its 'from models.vit import FeedForward' resolves to thread0-clothsize's models)"""
+    """the October module, loaded from the byte copy (its 'from models.vit import FeedForward' resolves to dino_wm's models)"""
     if "predfno_pred_variants" in sys.modules:
         return sys.modules["predfno_pred_variants"]
     if MC.sha256(PV_FILE) != PV_SHA:
         raise SystemExit(f"{PV_FILE}: sha256 differs from the October file's")
-    repo = str(ROOT / "thread0-clothsize")
+    repo = str(ROOT / "dino_wm")
     if repo not in sys.path:
         sys.path.insert(0, repo)
     spec = importlib.util.spec_from_file_location("predfno_pred_variants", PV_FILE)
@@ -166,7 +166,7 @@ def build_cpu(cfg, A):
     """predictor_multi.py build() on the CPU (the same hydra calls); models/vit.py's mask '.to("cuda")' kept on the CPU for B's ViT"""
     import hydra
     import torch
-    for p in (str(ROOT / "thread0-clothsize"), str(ROOT / "thread0-clothsize" / "repro" / "colab"), str(HERE)):
+    for p in (str(ROOT / "dino_wm"), str(ROOT / "dino_wm" / "repro" / "colab"), str(HERE)):
         if p not in sys.path:
             sys.path.insert(0, p)
     real_to = torch.Tensor.to
@@ -257,7 +257,7 @@ def cmd_train(a):
         raise SystemExit(f"{a.cmd}: the command check did not pass")
     argv = cmd["argv"]
     sys.path.insert(0, os.getcwd())
-    sys.path.insert(0, str(ROOT / "thread0-clothsize" / "repro" / "colab"))
+    sys.path.insert(0, str(ROOT / "dino_wm" / "repro" / "colab"))
     sys.path.insert(0, str(HERE))                                  # hydra resolves pm_e4.conv_predictor
     import predictor_multi as PM
     if a.disk_tokens:

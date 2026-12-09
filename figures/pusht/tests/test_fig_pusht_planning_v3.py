@@ -7,7 +7,7 @@ next to the script: the script is imported and drawn into a temporary folder.
   4 drawing again gives the stored version 3 PNG byte for byte; the stored json lists the same png sha256
   5 against version 2's PNG: the plot area of (a) (bars, counts, Delta marks) and the lower 60 % of (b) are bit-equal (only the legends and the axis label changed)
   6 version 2 and version 1 files are untouched (SHA256SUMS_fig_pusht, SHA256SUMS_fig_pusht_v2)
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B results/pusht_planning_ptc/paper_fig/tests/test_fig_pusht_planning_v3.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B figures/pusht/tests/test_fig_pusht_planning_v3.py
 """
 import hashlib
 import importlib.util

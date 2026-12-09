@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-# the generator's camera and table (results/water_sim/gen_v5/water_env.py; the test compares them)
+# the generator's camera and table (experiments/water_sim/gen_v5/water_env.py; the test compares them)
 IMG, TABLE_H = 512, 1.2
 CAM_POS, CAM_FOV = np.array([-0.5, 1.5 + TABLE_H, 5.0]), math.pi / 4
 LOW = TABLE_H - 0.05

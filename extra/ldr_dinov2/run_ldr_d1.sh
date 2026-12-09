@@ -1,9 +1,9 @@
 #!/bin/bash
-# LDR on frozen DINOv2, PhyWorld row D1 on host1's RTX 3060 (after Push Sand and L0; design results/lab/design/20261208_ldr_dinov2/design.md 3.2, 3.5, 8,
+# LDR on frozen DINOv2, PhyWorld row D1 on host1's RTX 3060 (after Push Sand and L0; design docs/design/20261208_ldr_dinov2/design.md 3.2, 3.5, 8,
 # 9, 15.4, 15.5; Lab 2026-12-08; Coder 2026-12-08). PW-patch's trainer (passed, unchanged) through ldr_d1.py; host1 has the PhyWorld h5 and no token file,
 # so the tokens are made from the frames during training (--tokens on-the-fly, design 8) unless LDR_D1_TOKENS=stored. Run by Hardware in tmux:
 #   tmux new -d -s ldr-d1 'PW_ROOT=.. LH_ROOT=.. PW_DATA=.. PW_STORE=.. PW_RUNS=.. PW_TRAIN_RUNS=.. PW_PY=.. CUDA_VISIBLE_DEVICES=0 \
-#     bash <code root>/results/ldr_dinov2/run_ldr_d1.sh 2 2>&1 | tee -a <log>'
+#     bash <code root>/extra/ldr_dinov2/run_ldr_d1.sh 2 2>&1 | tee -a <log>'
 # Argument: the seed (2, as D2). Paths: PW-patch's (pw_common), PW_PY; LDR_RUNS (default PW_ROOT/runs/ldr/pw).
 # Steps (a step whose output exists is skipped; a failed check writes LDR_RUNS/STOP_<what> and stops, exit 3):
 #   0 sha256: pw_patch SHA256SUMS_stage0, _stage0_v2, _stage1_v2, _stage1_v3, _stage3_v3; ldr_dinov2 SHA256SUMS_ldr_d2 and SHA256SUMS_ldr_d1

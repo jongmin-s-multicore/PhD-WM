@@ -6,7 +6,7 @@ writes a small file where the real trainer would write. Outputs in a temporary f
   3 seed 1: only the seed values and the run folders differ from seed 0; markers <ROW>_<WHAT>_s1_*; every file of a finished seed 0 stays unchanged
   4 a failing trainer at seed 1 writes <ROW>_<WHAT>_s1_FAILED only; SS_SEED=2 works and the argument wins over SS_SEED; prep and dec ignore the seed
   5 bad seeds (-1, 01, a, "0,1") exit 2 before anything is run
-usage: python3 results/lab/shared/coder/run_test_clean.py -- python3 results/sand_sim/tests/test_run_sand_train_v2.py
+usage: python3 extra/lab/shared/coder/run_test_clean.py -- python3 experiments/sand_sim/tests/test_run_sand_train_v2.py
 """
 import hashlib
 import os
@@ -47,8 +47,8 @@ def check(name, ok, info=""):
 
 def make_root(name, prepared=True):
     r = TD / name
-    (r / "thread0-clothsize").mkdir(parents=True)
-    sd = r / "results" / "sand_sim"
+    (r / "dino_wm").mkdir(parents=True)
+    sd = r / "experiments" / "sand_sim"
     sd.mkdir(parents=True)
     for f in ("sand_prep.py", "sand_train.py"):
         (sd / f).write_text("# placeholder\n")
@@ -67,7 +67,7 @@ def run(r, script, args, tag="log", **extra):
     log.write_text("")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("SS_", "SAND_"))}
     env.update(SS_ROOT=str(r), SAND_STORE=str(r / "store"), SS_PY=str(r / "fake_python"), SS_SKIP_ENV="1", FAKE_LOG=str(log), **extra)
-    p = subprocess.run(["bash", str(SS / script), *args], capture_output=True, text=True, env=env, cwd=r / "thread0-clothsize")
+    p = subprocess.run(["bash", str(SS / script), *args], capture_output=True, text=True, env=env, cwd=r / "dino_wm")
     return p, log.read_text().splitlines()
 
 

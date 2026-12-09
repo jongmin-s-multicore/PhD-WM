@@ -1,8 +1,8 @@
 """One-step cloth videos: GT | DINO-WM all9-lr | PT-C, the one step of size-as-dynamics (sd_run.py) drawn, with a change row below (LeHami's
 request for the user, 2026-12-05: "영상으로 보내줘. 예측 자체의 품질을 다시 확인하고 싶어."; panels cut to DINO-WM and PT-C the same day by
 LeHami after the user: PT-A, PT-B left out; Coder 2026-12-05). Pictures only; no verdict uses them.
-dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). The passed files (results/phdwm/lc6p_videos.py, lc6p_eval.py,
-lc6p_vread.py, results/size_dynamics/sd_run.py, sd_core.py, the LC video code) are imported unchanged.
+dino_wm env, cwd dino_wm with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). The passed files (phdwm/core/lc6p_videos.py, lc6p_eval.py,
+lc6p_vread.py, extra/size_dynamics/sd_run.py, sd_core.py, the LC video code) are imported unchanged.
 
 Models (lc6p_videos' classes, checkpoints sha256 checked as there): DINO-WM all9-lr seed 1 e30; LC6-patch PT-C seed 0 e30 (step 61170).
 Frames k = 0..3 are real: PT the stored evaluation tokens (lc6p_evaltok, float16), DINO-WM its encode_obs of the real frames (as lc6p_videos).
@@ -24,8 +24,8 @@ Checks (videos.json, README):
   V3    the GT panel's cloth px = counts.npz; V5 the sha256 of every checkpoint, decoder and sd file;
         px_one_steps_differ: steps whose drawn one-step cloth px differs from the stored evaluation's (PT px/one/<set>, DINO-WM px/one_shared/all9lr_s1_e30/<set>).
 Outputs (never overwritten: an existing videos.json stops the run): <out>/*.mp4, half_speed/, grid.mp4, videos.json, README.md.
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/size_dynamics/videos_onestep/onestep_videos.py
-       [--out results/size_dynamics/videos_onestep/videos] [--threads 6]
+usage (cwd dino_wm, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/extra/size_dynamics/videos_onestep/onestep_videos.py
+       [--out extra/size_dynamics/videos_onestep/videos] [--threads 6]
 """
 import argparse
 import json
@@ -39,7 +39,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[2])
 sys.path.insert(0, str(HERE.parent))
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
 import lc6p_videos as LV  # noqa: E402  (lc6p_eval, make_cloth_videos, make_videos)
 import sd_core as S  # noqa: E402
 import sd_run as SR  # noqa: E402

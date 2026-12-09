@@ -3,9 +3,9 @@
 # the V-bench uses pm_f2c_v2.py bench (the last step's loss terms recorded) and pm_outside_v2.py f2cdev writes devices.json with "attempts" (Analyst) and the
 # V-bench record f2c_vbench.json (design 47, Designer), both 2026-12-08). The rest is run_pm_outside.sh unchanged.
 # One row of design 44.2 on a card outside this machine: F2c, LG, T1q8, T1p8 (seed 0), E3, E6 (seed 1) (design
-# results/lab/design/20261208_ptc_mechanism/design.md 20, 44, 45; ptc_cloth/OUTSIDE_RUNS_v2.md; Lab and Designer 2026-12-08; Coder). One card. Run from anywhere:
+# docs/design/20261208_ptc_mechanism/design.md 20, 44, 45; ptc_cloth/OUTSIDE_RUNS_v2.md; Lab and Designer 2026-12-08; Coder). One card. Run from anywhere:
 #   DINO_WORK=<work folder> DATASET_DIR=<folder holding cloth_sim/> PM_PY=<python> RUN_ID=<your id> CUDA_VISIBLE_DEVICES=0 \
-#     bash $DINO_WORK/results/ptc_mech/run_pm_outside_v2.sh <ROW> [<F2c devices: 1,2 or 1,2,3>] 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/outside_<ROW>.log
+#     bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_outside_v2.sh <ROW> [<F2c devices: 1,2 or 1,2,3>] 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/outside_<ROW>.log
 # One row at a time, in the order F2c, LG, T1q8, T1p8, E3, E6 (44.2; T1p8 needs T1q8's m.json). F2c's devices come from the F2b diagnosis (design 38; Lab writes
 # them in the issue); the default is 1,2.
 # Steps (each skipped when its output exists):
@@ -28,7 +28,7 @@ W=${DINO_WORK:?set DINO_WORK}
 D=${DATASET_DIR:?set DATASET_DIR (the folder that holds cloth_sim/)}
 ID=${RUN_ID:?set RUN_ID (letters, digits, - or _; no e-mail address)}
 case "$ID" in *[!A-Za-z0-9_-]*|'') echo "RUN_ID: letters, digits, - or _ only" >&2; exit 1 ;; esac
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 REFS=${PM_OUT_REFS:-$W/outside_refs}
 LOW=$(echo "$ROW" | tr 'A-Z' 'a-z')
 OUT=$W/runs/ptc_mech/${LOW}_s$SEED
@@ -43,15 +43,15 @@ log() { echo "[$(date -u +%FT%TZ)] [$ROW s$SEED outside] $*"; }
 [ -e "$OUT/OUT_DONE" ] && { log "done already (the upload folder is under $W/upload/runs)"; exit 0; }
 [ -e "$OUT/OUT_DIVERGED" ] && { log "diverged (counts as a failed gate; the upload folder is under $W/upload/runs)"; exit 2; }
 [ -e "$OUT/OUT_SKIPPED" ] && { log "skipped (see $OUT); tell us in the issue"; exit 3; }
-cd "$W/thread0-clothsize" || fail "0 no $W/thread0-clothsize (OUTSIDE_RUNS_v2.md, setup)"
+cd "$W/dino_wm" || fail "0 no $W/dino_wm (OUTSIDE_RUNS_v2.md, setup)"
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-8}
 case "$ROW" in F2c) SUMS="SHA256SUMS_pm_f2c SHA256SUMS_pm_f2" ;; LG) SUMS="SHA256SUMS_pm_lg SHA256SUMS_pm_f2" ;; T1*) SUMS="SHA256SUMS_pm_t1 SHA256SUMS_pm_f2" ;;
   E3) SUMS="SHA256SUMS_pm_train1" ;; E6) SUMS="SHA256SUMS_pm_e6" ;; esac
-(cd "$HERE" && sha256sum -c SHA256SUMS_pm_outside SHA256SUMS_pm_outside_v2 $SUMS >/dev/null) || fail "0 sha256 of results/ptc_mech (copy the files unchanged)"
-(cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 sha256 of results/cloth_mid4"
-[ "$ROW" = E6 ] && { (cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_m SHA256SUMS_m4_m_v2 >/dev/null) || fail "0 sha256 of results/cloth_mid4 (M)"; }
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 >/dev/null) || fail "0 sha256 of results/phdwm"
-(cd "$W/results/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 sha256 of dh_models.py"
+(cd "$HERE" && sha256sum -c SHA256SUMS_pm_outside SHA256SUMS_pm_outside_v2 $SUMS >/dev/null) || fail "0 sha256 of experiments/ablations/ptc_mech (copy the files unchanged)"
+(cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 sha256 of experiments/cloth_mid4"
+[ "$ROW" = E6 ] && { (cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_m SHA256SUMS_m4_m_v2 >/dev/null) || fail "0 sha256 of experiments/cloth_mid4 (M)"; }
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 >/dev/null) || fail "0 sha256 of phdwm/core"
+(cd "$W/extra/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 sha256 of dh_models.py"
 [ -e "$REFS/inputs.json" ] || fail "0 no $REFS/inputs.json (copy ptc_cloth/work/outside_refs to \$DINO_WORK/outside_refs)"
 for s in a060_train a080_train a125_train a160_train ind_train; do
   [ -e "$D/cloth_sim/$s/metadata.pt" ] || fail "0 no $D/cloth_sim/$s/metadata.pt (download the dataset hanbin5/cloth-sim into $D/cloth_sim)"

@@ -7,8 +7,8 @@ temporary folder (made-up sand statistics of zeros and ones; a made-up PT-C run 
   4 vrepro (two episodes): vrepro.json with r_here, r_stored (12 each), abs_diff, passed
   5 run_po_sand_eval.sh with a fake python for po_sand_eval.py: V-repro passed -> DINOWM and the five PT-C checkpoints, SAND_EVAL_DONE; V-repro not passed ->
     STOP_vrepro, nothing evaluated; no TRAIN_DONE -> STOP_train after DINOWM
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_other/tests/test_po_sand_eval.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ptc_other/tests/test_po_sand_eval.py
 """
 import json
 import os
@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="po_sand_eval_", dir=base))
 STORE, RUNS = TD / "store", TD / "runs"

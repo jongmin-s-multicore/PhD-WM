@@ -13,7 +13,7 @@ inside the code and print flags.
     without the seed-1 files the panels fall back to seed 0
   6 run_m4_f_eval.sh with a fake interpreter: eval refused on a card other than the RTX 3090 Ti; C1 -> m4_eval.py on PTC_s1 into PTC_s1_e26..30.npz, M0 ->
     m4_meval.py on M_s0 into M_s0_e26..30.npz; a diverged M1 skipped; a run without TRAIN_DONE refused; report and videos commands
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/cloth_mid4/tests/test_m4_f.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I experiments/cloth_mid4/tests/test_m4_f.py
 """
 import json
 import os
@@ -62,14 +62,14 @@ def check(name, cond, detail=""):
 
 
 def env_sourced():
-    src = subprocess.run(["bash", "-c", f'source "{ROOT}/thread0-clothsize/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
+    src = subprocess.run(["bash", "-c", f'source "{ROOT}/dino_wm/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
     e = dict(x.split("=", 1) for x in src.stdout.split("\0") if "=" in x)
     e.update(CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="6")
     return e
 
 
 def py(args, env, timeout=3600):
-    return subprocess.run([str(REAL_PY), "-I"] + [str(x) for x in args], capture_output=True, text=True, env=env, cwd=ROOT / "thread0-clothsize", timeout=timeout)
+    return subprocess.run([str(REAL_PY), "-I"] + [str(x) for x in args], capture_output=True, text=True, env=env, cwd=ROOT / "dino_wm", timeout=timeout)
 
 
 MAKE_M = r'''
@@ -261,7 +261,7 @@ def main():
         check("5 videos: panels, seeds, names _Bs2_MCs1, json paths exist, fallback to seed 0", bool(ok), rv.stderr[-600:] if rv.returncode else "")
 
         W_ = TD / "w"
-        code = W_ / "results" / "cloth_mid4"
+        code = W_ / "experiments" / "cloth_mid4"
         code.mkdir(parents=True)
         for s in ("SHA256SUMS_m4_f", "SHA256SUMS_m4_m_v2", "SHA256SUMS_m4_m", "SHA256SUMS_m4_stage2", "SHA256SUMS_m4_stage1"):
             shutil.copy2(CODE / s, code / s)
@@ -271,8 +271,8 @@ def main():
                 shutil.copy2(CODE / f, code / f)
         for d in ("phdwm", "video_tools", "size_dynamics"):
             os.symlink(ROOT / "results" / d, W_ / "results" / d)
-        (W_ / "thread0-clothsize" / "repro").mkdir(parents=True)
-        (W_ / "thread0-clothsize" / "repro" / "env.sh").write_text("true\n")
+        (W_ / "dino_wm" / "repro").mkdir(parents=True)
+        (W_ / "dino_wm" / "repro" / "env.sh").write_text("true\n")
         tw = W_ / "train_runs" / "cloth_mid4"
         for name in ("PTC_s1", "M_s0", "M_s1", "M_s2"):
             (tw / name).mkdir(parents=True)

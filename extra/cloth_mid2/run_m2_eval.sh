@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# cloth mid2: merge of B-mid2, the evaluations, the report and the videos (design results/lab/design/20261207_cloth_mid4_followup/design.md 17.2-17.7, 18.3,
+# cloth mid2: merge of B-mid2, the evaluations, the report and the videos (design docs/design/20261207_cloth_mid4_followup/design.md 17.2-17.7, 18.3,
 # 1c9ccd2f; Lab 2026-12-07; Coder). Run by Hardware in tmux after the trainings (runs/cloth_mid2/stage1/STAGE1_DONE, runs/cloth_mid2/b_train/BTRAIN_DONE):
 #   merge   (CPU) ckpt_tools.py merge (unchanged) of out/train_cloth_sim_h1f5_mid2_s0_ep{14,15}.pt into train_runs/outputs/train_cloth_sim_h1f5_mid2_s0 (the own
 #           decoder from the base model, as for mid4), then m2_dino_eval.py merge_check -> runs/cloth_mid2/eval/merge_check_b2.json
 #   eval    (GPU, RTX 3090 Ti only, 17.6) C-mid2 steps 53,014 .. 61,170 with the passed m4_eval.py and the mid2 environment -> runs/cloth_mid2/eval/PTC_s0_e26..30.npz;
 #           B-mid2 with m2_dino_eval.py eval -> runs/cloth_mid2/eval/dino_mid2.npz / .json. A diverged C-mid2 (stage1/status.json) is not evaluated.
-#     tmux new -d -s m2-eval 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/cloth_mid2/run_m2_eval.sh eval 2>&1 | tee -a $DINO_WORK/runs/cloth_mid2/eval.log'
+#     tmux new -d -s m2-eval 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/extra/cloth_mid2/run_m2_eval.sh eval 2>&1 | tee -a $DINO_WORK/runs/cloth_mid2/eval.log'
 #   report  (CPU) m2_report.py -> runs/cloth_mid2/report/m2_values.json, m2_tables.md
-#   videos  (CPU, 6 threads) m2_videos.py -> results/cloth_mid2/videos_s0
+#   videos  (CPU, 6 threads) m2_videos.py -> extra/cloth_mid2/videos_s0
 # The mid2 environment (M4_DATA, M4_ACTIONS, M4_TRAIN_ROOT) is set here for every stage.
 # Markers in runs/cloth_mid2/: MERGE_DONE, EVAL_DONE, REPORT_DONE, VIDEOS_DONE, M2_FAILED (with the stage).
 set -u
 STAGE=${1:?merge, eval, report or videos}
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/cloth_mid2
-M4=$W/results/cloth_mid4
+HERE=$W/extra/cloth_mid2
+M4=$W/experiments/cloth_mid4
 R=$W/runs/cloth_mid2
 EV=$R/eval
 PY=${M2_PY:-python}
@@ -24,15 +24,15 @@ BOUT=$R/b_train/out
 log() { echo "[$(date -u +%FT%TZ)] [$STAGE] $*"; }
 fail() { log "FAILED: $1"; echo "$STAGE: $1" > "$R/M2_FAILED"; exit 1; }
 mkdir -p "$EV"
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_m2_eval SHA256SUMS_m2_train >/dev/null) || fail "sha256 (cloth_mid2)"
 (cd "$M4" && sha256sum -c SHA256SUMS_m4_stage2 SHA256SUMS_m4_stage1 SHA256SUMS_m4_f >/dev/null) || fail "sha256 (cloth_mid4)"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 SHA256SUMS_videos >/dev/null) || fail "phdwm sha256"
-(cd "$W/results/video_tools" && sha256sum -c SHA256SUMS >/dev/null) || fail "video_tools sha256"
-(cd "$W/results/size_dynamics/videos_onestep" && sha256sum -c SHA256SUMS >/dev/null) || fail "onestep_videos sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 SHA256SUMS_videos >/dev/null) || fail "phdwm sha256"
+(cd "$W/experiments/video_tools" && sha256sum -c SHA256SUMS >/dev/null) || fail "video_tools sha256"
+(cd "$W/extra/size_dynamics/videos_onestep" && sha256sum -c SHA256SUMS >/dev/null) || fail "onestep_videos sha256"
 
 case "$STAGE" in
   merge)

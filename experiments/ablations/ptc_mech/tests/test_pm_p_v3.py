@@ -5,8 +5,8 @@
     enough for M), "seeds_in_value" M [0]; family_min_seeds; m3 (oracles of C_s0 and M_s0, one episode): rows["C"] unreadable, rows["M"] with du_w, "seeds" =
     "seeds_in_value"
   3 oracles through v3 prints the readable mid4 rows
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_p_v3.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_p_v3.py
 """
 import json
 import os
@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_p_v3_", dir=base))
 OUTD = TD / "p"

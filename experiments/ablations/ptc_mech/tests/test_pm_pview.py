@@ -1,4 +1,4 @@
-"""Test of H-pview (pm_pview.py, run_pm_pview.sh; design results/lab/design/20261208_ptc_pview/design.md 2-4, 6, 12; Coder 2026-12-08). CPU, small:
+"""Test of H-pview (pm_pview.py, run_pm_pview.sh; design docs/design/20261208_ptc_pview/design.md 2-4, 6, 12; Coder 2026-12-08). CPU, small:
 one fit episode per size (4), two episodes per read set, the V-pos frames of two a010 episodes. Outputs in temporary folders. No result value is printed.
   1 SHA256SUMS_pm_pview holds the new files; bash -n
   2 the shift is lc_common.shift's (rows then columns, edge lines repeated) and moves a marked pixel as asked; p_of on a quadratic sequence gives its slope
@@ -12,8 +12,8 @@ one fit episode per size (4), two episodes per read set, the V-pos frames of two
   5 roll: with a made-up P folder (v_rerun_v2.json reading C_s0 only; tokens and pmom of zeros, (20, 13, 196, 384)): C_s1, C_s2 "읽지 못함 (check:
     V-rerun)"; rollout.npz roll/pxhat/<a2|b>/C_s0/<set> and real/pxhat/<a2|b>/<set> (20, 9), real/px/<set>
   6 video: twelve PNGs (four sets x frames 6, 9, 12) and frames.json with their sha256
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_pview.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_pview.py
 """
 import json
 import os
@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_pview_", dir=base))
 OUTD, STORE = TD / "out", TD / "store"

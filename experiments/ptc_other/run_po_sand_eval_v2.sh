@@ -1,8 +1,8 @@
 #!/bin/bash
-# PT-C on other datasets, ACWM-Phys Push Sand: the evaluation of the two rows on one card (design results/lab/design/20261208_ptc_other_datasets/
+# PT-C on other datasets, ACWM-Phys Push Sand: the evaluation of the two rows on one card (design docs/design/20261208_ptc_other_datasets/
 # design.md 4.1, 6, 12, 15, 18; po_sand_eval.py; Lab 2026-12-08; Coder2). Run by Hardware in tmux after the PT-C sand training:
 #   tmux new -d -s po-sand-eval 'PO_ROOT=.. PO_SAND_STORE=.. PO_SAND_DATA=.. PO_SAND_BASE=.. PO_RUNS=.. PO_TRAIN_RUNS=.. PO_PY=.. FT_REPO_CLOTH=.. LP_ROOT=.. \
-#     TORCH_HOME=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/results/ptc_other/run_po_sand_eval_v2.sh 0 2>&1 | tee -a <log>'
+#     TORCH_HOME=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/experiments/ptc_other/run_po_sand_eval_v2.sh 0 2>&1 | tee -a <log>'
 # v2 of run_po_sand_eval.sh (passed, SHA256SUMS_po_sand_eval 70b3e55c, not changed). One change (Lab 2026-12-08, found by Coder1): v1 read the run status
 #   with `grep -q diverged`, which also matches {"diverged": [], ...}, the file run_po_sand_v2.sh writes when only the first run stopped; a seed trained
 #   again after one stop was then skipped as diverged. v2 reads sand/run_status_s<S>.json as json: the seed is diverged only when the "diverged" list is

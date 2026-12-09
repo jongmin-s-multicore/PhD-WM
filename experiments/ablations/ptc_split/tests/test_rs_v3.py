@@ -10,7 +10,7 @@ Made-up evaluation files only (the layout of test_rs.py 5b); no result value is 
      (offsets added per arm and seed give D and the mark of mark_seeds); seed 2 without folders -> two seeds (5), seed 2 "끝나지 않음"; V-env failed on seed 0
      -> seed 0 unread; R-TF seed 1 diverged ("PT-TF" in run_status) -> unread for both hypotheses; the card lines from the meta and the fixed sentence, a card
      note when the meta does not match; four files of a seed stop; never overwritten; sources.json lists the links
-  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/ptc_split/tests/test_rs_v3.py
+  (cwd dino_wm, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/experiments/ablations/ptc_split/tests/test_rs_v3.py
 """
 import itertools
 import json

@@ -1,4 +1,4 @@
-"""CPU tests of the four verified paper figures in results/paper_figures/20261209_verified/ (Coder1 2026-12-09).
+"""CPU tests of the four verified paper figures in figures/20261209_verified/ (Coder1 2026-12-09).
 Verifies:
   1. SHA256SUMS_paper_20261209 matches all scripts, README, tests, and generated outputs.
   2. Each script writes .png, .pdf, .json to a fresh --out, refuses to overwrite an existing --out, and refuses a tampered --sealed source sha256.
@@ -7,7 +7,7 @@ Verifies:
 Only pass/fail flags are printed (never result values).
 Usage:
   CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 \
-    python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B results/paper_figures/20261209_verified/tests/test_figs_20261209.py
+    python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B figures/20261209_verified/tests/test_figs_20261209.py
 """
 import hashlib
 import json
@@ -49,7 +49,7 @@ def test_sha_manifest():
 
 
 def test_sand(td):
-    sealed_p = ROOT / "results" / "lab" / "analysis" / "multi_amount" / "ma_read_20261209T024129Z.json"
+    sealed_p = ROOT / "extra" / "lab" / "analysis" / "multi_amount" / "ma_read_20261209T024129Z.json"
     out = td / "sand"
     r = run_script("fig_sand_multi_amount.py", ["--out", out])
     ok = r.returncode == 0 and all(out.with_suffix(x).exists() for x in (".png", ".pdf", ".json"))
@@ -95,7 +95,7 @@ def test_sand(td):
 
 
 def test_pour(td):
-    sealed_p = ROOT / "results" / "lab" / "analysis" / "ptc_other_datasets" / "po_read_20261209T015658Z.json"
+    sealed_p = ROOT / "extra" / "lab" / "analysis" / "ptc_other_datasets" / "po_read_20261209T015658Z.json"
     out = td / "pour"
     r = run_script("fig_pour_water.py", ["--out", out])
     ok = r.returncode == 0 and all(out.with_suffix(x).exists() for x in (".png", ".pdf", ".json"))
@@ -119,7 +119,7 @@ def test_pour(td):
 
 
 def test_ldr(td):
-    sealed_p = ROOT / "results" / "lab" / "analysis" / "ldr_dinov2" / "ldr_read_20261209T015613Z.json"
+    sealed_p = ROOT / "extra" / "lab" / "analysis" / "ldr_dinov2" / "ldr_read_20261209T015613Z.json"
     out = td / "ldr"
     r = run_script("fig_ldr_phyworld.py", ["--out", out])
     ok = r.returncode == 0 and all(out.with_suffix(x).exists() for x in (".png", ".pdf", ".json"))
@@ -155,7 +155,7 @@ def test_ldr(td):
 
 
 def test_wl(td):
-    sealed_p = ROOT / "results" / "lab" / "analysis" / "c4_manifold" / "cm_wl_read_20261209T073439Z.json"
+    sealed_p = ROOT / "extra" / "lab" / "analysis" / "c4_manifold" / "cm_wl_read_20261209T073439Z.json"
     out = td / "wl"
     r = run_script("fig_global_vs_local_w.py", ["--out", out])
     ok = r.returncode == 0 and all(out.with_suffix(x).exists() for x in (".png", ".pdf", ".json"))

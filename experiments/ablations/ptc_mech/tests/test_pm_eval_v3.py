@@ -1,4 +1,4 @@
-"""Test of the evaluation version 3 (pm_eval_v3.py, run_pm_eval_v3.sh; design results/lab/design/20261208_ptc_mechanism/design.md 32, 33; Coder 2026-12-08).
+"""Test of the evaluation version 3 (pm_eval_v3.py, run_pm_eval_v3.sh; design docs/design/20261208_ptc_mechanism/design.md 32, 33; Coder 2026-12-08).
 CPU, small (four torch threads). A made-up R1 run holds the seed-0 initial weights (no training). Outputs go to a temporary folder. No result value of a
 trained run is read.
   1 the passed files used are unchanged (SHA256SUMS_pm_eval, _pm_eval_v2, _pm_r1, _pm_train1, _pm_f2, _pm_e6); SHA256SUMS_pm_eval_v3 holds the new files;
@@ -10,8 +10,8 @@ trained run is read.
     checkpoint -> "읽지 못함 (두 눈 셈이 다름)"; the Analyst's row form reads the same and a stated pass that differs from the rule is listed; "조각남" with
     real_two_pieces true is not counted; an unlocked record, a missing step-12 mark and another row are refused
   5 run_pm_eval_v3.sh: vframe_eye with an unknown row stops; on another card it stops; eye_read writes <ROW>_s<SEED>_eye.json
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_mech/tests/test_pm_eval_v3.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ablations/ptc_mech/tests/test_pm_eval_v3.py
 """
 import hashlib
 import json
@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_eval_v3_", dir=base))
 FAILS, N = [], [0]
@@ -186,7 +186,7 @@ def t5():
     (w / "results").mkdir(parents=True)
     for name in ("ptc_mech", "cloth_mid4", "phdwm", "ptc_split"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     env = dict(ENV, DINO_WORK=str(w), PM_PY=str(fake))
     sh = str(PM / "run_pm_eval_v3.sh")
     msg = lambda: (w / "runs/ptc_mech/EVAL_FAILED").read_text() if (w / "runs/ptc_mech/EVAL_FAILED").exists() else ""

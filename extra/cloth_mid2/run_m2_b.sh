@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# cloth mid2, B-mid2 (DINO-WM on the mid2 list with B's trainer and command; design results/lab/design/20261207_cloth_mid4_followup/design.md 17.2, 17.3, 17.6,
-# 1c9ccd2f; Lab 2026-12-07; Coder). thread0-clothsize/repro/colab/predictor_multi.py is run as B ran it (runs/lab/cloth_mid4_seeds03/train.log "seed 0 command")
+# cloth mid2, B-mid2 (DINO-WM on the mid2 list with B's trainer and command; design docs/design/20261207_cloth_mid4_followup/design.md 17.2, 17.3, 17.6,
+# 1c9ccd2f; Lab 2026-12-07; Coder). dino_wm/repro/colab/predictor_multi.py is run as B ran it (runs/lab/cloth_mid4_seeds03/train.log "seed 0 command")
 # with the out folder, --extra_split a080_train,a125_train and --tag mid2 changed (m2_checks.py bcmd builds the command; nothing else is typed here).
 # Run by Hardware in tmux on GPU 1 (an RTX 3090, design 17.6; another card stops the script; the command's --devices cuda:0 is the visible card):
-#   tmux new -d -s m2-b 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/cloth_mid2/run_m2_b.sh 2>&1 | tee -a $DINO_WORK/runs/cloth_mid2/b_train/train.log'
+#   tmux new -d -s m2-b 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/extra/cloth_mid2/run_m2_b.sh 2>&1 | tee -a $DINO_WORK/runs/cloth_mid2/b_train/train.log'
 # B's command keeps the training tokens on cuda:0 and in RAM (--token_devices cuda:0,cpu); B's chain waited for 26 GB of free RAM. The mid2 tokens are about half
 # of mid4's (1,900 episodes); Hardware checks the free RAM before the start.
 # Steps (each skipped when its output exists):
@@ -15,7 +15,7 @@
 # Markers in runs/cloth_mid2/b_train/: BTRAIN_DONE, BTRAIN_FAILED (with the step).
 set -u
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/cloth_mid2
+HERE=$W/extra/cloth_mid2
 B=$W/runs/cloth_mid2/b_train
 PY=${M2_PY:-python}
 CARD=${M2_TRAIN_CARD:-NVIDIA GeForce RTX 3090}
@@ -23,7 +23,7 @@ mkdir -p "$B"
 fail() { echo "[$(date -u +%FT%TZ)] FAILED: $1"; echo "$1" > "$B/BTRAIN_FAILED"; exit 1; }
 log() { echo "[$(date -u +%FT%TZ)] [B-mid2] $*"; }
 [ -e "$B/BTRAIN_DONE" ] && { log "done already"; exit 0; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8

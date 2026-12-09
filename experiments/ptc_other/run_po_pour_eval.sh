@@ -1,9 +1,9 @@
 #!/bin/bash
-# PT-C on other datasets, ACWM-Phys Pour Water: the evaluation of the two rows on one card (design results/lab/design/20261208_ptc_other_datasets/
+# PT-C on other datasets, ACWM-Phys Pour Water: the evaluation of the two rows on one card (design docs/design/20261208_ptc_other_datasets/
 # design.md 16.3, 16.5, 17, 19; po_pour_eval.py; Lab 2026-12-08; Coder 2 2026-12-08). Follows run_po_sand_eval.sh (passed, not changed). Run by Hardware in tmux
 # after the PT-C pour training, with the DINO-WM env sourced (plan.py and eval_pour_water.py import it):
-#   tmux new -d -s po-pour-eval 'cd <root>/thread0-clothsize && source repro/env.sh && PO_ROOT=.. PO_POUR_STORE=.. PO_POUR_DATA=.. PO_POUR_BASE=.. PO_RUNS=.. \
-#     PO_TRAIN_RUNS=.. PO_PY=.. FT_REPO_CLOTH=.. LP_ROOT=.. TORCH_HOME=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/results/ptc_other/run_po_pour_eval.sh 0 2>&1 | tee -a <log>'
+#   tmux new -d -s po-pour-eval 'cd <root>/dino_wm && source repro/env.sh && PO_ROOT=.. PO_POUR_STORE=.. PO_POUR_DATA=.. PO_POUR_BASE=.. PO_RUNS=.. \
+#     PO_TRAIN_RUNS=.. PO_PY=.. FT_REPO_CLOTH=.. LP_ROOT=.. TORCH_HOME=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/experiments/ptc_other/run_po_pour_eval.sh 0 2>&1 | tee -a <log>'
 # Paths: as run_po_pour.sh; PO_POUR_OCT the October M3 fills results/pour_water/h1f5_ep6.json (default PO_IN/h1f5_ep6.json when there, else
 # PO_ROOT/results/pour_water/h1f5_ep6.json; copied from the lab machine). PO_POUR_STARTS (default 240) is only read by po_pour_train.swap(). Argument: the seed (0).
 # Steps (a step whose output exists is skipped; a failed check writes PO_RUNS/pour/STOP_<what> and stops, exit 3):

@@ -5,7 +5,7 @@ Computes three post-hoc descriptive sections without modifying any existing file
   1. [Priority 1-1] ACWM-Phys Pour Water total-water conservation & causal-order summary
      - Reads sealed `runs/ptc_other/pour/eval/{DINOWM_pour.npz, PTC_pour_s0_e26..30.npz}` (`px/full/{real,encdec,roll}/<g>`,
        HSV mask H in [98,110], S > 70, V > 100 over the full 224x224 frame = cup + stream + box, t = 4..59) and
-       verified `results/ptc_other/early_fill/out/early_fill_values.json` (sha256 prefix 8fa50a89).
+       verified `figures/early_fill/out/early_fill_values.json` (sha256 prefix 8fa50a89).
      - Metrics per group (`ind` n=50, `low` n=26, `high` n=24) over rollout steps t = 4..59:
        (a) Initial relative drift: mean_{t=4..59} and max_{t=4..59} of |W_tot(X, t) - W_tot(X, 4)| / max(W_tot(X, 4), 1)
        (b) Relative total-water error vs Real: mean_{t=4..59} and max_{t=4..59} of
@@ -532,12 +532,12 @@ def compute_cloth_physics_iq_2d(root: Path, mid4_eval_dir: Path, pm_eval_dir: Pa
     torch.set_num_threads(threads)
     dev = torch.device("cpu")
 
-    lc6p_dir = str(root / "results" / "phdwm")
-    lc_dir = str(root / "results" / "lehami_cloth")
+    lc6p_dir = str(root / "phdwm" / "core")
+    lc_dir = str(root / "extra" / "lehami_cloth")
     for d in (lc6p_dir, lc_dir):
         if d not in sys.path:
             sys.path.insert(0, d)
-    # cloth_size_eval2 imports plan -> gym/mujoco_py: run this script through results/ptc_other/py_with_stubs.sh
+    # cloth_size_eval2 imports plan -> gym/mujoco_py: run this script through experiments/ptc_other/py_with_stubs.sh
     import lc6p_common as P
     import lc6p_decoder as D
     import lc6p_vread as VR
@@ -816,7 +816,7 @@ def run_all(
 ):
     t0 = time.time()
     pour_eval_dir = pour_eval_dir or (root / "runs" / "ptc_other" / "pour" / "eval")
-    early_json_path = early_json_path or (root / "results" / "ptc_other" / "early_fill" / "out" / "early_fill_values.json")
+    early_json_path = early_json_path or (root / "experiments" / "ptc_other" / "early_fill" / "out" / "early_fill_values.json")
     counts_path = counts_path or (root / "runs" / "lehami_cloth" / "prep" / "counts.npz")
     vread_path = vread_path or (root / "runs" / "phdwm" / "stage0" / "vread.npz")
     mid4_eval_dir = mid4_eval_dir or (root / "runs" / "cloth_mid4" / "eval")

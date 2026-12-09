@@ -18,8 +18,8 @@ stops with exit 2 and names the tier: when Hardware's guard/STOPPED_gpu<g> shows
 --guard_stopped <tier> --guard_record <that file>: the tier is written as not fitting (stopped_by_guard, the file's path and sha256) and the next tier is benched.
 Tiers already in the partial file are not benched again. The first fitting tier is chosen and written to --out (the same "chosen" as version 1, so
 lc6p_train.py combine reads it); none -> exit 3.
-usage (cwd thread0-clothsize, env sourced):
-  python results/phdwm/lc6p_tier_v2.py --out tier_seed0.json [--limit_hours 24] [--steps 100] [--workers 6] [--guard_stopped 1 --guard_record FILE]
+usage (cwd dino_wm, env sourced):
+  python phdwm/core/lc6p_tier_v2.py --out tier_seed0.json [--limit_hours 24] [--steps 100] [--workers 6] [--guard_stopped 1 --guard_record FILE]
 """
 import argparse
 import gc

@@ -7,8 +7,8 @@ folder. Only pass / fail is printed.
     and in the mean; R-TF out of range u = g / d (seed values and mean) equals the Analyst's readings (small: reading_r1seeds_small 392e9073 json, large: pm_r1seeds json
     of result.md 19.1) within 1e-12
   4 figure 4 v3: B, M, C equal the v2 figure's json; R-TF u(k) per seed and in the mean equals -ln(sum roll / sum enc-dec) / d per step computed here from the npz
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/paper_figures/mid4/tests/test_figs_v3.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python figures/mid4/tests/test_figs_v3.py
 """
 import json
 import os
@@ -27,7 +27,7 @@ PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
 R1DIR = ROOT / "runs" / "ptc_mech" / "eval"
 VREAD = ROOT / "runs" / "phdwm" / "stage0" / "vread.npz"
 M4F = ROOT / "runs" / "cloth_mid4" / "report_f" / "m4f_values.json"
-AN = ROOT / "results" / "lab" / "analysis" / "ptc_mechanism"
+AN = ROOT / "extra" / "lab" / "analysis" / "ptc_mechanism"
 SMALL = AN / "pm_r1seeds_small_20261209T104539Z.json"
 LARGE = AN / "pm_r1seeds_20261209T015017Z.json"
 LABEL = "Ours, teacher-forced"
@@ -63,7 +63,7 @@ def t1():
     names = {l.split()[1] for l in open(FIG / "SHA256SUMS_paper_mid4_v3") if l.strip()}
     want = {"r1row_v3.py", "fig_size_readout_v3.py", "fig_u_k_v3.py", "tests/test_figs_v3.py", "README_v3.md"}
     check("1 SHA256SUMS_paper_mid4_v3 files", want <= names, names)
-    p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_m4_stage2", "SHA256SUMS_m4_f"], cwd=ROOT / "results" / "cloth_mid4", capture_output=True, text=True)
+    p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_m4_stage2", "SHA256SUMS_m4_f"], cwd=ROOT / "experiments" / "cloth_mid4", capture_output=True, text=True)
     check("1 the passed mid4 report sets unchanged", p.returncode == 0)
 
 

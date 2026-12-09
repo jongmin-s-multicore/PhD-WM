@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# PT-C mechanism, rows T1q1, T1q8, T1p8 seed S (design results/lab/design/20261208_ptc_mechanism/design.md 16.1, 16.3, 16.6; Lab and Designer 2026-12-08;
+# PT-C mechanism, rows T1q1, T1q8, T1p8 seed S (design docs/design/20261208_ptc_mechanism/design.md 16.1, 16.3, 16.6; Lab and Designer 2026-12-08;
 # Coder). Uses the mid4 inputs of cloth mid4 stage 1 as C did. Run by Hardware in tmux; the card per 16.3 (T1q1: GPU 1, an RTX 3090; T1q8 and T1p8: the card
 # that is free first, an RTX 3090 or 3090 Ti; recorded):
-#   tmux new -d -s pm-t1q1-s0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/ptc_mech/run_pm_t1.sh T1q1 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/t1q1_s0/train.log'
+#   tmux new -d -s pm-t1q1-s0 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_t1.sh T1q1 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/t1q1_s0/train.log'
 # Steps (each skipped when its output exists):
 #   0 sha256 of the code (SHA256SUMS_pm_t1, SHA256SUMS_pm_f2, lehami_diss dh_models.py, cloth_mid4 SHA256SUMS_m4_stage1, phdwm stage0 / stage1); the card
 #   1 pm_t1.py info and vsub (V-substep) on the CPU, shared by the rows -> runs/ptc_mech/t1/{info,v_sub}.json; both must pass
@@ -19,7 +19,7 @@ SEED=${2:?seed}
 case "$ROW" in T1q1|T1q8|T1p8) ;; *) echo "row must be T1q1, T1q8 or T1p8" >&2; exit 1 ;; esac
 case "$SEED" in ''|*[!0-9]*) echo "seed must be a number" >&2; exit 1 ;; esac
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 LOW=$(echo "$ROW" | tr 'A-Z' 'a-z')
 OUT=$W/runs/ptc_mech/${LOW}_s$SEED
 SH=$W/runs/ptc_mech/t1
@@ -33,14 +33,14 @@ log() { echo "[$(date -u +%FT%TZ)] [$ROW s$SEED] $*"; }
 [ -e "$OUT/T1_DONE" ] && { log "done already"; exit 0; }
 [ -e "$OUT/T1_DIVERGED" ] && { log "diverged (16.2: counts as a failed gate)"; exit 2; }
 [ -e "$OUT/T1_SKIPPED" ] && { log "skipped: no m within $LIMIT_H hours (16.3; tell Lab)"; exit 3; }
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_t1 SHA256SUMS_pm_f2 >/dev/null) || fail "0 sha256"
-(cd "$W/results/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 dh_models.py sha256"
-(cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
+(cd "$W/extra/lehami_diss" && grep ' dh_models.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "0 dh_models.py sha256"
+(cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 >/dev/null) || fail "0 cloth_mid4 sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage1 SHA256SUMS_stage0 >/dev/null) || fail "0 phdwm sha256"
 [ -e "$W/runs/cloth_mid4/stage1/STAGE1_DONE" ] || fail "0 the mid4 inputs (runs/cloth_mid4/stage1/STAGE1_DONE) are not there"
 gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
 case "$ROW:$gpu" in "T1q1:NVIDIA GeForce RTX 3090") ;; T1q8:"NVIDIA GeForce RTX 3090"|T1q8:"NVIDIA GeForce RTX 3090 Ti"|T1p8:"NVIDIA GeForce RTX 3090"|T1p8:"NVIDIA GeForce RTX 3090 Ti") ;;

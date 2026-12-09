@@ -2,7 +2,7 @@
 
 The measurement of thread0-phyworld/repro/phyworld/eval_parabola.py (sha256 62524680438ae155...): every video of parabola_eval.hdf5 (1,056), the frames decoded by
 the measurement decoder (train_runs/outputs/phyworld_parabola_h3f1/decoder_measure/decoder.pt) and reduced to the red-mask statistics (common.ball_stats); the
-output keys are eval_parabola.py's, so results/phyworld/make_report.py analyse() reads them (velocity, radius, groups, retention):
+output keys are eval_parabola.py's, so extra/phyworld/make_report.py analyse() reads them (velocity, radius, groups, retention):
   real, recon   the 224 px frames and encoder -> decoder of the real frames
   rollout       frames 3..31 predicted from the real frame 2 and the token (the window is one frame)
   onestep       frame t predicted from the real frame t-1 and the token, t = 3..31

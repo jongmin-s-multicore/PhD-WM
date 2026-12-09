@@ -9,8 +9,8 @@
   6 synthetic dynamics: a velocity-squared term in the true acceleration gives dR2_vel above 0.05; without it dR2_vel below 0.02
   7 real data, small (mid4 10 fit / 2 per value key; nine 18 / 1; parabola 5 / 2 when the 300-399 piece is not needed): json and npz keys and shapes,
     no fit / value overlap, sizes and splits as in 14.2, the action and token statistics files recorded
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_f1.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_f1.py
 """
 import copy
 import json

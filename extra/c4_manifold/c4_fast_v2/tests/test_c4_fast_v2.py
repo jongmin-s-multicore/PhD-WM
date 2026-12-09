@@ -95,7 +95,7 @@ def make_clustered_work(wroot: Path, n_eps: int = 16) -> Path:
     """Create a synthetic C4 work_root with high-mean tokens and tightly clustered frames so fp16 HGEMM output
     quantization (step size 8-16 around dot ~ 15,000) scrambles near-tie neighbor ranks at 2.5x-5.0x query scale."""
     wroot.mkdir(parents=True)
-    for name in ("results", "thread0-clothsize", "lehami"):
+    for name in ("results", "dino_wm", "lehami"):
         (wroot / name).symlink_to((PILOT_WORK / name).resolve(), target_is_directory=True)
     data = wroot / "data_ssd" / "cloth_mid4"
     cache = data / "cache"
@@ -278,7 +278,7 @@ def t4_pinned_real_queries_with_and_without_evaltok():
     # (b) Simulate outside PRO 6000 layout WITHOUT data_ssd/phdwm/evaltok!
     ext_work = TD / "outside_no_evaltok"
     ext_work.mkdir()
-    for name in ("results", "thread0-clothsize", "lehami", "runs"):
+    for name in ("results", "dino_wm", "lehami", "runs"):
         (ext_work / name).symlink_to((PILOT_WORK / name).resolve(), target_is_directory=True)
     (ext_work / "data_ssd").mkdir()
     # Symlink ONLY cloth_mid4 (do NOT symlink phdwm/evaltok!)

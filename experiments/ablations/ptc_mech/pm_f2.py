@@ -1,7 +1,7 @@
-"""PT-C mechanism, rows F2a and F2b: PT-B with a force that depends on the velocity, trained as C (design results/lab/design/20261208_ptc_mechanism/design.md 14.3,
-14.6, 9e5a33c5; Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd thread0-clothsize with repro/env.sh sourced.
+"""PT-C mechanism, rows F2a and F2b: PT-B with a force that depends on the velocity, trained as C (design docs/design/20261208_ptc_mechanism/design.md 14.3,
+14.6, 9e5a33c5; Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd dino_wm with repro/env.sh sourced.
 
-The dissipative design's code (results/lehami_diss/dh_models.py, passed, not changed) is the base: v_and_core (V and the V transformer's output tokens h from one
+The dissipative design's code (extra/lehami_diss/dh_models.py, passed, not changed) is the base: v_and_core (V and the V transformer's output tokens h from one
 pass) and the leapfrog lines of its step. lc6p_models.py, LeHami's ham_flow.py, lc6p_train.py and m4_train.py are imported unchanged.
 
 Model (PT only): lc6p_models.build("PT", "B", seed) first (every PT-B parameter bit-equal to PT-B's of the seed), then the head, then the predictor's class is
@@ -26,13 +26,13 @@ Commands:
   vgamma   V-gamma (CPU): with random heads, Gamma[2v] = 4 Gamma[v] (relative 1e-6); g does not depend on p (f(q, p1) - f(q, p2) = -(Gamma[v1] - Gamma[v2]))
   vone     the run's config.json against C mid4's of the seed (train_runs/cloth_mid4/PTC_s<S>): only arm, parameters, code_sha256, row, head and the time and card
            keys may differ; the shared tensors (action embedding and core, built first for every arm of a seed) are equal; mid4_inputs.json equal but utc
-usage (cwd thread0-clothsize, env sourced):
-  python results/ptc_mech/pm_f2.py train --arm F2b --seed 0 [--resume]
-  python results/ptc_mech/pm_f2.py bench --arm F2b --batch 8 --clip 13 --steps 200 --out runs/ptc_mech/f2b_s0/bench.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_f2.py info --seed 0 --out runs/ptc_mech/f2/info.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_f2.py vreduce --out runs/ptc_mech/f2/v_reduce.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_f2.py vgamma --out runs/ptc_mech/f2/v_gamma.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_f2.py vone --run train_runs/ptc_mech/F2b_s0 --out runs/ptc_mech/f2b_s0/v_one.json
+usage (cwd dino_wm, env sourced):
+  python experiments/ablations/ptc_mech/pm_f2.py train --arm F2b --seed 0 [--resume]
+  python experiments/ablations/ptc_mech/pm_f2.py bench --arm F2b --batch 8 --clip 13 --steps 200 --out runs/ptc_mech/f2b_s0/bench.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_f2.py info --seed 0 --out runs/ptc_mech/f2/info.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_f2.py vreduce --out runs/ptc_mech/f2/v_reduce.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_f2.py vgamma --out runs/ptc_mech/f2/v_gamma.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_f2.py vone --run train_runs/ptc_mech/F2b_s0 --out runs/ptc_mech/f2b_s0/v_one.json
 """
 import argparse
 import json
@@ -43,7 +43,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
 import m4_train as MT  # noqa: E402
 
 ARMS2 = ("F2a", "F2b")
@@ -66,7 +66,7 @@ def modules():
     """(torch, nn, lc6p_models, dh_models) after the mid4 swap"""
     if "DM" not in _S:
         P, LT = MT.swap()
-        sys.path.insert(0, str(ROOT / "results" / "lehami_diss"))
+        sys.path.insert(0, str(ROOT / "extra" / "lehami_diss"))
         import dh_models as DM
         import torch
         from torch import nn

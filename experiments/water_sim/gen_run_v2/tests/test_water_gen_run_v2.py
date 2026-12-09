@@ -52,10 +52,10 @@ if script == "gen_dataset.py":
 
 with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR") or None) as td:
     T = Path(td)
-    (T / "root" / "results" / "water_sim").mkdir(parents=True)
+    (T / "root" / "experiments" / "water_sim").mkdir(parents=True)
     (T / "root" / "runs" / "water_sim").mkdir(parents=True)
-    os.symlink(ROOT / "results" / "water_sim" / "gen_v5", T / "root" / "results" / "water_sim" / "gen_v5")
-    os.symlink(RUN, T / "root" / "results" / "water_sim" / "gen_run_v2")
+    os.symlink(ROOT / "experiments" / "water_sim" / "gen_v5", T / "root" / "experiments" / "water_sim" / "gen_v5")
+    os.symlink(RUN, T / "root" / "experiments" / "water_sim" / "gen_run_v2")
     os.symlink(ROOT / "runs" / "water_sim" / "pybullet_dep", T / "root" / "runs" / "water_sim" / "pybullet_dep")
     (T / "flex" / "bin").mkdir(parents=True)
     (T / "flex" / "pyflex_build").mkdir()
@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR") or None) as td:
         env = dict(os.environ, WS_ROOT=str(T / "root"), WS_FLEX=str(T / "flex"), WS_PY=str(fake), WS_DATA=str(T / name / "data"), WS_OUT=str(T / name / "out"),
                    WS_NEED_MB="0", WS_NEED_GB="0", FAKE_LOG=str(T / f"{name}.log"), FAKE_STOP_FILE=str(T / name / "out" / "STOP"))
         env.update(extra)
-        r = subprocess.run(["bash", str(T / "root" / "results" / "water_sim" / "gen_run_v2" / "run_water_gen_v2.sh")], env=env, capture_output=True, text=True)
+        r = subprocess.run(["bash", str(T / "root" / "experiments" / "water_sim" / "gen_run_v2" / "run_water_gen_v2.sh")], env=env, capture_output=True, text=True)
         calls = (T / f"{name}.log").read_text().split("\n") if (T / f"{name}.log").exists() else []
         return r, T / name / "out", T / name / "data", calls
 
@@ -115,7 +115,7 @@ with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR") or None) as td:
         check(f"6 {name}: GEN_FAILED, no PRECHECK_DONE, nothing of the long run", r.returncode == 1 and "precheck" in (out / "GEN_FAILED").read_text()
               and not (out / "PRECHECK_DONE").exists() and not any("--worker" in c for c in calls), r.stdout[-300:])
 
-    v4 = hashlib.sha256((ROOT / "results" / "water_sim" / "gen_v4" / "SHA256SUMS_water_gen").read_bytes()).hexdigest()
+    v4 = hashlib.sha256((ROOT / "experiments" / "water_sim" / "gen_v4" / "SHA256SUMS_water_gen").read_bytes()).hexdigest()
     old = T / "v4" / "data"
     for split, n in (("a075_train", 300), ("a100_train", 900), ("a150_train", 300), ("a050_test", 1)):
         (old / split / ".meta").mkdir(parents=True)
@@ -127,7 +127,7 @@ with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR") or None) as td:
     check("7 gen_v4 data: train kept and not made again, a050_test moved aside (not removed) and made again", r.returncode == 0 and kept
           and (data / ".aside_gen_v4" / "a050_test" / ".meta" / "episode_00000.json").read_text() == '{"v4": 1}' and have(data, "a050_test") == 50
           and not any("--worker" in c and "_train" in c for c in calls), r.stdout[-400:] + r.stderr[-300:])
-    new = hashlib.sha256((ROOT / "results" / "water_sim" / "gen_v5" / "SHA256SUMS_water_gen").read_bytes()).hexdigest()
+    new = hashlib.sha256((ROOT / "experiments" / "water_sim" / "gen_v5" / "SHA256SUMS_water_gen").read_bytes()).hexdigest()
     check("7 the code record is gen_v5, the history names gen_v4", (data / "gen_code.sha256").read_text().strip() == new and v4 in (data / "gen_code_history.txt").read_text())
     os.remove(out / "GEN_DONE")
     r, out, data, calls = run("v4")

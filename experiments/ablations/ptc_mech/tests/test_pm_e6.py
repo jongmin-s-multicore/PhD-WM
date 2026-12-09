@@ -1,4 +1,4 @@
-"""Test of the row E6 of the PT-C mechanism design (pm_e6.py, run_pm_e6.sh; design results/lab/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7, 9e5a33c5;
+"""Test of the row E6 of the PT-C mechanism design (pm_e6.py, run_pm_e6.sh; design docs/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7, 9e5a33c5;
 Coder 2026-12-08). CPU, small (8 training clips, no DataLoader workers, four torch threads), dino_wm env, the real mid4 cache and M's config. Outputs go to
 a temporary folder (run_test_clean.py, disk). No result value is read or printed.
   1 the passed files used are unchanged (cloth_mid4 SHA256SUMS_m4_m_v2, SHA256SUMS_m4_m, SHA256SUMS_m4_stage1; phdwm stage0 / stage1); SHA256SUMS_pm_e6
@@ -10,7 +10,7 @@ a temporary folder (run_test_clean.py, disk). No result value is read or printed
     test-only ones (steps, ckpt_steps, max_clips, train_clips, val_clips), with the shared tensors and the first three batches equal; arm M still builds M
   5 m4_mmodel_v2.run_batch (the evaluation path) runs on E6; with the head 0 every rollout step and one step is the copy of its input frame (bit-equal)
   6 run_pm_e6.sh stops on another card and trains nothing
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_e6.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_e6.py
 """
 import json
 import math
@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_e6_", dir=base))
 FAILS, N = [], [0]
@@ -49,8 +49,8 @@ def load(p):
 
 
 def t1():
-    for d, files in ((ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_m_v2", "SHA256SUMS_m4_m", "SHA256SUMS_m4_stage1"]),
-                     (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"]), (PM, ["SHA256SUMS_pm_e6"])):
+    for d, files in ((ROOT / "experiments/cloth_mid4", ["SHA256SUMS_m4_m_v2", "SHA256SUMS_m4_m", "SHA256SUMS_m4_stage1"]),
+                     (ROOT / "phdwm/core", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"]), (PM, ["SHA256SUMS_pm_e6"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_e6") if l.strip()}
@@ -145,7 +145,7 @@ def t6():
         (w / sub).mkdir(parents=True, exist_ok=True)
     for name in ("ptc_mech", "cloth_mid4", "phdwm"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     os.symlink(ROOT / "train_runs/cloth_mid4/M_s0", w / "train_runs/cloth_mid4/M_s0")
     (w / "runs/cloth_mid4/stage1/STAGE1_DONE").write_text("x\n")
     p = subprocess.run(["bash", str(PM / "run_pm_e6.sh"), "0"], capture_output=True, text=True, env=dict(ENV, DINO_WORK=str(w), PM_PY=str(fake)))

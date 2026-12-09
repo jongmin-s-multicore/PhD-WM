@@ -1,4 +1,4 @@
-"""PT-C mechanism, row E5: DINO-WM with history 4 trained with B's trainer and command (design results/lab/design/20261208_ptc_mechanism/design.md 3.2,
+"""PT-C mechanism, row E5: DINO-WM with history 4 trained with B's trainer and command (design docs/design/20261208_ptc_mechanism/design.md 3.2,
 7 V-hist, 786b0fe2; Lab and Designer 2026-12-08; Coder). B = the mid4 DINO-WM base (runs/lab/cloth_mid4_seeds03, predictor_multi.py, history 1).
 
 predictor_multi.py reads num_hist from the config inside its first argument (the slim checkpoint, cfg as yaml text), so E5 runs B's seed-0 command with a slim
@@ -14,11 +14,11 @@ copy whose config says num_hist 4. Nothing else of the slim changes, and predict
            forward pass of each on random tokens (CPU; models/vit.py's '.to("cuda")' of the attention mask is kept on the CPU here): the loss is finite and the
            prediction has num_hist frames.
 usage (dino_wm env, CPU):
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e5.py slim --out runs/ptc_mech/e5_train
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e5.py cmd --out runs/ptc_mech/e5_train
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e5.py vlist --split runs/ptc_mech/e5_train/list_only_split.json --out runs/ptc_mech/e5_train/v_list.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e5.py windows --out runs/ptc_mech/e5_train/windows.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e5.py params --slim runs/ptc_mech/e5_train/cloth_sim_slim_h4.pt --out runs/ptc_mech/e5_train/params.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e5.py slim --out runs/ptc_mech/e5_train
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e5.py cmd --out runs/ptc_mech/e5_train
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e5.py vlist --split runs/ptc_mech/e5_train/list_only_split.json --out runs/ptc_mech/e5_train/v_list.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e5.py windows --out runs/ptc_mech/e5_train/windows.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e5.py params --slim runs/ptc_mech/e5_train/cloth_sim_slim_h4.pt --out runs/ptc_mech/e5_train/params.json
 """
 import argparse
 import json
@@ -30,7 +30,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid2"))
+sys.path.insert(0, str(ROOT / "extra" / "cloth_mid2"))
 import m2_checks as MC  # noqa: E402  (passed, SHA256SUMS_m2_train d6c43c9a; only its helpers are used)
 
 B_LOG = Path(os.environ.get("PM_B_LOG") or ROOT / "runs/lab/cloth_mid4_seeds03/train.log")
@@ -190,8 +190,8 @@ def build_cpu(cfg, A):
     import contextlib
     import hydra
     import torch
-    sys.path.insert(0, str(ROOT / "thread0-clothsize"))
-    sys.path.insert(0, str(ROOT / "thread0-clothsize" / "repro" / "colab"))
+    sys.path.insert(0, str(ROOT / "dino_wm"))
+    sys.path.insert(0, str(ROOT / "dino_wm" / "repro" / "colab"))
     from models.visual_world_model import VWorldModel
     from predictor_long import CachedTokens
     real_to = torch.Tensor.to
@@ -227,7 +227,7 @@ def cmd_params(a):
     for row, path in (("B", Path(MC.opt_pairs(ref)[0][0])), ("E5", Path(a.slim))):
         S = torch.load(path, map_location="cpu", weights_only=False)
         cfg = OmegaConf.create(S["cfg"])
-        A = 6 * cfg.frameskip  # dset.action_dim (six action dims, thread0-clothsize/conf/env/cloth_sim.yaml) * frameskip
+        A = 6 * cfg.frameskip  # dset.action_dim (six action dims, dino_wm/conf/env/cloth_sim.yaml) * frameskip
         torch.manual_seed(0)
         m, pr, ae, pe = build_cpu(cfg, A)
         H, P = cfg.num_hist, cfg.num_pred

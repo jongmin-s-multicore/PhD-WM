@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""analyze_large42.py: the values of the 4.2x run (design results/lab/design/20261126_size_law_large_42/design.md 5 R1-R11, 9.4, 9.9, 9.10; Engineer's criteria results/lab/shared/engineer/20261126_size_law_large_42.md 2, 5, 6; Coder 2026-11-26).
+"""analyze_large42.py: the values of the 4.2x run (design docs/design/20261126_size_law_large_42/design.md 5 R1-R11, 9.4, 9.9, 9.10; Engineer's criteria extra/lab/shared/engineer/20261126_size_law_large_42.md 2, 5, 6; Coder 2026-11-26).
 It is analyze_large.py of 2026-11-25 (sha256 47bde78b...) with the additions below and nothing else changed (analyze_large42.py.diff): the same measures (n3_stats.py, n4_core.py, not changed), the same pair draw (weights(n, size): a420 has the
 index 15 of SIZE_ORDER, R1), the same rules. Inputs: the parts of super3 (--eval_dir: E and E-pc, RTX 3060), the C1 parts of the old 3.5x pair (--c1_dir: all9-lr), the old values_large_2/large_values.json (--old_values: read only, d of the sizes
 2.65-3.2 and the 2026-11-25 verdict beside), the V-gpu record (--vgpu) and the C2/C3 numbers (--c2c3). Nothing of 2026-11-25 is written. Additions (compute42 = compute + extend):
@@ -12,11 +12,11 @@ index 15 of SIZE_ORDER, R1), the same rules. Inputs: the parts of super3 (--eval
   r8                per seed the 95 % interval of u_rel at 4.2x against that at 3.5x (C1): larger when both seeds' lower ends are above the 3.5x upper end, smaller when both upper ends are below the 3.5x lower end (strict), else cannot_tell;
                     the machines (3.5x episodes made on this machine, 4.2x on super3) and the C2 numbers are beside (G4)
   r11               the run-checkpoints with u_rel below -1/3 (strict) and the sentence flag
-Output (--out_dir, default results/lab/size_law/large_42/values_42): large42_values.json, tables_large42.md, figures_large/*.png (--no_figures: none), large42_run.json. No verdict sentence.
+Output (--out_dir, default extra/lab/size_law/large_42/values_42): large42_values.json, tables_large42.md, figures_large/*.png (--no_figures: none), large42_run.json. No verdict sentence.
 usage: python analyze_large42.py [--eval_dir D] [--c1_dir D] [--selection S] [--final_pairs F] [--vpair V] [--second_dirs d1,d2,d3] [--old_values J] [--vgpu J] [--c2c3 J] [--out_dir D] [--no_figures]    The selftest is test_ls42_analysis.py.
 
 The text below is that of analyze_large.py.
-analyze_large.py: the values of the large side with in-frame pairs (design results/lab/design/20261125_size_law_large_side/design.md 4-6, 9 L1-L6, 10; Engineer's criteria 5; Coder 2026-11-25). CPU, numpy.
+analyze_large.py: the values of the large side with in-frame pairs (design docs/design/20261125_size_law_large_side/design.md 4-6, 9 L1-L6, 10; Engineer's criteria 5; Coder 2026-11-25). CPU, numpy.
 A new file on the measure kernel n3_stats.py (the first round's definitions) and the decision rules n4_core.py (pure functions), both of the second round and not changed. Nothing is written but the outputs below (an existing
 output is never overwritten). Numbers and marks (true / false / undetermined / not_judged, kept / partial / clamped, pass); the sentences of the verdict are the Designer's: there is none here.
 
@@ -35,7 +35,7 @@ true when all ten g_rel > 0 and both seeds' lower ends > 0, false when both seed
 the ten run-checkpoints and the two seeds' intervals: kept -> true, partial or clamped -> false, undetermined -> undetermined; no class size: not_judged. V-pc: PC-true at that size, u_rel of the same pair and draws, the seed value the mean of
 the two renderer steps, kept when all four |u_rel| <= 1/3 and both seed intervals lie in [-1/3, 1/3]; when PC-true is not kept a false of H-law-large reads as undetermined (n4_core.positive_control). B2 (all9-lr): for every size of U and every
 seed the difference of the 2.48x set's g_roll in the pair (the 2.48x episodes of K_s) and in the ninth set (the first 100 stable 2.48x episodes), the seed value of the point values, signed; flagged when both seeds differ by more than 0.05.
-Output (--out_dir, default results/lab/size_law/large_side/values_large): large_values.json, tables_large.md, figures_large/*.png (--no_figures: none), large_run.json.
+Output (--out_dir, default extra/lab/size_law/large_side/values_large): large_values.json, tables_large.md, figures_large/*.png (--no_figures: none), large_run.json.
 usage: python analyze_large.py [--eval_dir D] [--selection S] [--final_pairs F] [--vpair V] [--second_dirs d1,d2,d3] [--out_dir D] [--no_figures]    The selftest is test_ls_analysis.py.
 """
 import argparse

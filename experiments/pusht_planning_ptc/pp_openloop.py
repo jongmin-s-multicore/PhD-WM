@@ -7,7 +7,7 @@ with (design 6.5): PT-C 4 (raw 0, 5, 10, 15), D-eq 3 and D-pub 3 (raw 5, 10, 15;
 every row, so the rows are compared on the same real frames: model step k is raw 15 + 5k. Reported steps: 1, 5, 10, 15 (5, 25, 50, 75 env steps), and every step.
 Frames: the validation trajectories' frames and transform (PushTDataset.get_frames), encoded by the public model's encode_obs (every row's encoder, V-obj); actions:
 the dataset's normalized actions joined per model step. The rows' rollouts are pp_plan.Models.rollout_from (the planning path).
-usage: python results/pusht_planning_ptc/pp_openloop.py --out runs/pusht_planning_ptc/openloop/openloop.json [--device cuda]
+usage: python experiments/pusht_planning_ptc/pp_openloop.py --out runs/pusht_planning_ptc/openloop/openloop.json [--device cuda]
 Never overwritten.
 """
 import argparse

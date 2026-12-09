@@ -1,4 +1,4 @@
-"""LC-fs: the DINO-WM all9-lr probe row at c = 4 (notes/lehami.md "## LC-fs", decision (4); Coder 2026-11-29). DINO-WM env, cwd = the thread0-clothsize
+"""LC-fs: the DINO-WM all9-lr probe row at c = 4 (notes/lehami.md "## LC-fs", decision (4); Coder 2026-11-29). DINO-WM env, cwd = the dino_wm
 checkout (as cloth_size_tokmean_eval.py), env sourced.
 
 Only the rollout is new. DINO-WM all9-lr has history 1, so the rollout starts from the real model frame 3 alone and is fed the actions of model steps
@@ -10,7 +10,7 @@ The frames: Episode of eval_acwm_phys with the dataset transform, the 13 model f
 Latent = the mean of the 196 patch tokens (384).
 Output (never overwritten): <out>.npz with z_roll/<m>/<set> (n, 13, 384): steps 0-3 = the token mean of the real frames 0-3, steps 4-12 the rollout from frame 3;
   z_real/<set> (n, 13, 384); meta (models, checkpoints sha256, names, the LC file's sha256, gpu, code sha256).
-usage (cwd = thread0-clothsize, source repro/env.sh): python <this file> <out.npz> [--lc_dino runs/lehami_cloth/eval/dino_all9lr.npz] [--max_eps N (tests)] [--device cuda]
+usage (cwd = dino_wm, source repro/env.sh): python <this file> <out.npz> [--lc_dino runs/lehami_cloth/eval/dino_all9lr.npz] [--max_eps N (tests)] [--device cuda]
 """
 import argparse
 import hashlib
@@ -26,7 +26,7 @@ import hydra
 ROOT = os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.getcwd())
 sys.path.insert(0, os.path.join(os.getcwd(), "repro", "eval"))
-sys.path.insert(0, os.path.join(ROOT, "results", "lehami_cloth"))
+sys.path.insert(0, os.path.join(ROOT, "extra", "lehami_cloth"))
 from datasets.acwm_phys_dset import ACWMPhysDataset  # noqa: E402
 from eval_acwm_phys import Episode, OBS_HW  # noqa: E402
 from cloth_size_eval import load_model  # noqa: E402

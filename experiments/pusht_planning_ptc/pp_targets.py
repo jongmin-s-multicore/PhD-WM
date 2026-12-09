@@ -13,7 +13,7 @@ History before the start (design 5.1, 15.4 b): the validation states at start - 
 File (plan.py's goal_source=file keys, so plan.py reads it unchanged): obs_0, obs_g {visual (n, 1, 224, 224, 3) uint8, proprio (n, 1, 4)}, state_0, state_g (n, 7),
   gt_actions None, goal_H (the planner horizon in model steps: d / 5); extra keys: cell, d, demo_idx, demo_offset, eval_seed, hist_obs {visual (n, 3, ...),
   proprio (n, 3, 4)} (start - 15, - 10, - 5), hist_state (n, 3, 7), hist_actions (n, 15, 2) normalized, v_hist_render_max_abs.
-usage (cwd anywhere): CUDA_VISIBLE_DEVICES= python results/pusht_planning_ptc/pp_targets.py --cell A [--out runs/pusht_planning_ptc/targets/targets_A.pkl]
+usage (cwd anywhere): CUDA_VISIBLE_DEVICES= python experiments/pusht_planning_ptc/pp_targets.py --cell A [--out runs/pusht_planning_ptc/targets/targets_A.pkl]
   writes the pickle and <out>.json (the list, counts, sha256). Never overwritten.
 """
 import argparse

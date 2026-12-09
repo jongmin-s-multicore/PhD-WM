@@ -6,8 +6,8 @@
   3 a stored npz whose px differs by 10 pixels in one frame: exit 3, nothing written
   4 videos from the frames: rollout/ and one_step/ with 8 mp4 each, half_speed/, grid.mp4, png; a frame of grid.mp4 has width 3 x 224 and height 8 x 224;
     a changed .sha256 stops; a second run stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_other/tests/test_po_sand_videos.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ptc_other/tests/test_po_sand_videos.py
 """
 import json
 import os
@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="po_sand_videos_", dir=base))
 STORE, RUNS = TD / "store", TD / "runs"

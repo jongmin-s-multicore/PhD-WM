@@ -1,32 +1,32 @@
 #!/usr/bin/env bash
 # Version 2 of run_pm_tf_eval.sh (passed, not changed): pm_tf_eval_v2.py (the outside E5's slim = runs/ptc_mech/e5_train/cloth_sim_slim_h4.pt, checked by sha256).
-# PT-C mechanism: evaluation of the teacher-forcing rows E5, E4 and the outside E5 (pm_tf_eval_v2.py; design results/lab/design/20261208_ptc_mechanism/design.md
+# PT-C mechanism: evaluation of the teacher-forcing rows E5, E4 and the outside E5 (pm_tf_eval_v2.py; design docs/design/20261208_ptc_mechanism/design.md
 # 4.1, 6.1, 15, 20.5; Lab 2026-12-08; Coder). Run by Hardware in tmux; eval on the RTX 3090 Ti (6.1; another card stops the script):
 #   build ROW VERSION [STATES_DIR]        (CPU) the evaluation checkpoints of the row-version (E5 mm, E5 out with the outside upload folder, E4 local) ->
 #                                          $DINO_TRAIN/outputs/<name>/checkpoints/model_{14,15}.pth; runs/ptc_mech/tf_build/build_<ROW>_<VERSION>.json (must pass)
 #   eval ROW VERSION LABEL [STATES_DIR]   (GPU) -> runs/ptc_mech/eval/tf/<LABEL>.npz / .json (LABEL = E5, E5alt or E4; E5 and E5alt as eval/e5_choice.json says)
 #   collect                               (CPU) runs/ptc_mech/eval/dino_pm.npz / .json
 #   choice CHOSEN CARD TORCH [ALT CARD TORCH] BY   (CPU) runs/ptc_mech/eval/e5_choice.json (the Engineer's choice, design 20.5)
-#   tmux new -d -s pm-tf-e4 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/ptc_mech/run_pm_tf_eval.sh eval E4 local E4 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/tf_eval.log'
+#   tmux new -d -s pm-tf-e4 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_tf_eval.sh eval E4 local E4 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/tf_eval.log'
 # A run that has no E5_DONE / E4_DONE marker (or, for the outside version, no SHA256SUMS in its folder) stops build. Markers: runs/ptc_mech/TF_<STAGE>_<LABEL>_DONE,
 # TF_FAILED (with the stage).
 set -u
 STAGE=${1:?build, eval, collect or choice}
 shift
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 R=$W/runs/ptc_mech
 PY=${PM_PY:-python}
 fail() { echo "[$(date -u +%FT%TZ)] [$STAGE] FAILED: $1"; echo "$STAGE: $1" > "$R/TF_FAILED"; exit 1; }
 log() { echo "[$(date -u +%FT%TZ)] [$STAGE] $*"; }
 mkdir -p "$R"
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_tf_eval_v2 SHA256SUMS_pm_tf_eval SHA256SUMS_pm_e4 SHA256SUMS_pm_train1 >/dev/null) || fail "sha256 of the code"
-(cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 SHA256SUMS_m4_stage2 >/dev/null) || fail "cloth_mid4 sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 >/dev/null) || fail "phdwm sha256"
+(cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_stage1 SHA256SUMS_m4_stage2 >/dev/null) || fail "cloth_mid4 sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage0 >/dev/null) || fail "phdwm sha256"
 done_of() {  # ROW VERSION [STATES_DIR]
   case "$1:$2" in
     E5:mm) [ -e "$R/e5_mm/E5_DONE" ] || fail "no runs/ptc_mech/e5_mm/E5_DONE" ;;

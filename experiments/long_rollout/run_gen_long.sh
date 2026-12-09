@@ -1,5 +1,5 @@
 #!/bin/bash
-# run_gen_long.sh: the long cloth episodes (design results/lab/design/20261208_long_rollout/design.md 2, 13; gen_long.py). Coder, 2026-12-08.
+# run_gen_long.sh: the long cloth episodes (design docs/design/20261208_long_rollout/design.md 2, 13; gen_long.py). Coder, 2026-12-08.
 # Modes (first argument):
 #   bench   gen_long.py --bench: LR_BENCH_N (5) episodes of a010 and a420 into a NEW folder $LR_OUT/bench_gpu<G> (one worker), bench.json (seconds per episode per size)
 #   gen     0 preconditions (ffmpeg, the seed check: rc 1 stops), 1 LR_WORKERS (3) workers with claim files over LR_SIZES (nine) x LR_N (50) into LR_DATA,
@@ -10,8 +10,8 @@
 # Settings: LR_DATA ($DATA/data/cloth_sim_long/gen), LR_OUT ($ROOT/runs/long_rollout/gen), LR_N (50), LR_SIZES (the nine), LR_WORKERS (3),
 #   LR_SCALES (runs/lab/size_law/s0/ladder_scale_r0.json: the s of a010 and a420 of ln1/a010 and pr420/a420), LR_BENCH_N (5).
 # usage (tmux, CUDA_VISIBLE_DEVICES set):
-#   tmux new -d -s lr-bench 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/long_rollout/run_gen_long.sh bench 2>&1 | tee -a <log>'
-#   tmux new -d -s lr-gen0  'CUDA_VISIBLE_DEVICES=0 LR_N=<N from the bench> bash $DINO_WORK/results/long_rollout/run_gen_long.sh gen 2>&1 | tee -a <log>'
+#   tmux new -d -s lr-bench 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/long_rollout/run_gen_long.sh bench 2>&1 | tee -a <log>'
+#   tmux new -d -s lr-gen0  'CUDA_VISIBLE_DEVICES=0 LR_N=<N from the bench> bash $DINO_WORK/experiments/long_rollout/run_gen_long.sh gen 2>&1 | tee -a <log>'
 ROOT=${LR_ROOT:-$DINO_WORK}
 MODE=${1:-}
 DATA=${LR_DATA:-$DATA/data/cloth_sim_long/gen}
@@ -20,7 +20,7 @@ N=${LR_N:-50}
 SIZES=${LR_SIZES:-a010,a026,a040,a060,ind,a160,a200,a248,a420}
 NW=${LR_WORKERS:-3}
 SCALES=${LR_SCALES:-$ROOT/runs/lab/size_law/s0/ladder_scale_r0.json}
-GEN=$ROOT/results/long_rollout/gen_long.py
+GEN=$ROOT/experiments/long_rollout/gen_long.py
 PYBIN=${LR_PY:-python}
 say() { echo "$(date -u +%FT%TZ) $*"; }
 case $MODE in bench|gen) ;; *) echo "usage: run_gen_long.sh bench|gen"; exit 2 ;; esac

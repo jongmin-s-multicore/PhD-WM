@@ -1,4 +1,4 @@
-"""cloth mid4 follow-up, Part 1: PT-C mid4 with the seed as an argument (design results/lab/design/20261207_cloth_mid4_followup/design.md, 3, 8, 13.2;
+"""cloth mid4 follow-up, Part 1: PT-C mid4 with the seed as an argument (design docs/design/20261207_cloth_mid4_followup/design.md, 3, 8, 13.2;
 Lab 2026-12-07; Coder). dino_wm env, GPU (CPU for tests).
 
 The passed m4_train.py (SHA256SUMS_m4_stage1 bf51f619) and lc6p_train.py are not changed. This file only builds their command lines and adds three tools:
@@ -12,11 +12,11 @@ The passed m4_train.py (SHA256SUMS_m4_stage1 bf51f619) and lc6p_train.py are not
   check200  design 8: seed 0 run again on this card for its first log record (step 200; the full 61,170-step schedule, stopped after that record) into a new
             folder, then its config.json and the step-200 record against the passed run's: config equal but started_utc and the device's
             cuda_visible_devices / utc; the record equal (every key but the time and memory keys). Prints flags only. Exit 0 equal, 3 not, 2 not run.
-usage (cwd thread0-clothsize, env sourced):
-  python results/cloth_mid4/m4_train_v2.py train --seed 1 [--resume]
-  python results/cloth_mid4/m4_train_v2.py bench --kind PT --arm C --batch 8 --clip 13 --steps 500 --out runs/cloth_mid4/stage1_s1/bench.json
-  python results/cloth_mid4/m4_train_v2.py vseed --run train_runs/cloth_mid4/PTC_s1 --out runs/cloth_mid4/stage1_s1/v_seed.json
-  python results/cloth_mid4/m4_train_v2.py check200 --out runs/cloth_mid4/check200_s0/run --report runs/cloth_mid4/check200_s0/check200.json
+usage (cwd dino_wm, env sourced):
+  python experiments/cloth_mid4/m4_train_v2.py train --seed 1 [--resume]
+  python experiments/cloth_mid4/m4_train_v2.py bench --kind PT --arm C --batch 8 --clip 13 --steps 500 --out runs/cloth_mid4/stage1_s1/bench.json
+  python experiments/cloth_mid4/m4_train_v2.py vseed --run train_runs/cloth_mid4/PTC_s1 --out runs/cloth_mid4/stage1_s1/v_seed.json
+  python experiments/cloth_mid4/m4_train_v2.py check200 --out runs/cloth_mid4/check200_s0/run --report runs/cloth_mid4/check200_s0/check200.json
 """
 import argparse
 import json

@@ -1,5 +1,5 @@
 """LC6-patch Stage 0: DINO-WM all9-lr at c = 4 read by its own decoder and by the shared pair (design 4, 5.1, 5.3 V-bridge-D, V-ref; Engineer S5; Coder 2026-11-30).
-dino_wm env, cwd = thread0-clothsize, GPU; counting on the CPU.
+dino_wm env, cwd = dino_wm, GPU; counting on the CPU.
 
 Models: the ten all9-lr checkpoints of LC's runs/lehami_cloth/eval/dino_all9lr.npz meta (seeds 1, 2, epochs 26-30; sha256 checked against that meta), cloth_size_eval.load_model.
 Sets and episodes: every lc_common.SETS key, the counts.npz episodes (LC's names); frames as cloth_size_tokmean_eval.py (eval_acwm_phys.Episode, the dataset transform,
@@ -16,7 +16,7 @@ Checks: the checkpoints' sha256 = LC's meta; z_real's token mean = LC's dino_all
   encode_obs tokens vs the evaluation-path tokens of lc6p_evaltok on episode 0 of every set (largest difference).
 Outputs (never overwritten): <RUNS>/stage0/dino_c4.npz (px/real, px/recon_own/<m>, px/roll_own/<m>, px/one_own/<m>, px/roll_shared/<m>, px/one_shared/<m>, z1/<m>,
   z1/copy, roll_mean/<m> per set; video tokens), dino_c4.json (meta, checks).
-usage (cwd thread0-clothsize, env sourced): python results/phdwm/lc6p_dino_eval.py [--device cuda] [--workers 8] [--max_eps N (tests)] [--models N (tests)]
+usage (cwd dino_wm, env sourced): python phdwm/core/lc6p_dino_eval.py [--device cuda] [--workers 8] [--max_eps N (tests)] [--models N (tests)]
 """
 import argparse
 import json
@@ -53,7 +53,7 @@ def main(argv=None):
             raise SystemExit(f"{out / f} exists: never overwritten")
     out.mkdir(parents=True, exist_ok=True)
     P.dino_env()
-    sys.path.insert(0, str(P.ROOT / "results" / "lehami_lcfs"))
+    sys.path.insert(0, str(P.ROOT / "extra" / "lehami_lcfs"))
     from cloth_size_eval import ahead, load_model, to_u8
     from datasets.acwm_phys_dset import ACWMPhysDataset
     from eval_acwm_phys import Episode, OBS_HW

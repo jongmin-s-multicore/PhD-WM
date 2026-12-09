@@ -68,7 +68,7 @@ class Dino:
         return {"visual": obs0["visual"].repeat(1, act.shape[1] + 1, 1, 1)}, None
 
 
-mod("lc6p_common", stub=True, dino_env=lambda: sys.path.insert(0, str(ROOT / "thread0-clothsize")), encoder_and_resize=lambda cfg, dev: (None, None), encode=encode)
+mod("lc6p_common", stub=True, dino_env=lambda: sys.path.insert(0, str(ROOT / "dino_wm")), encoder_and_resize=lambda cfg, dev: (None, None), encode=encode)
 mod("lc6p_decoder", load_decoder=lambda p, dev: "dec")
 mod("lc6p_vread", draw=draw)
 mod("cloth_size_eval", to_u8=lambda x: ((x.permute(0, 2, 3, 1).numpy() + 1) * 127.5).round().clip(0, 255).astype(np.uint8))

@@ -1,5 +1,5 @@
-"""PT-C on ACWM-Phys Pour Water: the LC6-patch trainer with the Pour Water inputs (design results/lab/design/20261208_ptc_other_datasets/design.md 16.2 and 3;
-Coder 2 2026-12-08). dino_wm env, GPU (CPU for tests). As po_sand_train.py (passed, not changed): results/phdwm/lc6p_train.py (passed, unchanged) is run with
+"""PT-C on ACWM-Phys Pour Water: the LC6-patch trainer with the Pour Water inputs (design docs/design/20261208_ptc_other_datasets/design.md 16.2 and 3;
+Coder 2 2026-12-08). dino_wm env, GPU (CPU for tests). As po_sand_train.py (passed, not changed): phdwm/core/lc6p_train.py (passed, unchanged) is run with
 its own commands and arguments, and only the data-defined inputs are set before it is imported:
   LC6P_CACHE   -> <PO_POUR_STORE>/cache            (po_pour.py cache: tokens of the baseline's 882 training episodes, 300 frames each)
   LC6P_STATS   -> <PO_POUR_STORE>/token_stats.npz  (lc6p_stats.py stats on that cache, unchanged code: the training list's tokens)
@@ -17,7 +17,7 @@ The recipe stays lc6p_train's: PT arm C, clips of 13, 61,170 steps, batch 8, Ada
 Before training starts, <out>/pour_inputs.json records the swapped inputs with their sha256, the action rule, ACT_IN, the starts and this file's sha256
 (lc6p_train's config.json records the rest; a resumed run must have the same pour_inputs.json, else it stops).
 usage (env: FT_REPO_CLOTH / LP_ROOT as for lc6p_train; PO_POUR_STORE; PO_POUR_STARTS):
-  PO_POUR_STARTS=N python results/ptc_other/po_pour_train.py train --kind PT --arm C --seed 0 --batch 8 --clip 13 --out train_runs/ptc_other/PTC_pour_s0 [--resume]
+  PO_POUR_STARTS=N python experiments/ptc_other/po_pour_train.py train --kind PT --arm C --seed 0 --batch 8 --clip 13 --out train_runs/ptc_other/PTC_pour_s0 [--resume]
 """
 import hashlib
 import json

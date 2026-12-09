@@ -1,4 +1,4 @@
-"""multi-amount on sand_sim with PT-C-TF: the report of design results/lab/design/20261209_multi_amount 38, 39 (Lab 2026-12-09; Coder1). Seed 0.
+"""multi-amount on sand_sim with PT-C-TF: the report of design docs/design/20261209_multi_amount 38, 39 (Lab 2026-12-09; Coder1). Seed 0.
 usage: python ma_report_tf.py --runs <sand seed-0 folder> --out <dir> [--motion_runs <folder>]      (numpy only; never overwritten)
 <runs>/eval holds the PT-C and DINO-WM files (ma_eval.py or ma_eval_v2.py) and the PTCTF files (ma_eval_v3.py).
 Every quantity of the one-seed report is ma_report_v4's, called with the rows PTCTF_single and PTCTF_multi added (gate as PT-C: 4 of 5 checkpoints) and with

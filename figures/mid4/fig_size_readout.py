@@ -2,7 +2,7 @@
 Coder2). numpy + matplotlib, CPU.
 
 Values are read only from the passed follow-up report runs/cloth_mid4/report_f/m4f_values.json (m4_report_f.py, SHA256SUMS_m4_f; design
-results/lab/design/20261207_cloth_mid4_followup), whose sha256 goes into the figure's json. Nothing is recomputed from the evaluation files.
+docs/design/20261207_cloth_mid4_followup), whose sha256 goes into the figure's json. Nothing is recomputed from the evaluation files.
   y = P_roll / P_EncDec, the quantity of the mid4 verdicts (m4_report.py: P_roll = Sw(roll) / Sw(real), P_EncDec = Sw(enc-dec) / Sw(real), both over the
       steps 4-12; dividing by P_EncDec removes the decoder's own bias). Real = 1.
   Out-of-range sizes 0.10, 0.26, 0.40 (small) and 2.00, 2.48, 4.2 (large): the stored g_roll = +ln(P_roll / P_EncDec) (small) or -ln(...) (large), so
@@ -17,7 +17,7 @@ results/lab/design/20261207_cloth_mid4_followup), whose sha256 goes into the fig
       "source": {"path": "...", "sha256": "..."}}; the source file's sha256 must match, and y must already be P_roll / P_EncDec.
 Drawn: seed values as small open markers with their intervals (slightly shifted in x per row), the row mean as a line with filled markers, Real = 1.
 Outputs <out>.png, <out>.pdf, <out>.json (never overwritten). Only paths are printed.
-usage: python results/paper_figures/mid4/fig_size_readout.py --out results/paper_figures/mid4/out/fig_size_readout [--values ...] [--extra r_tf.json]
+usage: python figures/mid4/fig_size_readout.py --out figures/mid4/out/fig_size_readout [--values ...] [--extra r_tf.json]
 """
 import argparse
 import json

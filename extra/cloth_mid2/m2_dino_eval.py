@@ -1,7 +1,7 @@
-"""cloth mid2: B-mid2 (DINO-WM mid2 seed 0) read at c = 4 by its own decoder and by the shared pair (design results/lab/design/20261207_cloth_mid4_followup/design.md
-17.2-17.4, 1c9ccd2f; Lab 2026-12-07; Coder). dino_wm env, cwd = thread0-clothsize, GPU (RTX 3090 Ti, 17.6); counting on the CPU.
+"""cloth mid2: B-mid2 (DINO-WM mid2 seed 0) read at c = 4 by its own decoder and by the shared pair (design docs/design/20261207_cloth_mid4_followup/design.md
+17.2-17.4, 1c9ccd2f; Lab 2026-12-07; Coder). dino_wm env, cwd = dino_wm, GPU (RTX 3090 Ti, 17.6); counting on the CPU.
 
-The passed results/cloth_mid4/m4_dino_eval.py (SHA256SUMS_m4_stage2) is run unchanged with three of its module names replaced:
+The passed experiments/cloth_mid4/m4_dino_eval.py (SHA256SUMS_m4_stage2) is run unchanged with three of its module names replaced:
   MODELS     {"mid2_s0_e14": (train_cloth_sim_h1f5_mid2_s0, 14), "mid2_s0_e15": (…, 15)}: the merged checkpoints of B-mid2 (step 57,750 and 61,875, 17.2)
   v_list_s2  mid4's check of the mid4L seed-2 checkpoint; not a mid2 check: replaced by a record saying so
   v_pred     the stored evaluations it compares with hold no mid2 checkpoint: replaced by a record saying so
@@ -10,9 +10,9 @@ Its outputs (dino_mid4.npz / .json in a temporary folder) are moved to <out>/din
 merge   before the reading: the checkpoints train_runs/outputs/train_cloth_sim_h1f5_mid2_s0/checkpoints/model_{14,15}.pth (ckpt_tools.py merge, unchanged, from the
         predictor_multi.py states runs/cloth_mid2/b_train/out/train_cloth_sim_h1f5_mid2_s0_ep{14,15}.pt): predictor, action and proprio encoder tensors equal the
         states' (torch.equal), epoch 14 / 15, the decoder equal the base model's (the own decoder, as for mid4).
-usage (cwd thread0-clothsize, env sourced, M4_DATA set):
-  python results/cloth_mid2/m2_dino_eval.py merge_check --out runs/cloth_mid2/eval/merge_check_b2.json
-  python results/cloth_mid2/m2_dino_eval.py eval --out runs/cloth_mid2/eval [--device cuda] [--workers 8] [--max_eps N] [--models N]
+usage (cwd dino_wm, env sourced, M4_DATA set):
+  python extra/cloth_mid2/m2_dino_eval.py merge_check --out runs/cloth_mid2/eval/merge_check_b2.json
+  python extra/cloth_mid2/m2_dino_eval.py eval --out runs/cloth_mid2/eval [--device cuda] [--workers 8] [--max_eps N] [--models N]
 """
 import argparse
 import json
@@ -36,7 +36,7 @@ def need_env():
 
 def cmd_merge_check(a):
     import torch
-    repo = str(Path(os.environ.get("LC6P_REPO") or ROOT / "thread0-clothsize"))
+    repo = str(Path(os.environ.get("LC6P_REPO") or ROOT / "dino_wm"))
     if repo not in sys.path:
         sys.path.insert(0, repo)                       # the checkpoints hold pickled thread0 modules (models.*)
     out = Path(a.out)
@@ -67,7 +67,7 @@ def cmd_eval(a):
     for f in ("dino_mid2.npz", "dino_mid2.json"):
         if (out / f).exists():
             raise SystemExit(f"{out / f} exists: never overwritten")
-    sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+    sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
     import m4_dino_eval as DE
     DE.MODELS = dict(MODELS)
     DE.SEED_OF = {k: 0 for k in MODELS}
@@ -82,7 +82,7 @@ def cmd_eval(a):
     if rc:
         return rc
     meta = json.load(open(tmp / "dino_mid4.json"))
-    meta["mid2"] = {"design": "results/lab/design/20261207_cloth_mid4_followup/design.md 17 (1c9ccd2f)", "labels": list(MODELS),
+    meta["mid2"] = {"design": "docs/design/20261207_cloth_mid4_followup/design.md 17 (1c9ccd2f)", "labels": list(MODELS),
                     "steps": {"mid2_s0_e14": 57750, "mid2_s0_e15": 61875}, "M4_DATA": os.environ["M4_DATA"],
                     "note": "written by m4_dino_eval.py (passed) with MODELS for mid2; meta 'design' is that file's own string"}
     os.replace(tmp / "dino_mid4.npz", out / "dino_mid2.npz")

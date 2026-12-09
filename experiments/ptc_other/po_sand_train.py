@@ -1,5 +1,5 @@
-"""PT-C on ACWM-Phys Push Sand: the LC6-patch trainer with the Push Sand inputs (design results/lab/design/20261208_ptc_other_datasets/design.md 3; Coder
-2026-12-08). dino_wm env, GPU (CPU for tests). As cloth mid4's m4_train.py: results/phdwm/lc6p_train.py (passed, unchanged) is run with its own commands and
+"""PT-C on ACWM-Phys Push Sand: the LC6-patch trainer with the Push Sand inputs (design docs/design/20261208_ptc_other_datasets/design.md 3; Coder
+2026-12-08). dino_wm env, GPU (CPU for tests). As cloth mid4's m4_train.py: phdwm/core/lc6p_train.py (passed, unchanged) is run with its own commands and
 arguments, and only the data-defined inputs (design 3, "data 가 정하는 칸") are set before it is imported:
   LC6P_CACHE   -> <PO_SAND_STORE>/cache            (po_sand.py cache: tokens of the baseline's 1,605 training episodes)
   LC6P_STATS   -> <PO_SAND_STORE>/token_stats.npz  (lc6p_stats.py stats on that cache, unchanged code: the training list's tokens)
@@ -15,8 +15,8 @@ split 90 / 10 by lh_common.split_clips(n, seed) for training / validation, as in
 Before training starts, <out>/sand_inputs.json records the swapped inputs with their sha256, the action rule, ACT_IN and this file's sha256 (lc6p_train's
 config.json records the rest).
 usage (env: FT_REPO_CLOTH / LC6P_REPO paths as for lc6p_train; PO_SAND_STORE):
-  python results/ptc_other/po_sand_train.py train --kind PT --arm C --seed 0 --batch 8 --clip 13 --out train_runs/ptc_other/PTC_sand_s0 [--resume]
-  python results/ptc_other/po_sand_train.py bench --batch 8 --clip 13 --steps 500 --out runs/ptc_other/sand/bench.json
+  python experiments/ptc_other/po_sand_train.py train --kind PT --arm C --seed 0 --batch 8 --clip 13 --out train_runs/ptc_other/PTC_sand_s0 [--resume]
+  python experiments/ptc_other/po_sand_train.py bench --batch 8 --clip 13 --steps 500 --out runs/ptc_other/sand/bench.json
 """
 import hashlib
 import json

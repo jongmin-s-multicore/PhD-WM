@@ -13,7 +13,7 @@ checks. The figure is drawn with the same axes, layout, colours and 300 dpi as v
 The saved image keeps v1's left, right and bottom edges and moves only the top edge up by a whole number of pixels, so every pixel below the first row's top
 edge is bit-equal to v1's image (tests/test_fig5_cloth42_qual_v2.py checks this against the stored v1 PNG).
 Only the wide3x5 layout (3 rows x 5 columns) is made. Output is never overwritten.
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper_figures/20261209_verified/fig5_cloth42_qual/fig5_cloth42_qual_v2.py --out <stem>
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B figures/20261209_verified/fig5_cloth42_qual/fig5_cloth42_qual_v2.py --out <stem>
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def _ensure_startup_ld() -> None:
 
 if __name__ == "__main__":
     _ensure_startup_ld()
-for _p in (str(HERE), str(VERIFIED_DIR), str(ROOT / "results" / "video_tools")):
+for _p in (str(HERE), str(VERIFIED_DIR), str(ROOT / "experiments" / "video_tools")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -144,7 +144,7 @@ def main(argv=None) -> int:
         "orientation": a.orientation,
         "methods_order": [m[0] for m in METHOD_SPECS],
         "column_heads": [DISPLAY_FLAT[m[0]] for m in METHOD_SPECS],
-        "v1_script": "results/paper_figures/20261209_verified/fig5_cloth42_qual/fig5_cloth42_qual.py",
+        "v1_script": "figures/20261209_verified/fig5_cloth42_qual/fig5_cloth42_qual.py",
         "v1_script_sha256": F.sha256(V1.__file__),
         "script_rel": str(Path(__file__).resolve().relative_to(ROOT)),
         "script_sha256": F.sha256(__file__),

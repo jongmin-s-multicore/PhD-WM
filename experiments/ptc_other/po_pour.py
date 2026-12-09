@@ -1,6 +1,6 @@
-"""PT-C on other datasets, ACWM-Phys Pour Water: the inputs of the training (design results/lab/design/20261208_ptc_other_datasets/design.md 16, with 3, 6
+"""PT-C on other datasets, ACWM-Phys Pour Water: the inputs of the training (design docs/design/20261208_ptc_other_datasets/design.md 16, with 3, 6
 and 12.2.3; Lab 2026-12-08 12:2xZ, the user's words (사용자 요청); Coder 2 2026-12-08). dino_wm env with the DINO-WM checkout (FT_REPO_CLOTH, default
-<root>/thread0-clothsize; its datasets/acwm_pour_water_dset.py is the hanbin5/water branch's blob a8506229) and the LC6-patch code (results/phdwm, unchanged).
+<root>/dino_wm; its datasets/acwm_pour_water_dset.py is the hanbin5/water branch's blob a8506229) and the LC6-patch code (phdwm/core, unchanged).
 The Push Sand files (po_sand*.py, passed) are not changed; this file follows po_sand.py and differs where the data differs.
 
 The data cells (design 16.2) are read from the baseline DINO-WM run train_pw_h1f5 (PO_POUR_BASE/hydra.yaml) and its dataset code:
@@ -35,7 +35,7 @@ step at frameskip 5. The clip starts (how many raw starts per episode lc6p_train
                episodes where a dimension shows no shift are listed per dimension (config.json's action_pairing asks it of every dimension and may read false
                for that reason only)
 Outputs are never overwritten (a command whose output exists stops). Nothing but paths and counts is printed.
-usage: python results/ptc_other/po_pour.py split | actions | cache [--device cuda] [--workers 6] [--resume_cache] | vtoken-pick --out F [--device cuda]
+usage: python experiments/ptc_other/po_pour.py split | actions | cache [--device cuda] [--workers 6] [--resume_cache] | vtoken-pick --out F [--device cuda]
        | vtoken --host F --ref F --out F | vlist --out F | pairing --out F | vrecipe --run DIR --ref-config F --out F        [--max_episodes N: tests]
 """
 import argparse
@@ -58,7 +58,7 @@ ACTION_DIMS = (1, 3)
 EXCLUDE = tuple(range(60, 80))
 VT_EPS, VT_FRAMES = range(8), (0, 100, 200, 295)    # 12.2.3 for Pour Water: before, during and after the pour
 REL_MAX = 1e-2
-DESIGN = "results/lab/design/20261208_ptc_other_datasets/design.md"
+DESIGN = "docs/design/20261208_ptc_other_datasets/design.md"
 
 
 def sha256(p):
@@ -88,7 +88,7 @@ def fresh(p):
 
 
 def repo():
-    r = os.environ.get("FT_REPO_CLOTH") or str(ROOT / "thread0-clothsize")
+    r = os.environ.get("FT_REPO_CLOTH") or str(ROOT / "dino_wm")
     if r not in sys.path:
         sys.path.insert(0, r)
     return r

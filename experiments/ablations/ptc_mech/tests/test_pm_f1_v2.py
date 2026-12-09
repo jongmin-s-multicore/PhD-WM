@@ -7,8 +7,8 @@
   5 the output folder is runs/ptc_mech/f1_v2 by default (pm_f1's f1 is not used); vsg and diff default there
   6 real data, small (mid4 10 fit / 2 per key; parabola 5 / 2): json keys, features {424, 440, 576} and {152, 168, 304}, u_rule, u_columns, version,
     code_sha256 of both files, npz u_axes (30, 8)
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_f1_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_f1_v2.py
 """
 import json
 import os

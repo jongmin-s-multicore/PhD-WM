@@ -1,7 +1,7 @@
 #!/bin/bash
-# sand_sim multi-amount: evaluation and report (design results/lab/design/20261209_multi_amount, 4, 12, 18, 23; ma_eval.py, ma_report.py; Coder1 2026-12-08).
-# Run every stage on ONE machine (the same prep and encdec must feed every row). cwd thread0-clothsize with repro/env.sh sourced, then:
-#   CUDA_VISIBLE_DEVICES=<g> bash $DINO_WORK/results/multi_amount/run_ma_eval.sh <stage>
+# sand_sim multi-amount: evaluation and report (design docs/design/20261209_multi_amount, 4, 12, 18, 23; ma_eval.py, ma_report.py; Coder1 2026-12-08).
+# Run every stage on ONE machine (the same prep and encdec must feed every row). cwd dino_wm with repro/env.sh sourced, then:
+#   CUDA_VISIBLE_DEVICES=<g> bash $DINO_WORK/experiments/multi_amount/run_ma_eval.sh <stage>
 #   prep      tokens, real pixels, edge of every test episode (no decoder)
 #   encdec    the measurement decoder's pixels and V-decode (needs train_runs/multi_amount/sand_decoder/decoder.pt)
 #   rows      every row-checkpoint with the decoder: PT-C e26-e30 of the runs with TRAIN_DONE, DINO-WM e14, e15 of the weights present; existing files are skipped
@@ -19,7 +19,7 @@ PY=${MA_PY:-python}
 mkdir -p "$RUNS/eval"
 fail() { echo "$(date -u +%FT%TZ) $1" > "$RUNS/${STAGE}_FAILED"; echo "failed: $1"; exit 1; }
 trap 'fail "line $LINENO"' ERR
-(cd "$D" && sha256sum -c --quiet SHA256SUMS_ma_eval) || fail "sha256 of results/multi_amount"
+(cd "$D" && sha256sum -c --quiet SHA256SUMS_ma_eval) || fail "sha256 of experiments/multi_amount"
 echo "ma $STAGE start $(date -u +%FT%TZ) host $(hostname) GPU ${CUDA_VISIBLE_DEVICES:-none}"
 rows() {
   local extra=$1 suffix=$2

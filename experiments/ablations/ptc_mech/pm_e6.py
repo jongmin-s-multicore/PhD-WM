@@ -1,5 +1,5 @@
-"""PT-C mechanism, row E6: M with a delta output (design results/lab/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7 V-delta, V-one-change, 9e5a33c5;
-Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd thread0-clothsize with repro/env.sh sourced.
+"""PT-C mechanism, row E6: M with a delta output (design docs/design/20261208_ptc_mechanism/design.md 3.2, 6.1, 7 V-delta, V-one-change, 9e5a33c5;
+Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and checks), cwd dino_wm with repro/env.sh sourced.
 
 M = DINO-WM's ViT predictor trained the PT-C way (cloth mid4 follow-up, version 2: m4_mmodel_v2.py, m4_mtrain_v2.py, passed, not changed;
 train_runs/cloth_mid4/M_s<seed>). E6 is M with one change, the output:
@@ -21,12 +21,12 @@ Commands:
           tensor but the head is bit-equal to M's of the seed; with a random head the output differs from the copy
   vone    V-one-change: E6's config.json against M's of the seed: only arm, parameters, code_sha256, row and the time and card keys may differ; shared tensors
           equal; mid4_inputs.json equal but utc; the first three batches equal M's
-usage (cwd thread0-clothsize, env sourced):
-  python results/ptc_mech/pm_e6.py train --seed 0 [--resume]
-  python results/ptc_mech/pm_e6.py bench --batch 8 --clip 13 --steps 500 --out runs/ptc_mech/e6_s0/bench.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e6.py info --seed 0 --out runs/ptc_mech/e6_s0/info.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e6.py vdelta --out runs/ptc_mech/e6_s0/v_delta.json
-  CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_e6.py vone --run train_runs/ptc_mech/E6_s0 --out runs/ptc_mech/e6_s0/v_one.json
+usage (cwd dino_wm, env sourced):
+  python experiments/ablations/ptc_mech/pm_e6.py train --seed 0 [--resume]
+  python experiments/ablations/ptc_mech/pm_e6.py bench --batch 8 --clip 13 --steps 500 --out runs/ptc_mech/e6_s0/bench.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e6.py info --seed 0 --out runs/ptc_mech/e6_s0/info.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e6.py vdelta --out runs/ptc_mech/e6_s0/v_delta.json
+  CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_e6.py vone --run train_runs/ptc_mech/E6_s0 --out runs/ptc_mech/e6_s0/v_one.json
 """
 import argparse
 import json
@@ -38,7 +38,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "cloth_mid4"))
+sys.path.insert(0, str(ROOT / "experiments" / "cloth_mid4"))
 import m4_mtrain_v2 as T2  # noqa: E402  (passed, SHA256SUMS_m4_m_v2 44b1964a)
 
 ARM = "E6"

@@ -1,4 +1,4 @@
-"""Test of lc6p_videos.py (Coder 2026-12-03; Engineer's check list results/lab/shared/engineer/20261203_lc6p_videos.md). dino_wm env, CPU, cwd thread0-clothsize with
+"""Test of lc6p_videos.py (Coder 2026-12-03; Engineer's check list extra/lab/shared/engineer/20261203_lc6p_videos.md). dino_wm env, CPU, cwd dino_wm with
 repro/env.sh sourced. Made-up PT-A/B/C weights and decoders, a stand-in for the DINO-WM panel (its tokens = the real evaluation tokens), made-up stored evaluation files;
 the evaluation tokens, frames, actions and counts are the real inputs. No result value is printed or kept.
   1. the six videos (the LC rule: three sets, rows 0 and 50), half_speed/ and grid.mp4; panels GT, DINO-WM all9-lr, PT-A, PT-B, PT-C in that order; the README table
@@ -6,7 +6,7 @@ the evaluation tokens, frames, actions and counts are the real inputs. No result
   2. V3: the GT panel's cloth px = counts.npz for every episode
   3. V6: the PT rollout of nine/ind row 0 made here by hand (standardize, lc_eval.forward("lehami", Z[:, :4], A, 3, 9), turn back) = the video's (relative difference of
      the mean token <= 1e-6 against a stored roll_mean set to the hand rollout); never overwritten
-  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/phdwm/tests/test_videos.py
+  (cwd dino_wm, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/phdwm/core/tests/test_videos.py
 """
 import json
 import os

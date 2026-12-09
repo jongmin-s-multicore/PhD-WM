@@ -1,9 +1,9 @@
-"""V-code of the LDR rows (design results/lab/design/20261208_ldr_dinov2/design.md 9, 15.6; the user's approval in the Coder session, 2026-12-08; Coder0).
+"""V-code of the LDR rows (design docs/design/20261208_ldr_dinov2/design.md 9, 15.6; the user's approval in the Coder session, 2026-12-08; Coder0).
 CPU, float64. It calls the public LDR code (repository LDR/, commit recorded) unchanged: no line of it is copied here and no file of it is edited; bytecode is not
 written into the repository. Only the instance attributes of one LDR object are set at run time (its weights, kappa, accel_scale, sizes and, for D2, its
 _residual method), as 15.6 asks.
 
-Our side: results/ldr_dinov2/ldr_d1.py (rollout_s, D1Model) and ldr_d2.py (rollout, one_step, D2Model), both passed and imported unchanged.
+Our side: extra/ldr_dinov2/ldr_d1.py (rollout_s, D1Model) and ldr_d2.py (rollout, one_step, D2Model), both passed and imported unchanged.
 D1  our f (random weights in every layer, so the residual is not 0) is loaded into LDR's g (same Sequential shape), our log_kappa into LDR's; accel_scale = 0.5
     (D1's width). The same random s0, s1, s2 (B, 16, 3): our rollout_s from frames 0-2 against LDR.rollout of c_cond = [s0, s1, s2], 29 steps.
 D2  per (width, kappa_0) in ((0.5, 0.15) [D2-raw], (1.7, 0.51)): our D2Model (196 tokens, 384), LDR with accel_scale = width and our log_kappa; its n_kp, cdim =
@@ -14,7 +14,7 @@ D2  per (width, kappa_0) in ((0.5, 0.15) [D2-raw], (1.7, 0.51)): our D2Model (19
 Passed: every relative difference max|ours - LDR| / max|LDR| <= 1e-6.
 Output (never overwritten): <--out, default runs/ldr/pw/v_code.json> {"D1": {..., "passed"}, "D2": {..., "passed"}, "passed", "ldr_commit", "ldr_model_sha256",
   "code_sha256", "device", "dtype", "utc"}.
-usage: CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 python $DINO_WORK/results/ldr_dinov2/ldr_vcode.py [--out ...] [--ldr $DINO_WORK/LDR]
+usage: CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 python $DINO_WORK/extra/ldr_dinov2/ldr_vcode.py [--out ...] [--ldr $DINO_WORK/LDR]
 """
 import argparse
 import hashlib

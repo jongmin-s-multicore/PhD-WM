@@ -1,4 +1,4 @@
-"""Test of the row E4 of the PT-C mechanism design (pm_e4.py, run_pm_e4.sh, predfno_pred_variants.py; design results/lab/design/20261208_ptc_mechanism/design.md
+"""Test of the row E4 of the PT-C mechanism design (pm_e4.py, run_pm_e4.sh, predfno_pred_variants.py; design docs/design/20261208_ptc_mechanism/design.md
 3.2, 6.1, 7, 9e5a33c5; Coder 2026-12-08). CPU, small; the real B command log, slim and mid4 list. Outputs go to a temporary folder (run_test_clean.py, disk). No
 result value is read or printed.
   1 the passed files used are unchanged (SHA256SUMS_pm_train1, SHA256SUMS_pm_e5_mm, cloth_mid2 SHA256SUMS_m2_train); SHA256SUMS_pm_e4 holds the new files;
@@ -11,7 +11,7 @@ result value is read or printed.
   6 predictor_multi.py --list_only with E4's command writes the list; pm_e5.py vlist passes on it
   7 pm_e4.py train refuses a cmd.json whose command check did not pass
   8 run_pm_e4.sh stops on another card and on a PM_E4_TOKENS other than disk or b, and trains nothing
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_e4.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_e4.py
 """
 import json
 import os
@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_e4_", dir=base))
 FAILS, N = [], [0]
@@ -50,7 +50,7 @@ def load(p):
 
 
 def t1():
-    for d, files in ((PM, ["SHA256SUMS_pm_train1", "SHA256SUMS_pm_e5_mm", "SHA256SUMS_pm_e4"]), (ROOT / "results/cloth_mid2", ["SHA256SUMS_m2_train"])):
+    for d, files in ((PM, ["SHA256SUMS_pm_train1", "SHA256SUMS_pm_e5_mm", "SHA256SUMS_pm_e4"]), (ROOT / "extra/cloth_mid2", ["SHA256SUMS_m2_train"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_e4") if l.strip()}
@@ -146,7 +146,7 @@ def t8():
     (w / "results").mkdir(parents=True)
     for name in ("ptc_mech", "cloth_mid2"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     env = dict(ENV, DINO_WORK=str(w), PM_PY=str(fake))
     p = subprocess.run(["bash", str(PM / "run_pm_e4.sh")], capture_output=True, text=True, env=env)
     msg = (w / "runs/ptc_mech/e4_train/E4_FAILED").read_text() if (w / "runs/ptc_mech/e4_train/E4_FAILED").exists() else ""

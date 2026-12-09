@@ -1,11 +1,11 @@
-"""Test of rs_videos.py (Coder 2026-12-05). dino_wm env, CPU, cwd thread0-clothsize with repro/env.sh sourced. Real seed-1 checkpoints and their stored
+"""Test of rs_videos.py (Coder 2026-12-05). dino_wm env, CPU, cwd dino_wm with repro/env.sh sourced. Real seed-1 checkpoints and their stored
 evaluation files (GPU 0), real evaluation tokens; one episode (nine/ind row 0). No result value is printed or kept: only check flags and relative differences.
   1. pt_arm: the three panels build with their builders (PT-C lc6p_models, R-TF and R-TF-q rs_models); the record names the arm, seed 1, epoch 30 and the
      weights sha; a run of another seed (PTC_s0) stops; a stored file of another label stops; R-TF-q's predictor is rs_models.QPredictor
   2. make on nine/ind 0 with GT | DINO-WM | PT-C | R-TF | R-TF-q: panel order; one step passes (z1 over steps 4-12 against the stored file, 1e-3) for the three
      PT panels and DINO-WM; rollout roll_mean relative max < 1e-4 for the three PT panels; frames 0-3 of the PT panels are the real tokens; 6 PNGs equal; never
      overwritten
-  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/ptc_split/videos/tests/test_rs_videos.py
+  (cwd dino_wm, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/experiments/ablations/ptc_split/videos/tests/test_rs_videos.py
 """
 import json
 import os

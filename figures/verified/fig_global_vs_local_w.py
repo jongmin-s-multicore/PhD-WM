@@ -1,5 +1,5 @@
 """Paper figure 4 of 2026-12-09 verified results: Global W vs. Local W on cloth one-step changes.
-Values are read strictly from the sealed reading JSON results/lab/analysis/c4_manifold/cm_wl_read_20261209T073439Z.json (sha8 b99b1eb2).
+Values are read strictly from the sealed reading JSON docs/analysis/c4_manifold/cm_wl_read_20261209T073439Z.json (sha8 b99b1eb2).
 Layout:
   (a) Left: across the 6 cloth sizes (0.10, 0.40, 1.00, 1.60, 2.48, 4.2x; shaded in-range [0.26, 2.48]),
       cell (K = 256, r = 64) FVU of Global W (5-seed mean +- SD), Size-local control (5 seeds), and State-local W,
@@ -20,7 +20,7 @@ import figcommon as F  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.gridspec as gridspec  # noqa: E402
 
-SEALED = F.ROOT / "results" / "lab" / "analysis" / "c4_manifold" / "cm_wl_read_20261209T073439Z.json"
+SEALED = F.ROOT / "extra" / "lab" / "analysis" / "c4_manifold" / "cm_wl_read_20261209T073439Z.json"
 SEALED_SHA8 = "b99b1eb2"
 SIZE_KEYS = ("0.10", "0.40", "1.00", "1.60", "2.48", "4.2")
 N_KEYS = ("512", "1024", "2048", "4500", "9000")

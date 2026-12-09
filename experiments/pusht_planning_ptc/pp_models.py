@@ -1,6 +1,6 @@
 """PushT planning: the two trained rows (design 4, 15; Coder 2026-12-06). torch; thread0-pusht-lh models/vit.py and models/proprio.py are imported unchanged.
 
-PT-C (design 4, the form of LC6-patch PT-C, results/phdwm/lc6p_models.py FreePredictor; only the proprio and action sizes differ):
+PT-C (design 4, the form of LC6-patch PT-C, phdwm/core/lc6p_models.py FreePredictor; only the proprio and action sizes differ):
   q_i = [standardized patch token i (384), standardized proprio embedding (10)] (394), p_i its momentum (lh_common.lehami_loss: causal SG at the anchor)
   built after torch.manual_seed(seed) in this order (as lc6p_models.TokenModel): action embedding ProprioceptiveEmbedding(in_chans=10, emb_dim=10) (design 15.4 c),
   core ViTPredictor(num_patches=196, num_frames=1, dim=404, depth 6, heads 16, dim_head 64, mlp 2048, dropout 0, emb_dropout 0) with its all-ones one-frame mask as a

@@ -13,7 +13,7 @@ and makes empty outputs. The passed run_pp_eval.sh runs in the same made-up tree
   6 refusals: RUNS = the old folder, torch other than 2.3.0+cu121, a card other than RTX 3060, a row the cell has not, no interpreter; nothing planned
   7 PP_ENV_FILE sets the interpreter (a second fake one is used)
   8 report: the card check passes and pp_report.py / pp_videos.py get RUNS's folders; a row planned on another card -> the report is refused
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/pusht_planning_ptc/tests/test_pp_eval_v2.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I experiments/pusht_planning_ptc/tests/test_pp_eval_v2.py
 """
 import json
 import os
@@ -77,7 +77,7 @@ def check(name, cond, detail=""):
 
 def make_world():
     W = TD / "w"
-    code = W / "results" / "pusht_planning_ptc"
+    code = W / "experiments" / "pusht_planning_ptc"
     (code / "tests").mkdir(parents=True)
     for sums in ("SHA256SUMS_pp_eval", "SHA256SUMS_pp_train", "SHA256SUMS_pp_eval_v2"):
         shutil.copy2(PP / sums, code / sums)

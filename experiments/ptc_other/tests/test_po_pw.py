@@ -1,4 +1,4 @@
-"""Test of the PhyWorld part of PT-C on other datasets (po_pw.py, run_po_pw.sh; design results/lab/design/20261208_ptc_other_datasets/design.md 3, 6, 12.2.3;
+"""Test of the PhyWorld part of PT-C on other datasets (po_pw.py, run_po_pw.sh; design docs/design/20261208_ptc_other_datasets/design.md 3, 6, 12.2.3;
 Coder 2026-12-08). CPU, small. The real parabola_eval.npz (groups) of this machine; made-up token files (a sparse full-size eval_tokens.npy), statistics,
 configs and stage0 files. In the chain tests a fake python stands in for PW-patch's GPU steps (pw_tokens, pw_vread, pw_dino, pw_stage0, pw_stage0_v2,
 pw_train bench / train, pw_eval_v2); po_pw.py and the shell helpers run on the real python. No result value is read.
@@ -14,8 +14,8 @@ pw_train bench / train, pw_eval_v2); po_pw.py and the shell helpers run on the r
   8 chain: V-token fails -> STOP_vtoken, nothing trained
   9 chain: V-recipe fails -> the training is stopped (no TRAIN_DONE), STOP_vrecipe_s2; started again it stops without training
  10 chain: seed 2 non-finite twice -> run_status_s2.json diverged, PTC_s2_try1 kept, no eval of seed 2; seed 3 trained and evaluated
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_other/tests/test_po_pw.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ptc_other/tests/test_po_pw.py
 """
 import hashlib
 import json

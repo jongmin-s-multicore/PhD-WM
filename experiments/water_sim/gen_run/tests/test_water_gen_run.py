@@ -47,10 +47,10 @@ if script == "gen_dataset.py":
 
 with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR") or None) as td:
     T = Path(td)
-    (T / "root" / "results" / "water_sim").mkdir(parents=True)
+    (T / "root" / "experiments" / "water_sim").mkdir(parents=True)
     (T / "root" / "runs" / "water_sim").mkdir(parents=True)
-    os.symlink(ROOT / "results" / "water_sim" / "gen_v4", T / "root" / "results" / "water_sim" / "gen_v4")
-    os.symlink(RUN, T / "root" / "results" / "water_sim" / "gen_run")
+    os.symlink(ROOT / "experiments" / "water_sim" / "gen_v4", T / "root" / "experiments" / "water_sim" / "gen_v4")
+    os.symlink(RUN, T / "root" / "experiments" / "water_sim" / "gen_run")
     os.symlink(ROOT / "runs" / "water_sim" / "pybullet_dep", T / "root" / "runs" / "water_sim" / "pybullet_dep")
     (T / "flex" / "bin").mkdir(parents=True)
     (T / "flex" / "pyflex_build").mkdir()
@@ -65,7 +65,7 @@ with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR") or None) as td:
         env = dict(os.environ, WS_ROOT=str(T / "root"), WS_FLEX=str(T / "flex"), WS_PY=str(fake), WS_DATA=str(T / name / "data"), WS_OUT=str(T / name / "out"),
                    WS_NEED_MB="0", WS_NEED_GB="0", FAKE_LOG=str(T / f"{name}.log"), FAKE_STOP_FILE=str(T / name / "out" / "STOP"))
         env.update(extra)
-        r = subprocess.run(["bash", str(T / "root" / "results" / "water_sim" / "gen_run" / "run_water_gen.sh")], env=env, capture_output=True, text=True)
+        r = subprocess.run(["bash", str(T / "root" / "experiments" / "water_sim" / "gen_run" / "run_water_gen.sh")], env=env, capture_output=True, text=True)
         calls = (T / f"{name}.log").read_text().split("\n") if (T / f"{name}.log").exists() else []
         return r, T / name / "out", T / name / "data", calls
 

@@ -1,4 +1,4 @@
-"""LC6-patch Stage 0: one decoder of the shared pair (design 5.2; Engineer S3; Coder 2026-11-30). dino_wm env, cwd = thread0-clothsize, GPU (CPU for tests).
+"""LC6-patch Stage 0: one decoder of the shared pair (design 5.2; Engineer S3; Coder 2026-11-30). dino_wm env, cwd = dino_wm, GPU (CPU for tests).
 
 Structure and loss: DINO-WM's decoder, conf/decoder/vqvae.yaml (models.vqvae.VQVAE: channel 384, n_embed 2048, n_res_block 4, n_res_channel 128, quantize False) built
 as train.py builds it (hydra.utils.instantiate(cfg.decoder, emb_dim=384)) from scratch (torch.manual_seed(0)); loss = MSE of the decoded frame against the frame in
@@ -15,7 +15,7 @@ Frames (design 5.2, D2's rule):
                  among that size's frames (numpy default_rng([0, p]); 64 independent draws per batch).
 Writes <DEC>/D<p>/decoder.pt (the VQVAE state dict and its config), train.json (losses every 500 steps, frames per size, device, inputs and code sha256),
 train_frames.json (the episodes learned: split or set, name, size; Engineer's V-leak). Never overwrites.
-usage (cwd thread0-clothsize, env sourced): python results/phdwm/lc6p_decoder.py --parity 0 [--steps 40000] [--batch 64] [--device cuda] [--workers 6]
+usage (cwd dino_wm, env sourced): python phdwm/core/lc6p_decoder.py --parity 0 [--steps 40000] [--batch 64] [--device cuda] [--workers 6]
 """
 import argparse
 import json

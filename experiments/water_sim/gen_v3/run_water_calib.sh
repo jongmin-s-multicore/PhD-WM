@@ -1,8 +1,8 @@
 #!/bin/bash
 # water_sim calibration v3 (Coder1 2026-12-08; gen_v3: tilt rate <= 0.8 deg (design 22), checks of design 17 and 22): 20 episodes (65 frames) of every amount, drawn once as points and once as a fluid surface, then check_water.py
 # (V-amount, V-pour, V-mask, view sheets). 140 episodes (surface only), about 4 minutes on an RTX 3060, GPU memory below 2 GB. Calibration data is not the dataset.
-# usage on host0 (Hardware): WS_ROOT=$HOME/labwork/root bash $HOME/labwork/root/results/water_sim/gen_v3/run_water_calib.sh
-#   WS_ROOT holds results/water_sim/gen_v3 (copied) and runs/water_sim/pybullet_dep; WS_FLEX (default $HOME/labwork/flex): patched PyFleX, bin/ffmpeg
+# usage on host0 (Hardware): WS_ROOT=$HOME/labwork/root bash $HOME/labwork/root/experiments/water_sim/gen_v3/run_water_calib.sh
+#   WS_ROOT holds experiments/water_sim/gen_v3 (copied) and runs/water_sim/pybullet_dep; WS_FLEX (default $HOME/labwork/flex): patched PyFleX, bin/ffmpeg
 #   WS_PY (default $WS_ROOT/envs/dino_wm/bin/python); WS_OUT (default $WS_ROOT/runs/water_sim/calib_v3, refused if it exists); WS_N (20)
 # Result: $WS_OUT/{points,surface}/ (data), $WS_OUT/check_{points,surface}/ (check.json, view_*.png), log_*.txt, marker CALIB_DONE or CALIB_FAILED.
 set -u
@@ -10,7 +10,7 @@ WS_ROOT=${WS_ROOT:?set WS_ROOT}
 FLEX=${WS_FLEX:-$HOME/labwork/flex}
 PY=${WS_PY:-$WS_ROOT/envs/dino_wm/bin/python}
 OUT=${WS_OUT:-$WS_ROOT/runs/water_sim/calib_v3}
-HERE=$WS_ROOT/results/water_sim/gen_v3
+HERE=$WS_ROOT/experiments/water_sim/gen_v3
 DEP=$WS_ROOT/runs/water_sim/pybullet_dep
 N=${WS_N:-20}
 [ -e "$OUT" ] && { echo "$OUT exists"; exit 2; }

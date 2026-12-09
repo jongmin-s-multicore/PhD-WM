@@ -4,7 +4,7 @@
 # runs/ptc_mech/any_card.log (UTC, stage and arguments, card, CUDA_VISIBLE_DEVICES); without it (the default) the check is the same as v4. Coder1 2026-12-08.
 # The header of v4 follows.
 # PT-C mechanism: evaluation, version 4 (pm_eval_v4.py over the passed v3, v2, v1: the rows LG and F2c, LG's |U| record, E2; design 4.3, 13.1, 34, 36, 37,
-# 54 and the earlier sections; design results/lab/design/20261208_ptc_mechanism/design.md 4.1, 6.1, 14.3, 16.1, 16.6;
+# 54 and the earlier sections; design docs/design/20261208_ptc_mechanism/design.md 4.1, 6.1, 14.3, 16.1, 16.6;
 # Lab 2026-12-08; Coder). Run by Hardware in tmux on the RTX 3090 Ti (design 6.1: every evaluation on that card; another card stops the script):
 #   eval ROW SEED     (GPU) the five checkpoints 53,014 .. 61,170 of train_runs/ptc_mech/<ROW>_s<SEED> -> runs/ptc_mech/eval/<ROW>_s<SEED>_e26..e30.npz
 #                     ROW = E3, E6, F2a, F2b, T1q1, T1q8, T1p8, R1, R1b, LG, F2c (F2c: devices and c.json from its config, pm_eval_v4). A diverged run (status.json) is skipped (EVAL_<ROW>_s<SEED>_DIVERGED); a run without
@@ -20,9 +20,9 @@
 #   vframe_eye ROW SEED  (GPU) design 32: the eye-check frames of the five checkpoints (row 0 of 1.00, 0.60, 1.60 at steps 6, 9, 12, model and Enc-Dec) ->
 #                     runs/ptc_mech/vframe_eye/<ROW>_s<SEED>_e26..e30/ (PNGs, frames.json with their sha256; apart from eval/ and vframe/).
 #                     Marker runs/ptc_mech/VFRAME_EYE_<ROW>_s<SEED>_DONE.
-#   eye_read ROW SEED A B  (CPU) the two locked records (design 33: the Engineer's results/lab/shared/engineer/vframe_eye2_<ROW>_s<SEED>.json and the Analyst's
-#                     results/lab/analysis/ptc_mechanism/vframe_eye.json) -> runs/ptc_mech/vframe_eye/<ROW>_s<SEED>_eye.json (design 32 passes, 33 agreement)
-#   tmux new -d -s pm-eval-e3 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/ptc_mech/run_pm_eval.sh eval E3 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/eval.log'
+#   eye_read ROW SEED A B  (CPU) the two locked records (design 33: the Engineer's extra/lab/shared/engineer/vframe_eye2_<ROW>_s<SEED>.json and the Analyst's
+#                     docs/analysis/ptc_mechanism/vframe_eye.json) -> runs/ptc_mech/vframe_eye/<ROW>_s<SEED>_eye.json (design 32 passes, 33 agreement)
+#   tmux new -d -s pm-eval-e3 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_eval.sh eval E3 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/eval.log'
 #   unorm SEED        (GPU) LG's |U| (design 36) of the five checkpoints and of the initial weights -> runs/ptc_mech/lg_s<SEED>/u_norm_e26..30.json,
 #                     u_norm_init.json. Marker runs/ptc_mech/UNORM_LG_s<SEED>_DONE.
 #   e2 SEED           (GPU) E2 (4.3) of C mid4 seed SEED: swap and shuffle at the five checkpoints -> runs/ptc_mech/e2/C_s<SEED>_<v>_e26..30.npz, .e2.json,
@@ -33,19 +33,19 @@ STAGE=${1:?eval, vframe, vframe_eye, eye_read, vsample, vsample_c, vcheck, colle
 ARGS_ALL="$*"
 shift
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 R=$W/runs/ptc_mech
 PY=${PM_PY:-python}
 log() { echo "[$(date -u +%FT%TZ)] [$STAGE $*] $1"; }
 fail() { echo "[$(date -u +%FT%TZ)] [$STAGE] FAILED: $1"; echo "$STAGE: $1" > "$R/EVAL_FAILED"; exit 1; }
 mkdir -p "$R"
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_eval_v5 SHA256SUMS_pm_eval_v4 SHA256SUMS_pm_eval_v3 SHA256SUMS_pm_eval_v2 SHA256SUMS_pm_eval SHA256SUMS_pm_train1 SHA256SUMS_pm_f2 SHA256SUMS_pm_e6 >/dev/null) || fail "sha256 of the code"
-(cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage1 >/dev/null) || fail "cloth_mid4 sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 >/dev/null) || fail "phdwm sha256"
+(cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage1 >/dev/null) || fail "cloth_mid4 sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 >/dev/null) || fail "phdwm sha256"
 card() {
   local gpu
   gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
@@ -71,7 +71,7 @@ case "$STAGE" in
       F2c) (cd "$HERE" && sha256sum -c SHA256SUMS_pm_f2c >/dev/null) || fail "sha256 of the F2c code (SHA256SUMS_pm_f2c)" ;; esac
     case "$ROW" in T1*) (cd "$HERE" && sha256sum -c SHA256SUMS_pm_t1 >/dev/null) || fail "sha256 of the T1 code (SHA256SUMS_pm_t1)" ;; esac
     case "$ROW" in R1*) (cd "$HERE" && sha256sum -c SHA256SUMS_pm_r1 >/dev/null) || fail "sha256 of the R1 code (SHA256SUMS_pm_r1)"
-      (cd "$W/results/ptc_split" && grep -E ' (rs_train|rs_models)\.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "rs_train / rs_models sha256" ;; esac
+      (cd "$W/experiments/ablations/ptc_split" && grep -E ' (rs_train|rs_models)\.py$' SHA256SUMS | sha256sum -c - >/dev/null) || fail "rs_train / rs_models sha256" ;; esac
     case "$SEED" in ''|*[!0-9]*) fail "seed must be a number" ;; esac
     card
     runof "$ROW" "$SEED"

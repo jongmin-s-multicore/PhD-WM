@@ -8,10 +8,10 @@
 | 파일 | 입력 봉인 JSON (`sha8`) | 출력 (`out/<stem>.{png,pdf,json}`) |
 |---|---|---|
 | `figcommon.py` | — | 공통 스타일 (`cmr10` + mathtext `cm`, 안쪽 눈금, muted palette, 덮어쓰기 방지) |
-| `fig_sand_multi_amount.py` | `results/lab/analysis/multi_amount/ma_read_20261209T024129Z.json` (`5e1552d8`) | `out/fig_sand_multi_amount.{png,pdf,json}` |
-| `fig_pour_water.py` | `results/lab/analysis/ptc_other_datasets/po_read_20261209T015658Z.json` (`80d40a6d`) | `out/fig_pour_water.{png,pdf,json}` |
-| `fig_ldr_phyworld.py` | `results/lab/analysis/ldr_dinov2/ldr_read_20261209T015613Z.json` (`6b43d94f`) | `out/fig_ldr_phyworld.{png,pdf,json}` |
-| `fig_global_vs_local_w.py` | `results/lab/analysis/c4_manifold/cm_wl_read_20261209T073439Z.json` (`b99b1eb2`) | `out/fig_global_vs_local_w.{png,pdf,json}` |
+| `fig_sand_multi_amount.py` | `docs/analysis/multi_amount/ma_read_20261209T024129Z.json` (`5e1552d8`) | `out/fig_sand_multi_amount.{png,pdf,json}` |
+| `fig_pour_water.py` | `docs/analysis/ptc_other_datasets/po_read_20261209T015658Z.json` (`80d40a6d`) | `out/fig_pour_water.{png,pdf,json}` |
+| `fig_ldr_phyworld.py` | `docs/analysis/ldr_dinov2/ldr_read_20261209T015613Z.json` (`6b43d94f`) | `out/fig_ldr_phyworld.{png,pdf,json}` |
+| `fig_global_vs_local_w.py` | `docs/analysis/c4_manifold/cm_wl_read_20261209T073439Z.json` (`b99b1eb2`) | `out/fig_global_vs_local_w.{png,pdf,json}` |
 | `tests/test_figs_20261209.py` | — | 봉인 JSON 값과의 일치 (`1e-15`), `SHA256SUMS`, 변조·덮어쓰기 차단 확인 |
 
 ## 각 그림의 구성
@@ -35,5 +35,5 @@
 
 ```bash
 CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 \
-  python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B results/paper_figures/20261209_verified/tests/test_figs_20261209.py
+  python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B figures/20261209_verified/tests/test_figs_20261209.py
 ```

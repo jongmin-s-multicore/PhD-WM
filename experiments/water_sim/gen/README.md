@@ -1,6 +1,6 @@
 # water_sim 생성기 (2026-12-08, Coder1)
 
-설계 `results/lab/design/20261209_multi_amount/design.md` 10.3, 12절. PyFleX 예제 `test_FluidManip_wKuka.py` (scene 17) 의 장면을 patch 판 PyFleX (`tools/pyflex_cloth`) 에서 만든다. 형식은 sand_sim (Coder0) 과 같다.
+설계 `docs/design/20261209_multi_amount/design.md` 10.3, 12절. PyFleX 예제 `test_FluidManip_wKuka.py` (scene 17) 의 장면을 patch 판 PyFleX (`tools/pyflex_cloth`) 에서 만든다. 형식은 sand_sim (Coder0) 과 같다.
 
 | file | 내용 |
 |---|---|

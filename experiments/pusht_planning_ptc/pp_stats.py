@@ -4,7 +4,7 @@ Frames: every cached frame (raw 0, 5, 10, ...) of the trajectories used for trai
   token_mean, token_std (384): per dimension over every frame and patch position, float64 sums of the float16 values, population std (lc6p_stats.py's way)
   prop_mean, prop_std (10): per dimension of the public proprio encoder's embedding of the normalized proprio of the same frames (float32 embedding, float64 sums)
 Written to <STATS> (npz) with a json record next to it. Never overwritten.
-usage (cwd anywhere): CUDA_VISIBLE_DEVICES= python results/pusht_planning_ptc/pp_stats.py [--out FILE] [--chunk 4096] [--max_traj N (tests)]
+usage (cwd anywhere): CUDA_VISIBLE_DEVICES= python experiments/pusht_planning_ptc/pp_stats.py [--out FILE] [--chunk 4096] [--max_traj N (tests)]
 """
 import argparse
 import os

@@ -77,7 +77,7 @@ def run_py(args: list, env: dict | None = None, timeout: int = 1200) -> subproce
 def make_synthetic_work(wroot: Path, n_eps: int = 12) -> Path:
     """Create a synthetic C4 work_root with exact duplicate/tie rows and valid native mid4 layout."""
     wroot.mkdir(parents=True)
-    for name in ("results", "thread0-clothsize", "lehami"):
+    for name in ("results", "dino_wm", "lehami"):
         (wroot / name).symlink_to((PILOT_WORK / name).resolve(), target_is_directory=True)
     data = wroot / "data_ssd" / "cloth_mid4"
     cache = data / "cache"

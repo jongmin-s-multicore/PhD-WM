@@ -1,4 +1,4 @@
-"""Generate water_sim (one worker process). Design results/lab/design/20261209_multi_amount, 1.4 and 12; format agreed with Coder0 (sand_sim).
+"""Generate water_sim (one worker process). Design docs/design/20261209_multi_amount, 1.4 and 12; format agreed with Coder0 (sand_sim).
 
 <out>/<split>/episode_%05d.mp4          512x512, 16 fps, h264 yuv420p; 65 frames (train, dec) or 276 frames (test)
 <out>/<split>/.meta/episode_%05d.json    video_path, actions (frames - 1, 3), length, seed, amount, n_particles, n_pour, per-frame counts (merge_meta.py)

@@ -11,7 +11,7 @@ v1 (Coder 2026-11-30): dino_wm env, CPU; made-up tokens, statistics, decoders an
      meta checks; an existing output is not overwritten
   5. run_stage3.sh eval 0 (PT arms marked diverged, so only the PV arms run on the CPU): e26 .. e30, the skips, EVAL_DONE, nothing again on a restart; report
      without both EVAL_DONE files stops
-  (cwd thread0-clothsize, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/results/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/results/phdwm/tests/test_stage3_eval_v2.py
+  (cwd dino_wm, source repro/env.sh) CUDA_VISIBLE_DEVICES= python3 $DINO_WORK/extra/lab/shared/coder/run_test_clean.py -- python -I $DINO_WORK/phdwm/core/tests/test_stage3_eval_v2.py
 """
 import json
 import os
@@ -164,7 +164,7 @@ def run():
     check("an existing output is not overwritten", again)
     shell_check()
     import models.vit as vit
-    check("the DINO-WM models package is thread0-clothsize's after importing lc_eval", "thread0-clothsize" in vit.__file__, vit.__file__)
+    check("the DINO-WM models package is dino_wm's after importing lc_eval", "dino_wm" in vit.__file__, vit.__file__)
 
 
 def shell_check():

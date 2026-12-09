@@ -1,9 +1,9 @@
-"""Figure 3 v4: same data and drawing as results/paper_figures/mid4/fig_size_readout_v3.py; only the legend names change.
+"""Figure 3 v4: same data and drawing as figures/mid4/fig_size_readout_v3.py; only the legend names change.
 Names follow one pattern, model (training procedure):
   DINO-WM -> "DINO-WM (teacher-forced)", M -> "DINO-WM (rollout-trained)", PT-C -> "Ours (rollout-trained)", R-TF -> "Ours (teacher-forced)".
 The v3 script and its outputs are not changed.
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_size_readout_v4.py \
-         --out results/paper-phase-space-wm/output/figures/out/fig_size_readout_v4
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B figures/main/fig_size_readout_v4.py \
+         --out figures/main/out/fig_size_readout_v4
 """
 import sys
 from pathlib import Path

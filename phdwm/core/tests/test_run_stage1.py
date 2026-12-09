@@ -5,7 +5,7 @@ cards' tier files (cmd_tier itself is the bench of test_stage1.py in a loop); ev
      run_status_seed0.json; ARMS_DONE_seed0. Started again: every arm is skipped, nothing is trained again, run_status is unchanged.
   2. seed 1's chain: waits for PLAN_OK (already there), the same tier, its six arms, ARMS_DONE_seed1.
   3. a card without a fitting tier: TIER_NONE, exit 3, no arm starts.
-  CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/phdwm/tests/test_run_stage1.py
+  CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I phdwm/core/tests/test_run_stage1.py
 """
 import json
 import os

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PT-C mechanism: evaluation of the self-fed rows and V-frame (pm_eval.py; design results/lab/design/20261208_ptc_mechanism/design.md 4.1, 6.1, 14.3, 16.1, 16.6;
+# PT-C mechanism: evaluation of the self-fed rows and V-frame (pm_eval.py; design docs/design/20261208_ptc_mechanism/design.md 4.1, 6.1, 14.3, 16.1, 16.6;
 # Lab 2026-12-08; Coder). Run by Hardware in tmux on the RTX 3090 Ti (design 6.1: every evaluation on that card; another card stops the script):
 #   eval ROW SEED     (GPU) the five checkpoints 53,014 .. 61,170 of train_runs/ptc_mech/<ROW>_s<SEED> -> runs/ptc_mech/eval/<ROW>_s<SEED>_e26..e30.npz
 #                     ROW = E3, E6, F2a, F2b, T1q1, T1q8, T1p8. A diverged run (status.json) is skipped (EVAL_<ROW>_s<SEED>_DIVERGED); a run without
@@ -12,25 +12,25 @@
 #                     vsample_c.json
 #   vcheck HA HB HC   (CPU) the code's counts of those PNGs against the eye-count files of A, B and C -> runs/ptc_mech/vframe/v_check.json (passed: all equal)
 #   collect           (CPU) runs/ptc_mech/vframe/components.{npz,json}
-#   tmux new -d -s pm-eval-e3 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/results/ptc_mech/run_pm_eval.sh eval E3 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/eval.log'
+#   tmux new -d -s pm-eval-e3 'CUDA_VISIBLE_DEVICES=0 bash $DINO_WORK/experiments/ablations/ptc_mech/run_pm_eval.sh eval E3 0 2>&1 | tee -a $DINO_WORK/runs/ptc_mech/eval.log'
 # Markers in runs/ptc_mech/: the ones above and EVAL_FAILED (with the stage).
 set -u
 STAGE=${1:?eval, vframe, vsample, vsample_c, vcheck or collect}
 shift
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/ptc_mech
+HERE=$W/experiments/ablations/ptc_mech
 R=$W/runs/ptc_mech
 PY=${PM_PY:-python}
 log() { echo "[$(date -u +%FT%TZ)] [$STAGE $*] $1"; }
 fail() { echo "[$(date -u +%FT%TZ)] [$STAGE] FAILED: $1"; echo "$STAGE: $1" > "$R/EVAL_FAILED"; exit 1; }
 mkdir -p "$R"
-cd "$W/thread0-clothsize" || fail "no thread0-clothsize"
+cd "$W/dino_wm" || fail "no dino_wm"
 # shellcheck disable=SC1091
 source repro/env.sh >/dev/null 2>&1 || fail "repro/env.sh"
 export OMP_NUM_THREADS=8
 (cd "$HERE" && sha256sum -c SHA256SUMS_pm_eval SHA256SUMS_pm_train1 SHA256SUMS_pm_f2 SHA256SUMS_pm_e6 >/dev/null) || fail "sha256 of the code"
-(cd "$W/results/cloth_mid4" && sha256sum -c SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage1 >/dev/null) || fail "cloth_mid4 sha256"
-(cd "$W/results/phdwm" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 >/dev/null) || fail "phdwm sha256"
+(cd "$W/experiments/cloth_mid4" && sha256sum -c SHA256SUMS_m4_m_v2 SHA256SUMS_m4_m SHA256SUMS_m4_stage1 >/dev/null) || fail "cloth_mid4 sha256"
+(cd "$W/phdwm/core" && sha256sum -c SHA256SUMS_stage0 SHA256SUMS_stage1 SHA256SUMS_stage3_v3 >/dev/null) || fail "phdwm sha256"
 card() {
   local gpu
   gpu=$($PY -c "import torch; print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")

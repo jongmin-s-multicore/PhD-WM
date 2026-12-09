@@ -1,4 +1,4 @@
-"""Test of row F2c (pm_f2c.py, run_pm_f2c.sh; design results/lab/design/20261208_ptc_mechanism/design.md 37, 39; Coder 2026-12-08). CPU, small (batch 2, few
+"""Test of row F2c (pm_f2c.py, run_pm_f2c.sh; design docs/design/20261208_ptc_mechanism/design.md 37, 39; Coder 2026-12-08). CPU, small (batch 2, few
 steps, no DataLoader workers, four torch threads); the real mid4 cache and evaluation tokens. Outputs go to a temporary folder. No result value is read.
   1 the passed files used are unchanged (SHA256SUMS_pm_f2; lehami_diss dh_models.py; cloth_mid4 SHA256SUMS_m4_stage1; phdwm stage0 / stage1);
     SHA256SUMS_pm_f2c holds the new files; bash -n run_pm_f2c.sh
@@ -12,8 +12,8 @@ steps, no DataLoader workers, four torch threads); the real mid4 cache and evalu
   7 run_pm_f2c.sh with a fake python for bench, train, vpair and gstats: a finite bench -> devices.json the argument, training, gstats x 5, F2C_DONE;
     not finite with 1,2 and finite with 1,2,3 -> devices [1, 2, 3]; not finite with both -> F2C_SKIPPED, nothing trained; V-pair fails -> training stopped;
     non-finite -> F2C_DIVERGED; another card stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_mech/tests/test_pm_f2c.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ablations/ptc_mech/tests/test_pm_f2c.py
 """
 import json
 import os
@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_f2c_", dir=base))
 FAILS, N = [], [0]
@@ -60,12 +60,12 @@ def load(p):
 
 
 def t1():
-    for d, files in ((PM, ["SHA256SUMS_pm_f2", "SHA256SUMS_pm_f2c"]), (ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1"]),
-                     (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"])):
+    for d, files in ((PM, ["SHA256SUMS_pm_f2", "SHA256SUMS_pm_f2c"]), (ROOT / "experiments/cloth_mid4", ["SHA256SUMS_m4_stage1"]),
+                     (ROOT / "phdwm/core", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
-    line = [l for l in open(ROOT / "results/lehami_diss/SHA256SUMS") if l.strip().endswith(" dh_models.py")]
-    p = subprocess.run(["sha256sum", "-c", "-"], cwd=ROOT / "results/lehami_diss", input="".join(line), capture_output=True, text=True)
+    line = [l for l in open(ROOT / "extra/lehami_diss/SHA256SUMS") if l.strip().endswith(" dh_models.py")]
+    p = subprocess.run(["sha256sum", "-c", "-"], cwd=ROOT / "extra/lehami_diss", input="".join(line), capture_output=True, text=True)
     check("1 dh_models.py unchanged", len(line) == 1 and p.returncode == 0)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_f2c") if l.strip()}
     check("1 SHA256SUMS_pm_f2c files", names == {"pm_f2c.py", "run_pm_f2c.sh", "tests/test_pm_f2c.py", "README_pm_f2c.md"}, names)
@@ -171,7 +171,7 @@ def space(name):
         (w / sub).mkdir(parents=True, exist_ok=True)
     for r in ("ptc_mech", "cloth_mid4", "phdwm", "lehami_diss"):
         os.symlink(ROOT / "results" / r, w / "results" / r)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     (w / "runs/cloth_mid4/stage1/STAGE1_DONE").write_text("x\n")
     (w / "train_runs/ptc_mech/F2b_s0/config.json").write_text("{}")
     for c in ("info", "v_reduce", "v_ramp", "v_cap"):

@@ -1,9 +1,9 @@
-"""PT-C mechanism, candidate P v4: V-rerun v2 with R-TF seed 2's stored evaluation at its place (design results/lab/design/20261208_ptc_mechanism/design.md
+"""PT-C mechanism, candidate P v4: V-rerun v2 with R-TF seed 2's stored evaluation at its place (design docs/design/20261208_ptc_mechanism/design.md
 51.11, 52; recipe split design 16.1: seed 2's verdict files are the RTX 3090 evaluations in runs/ptc_split/eval_s2_rtx3090/; Hardware's stop of 2026-12-08
 11:27Z; Coder). pm_p_roll.py, pm_p.py (da0dbe30) and pm_p_v2.py (494f27f2) are used unchanged; only pm_p_v2.stored_file is replaced:
   RTF_s2 -> runs/ptc_split/eval_s2_rtx3090/PTTF_s2_e30.npz (pm_p_roll.STORED points at runs/ptc_split/eval/, where seed 2 has no file); every other row as v2.
 The output is v2's v_rerun_v2.json, with "stored_override" and this file's sha256 added. m1, m2, m3, oracles: pm_p_v2.py's.
-usage: CUDA_VISIBLE_DEVICES= python results/ptc_mech/pm_p_v4.py vrerun2
+usage: CUDA_VISIBLE_DEVICES= python experiments/ablations/ptc_mech/pm_p_v4.py vrerun2
 """
 import json
 import sys

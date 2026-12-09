@@ -1,6 +1,6 @@
 """In-range rollout quality, Stage 1: the rollouts of one run-checkpoint again on the CPU and the measures of section 4 (design
-results/lab/design/20261202_inrange_rollout_quality/design.md 2-4, 9, 12, 13; Engineer criteria results/lab/shared/engineer/20261202_inrange_rollout_quality.md;
-Coder 2026-12-02). dino_wm env, cwd thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=), torch threads --threads (default 6).
+docs/design/20261202_inrange_rollout_quality/design.md 2-4, 9, 12, 13; Engineer criteria extra/lab/shared/engineer/20261202_inrange_rollout_quality.md;
+Coder 2026-12-02). dino_wm env, cwd dino_wm with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=), torch threads --threads (default 6).
 Values go to files only; nothing but progress and paths is printed.
 
   run --kind pt --run train_runs/phdwm/PTA_s0 --step 61170
@@ -19,7 +19,7 @@ Values go to files only; nothing but progress and paths is printed.
          Output (never overwritten): <out>/<row label>.npz (<set>/<key> (episodes, 9), vdev/<set>, video/<row>) with meta (seconds, threads, inputs' and code sha256).
   plan   the time rule of design 9 with 13 7: estimate = 20 x t(PT-A s0 e30) + 10 x t(PT-C s0 e30) + 10 x t(DINO-WM s1 e30) (the three bench runs, full);
          above 24 CPU hours -> LC6-patch checkpoints e26 and e30 only -> <out>/plan.json (the rule does not change after the bench)
-usage (cwd thread0-clothsize, source repro/env.sh): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/rollout_quality/rq_stage1.py run --kind pt --run ... --step 61170
+usage (cwd dino_wm, source repro/env.sh): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/extra/rollout_quality/rq_stage1.py run --kind pt --run ... --step 61170
         [--out runs/rollout_quality/stage1] [--stage0 runs/rollout_quality/stage0] [--threads 6] [--max_eps N (tests)]
        ... rq_stage1.py plan [--out runs/rollout_quality/stage1]
 """
@@ -38,7 +38,7 @@ sys.path.insert(0, str(HERE))
 import rq_common as Q  # noqa: E402
 
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
 import lc6p_common as P  # noqa: E402
 
 BASE = Path(os.environ.get("RQ_RUNS") or ROOT / "runs" / "rollout_quality")
@@ -108,7 +108,7 @@ def measure_batch(S, s, yhat, y, C, B, st):
 
 
 def run_pt(a, com):
-    sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+    sys.path.insert(0, str(ROOT / "phdwm" / "core"))
     import h5py
     import lc6p_eval as EV
     TR, M, torch = EV.TR, EV.M, EV.torch
@@ -177,7 +177,7 @@ def run_dino(a, com):
     import hydra
     import torch
     P.dino_env()
-    sys.path.insert(0, str(ROOT / "results" / "lehami_lcfs"))
+    sys.path.insert(0, str(ROOT / "extra" / "lehami_lcfs"))
     from cloth_size_eval import load_model
     from datasets.acwm_phys_dset import ACWMPhysDataset
     from eval_acwm_phys import Episode, OBS_HW

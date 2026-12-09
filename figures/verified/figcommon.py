@@ -1,5 +1,5 @@
 """Shared paper-figure style and I/O helpers for verified 2026-12-09 results (Lab and Paper 2026-12-09; Coder1).
-Matches results/paper_figures/mid4/figcommon.py: Computer Modern (cmr10 + mathtext cm, no LaTeX install), muted palette,
+Matches figures/mid4/figcommon.py: Computer Modern (cmr10 + mathtext cm, no LaTeX install), muted palette,
 framed axes with inward ticks on all four sides, small labels, no titles or explanation sentences inside plots.
 cmr10 lacks en-dash and arrow glyphs: use math minus ($-$) or plain hyphen (-)."""
 import hashlib

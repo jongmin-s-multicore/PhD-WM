@@ -6,8 +6,8 @@ stand-ins; ma_eval.py's own helpers (paths, sha256, raw_actions' shape is stubbe
   3 frames stops: another checkpoint, another decoder, a decoder whose sha256 does not start e0be6c8f; stored counts 11 px off -> exit 3, no frames file
   4 video: five mp4 (1120 x 224), grid.mp4 (1120 x 1120), half speed (every frame twice at 3 fps), png at k = 9, 25, 50, videos.json; the labels
   5 video stops: a row missing, a changed frames file, a second run
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/multi_amount/tests/test_ma_video.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/multi_amount/tests/test_ma_video.py
 """
 import json
 import os
@@ -145,7 +145,7 @@ def frames(row, out):
 
 def t1():
     p = subprocess.run(["sha256sum", "-c", "SHA256SUMS_ma_video", "SHA256SUMS_ma_eval", "SHA256SUMS_ma_vdecode_v2"], cwd=MA, capture_output=True, text=True)
-    q = subprocess.run(["sha256sum", "-c", "SHA256SUMS_po_sand_videos"], cwd=ROOT / "results" / "ptc_other", capture_output=True, text=True)
+    q = subprocess.run(["sha256sum", "-c", "SHA256SUMS_po_sand_videos"], cwd=ROOT / "experiments" / "ptc_other", capture_output=True, text=True)
     check("1 sha256 of the new set and the passed sets", p.returncode == 0 and q.returncode == 0, p.stdout + q.stdout)
     names = {l.split()[1] for l in open(MA / "SHA256SUMS_ma_video") if l.strip()}
     check("1 SHA256SUMS_ma_video files",

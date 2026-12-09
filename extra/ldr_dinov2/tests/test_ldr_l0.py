@@ -6,7 +6,7 @@ public checkpoint and evaluation file. No value of the rollouts is printed (keys
   3 eval --max_clips 2 on the real files: the three outputs, keys and shapes, commit, sha256 fields, 4 clips, no skipped clip; the LDR repository unchanged;
     report writes l0_report.json with sides, V-read-L0 and V-L0-sha; a second eval stops
 usage: CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 \
-         results/lab/shared/coder/run_test_clean.py -- LDR/.venv/bin/python results/ldr_dinov2/tests/test_ldr_l0.py
+         extra/lab/shared/coder/run_test_clean.py -- LDR/.venv/bin/python extra/ldr_dinov2/tests/test_ldr_l0.py
 """
 import json
 import os

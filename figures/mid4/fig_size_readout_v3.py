@@ -2,7 +2,7 @@
 R-TF (R1 seeds 0, 1, 2) is drawn as the other rows are: the seed values as small open markers with their intervals, the mean of the seeds as a line with filled markers.
 Legend names: PT-C -> "Ours", M -> "DINO-WM, rollout-trained", R-TF -> "Ours, teacher-forced"; DINO-WM and Real unchanged. The values of B, M, C are those of v1 / v2.
 R-TF values and checks: r1row_v3.py. Outputs <out>.png, <out>.pdf, <out>.json (never overwritten).
-usage: python results/paper_figures/mid4/fig_size_readout_v3.py --out results/paper_figures/mid4/out/fig_size_readout_v3
+usage: python figures/mid4/fig_size_readout_v3.py --out figures/mid4/out/fig_size_readout_v3
 """
 import argparse
 import json

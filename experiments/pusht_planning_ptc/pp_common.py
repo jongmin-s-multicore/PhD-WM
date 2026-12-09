@@ -1,4 +1,4 @@
-"""PushT planning, PT-C against DINO-WM: common pieces (design results/lab/design/20261206_pusht_planning_ptc/design.md, ac49e2be, Part A 1-12 with 15, 16;
+"""PushT planning, PT-C against DINO-WM: common pieces (design docs/design/20261206_pusht_planning_ptc/design.md, ac49e2be, Part A 1-12 with 15, 16;
 Coder 2026-12-06). dino_wm env. The DINO-WM code of thread0-pusht-lh (models/, datasets/, plan.py) is imported unchanged.
 
 Paths (PP_* environment variables override):
@@ -31,7 +31,7 @@ PUB = Path(os.environ.get("PP_PUB") or Path(os.environ.get("DINO_CKPT", str(ROOT
 STATS = Path(os.environ.get("PP_STATS") or ROOT / "data_ssd" / "pusht_planning_ptc" / "stats.npz")
 TRAIN = Path(os.environ.get("PP_TRAIN") or ROOT / "train_runs" / "pusht_planning_ptc")
 RUNS = Path(os.environ.get("PP_RUNS") or ROOT / "runs" / "pusht_planning_ptc")
-DESIGN = "results/lab/design/20261206_pusht_planning_ptc/design.md (ac49e2bea7e09d75)"
+DESIGN = "docs/design/20261206_pusht_planning_ptc/design.md (ac49e2bea7e09d75)"
 
 FS, N_PATCH, VIS, PROP_IN, PROP_EMB, ACT_EMB = 5, 196, 384, 4, 10, 10
 ACT_IN = 2 * FS

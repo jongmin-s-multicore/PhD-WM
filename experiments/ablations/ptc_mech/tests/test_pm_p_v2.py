@@ -10,8 +10,8 @@
   3 real, small: roll C_s0 (mid4) and RTF_s0 (nine) with two episodes and probes of 4 rows; vrerun2 writes both rows with every key; then with a
     v_rerun_v2.json that reads C_s0 and not RTF_s0: m1 and m2 keep C and write RTF as unreadable ("seeds", "seeds_design", "unreadable", rows["RTF"]);
     oracles prints C_s0; the oracle of C_s0 (one episode) and m3 write C with the same fields
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_p_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_p_v2.py
 """
 import json
 import os
@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_p_v2_", dir=base))
 FAILS, N = [], [0]

@@ -1,4 +1,4 @@
-"""run_ma_eval_v6.sh with a recording stand-in for python, called directly and behind results/ptc_other/py_with_stubs.sh. No data, no GPU, no result values.
+"""run_ma_eval_v6.sh with a recording stand-in for python, called directly and behind experiments/ptc_other/py_with_stubs.sh. No data, no GPU, no result values.
 usage: python tests/test_run_ma_eval_v6.py"""
 import os
 import shutil

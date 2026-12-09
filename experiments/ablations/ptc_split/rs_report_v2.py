@@ -1,5 +1,5 @@
 """PT-C recipe split: the report with one seed, v2 (design 11: seed 1 only, n = 5, D_1 >= max(0.15, 2 N_u) with N_u from
-  runs/predictor_compare/one_seed_constants.json (pc_nconst.py), every mark "seed 하나 (예비)"; Coder 2026-12-03), on top of v1 (design results/lab/design/20261202_ptc_recipe_split/design.md 4, 5, 10; Engineer criteria C8; Coder 2026-12-02). CPU, dino_wm env.
+  runs/predictor_compare/one_seed_constants.json (pc_nconst.py), every mark "seed 하나 (예비)"; Coder 2026-12-03), on top of v1 (design docs/design/20261202_ptc_recipe_split/design.md 4, 5, 10; Engineer criteria C8; Coder 2026-12-02). CPU, dino_wm env.
 Values to files only; nothing but paths is printed.
 
 Inputs: PT-C's stored LC6-patch evaluation files (runs/phdwm/eval/PTC_s<seed>_e<k>.npz, design 10: used as they are) and the new arms' files of rs_eval.py
@@ -14,7 +14,7 @@ Marks (5): split_mark(u_hi, u_lo): read only when both arms pass the gate and V-
 Narrative: the judged classes of a010 u_edge and a420 u_rel per arm and of DINO-WM all9-lr (the same tool, lc6p_stage0.rows); whether R-TF-q's a010 class is
   all9-lr's.
 Outputs (never overwritten): <out>/rs_values.json, rs_tables.md.
-usage: CUDA_VISIBLE_DEVICES= python -I results/ptc_split/rs_report.py [--lc6 runs/phdwm] [--runs runs/ptc_split] [--out DIR]
+usage: CUDA_VISIBLE_DEVICES= python -I experiments/ablations/ptc_split/rs_report.py [--lc6 runs/phdwm] [--runs runs/ptc_split] [--out DIR]
 """
 import argparse
 import glob
@@ -27,7 +27,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
 import lc6p_report as L6  # noqa: E402
 
 TRUE, FALSE, UNDET, NOTREAD = "참", "거짓", "가를 수 없음", "읽지 않음"

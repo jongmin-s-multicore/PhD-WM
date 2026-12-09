@@ -4,8 +4,8 @@
     whose sha256 equals the plan.json's
   3 a copy of the targets folder with one file changed: mapping stops
   4 a small video run (cell A, one episode; cwd thread0-pusht-lh, env sourced) into a temporary folder: videos.json and videos_v2.json with the mapping
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/pusht_planning_ptc/tests/test_pp_eval_v4.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/pusht_planning_ptc/tests/test_pp_eval_v4.py
 """
 import json
 import os

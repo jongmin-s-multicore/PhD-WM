@@ -1,5 +1,5 @@
 """PT-C mechanism, row E5, version 2: the training tokens in a float16 file on disk, read through the page cache (Lab 2026-12-08; design
-results/lab/design/20261208_ptc_mechanism/design.md 3.2, 7 V-hist, 15; Coder). dino_wm env, GPU (CPU for tests), cwd thread0-clothsize with repro/env.sh sourced.
+docs/design/20261208_ptc_mechanism/design.md 3.2, 7 V-hist, 15; Coder). dino_wm env, GPU (CPU for tests), cwd dino_wm with repro/env.sh sourced.
 
 Version 1 (pm_e5.py, run_pm_e5.sh, SHA256SUMS_pm_train1 470667ba, passed, not changed) ran B's command, which keeps the training tokens on cuda:0 and in pinned
 RAM (--token_devices cuda:0,cpu, 17.3 GB each). With 5-frame windows the step needs more GPU memory: the run stopped with a CUDA OOM (2026-12-08T03:29Z), and the
@@ -16,8 +16,8 @@ V-mm (before the training, on the training GPU, every start): the original predi
   episodes from both stores: bit-equal. A difference stops the run (V_MM_FAILED). Result: <tokens>/v_mm.json.
 Commands:
   train  --cmd <cmd.json of pm_e5.py cmd> --tokens <folder>: predictor_multi.main with the command's arguments and disk_encode_split
-usage (cwd thread0-clothsize, env sourced):
-  python results/ptc_mech/pm_e5_mm.py train --cmd runs/ptc_mech/e5_mm/cmd.json --tokens runs/ptc_mech/e5_mm/tokens
+usage (cwd dino_wm, env sourced):
+  python experiments/ablations/ptc_mech/pm_e5_mm.py train --cmd runs/ptc_mech/e5_mm/cmd.json --tokens runs/ptc_mech/e5_mm/tokens
 """
 import argparse
 import hashlib
@@ -31,7 +31,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-COLAB = ROOT / "thread0-clothsize" / "repro" / "colab"
+COLAB = ROOT / "dino_wm" / "repro" / "colab"
 K_CHECK = 8
 N_GATHER = 256
 _S = {}

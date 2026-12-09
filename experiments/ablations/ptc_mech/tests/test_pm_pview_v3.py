@@ -5,8 +5,8 @@
     top 64 eigenvalues / trace) within relative 1e-4 when converged (the stop rule's accuracy: cos 0.999)
   3 the small pipeline (prep of v1, fit of v3): probe.json pca.{q,p} has explained_ratio, extended, pass_limits and v2's names; probe.json and q4.json have
     pm_pview_v3.py in code_sha256
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_pview_v3.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_pview_v3.py
 """
 import json
 import os
@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_pview_v3_", dir=base))
 OUTD, STORE = TD / "out", TD / "store"

@@ -1,7 +1,7 @@
 #!/bin/bash
 # D2-cloth (LDR's rollout with PT-C's network on the mid4 tokens): training, checks and evaluation (ldr_d2_cloth.py; design 20261208_ldr_dinov2 3.1, 3.5, 4.3,
 # 15.2; the user's request, Lab 2026-12-08; Coder2). Run by Hardware in tmux on this machine's GPU 0:
-#   tmux new -d -s ldr-d2c 'CUDA_VISIBLE_DEVICES=0 bash results/ldr_dinov2/run_ldr_d2c.sh 2>&1 | tee -a runs/ldr/d2_cloth/run.log'
+#   tmux new -d -s ldr-d2c 'CUDA_VISIBLE_DEVICES=0 bash extra/ldr_dinov2/run_ldr_d2c.sh 2>&1 | tee -a runs/ldr/d2_cloth/run.log'
 # The units file runs/ldr/d2_cloth/d2_cloth_units.json (made on CPU, checked by the Engineer before training) must be there. A step whose output exists is
 # skipped. Steps: sha256 -> V-init -> train (--resume if config.json is there; a NONFINITE stop is retried once from the start, the first run kept as
 # D2c_s0_try1; a second stop writes DIVERGED and ends) -> V-recipe -> eval, vframe, vframe_eye of the five checkpoints -> D2C_DONE. Failures write
@@ -17,11 +17,11 @@ mkdir -p $RUNS
 stop() { echo "$2" > $RUNS/STOP_$1; echo "stop: $2"; exit 3; }
 echo "ldr d2c start $(date -u +%FT%TZ) host $(hostname) GPU ${CUDA_VISIBLE_DEVICES:-none}"
 (cd $D && sha256sum -c --quiet SHA256SUMS_ldr_d2c SHA256SUMS_ldr_d2) || stop code "ldr sha256"
-(cd $R/results/ptc_mech && sha256sum -c --quiet SHA256SUMS_pm_eval SHA256SUMS_pm_eval_v2 SHA256SUMS_pm_eval_v3) || stop code "pm_eval sha256"
-(cd $R/results/phdwm && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1_v3 SHA256SUMS_stage3_v3) || stop code "phdwm sha256"
-(cd $R/results/cloth_mid4 && sha256sum -c --quiet SHA256SUMS_m4_stage1) || stop code "cloth_mid4 sha256"
+(cd $R/experiments/ablations/ptc_mech && sha256sum -c --quiet SHA256SUMS_pm_eval SHA256SUMS_pm_eval_v2 SHA256SUMS_pm_eval_v3) || stop code "pm_eval sha256"
+(cd $R/phdwm/core && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage1_v3 SHA256SUMS_stage3_v3) || stop code "phdwm sha256"
+(cd $R/experiments/cloth_mid4 && sha256sum -c --quiet SHA256SUMS_m4_stage1) || stop code "cloth_mid4 sha256"
 [ -e $RUNS/d2_cloth_units.json ] || stop units "no $RUNS/d2_cloth_units.json"
-if [ "${LDR_NO_ENV:-}" != 1 ]; then cd $R/thread0-clothsize; set +u; source repro/env.sh > /dev/null 2>&1; set -u; fi
+if [ "${LDR_NO_ENV:-}" != 1 ]; then cd $R/dino_wm; set +u; source repro/env.sh > /dev/null 2>&1; set -u; fi
 L=$D/ldr_d2_cloth.py
 [ -e $RUNS/v_init.json ] || CUDA_VISIBLE_DEVICES= $PY $L vinit || stop vinit "V-init failed"
 $PY -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))['passed'] else 1)" $RUNS/v_init.json || stop vinit "V-init not passed"

@@ -1,5 +1,5 @@
-"""n3_stats.py: the measure kernel of the second round's analysis (design results/lab/design/20261124_size_law_next/design.md 7, 9, 11 request N4; Coder 2026-11-24). numpy and the standard library.
-The measures are the first round's (results/lab/size_law/ANALYSIS_SPEC.md v2.7, sections 2 and 3: P, g, u, d, E1, the bootstrap), written again here because analyze_law.py is closed on the arms of the first round (it reads only all9, mid4L, ind, ends2 parts).
+"""n3_stats.py: the measure kernel of the second round's analysis (design docs/design/20261124_size_law_next/design.md 7, 9, 11 request N4; Coder 2026-11-24). numpy and the standard library.
+The measures are the first round's (extra/lab/size_law/ANALYSIS_SPEC.md v2.7, sections 2 and 3: P, g, u, d, E1, the bootstrap), written again here because analyze_law.py is closed on the arms of the first round (it reads only all9, mid4L, ind, ends2 parts).
 analyze_n3.py and a0_all9.py import this file; the independent recompute (recompute_n3_independent.py) does not. The first round's values are the test of this file: for the all9 parts of the first round the point values of g_roll and u_roll
 must equal law.json (a0_all9.py compares them, 1e-12).
 

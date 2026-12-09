@@ -4,8 +4,8 @@ Coder0's water_prep.py dec (the real step), then the runner with 6 training step
   2 without DEC_DONE the runner stops and makes no cache
   3 on water_prep's cache: decoder.pt, train.json (checked against the raw splits), DECODER_DONE; the cache files are not touched
   4 stops: another episode count than WD_N_DEC; WATER_STORE other than MA_STORE
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/multi_amount/tests/test_run_water_decoder_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/multi_amount/tests/test_run_water_decoder_v2.py
 """
 import json
 import os
@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 MA = HERE.parent
 ROOT = MA.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="water_dec2_", dir=base))
 FAILS, N = [], [0]
@@ -79,7 +79,7 @@ def t2_4():
     check("2 no DEC_DONE: stop, no cache made", p.returncode == 3 and "no " in (out / "STOP").read_text() and not (STORE / "dec").exists(), (p.returncode, p.stdout[-300:]))
     (out / "STOP").unlink()
     env = dict(ENV, WATER_RAW=str(RAW), WATER_STORE=str(STORE))
-    p = subprocess.run([str(PY), str(ROOT / "results" / "water_sim" / "water_prep.py"), "dec", "--device", "cpu", "--workers", "0"], cwd=REPO, capture_output=True,
+    p = subprocess.run([str(PY), str(ROOT / "experiments" / "water_sim" / "water_prep.py"), "dec", "--device", "cpu", "--workers", "0"], cwd=REPO, capture_output=True,
                        text=True, env=env, timeout=1200)
     check("3 water_prep.py dec made the cache", p.returncode == 0 and (STORE / "dec" / "DEC_DONE").exists(), p.stderr[-700:])
     before = stamp()

@@ -69,7 +69,7 @@ class Dino:
         return {"visual": obs0["visual"].repeat(1, act.shape[1] + 1, 1, 1)}, None
 
 
-mod("lc6p_common", stub=True, dino_env=lambda: sys.path.insert(0, str(ROOT / "thread0-clothsize")), encoder_and_resize=lambda cfg, dev: (None, None), encode=encode)
+mod("lc6p_common", stub=True, dino_env=lambda: sys.path.insert(0, str(ROOT / "dino_wm")), encoder_and_resize=lambda cfg, dev: (None, None), encode=encode)
 mod("lc6p_decoder", load_decoder=lambda p, dev: "dec")
 mod("lc6p_vread", draw=draw)
 mod("cloth_size_eval", to_u8=lambda x: ((x.permute(0, 2, 3, 1).numpy() + 1) * 127.5).round().clip(0, 255).astype(np.uint8))
@@ -174,7 +174,7 @@ check("seed 1 leaves every seed-0 file as it was", before == {p: p.stat().st_mti
       and (T / "runs_v2" / "seed1" / "eval" / "run_status_PTC_multi.json").exists())
 
 # water: blue water, episodes whose stored actions are the trajectory law's, a loaded second instance of the module with MA_ENV=water
-sys.path.insert(0, str(ROOT / "results" / "water_sim" / "gen_v5"))
+sys.path.insert(0, str(ROOT / "experiments" / "water_sim" / "gen_v5"))
 W = M.water_env_module()
 check("the water module loads without the robot's pybullet", "kuka_scene" not in sys.modules and hasattr(W, "trajectory"))
 BLUE = np.array([135, 206, 250], np.uint8)

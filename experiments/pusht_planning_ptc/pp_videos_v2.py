@@ -3,7 +3,7 @@ pp_videos.py opens the goal file at the path written in each plan.json ("targets
 the module name `open` of pp_videos is bound to a function that, for those paths only, opens the file of the same name in --targets_dir (default
 <RUNS of --plan>/targets) after checking that its sha256 equals the plan.json's "targets_sha256"; a missing file or another sha256 stops. Every other open
 is the builtin. The mapping (written path -> local file, sha256) is written to <out>/videos_v2.json. Arguments are pp_videos.py's plus --targets_dir.
-usage: CUDA_VISIBLE_DEVICES= python results/pusht_planning_ptc/pp_videos_v2.py --out <dir> --plan <RUNS>/plan [--targets_dir <RUNS>/targets]
+usage: CUDA_VISIBLE_DEVICES= python experiments/pusht_planning_ptc/pp_videos_v2.py --out <dir> --plan <RUNS>/plan [--targets_dir <RUNS>/targets]
 """
 import builtins
 import hashlib

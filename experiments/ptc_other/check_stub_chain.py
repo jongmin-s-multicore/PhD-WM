@@ -1,6 +1,6 @@
 """Host check before an evaluation under run_with_stubs (Engineer 2026-12-08, other-dataset record 28; Coder2). Run through the shim on the host:
   cd <checkout>; source repro/env.sh
-  PO_STUB_REAL_PY=<the env's python> <code root>/results/ptc_other/py_with_stubs.sh <code root>/results/ptc_other/check_stub_chain.py
+  PO_STUB_REAL_PY=<the env's python> <code root>/experiments/ptc_other/py_with_stubs.sh <code root>/experiments/ptc_other/check_stub_chain.py
 It imports, in the evaluations' order, what the DINOWM rows (plan.load_model, eval_pour_water) and the PT-C rows (po_sand_train.swap, lc6p_train, lc_eval)
 import, and checks that eval_phyworld comes from $LH_ROOT/le-wm-phyworld/phyworld and lehami from $LH_ROOT/lehami (lh_common's paths) and that every module
 under gym, wandb, submitit, skimage, env is a stub. Prints the two file paths and "check_stub_chain passed" or the failed item; exit 0 / 1. No value is printed.
@@ -23,9 +23,9 @@ import eval_pour_water  # noqa: E402,F401
 import po_sand_train  # noqa: E402
 
 po_sand_train.swap()
-sys.path.insert(0, str(ROOT / "results" / "phdwm"))
+sys.path.insert(0, str(ROOT / "phdwm" / "core"))
 import lc6p_train  # noqa: E402,F401
-sys.path.insert(0, str(ROOT / "results" / "lehami_cloth"))
+sys.path.insert(0, str(ROOT / "extra" / "lehami_cloth"))
 import lc_eval  # noqa: E402,F401
 import po_pour_train  # noqa: E402,F401
 

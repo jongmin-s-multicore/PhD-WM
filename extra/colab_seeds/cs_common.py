@@ -1,4 +1,4 @@
-"""Colab second seeds: shared helpers for the two-seed reports (Engineer criteria results/lab/shared/engineer/20261203_colab_second_seeds.md K4; design addenda:
+"""Colab second seeds: shared helpers for the two-seed reports (Engineer criteria extra/lab/shared/engineer/20261203_colab_second_seeds.md K4; design addenda:
 predictor compare 26, PT-C split 13, damping/force 13, VF 13 and 15; Coder 2026-12-03). numpy only.
 
 The passed reports read every row from fixed folders (runs/phdwm/eval, runs/<exp>/eval, .../stage1/run_status_seed<S>.json). For the Colab seed the same

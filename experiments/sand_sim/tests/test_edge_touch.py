@@ -2,8 +2,8 @@
   1 SHA256SUMS_edge_touch holds the two files
   2 windows: raw frames W1 20..60 (9), W2 65..140 (16), W3 145..265 (25); the 2 px band: a pixel at column 1 touches, at column 2 does not
   3 main() on a made-up a100_test mp4 of 276 frames whose sand reaches the border from raw frame 145 on: W1 0, W2 0, W3 1, note only W3; a second run stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/sand_sim/tests/test_edge_touch.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/sand_sim/tests/test_edge_touch.py
 """
 import json
 import os

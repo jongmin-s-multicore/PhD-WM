@@ -10,7 +10,7 @@ of B's slim config on the CPU. The token file goes to a temporary folder under r
   6 one changed value in the file: V-mm fails, V_MM_FAILED is written and the call stops
   7 pm_e5_mm.py train refuses a cmd.json whose V-hist part 2 did not pass
   8 run_pm_e5_mm.sh stops on another card and trains nothing
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_e5_mm.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_e5_mm.py
 """
 import json
 import os
@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 PM_DIR = HERE.parent
 ROOT = PM_DIR.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_e5_mm_", dir=base))
 FAILS, N = [], [0]
@@ -40,7 +40,7 @@ def check(name, ok, info=""):
 
 
 def t1():
-    for d, files in ((PM_DIR, ["SHA256SUMS_pm_train1", "SHA256SUMS_pm_e5_mm"]), (ROOT / "results/cloth_mid2", ["SHA256SUMS_m2_train"])):
+    for d, files in ((PM_DIR, ["SHA256SUMS_pm_train1", "SHA256SUMS_pm_e5_mm"]), (ROOT / "extra/cloth_mid2", ["SHA256SUMS_m2_train"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PM_DIR / "SHA256SUMS_pm_e5_mm") if l.strip()}
@@ -140,7 +140,7 @@ def t8():
     (w / "results").mkdir(parents=True)
     for name in ("ptc_mech", "cloth_mid2"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     p = subprocess.run(["bash", str(PM_DIR / "run_pm_e5_mm.sh")], capture_output=True, text=True, env=dict(ENV, DINO_WORK=str(w), PM_PY=str(fake)))
     msg = (w / "runs/ptc_mech/e5_mm/E5_FAILED").read_text() if (w / "runs/ptc_mech/e5_mm/E5_FAILED").exists() else ""
     check("8 stops on another card", p.returncode != 0 and "training card must be" in msg, p.stdout[-300:] + p.stderr[-300:] + msg)

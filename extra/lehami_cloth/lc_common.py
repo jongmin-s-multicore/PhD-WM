@@ -1,4 +1,4 @@
-"""LC shared definitions (notes/lehami.md "## LC"; results/lab/design/20261128_lehami_cloth_measure/measure.md, sha256 43fd3bb025fd25b2 after the 08:05:39Z change
+"""LC shared definitions (notes/lehami.md "## LC"; docs/design/20261128_lehami_cloth_measure/measure.md, sha256 43fd3bb025fd25b2 after the 08:05:39Z change
 that fits a probe pair per run-checkpoint; Coder 2026-11-28). numpy and torch only: imported by lc_prep.py (dino_wm env), lc_eval.py (le-wm env) and
 lc_analyze.py (CPU).
 

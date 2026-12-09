@@ -10,7 +10,7 @@ plan.json and plan.npz hold bytes that are not json or npz and have mode 000, so
   8 no STAGE1_DONE / PTC_DIVERGED, or no RUNS -> exit 2, nothing written
   9 an existing marker is not rewritten; with a row missing it is kept and the check failure is printed (exit 1)
  10 --dry writes nothing (no marker, no cells.json)
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- python3 -I results/pusht_planning_ptc/tests/test_pp_cells.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- python3 -I experiments/pusht_planning_ptc/tests/test_pp_cells.py
 """
 import json
 import os

@@ -15,8 +15,8 @@ k = 7 (the self-fed length of PT-C's training).
 --kmax: the last k drawn (mid4: up to 9).
 Outputs <out>.png, <out>.pdf, <out>.json (values drawn, the g_by_step check, sha256 of every input file); never overwritten. Only paths are printed.
 usage (dino_wm env):
-  python results/paper_figures/mid4/fig_u_k.py --out results/paper_figures/mid4/out/fig_u_k
-  python results/paper_figures/mid4/fig_u_k.py --source long --kmax 50 --long-values runs/long_rollout/report_v2/values.json --out ...
+  python figures/mid4/fig_u_k.py --out figures/mid4/out/fig_u_k
+  python figures/mid4/fig_u_k.py --source long --kmax 50 --long-values runs/long_rollout/report_v2/values.json --out ...
 """
 import argparse
 import json
@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import figcommon as F  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-MID4 = F.ROOT / "results" / "cloth_mid4"
+MID4 = F.ROOT / "experiments" / "cloth_mid4"
 EVAL = F.ROOT / "runs" / "cloth_mid4" / "eval"
 VREAD = F.ROOT / "runs" / "phdwm" / "stage0" / "vread.npz"
 COUNTS = F.ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"

@@ -1,4 +1,4 @@
-"""Long rollout: the narrative row R1 for seeds 0, 1, 2 (Lab 2026-12-09; Coder2). dino_wm env, GPU, cwd thread0-clothsize with repro/env.sh sourced.
+"""Long rollout: the narrative row R1 for seeds 0, 1, 2 (Lab 2026-12-09; Coder2). dino_wm env, GPU, cwd dino_wm with repro/env.sh sourced.
 
 lr_eval.py (SHA256SUMS_lr_eval) and lr_eval_r1.py (SHA256SUMS_lr_eval_r1 04af9ebd, passed) are imported unchanged. The only changes against lr_eval_r1.py:
   seed    --seed 0, 1 or 2: run train_runs/ptc_mech/R1_s<k> step 61,170, V-repro against runs/ptc_mech/eval/R1_s<k>_e30.npz, output <LR_RUNS>/eval/R1_s<k>.npz
@@ -7,8 +7,8 @@ lr_eval.py (SHA256SUMS_lr_eval) and lr_eval_r1.py (SHA256SUMS_lr_eval_r1 04af9eb
 --compare NEW REF (CPU, numpy only): a seed-0 file of this code against the stored R1_s0.npz of lr_eval_r1.py. passed = the same keys, names, NaN places and
 checkpoint, both V-repro passed, roll_mean within relative 1e-4, video tokens within 1e-3, per set the summed px within relative 1e-3. exact_equal says whether
 every array is bit-equal. No value is printed.
-usage: python results/long_rollout/lr_eval_r1_v2.py --seed 1 [--sizes ...] [--device cuda] [--workers 8] [--bs 10] [--max_eps 0] [--out ...]
-       python results/long_rollout/lr_eval_r1_v2.py --compare NEW REF [--out_json ...]
+usage: python experiments/long_rollout/lr_eval_r1_v2.py --seed 1 [--sizes ...] [--device cuda] [--workers 8] [--bs 10] [--max_eps 0] [--out ...]
+       python experiments/long_rollout/lr_eval_r1_v2.py --compare NEW REF [--out_json ...]
 """
 import json
 import os
@@ -49,7 +49,7 @@ class R1RowSeed(V1.R1Row):
         import torch
         assert row == "R1" and seed in SEEDS
         self.row, self.seed, self.dev, self.P, self.torch = "C", seed, dev, P, torch          # roll() takes C's lehami path
-        sys.path.insert(0, str(ROOT / "results" / "ptc_split"))
+        sys.path.insert(0, str(ROOT / "experiments" / "ablations" / "ptc_split"))
         import rs_models
         self.cfg = json.load(open(run_dir(seed) / "config.json"))
         assert (self.cfg["kind"], self.cfg["arm"], self.cfg["seed"]) == ("PT", "TF", seed), "not the R1 run of this seed"
@@ -71,7 +71,7 @@ class R1RowSeed(V1.R1Row):
         self.mean, self.std = torch.tensor(rec["mean"]), torch.tensor(rec["std"])
         self.st = TR.Standardize("PT", dev)
         self.MM = MM
-        sys.path.insert(0, str(P.ROOT / "results" / "lehami_cloth"))
+        sys.path.insert(0, str(P.ROOT / "extra" / "lehami_cloth"))
         import lc_eval as LE
         self.LE = LE
 

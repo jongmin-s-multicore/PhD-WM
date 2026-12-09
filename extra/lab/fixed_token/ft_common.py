@@ -1,7 +1,7 @@
-"""Paths and records shared by the fixed-token scripts (results/lab/fixed_token/). Every path can be set by an environment variable, so the same files run on
+"""Paths and records shared by the fixed-token scripts (extra/lab/fixed_token/). Every path can be set by an environment variable, so the same files run on
 this machine and on the super hosts (work root /home/inner/labmgr/root there, data at the same /data/dinowm/data):
   FT_ROOT        the work root (default: three folders above this file, i.e. the folder that holds results/)
-  FT_REPO_CLOTH  the DINO-WM checkout of the cloth runs (default $FT_ROOT/thread0-clothsize: the checkout of all9-lr's predictor_multi_lr.py)
+  FT_REPO_CLOTH  the DINO-WM checkout of the cloth runs (default $FT_ROOT/dino_wm: the checkout of all9-lr's predictor_multi_lr.py)
   FT_REPO_PHY    the DINO-WM checkout of the PhyWorld runs (default $FT_ROOT/thread0-phyworld: repro/phyworld/common.py, datasets/phyworld_dset.py)
   FT_DATA        the data root (default /data/dinowm/data)
   FT_TRAIN       the train_runs folder (default $FT_ROOT/train_runs)
@@ -15,11 +15,11 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("FT_ROOT", os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
-REPO_CLOTH = os.environ.get("FT_REPO_CLOTH", os.path.join(ROOT, "thread0-clothsize"))
+REPO_CLOTH = os.environ.get("FT_REPO_CLOTH", os.path.join(ROOT, "dino_wm"))
 REPO_PHY = os.environ.get("FT_REPO_PHY", os.path.join(ROOT, "thread0-phyworld"))
 DATA = os.environ.get("FT_DATA", "/data/dinowm/data")
 TRAIN = os.environ.get("FT_TRAIN", os.path.join(ROOT, "train_runs"))
-SIZE_LAW = os.path.join(ROOT, "results", "lab", "size_law")
+SIZE_LAW = os.path.join(ROOT, "extra", "lab", "size_law")
 
 CLOTH_SLIM = os.path.join(ROOT, "runs", "cloth_size", "slim", "cloth_sim_slim.pt")
 CLOTH_BASE = os.path.join(TRAIN, "outputs", "train_cloth_sim_h1f5")            # model_15.pth: the frozen encoder and the shared decoder of every cloth checkpoint

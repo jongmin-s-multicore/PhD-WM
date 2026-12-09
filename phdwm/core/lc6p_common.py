@@ -1,5 +1,5 @@
-"""LC6-patch common (design results/lab/design/20261130_phdwm/design.md, 35f4c63fdf82998b; Engineer criteria results/lab/shared/engineer/20261130_phdwm.md;
-Coder 2026-11-30). dino_wm env (the DINO-WM code of thread0-clothsize, the fixed-token code of results/lab/fixed_token, imported unchanged).
+"""LC6-patch common (design docs/design/20261130_phdwm/design.md, 35f4c63fdf82998b; Engineer criteria extra/lab/shared/engineer/20261130_phdwm.md;
+Coder 2026-11-30). dino_wm env (the DINO-WM code of dino_wm, the fixed-token code of extra/lab/fixed_token, imported unchanged).
 
 Paths (LC6P_* environment variables override):
   CACHE    data_ssd/phdwm/cache      train_cloth.py cache: train_tokens.npy (frames, 196, 384) float16, train_actions.npy, index.json (the all9-lr training list)
@@ -22,8 +22,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
-FT = ROOT / "results" / "lab" / "fixed_token"
-LCD = ROOT / "results" / "lehami_cloth"
+FT = ROOT / "extra" / "lab" / "fixed_token"
+LCD = ROOT / "extra" / "lehami_cloth"
 for p in (str(FT), str(LCD)):
     if p not in sys.path:
         sys.path.insert(0, p)
@@ -39,7 +39,7 @@ COUNTS = ROOT / "runs" / "lehami_cloth" / "prep" / "counts.npz"
 TRAIN_H5 = ROOT / "data_ssd" / "lehami_cloth" / "all9_train.h5"
 TRAIN_JSON = ROOT / "data_ssd" / "lehami_cloth" / "all9_train.json"
 EVAL_H5 = ROOT / "data_ssd" / "lehami_cloth" / "eval_sets.h5"
-DESIGN = "results/lab/design/20261130_phdwm/design.md (35f4c63fdf82998b)"
+DESIGN = "docs/design/20261130_phdwm/design.md (35f4c63fdf82998b)"
 N_PATCH, VIS, T_RAW = 196, 384, 65
 OOR_SIZE = {"ln1/a010": "a010", "ln1/a015": "a015", "ln1/a020": "a020", "pr350/a350": "a350", "pr350/a248": "a248", "pr420/a420": "a420", "pr420/a248": "a248"}
 SIZES14 = list(L.NINE) + ["a010", "a015", "a020", "a350", "a420"]

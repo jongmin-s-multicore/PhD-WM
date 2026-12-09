@@ -6,7 +6,7 @@
            all after prepare's NaN -> 0
   tokens   the whole token cache (train_tokens.npy) has no NaN or inf (one scan covers the tokens of every batch)
 Writes <out> (json; never overwritten). Exit 1 when a check fails.
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python results/phdwm/lc6p_check_plan.py --tier runs/phdwm/stage1/tier.json --out runs/phdwm/stage1/plan_check.json
+usage (cwd dino_wm, env sourced): CUDA_VISIBLE_DEVICES= python phdwm/core/lc6p_check_plan.py --tier runs/phdwm/stage1/tier.json --out runs/phdwm/stage1/plan_check.json
          [--first 2000] [--last 200] [--batch B --clip T instead of --tier]
 """
 import argparse

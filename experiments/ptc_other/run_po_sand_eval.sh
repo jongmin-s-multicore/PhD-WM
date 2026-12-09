@@ -1,8 +1,8 @@
 #!/bin/bash
-# PT-C on other datasets, ACWM-Phys Push Sand: the evaluation of the two rows on host1's card (design results/lab/design/20261208_ptc_other_datasets/
+# PT-C on other datasets, ACWM-Phys Push Sand: the evaluation of the two rows on host1's card (design docs/design/20261208_ptc_other_datasets/
 # design.md 4.1, 6, 12, 15; po_sand_eval.py; Lab 2026-12-08; Coder). The same card for both rows (design 2). Run by Hardware in tmux after the PT-C sand training:
 #   tmux new -d -s po-sand-eval 'PO_ROOT=.. PO_SAND_STORE=.. PO_SAND_DATA=.. PO_SAND_BASE=.. PO_RUNS=.. PO_TRAIN_RUNS=.. PO_PY=.. FT_REPO_CLOTH=.. LP_ROOT=.. \
-#     TORCH_HOME=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/results/ptc_other/run_po_sand_eval.sh 0 2>&1 | tee -a <log>'
+#     TORCH_HOME=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/experiments/ptc_other/run_po_sand_eval.sh 0 2>&1 | tee -a <log>'
 # Paths: as run_po_sand_v2.sh; PO_SAND_QUANT the October values results/acwm_phys/sand_h1f5_quant.json (default PO_IN/sand_h1f5_quant.json when there, else
 # PO_ROOT/results/acwm_phys/sand_h1f5_quant.json; copied from the lab machine). Argument: the PT-C seed (0).
 # Steps (a step whose output exists is skipped; a failed check writes PO_RUNS/sand/STOP_<what> and stops, exit 3):

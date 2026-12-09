@@ -1,7 +1,7 @@
 """PhD-WM predictor: the model of the report, under its report names.
 
 This file only re-exports the code that produced every result of the report. The implementation is
-`core/lc6p_models.py` (the lc6p_ prefix and the working-folder name results/phdwm come from the
+`core/lc6p_models.py` (the lc6p_ prefix and the working-folder name phdwm/core come from the
 experiment in which this model was first trained: arm C, "PT-C", of the LC6-patch comparison). Nothing is re-implemented here.
 
     state of patch i   q_i = standardized frozen DINOv2 ViT-S/14 patch token (384),

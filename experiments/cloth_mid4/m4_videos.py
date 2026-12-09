@@ -1,7 +1,7 @@
-"""cloth mid4 videos: GT | DINO-WM mid4 | PT-C mid4 (design results/lab/design/20261206_cloth_mid4_ptc/design.md, e28e65c2, 8; Coder 2026-12-06). dino_wm env, cwd
-thread0-clothsize with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). Pictures only; no verdict uses them.
+"""cloth mid4 videos: GT | DINO-WM mid4 | PT-C mid4 (design docs/design/20261206_cloth_mid4_ptc/design.md, e28e65c2, 8; Coder 2026-12-06). dino_wm env, cwd
+dino_wm with repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). Pictures only; no verdict uses them.
 
-results/video_tools/vt_cloth.py (make: rollout and one-step versions, the one-step change row, PNG of steps 4, 8, 12 with sha256, half_speed/, grid.mp4, 3 fps,
+experiments/video_tools/vt_cloth.py (make: rollout and one-step versions, the one-step change row, PNG of steps 4, 8, 12 with sha256, half_speed/, grid.mp4, 3 fps,
 small labels, the shared decoder pair D_(n mod 2)) is imported unchanged, after m4_train.swap() so that the PT-C panel is standardized with the mid4 statistics and its
 actions with the mid4 raw-action file (the run's config.json record is checked by vt_cloth's _BuiltPT).
 Panels:
@@ -13,7 +13,7 @@ Panels:
   PT-C mid4     train_runs/cloth_mid4/PTC_s0 weights_step61170 (vt_cloth.PTRef with lc6p_models.build); checks against runs/cloth_mid4/eval/PTC_s0_e30.npz.
 Episodes (design 8): rows 0 and 50 of the six out-of-range sets (nine/a040, nine/a026, ln1/a010, nine/a200, nine/a248, pr420/a420) and row 0 of nine/a060, nine/ind,
   nine/a160.
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/cloth_mid4/m4_videos.py [--out results/cloth_mid4/videos_seed0]
+usage (cwd dino_wm, env sourced): CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/experiments/cloth_mid4/m4_videos.py [--out experiments/cloth_mid4/videos_seed0]
        [--values runs/cloth_mid4/report/m4_values.json] [--threads 6]
 Outputs (never overwritten): vt_cloth's layout in --out, plus the chosen seed in videos.json "checkpoints".
 """
@@ -55,7 +55,7 @@ def main(argv=None):
     ap.add_argument("--sets", default=None, help="tests only: json list of the sets")
     a = ap.parse_args(argv)
     P, _ = MT.swap()
-    sys.path.insert(0, str(P.ROOT / "results" / "video_tools"))
+    sys.path.insert(0, str(P.ROOT / "experiments" / "video_tools"))
     import vt_cloth as VT
     import lc6p_models as LM
     OV, torch = VT.OV, VT.torch
@@ -73,7 +73,7 @@ def main(argv=None):
         def __init__(self):
             import hydra
             P.dino_env()
-            sys.path.insert(0, str(P.ROOT / "results" / "lehami_lcfs"))
+            sys.path.insert(0, str(P.ROOT / "extra" / "lehami_lcfs"))
             from cloth_size_eval import load_model
             from datasets.acwm_phys_dset import ACWMPhysDataset
             import lcfs_dino_eval as LF

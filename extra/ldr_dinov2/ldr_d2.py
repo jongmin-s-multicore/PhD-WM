@@ -1,5 +1,5 @@
 """LDR on frozen DINOv2, rows D2, D2-TF and D2-raw on PhyWorld: LDR's integrator with PT-C's network on the standardized DINOv2 tokens (design
-results/lab/design/20261208_ldr_dinov2/design.md 3.1, 3.3, 3.5, 9, 15, 88ce5eb2; Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and the
+docs/design/20261208_ldr_dinov2/design.md 3.1, 3.3, 3.5, 9, 15, 88ce5eb2; Lab and Designer 2026-12-08; Coder). dino_wm env, GPU (CPU for tests and the
 units), PW-patch's paths (pw_common: PW_ROOT, PW_STORE, PW_RUNS, PW_TRAIN_RUNS, LH_ROOT, ...).
 
 Written from the design's equations (12.3: no LDR code is copied here). PW-patch's trainer (results/pw_patch/pw_train.py, passed, not changed) is run with its
@@ -29,8 +29,8 @@ Commands:
   vrecipe  V-recipe-D2 (9): the run's config against PT-C seed S's: only the row's fields, arm, parameters, code and time keys differ; the shared tensors
            (action embedding, core) and f's input Linear are bit-equal to PT-C's of the seed
 usage (cwd results/pw_patch's root env, PW_* set):
-  CUDA_VISIBLE_DEVICES= python results/ldr_dinov2/ldr_d2.py units --seed 2 --out runs/ldr/d2_units.json
-  python results/ldr_dinov2/ldr_d2.py train --kind PT --arm D2 --seed 2 --batch 4 --clip 14 --tokens stored --out <train_runs>/D2_s2 [--resume]
+  CUDA_VISIBLE_DEVICES= python extra/ldr_dinov2/ldr_d2.py units --seed 2 --out runs/ldr/d2_units.json
+  python extra/ldr_dinov2/ldr_d2.py train --kind PT --arm D2 --seed 2 --batch 4 --clip 14 --tokens stored --out <train_runs>/D2_s2 [--resume]
 """
 import hashlib
 import json

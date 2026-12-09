@@ -1,7 +1,7 @@
 #!/bin/bash
 # water_sim measurement decoder (water_decoder.py; design 20261209_multi_amount 4.1, 19.2; Lab 2026-12-09; Coder2). Run by Hardware in tmux, one GPU, on
 # the host that has the water splits (host2):
-#   CUDA_VISIBLE_DEVICES=<g> bash results/multi_amount/run_water_decoder.sh
+#   CUDA_VISIBLE_DEVICES=<g> bash experiments/multi_amount/run_water_decoder.sh
 # The decoder cache from <MA_RAW>/<a>_dec (skipped when <MA_STORE>/dec/DEC_DONE is there), then the training (resumes from last.pt)
 # -> <MA_TRAIN>/water_decoder/decoder.pt, train.json, DECODER_DONE. About 2 h on the 3090 Ti (cloth's decoder; sand's took 5.4 h on a 3060).
 # V-decode (design 34) is written by "run_ma_eval_v7.sh encdec" with MA_ENV=water, not here.
@@ -24,9 +24,9 @@ mkdir -p $OUT
 stop() { echo "$1" > $OUT/STOP; echo "stop: $1"; exit 3; }
 echo "water decoder start $(date -u +%FT%TZ) host $(hostname) GPU ${CUDA_VISIBLE_DEVICES:-none}"
 (cd $D && sha256sum -c --quiet SHA256SUMS_water_decoder SHA256SUMS_sand_decoder) || stop "code sha256 (water, sand decoder)"
-(cd $R/results/sand_sim && sha256sum -c --quiet SHA256SUMS_sand_prep) || stop "code sha256 (sand_prep)"
-(cd $R/results/phdwm && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage3_v3) || stop "phdwm sha256"
-if [ "${WD_NO_ENV:-}" != 1 ]; then cd $R/thread0-clothsize; set +u; source repro/env.sh > /dev/null 2>&1; set -u; fi
+(cd $R/experiments/sand_sim && sha256sum -c --quiet SHA256SUMS_sand_prep) || stop "code sha256 (sand_prep)"
+(cd $R/phdwm/core && sha256sum -c --quiet SHA256SUMS_stage0 SHA256SUMS_stage3_v3) || stop "phdwm sha256"
+if [ "${WD_NO_ENV:-}" != 1 ]; then cd $R/dino_wm; set +u; source repro/env.sh > /dev/null 2>&1; set -u; fi
 if [ ! -e $STORE/dec/DEC_DONE ]; then
   [ ! -e $STORE/dec/dec_tokens.npy ] && [ ! -e $STORE/dec/index.json ] || stop "$STORE/dec holds an unfinished cache: move it away"
   mkdir -p $STORE/dec

@@ -2,7 +2,7 @@
 # design 39 (multi-amount, sand_sim): the rollout of PT-C single and multi (seed 0, e26-e30) once more with ma_eval_v3.py, for the motion m(W) only
 # (descriptive; Coder1 2026-12-09). The verdict files are not touched: outputs go to <MA_RUNS>/motion/eval/, with prep and decoder as relative links to
 # <MA_RUNS>/{prep,decoder}. Same machine, env and cwd as the evaluation (run_ma_eval_v8.sh). Existing files are skipped.
-#   CUDA_VISIBLE_DEVICES=<g> bash $DINO_WORK/results/multi_amount/run_ma_motion.sh
+#   CUDA_VISIBLE_DEVICES=<g> bash $DINO_WORK/experiments/multi_amount/run_ma_motion.sh
 # Env: DINO_WORK (or LP_ROOT), MA_RUNS (the seed-0 sand folder), MA_TRAIN, MA_PY. Markers <MA_RUNS>/motion_DONE / motion_FAILED.
 set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1
@@ -27,7 +27,7 @@ trap on_exit EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
-(cd "$D" && sha256sum -c --quiet SHA256SUMS_ma_eval_v8 && sha256sum -c --quiet SHA256SUMS_ma_report_tf) || fail "sha256 of results/multi_amount"
+(cd "$D" && sha256sum -c --quiet SHA256SUMS_ma_eval_v8 && sha256sum -c --quiet SHA256SUMS_ma_report_tf) || fail "sha256 of experiments/multi_amount"
 for d in prep decoder; do [ -d "$RUNS/$d" ] || fail "no $RUNS/$d (the seed-0 prep and encdec)"; done
 mkdir -p "$OUT/eval"
 for d in prep decoder; do [ -e "$OUT/$d" ] || ln -s "../$d" "$OUT/$d"; done

@@ -1,13 +1,13 @@
-"""PT-C mechanism videos (design results/lab/design/20261208_ptc_mechanism/design.md 8; Lab 2026-12-08; Coder). dino_wm env, cwd thread0-clothsize with
+"""PT-C mechanism videos (design docs/design/20261208_ptc_mechanism/design.md 8; Lab 2026-12-08; Coder). dino_wm env, cwd dino_wm with
 repro/env.sh sourced, CPU (CUDA_VISIBLE_DEVICES=). Pictures only; no verdict uses them.
 
 No model is run. Every model panel draws the rollout tokens that the row's evaluation already stored (video_tokens/<set>/<row>, rows 0 and 50 of
-nine/ind, ln1/a010 and pr420/a420), with the shared decoder pair D_(n mod 2) (lc6p_vread.draw), as results/video_tools/vt_cloth.py draws its panels.
+nine/ind, ln1/a010 and pr420/a420), with the shared decoder pair D_(n mod 2) (lc6p_vread.draw), as experiments/video_tools/vt_cloth.py draws its panels.
 vt_cloth (strip), onestep_videos (label boxes, mp4 writer, cloth px), lc6p_videos (score412, rel_max) and vt_png (save_png) are imported unchanged; the loop
 below is vt_cloth.make's loop for the rollout version only (vt_cloth.make always makes the one-step version too, and the stored files have no one-step tokens).
 
 board "rows" (8): GT | DINO-WM mid4 (B) | M | PT-C mid4 (C) | E3 | E6 | E4 | E5
-  B   runs/cloth_mid4/eval/dino_mid4.npz label mid4_s<b>_e15, b = the seed of the earlier videos (results/cloth_mid4/videos_followup/videos.json seeds.B)
+  B   runs/cloth_mid4/eval/dino_mid4.npz label mid4_s<b>_e15, b = the seed of the earlier videos (experiments/cloth_mid4/videos_followup/videos.json seeds.B)
   M   runs/cloth_mid4/eval/M_s<k>_e30.npz, C  PTC_s<k>_e30.npz, k = seeds.M / seeds.C of the same file (design 8: stored rows keep the earlier seed)
   E3, E6  runs/ptc_mech/eval/<ROW>_s0_e30.npz (new rows: seed 0, the last checkpoint)
   E4, E5  runs/ptc_mech/eval/dino_pm.npz labels E4_s0_e15, E5_s0_e15 (E5 = the chosen version, eval/e5_choice.json)
@@ -22,8 +22,8 @@ Checks per panel and episode (written, nothing stops on them): px_steps_differ (
   frames 0-3 are their own encode_obs of the real frames, as in the earlier videos).
 Outputs (never overwritten): <out>/<board>/<stem>.mp4, half_speed/, grid.mp4 (row 0 of each set), png/<stem>_step<04|08|12>.png; <out>/videos.json, README.md.
   File stems carry the seeds: <set>_<episode>_Bs<b>_MCs<k>_Xs0 (rows board), <set>_<episode>_Cs1 (e2 board).
-usage (cwd thread0-clothsize, env sourced):
-  CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/results/ptc_mech/pm_videos.py --out runs/ptc_mech/videos [--threads 6]
+usage (cwd dino_wm, env sourced):
+  CUDA_VISIBLE_DEVICES= python -I $DINO_WORK/experiments/ablations/ptc_mech/pm_videos.py --out runs/ptc_mech/videos [--threads 6]
 """
 import argparse
 import hashlib
@@ -39,7 +39,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or HERE.parents[1])
 MID4_EVAL = Path(os.environ.get("PM_MID4_EVAL") or ROOT / "runs" / "cloth_mid4" / "eval")
 PM_RUNS = Path(os.environ.get("PM_RUNS") or ROOT / "runs" / "ptc_mech")
-OLD_VIDEOS = Path(os.environ.get("PM_OLD_VIDEOS") or ROOT / "results" / "cloth_mid4" / "videos_followup" / "videos.json")
+OLD_VIDEOS = Path(os.environ.get("PM_OLD_VIDEOS") or ROOT / "experiments" / "cloth_mid4" / "videos_followup" / "videos.json")
 ROWS_SETS = (("pr420/a420", "OoD", "4.2x", (0, 50)), ("nine/ind", "InD (not trained)", "1.0x", (0,)))
 E2_SETS = (("pr420/a420", "OoD", "4.2x", (0,)),)
 NOT_DRAWN = {"nine/a248": "2.48 배: 평가 file 에 저장된 rollout token 이 없다 (video_tokens 는 nine/ind, ln1/a010, pr420/a420 의 row 0, 50 뿐)"}
@@ -132,7 +132,7 @@ def e2_panels(mid4_eval, pm_runs):
 
 def board(arms, out, sets, suffix, gt_size_label, threads):
     """vt_cloth.make's loop, rollout version only, over stored tokens"""
-    sys.path.insert(0, str(ROOT / "results" / "video_tools"))
+    sys.path.insert(0, str(ROOT / "experiments" / "video_tools"))
     import vt_cloth as VT
     OV, LV, P, MC, MV, torch, vt_png = VT.OV, VT.LV, VT.P, VT.MC, VT.MV, VT.torch, VT.vt_png
     L = MC.L

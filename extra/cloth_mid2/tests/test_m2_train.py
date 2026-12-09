@@ -14,7 +14,7 @@
     M4_TRAIN_ROOT of mid2; V-seed-C2 passes -> STAGE1_DONE; a failed V-seed-C2 stops the training; two non-finite runs -> status.json diverged PTC_s0
   6 run_m2_b.sh with a fake trainer: the command of cmd.json run with --list_only and then without; V-cmd-B2 part 2 failing (wrong list) stops before training;
     BTRAIN_DONE with epochs 14 and 15; a card other than the RTX 3090 refused
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I results/cloth_mid2/tests/test_m2_train.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -I extra/cloth_mid2/tests/test_m2_train.py
 """
 import json
 import os
@@ -95,14 +95,14 @@ def check(name, cond, detail=""):
 
 
 def env_sourced():
-    src = subprocess.run(["bash", "-c", f'source "{ROOT}/thread0-clothsize/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
+    src = subprocess.run(["bash", "-c", f'source "{ROOT}/dino_wm/repro/env.sh" >/dev/null 2>&1; env -0'], capture_output=True, text=True)
     e = dict(x.split("=", 1) for x in src.stdout.split("\0") if "=" in x)
     e.update(CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="4")
     return e
 
 
 def py(args, env, cwd=None):
-    return subprocess.run([str(REAL_PY), "-I"] + [str(x) for x in args], capture_output=True, text=True, env=env, cwd=cwd or ROOT / "thread0-clothsize", timeout=1800)
+    return subprocess.run([str(REAL_PY), "-I"] + [str(x) for x in args], capture_output=True, text=True, env=env, cwd=cwd or ROOT / "dino_wm", timeout=1800)
 
 
 CLIPS = r'''
@@ -146,8 +146,8 @@ def fake_cache(d, n_eps, n_obs):
 def main():
     try:
         p = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_m2_train"], cwd=CODE, capture_output=True, text=True)
-        q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_m4_c_seed", "SHA256SUMS_m4_stage1"], cwd=ROOT / "results" / "cloth_mid4", capture_output=True, text=True)
-        r_ = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "results" / "phdwm", capture_output=True, text=True)
+        q = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_m4_c_seed", "SHA256SUMS_m4_stage1"], cwd=ROOT / "experiments" / "cloth_mid4", capture_output=True, text=True)
+        r_ = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS_stage0", "SHA256SUMS_stage1"], cwd=ROOT / "phdwm" / "core", capture_output=True, text=True)
         bn = [subprocess.run(["bash", "-n", str(CODE / f)], capture_output=True).returncode for f in ("run_m2_c.sh", "run_m2_b.sh")]
         sums = (CODE / "SHA256SUMS_m2_train").read_text()
         check("1 passed files unchanged, bash -n, sums", p.returncode == q.returncode == r_.returncode == 0 and bn == [0, 0]
@@ -178,7 +178,7 @@ def main():
             ok &= np.allclose(j2["action_mean"], ok2.mean(0)) and j2["action_mean"] != j4["action_mean"]
             # Clips through the m4_train swap: stats must exist for swap(); a placeholder copy of mid4's file is used for this check only
             shutil.copy2(M4D / "token_stats.npz", M2 / "token_stats.npz")
-            rc = py(["-c", CLIPS, ROOT / "results" / "cloth_mid4", M4D], dict(e2, M4_DATA=str(M2), M4_ACTIONS=str(M2 / "mid2_actions.h5")))
+            rc = py(["-c", CLIPS, ROOT / "experiments" / "cloth_mid4", M4D], dict(e2, M4_DATA=str(M2), M4_ACTIONS=str(M2 / "mid2_actions.h5")))
             res = result(rc) or {}
             ok &= res.get("eps") == 1900 and res.get("same") is True and res.get("splits") == ["a080_train", "a125_train"] and res.get("h5", "").endswith("mid2_actions.h5")
             (M2 / "token_stats.npz").unlink()
@@ -200,7 +200,7 @@ def main():
         details = []
         for chunk in (2048, 37, 64):
             out = TD / f"lc_full_{chunk}.npz"
-            r = py([ROOT / "results" / "phdwm" / "lc6p_stats.py", "stats", "--chunk", chunk, "--out", out], dict(env, LC6P_CACHE=str(fc)))
+            r = py([ROOT / "phdwm" / "core" / "lc6p_stats.py", "stats", "--chunk", chunk, "--out", out], dict(env, LC6P_CACHE=str(fc)))
             z = np.load(out)
             mu, sd, mmu, msd, n = MP.stats_of(tok, np.arange(tok.shape[0]), chunk)
             same = r.returncode == 0 and all(np.array_equal(z[k], v) for k, v in (("token_mean", mu), ("token_std", sd), ("mean_mean", mmu), ("mean_std", msd)))
@@ -212,7 +212,7 @@ def main():
                 np.save(d / "train_tokens.npy", np.asarray(tok[rows]))
                 (d / "index.json").write_text("{}")
                 o2 = TD / f"lc_{name}_{chunk}.npz"
-                r2 = py([ROOT / "results" / "phdwm" / "lc6p_stats.py", "stats", "--chunk", chunk, "--out", o2], dict(env, LC6P_CACHE=str(d)))
+                r2 = py([ROOT / "phdwm" / "core" / "lc6p_stats.py", "stats", "--chunk", chunk, "--out", o2], dict(env, LC6P_CACHE=str(d)))
                 z2 = np.load(o2)
                 m = MP.stats_of(tok, rows, chunk)
                 same = r2.returncode == 0 and all(np.array_equal(z2[k], v) for k, v in zip(("token_mean", "token_std", "mean_mean", "mean_std"), m[:4]))
@@ -262,18 +262,18 @@ def main():
               f"blist {rcs} vseed2 {vr} {r.stderr[-200:]}")
 
         W = TD / "w"
-        for sub_ in ("results/cloth_mid2", "results/cloth_mid4", "results/phdwm"):
+        for sub_ in ("extra/cloth_mid2", "experiments/cloth_mid4", "phdwm/core"):
             (W / sub_).mkdir(parents=True)
-        for src, dst, sums_ in ((CODE, W / "results/cloth_mid2", ("SHA256SUMS_m2_train",)), (ROOT / "results/cloth_mid4", W / "results/cloth_mid4",
-                                ("SHA256SUMS_m4_c_seed", "SHA256SUMS_m4_stage1")), (ROOT / "results/phdwm", W / "results/phdwm", ("SHA256SUMS_stage0", "SHA256SUMS_stage1"))):
+        for src, dst, sums_ in ((CODE, W / "extra/cloth_mid2", ("SHA256SUMS_m2_train",)), (ROOT / "experiments/cloth_mid4", W / "experiments/cloth_mid4",
+                                ("SHA256SUMS_m4_c_seed", "SHA256SUMS_m4_stage1")), (ROOT / "phdwm/core", W / "phdwm/core", ("SHA256SUMS_stage0", "SHA256SUMS_stage1"))):
             for s in sums_:
                 shutil.copy2(src / s, dst / s)
                 for line in (src / s).read_text().splitlines():
                     f = line.split(None, 1)[1].strip()
                     (dst / f).parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(src / f, dst / f)
-        (W / "thread0-clothsize/repro").mkdir(parents=True)
-        (W / "thread0-clothsize/repro/env.sh").write_text("true\n")
+        (W / "dino_wm/repro").mkdir(parents=True)
+        (W / "dino_wm/repro/env.sh").write_text("true\n")
         (W / "train_runs/cloth_mid4/PTC_s0").mkdir(parents=True)
         shutil.copy2(REF0 / "config.json", W / "train_runs/cloth_mid4/PTC_s0/config.json")
         fake = TD / "bin" / "python"
@@ -283,7 +283,7 @@ def main():
         log = TD / "fake.jsonl"
         base = {k: v for k, v in os.environ.items() if not k.startswith(("DINO_", "M4_", "M2_", "FAKE_"))}
         base.update(DINO_WORK=str(W), M2_PY=str(fake), FAKE_LOG=str(log), FAKE_SPLIT4=str(SPLIT4), CUDA_VISIBLE_DEVICES="")
-        shc = lambda **kw: subprocess.run(["bash", str(W / "results/cloth_mid2/run_m2_c.sh")], capture_output=True, text=True, env=dict(base, **kw), timeout=600)  # noqa: E731
+        shc = lambda **kw: subprocess.run(["bash", str(W / "extra/cloth_mid2/run_m2_c.sh")], capture_output=True, text=True, env=dict(base, **kw), timeout=600)  # noqa: E731
         st = W / "runs/cloth_mid2/stage1"
         r1 = shc(FAKE_GPU="NVIDIA GeForce RTX 3090 Ti")
         ok = r1.returncode != 0 and "card" in (st / "STAGE1_FAILED").read_text() and not log.exists()
@@ -308,9 +308,9 @@ def main():
         ok &= r4.returncode == 2 and json.load(open(st / "status.json"))["diverged"] == ["PTC_s0"] and (W / "train_runs/cloth_mid2/PTC_s0_try1").exists()
         check("5 run_m2_c.sh: card, order, arm C, mid2 environment, V-seed-C2 stop, divergence", bool(ok), r1.stdout[-150:] + r2.stdout[-300:] + r3.stdout[-150:])
 
-        shb = lambda **kw: subprocess.run(["bash", str(W / "results/cloth_mid2/run_m2_b.sh")], capture_output=True, text=True,   # noqa: E731
+        shb = lambda **kw: subprocess.run(["bash", str(W / "extra/cloth_mid2/run_m2_b.sh")], capture_output=True, text=True,   # noqa: E731
                                           env=dict(base, FAKE_CHECKS_REAL="1", M2_B_LOG=str(ROOT / "runs/lab/cloth_mid4_seeds03/train.log"),
-                                                   M2_MID4_SPLIT=str(SPLIT4), M2_REPO=str(ROOT / "thread0-clothsize"), **kw), timeout=600)
+                                                   M2_MID4_SPLIT=str(SPLIT4), M2_REPO=str(ROOT / "dino_wm"), **kw), timeout=600)
         bt = W / "runs/cloth_mid2/b_train"
         log.unlink()
         r5 = shb(FAKE_GPU="NVIDIA GeForce RTX 3090 Ti")

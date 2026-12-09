@@ -1,5 +1,5 @@
 """Test of the first training rows of the PT-C mechanism design (E5: pm_e5.py, run_pm_e5.sh; E3: pm_e3.py, run_pm_e3.sh; design
-results/lab/design/20261208_ptc_mechanism/design.md 3.2, 7, 786b0fe2; Coder 2026-12-08). CPU, dino_wm env, the real B command log, slim, mid4 list, mid4 cache and
+docs/design/20261208_ptc_mechanism/design.md 3.2, 7, 786b0fe2; Coder 2026-12-08). CPU, dino_wm env, the real B command log, slim, mid4 list, mid4 cache and
 C's config. Outputs go to a temporary folder under runs/_test_tmp (run_test_clean.py removes it). No result value is read or printed.
   1 the passed files used are unchanged (cloth_mid2 SHA256SUMS_m2_train, cloth_mid4 SHA256SUMS_m4_stage1, ptc_split rs_models.py, phdwm stage0 / stage1);
     SHA256SUMS_pm_train1 holds the new files; both run scripts pass bash -n
@@ -15,7 +15,7 @@ C's config. Outputs go to a temporary folder under runs/_test_tmp (run_test_clea
     added code sha256; every log record has loss == pos_loss; V-one-change against C mid4 seed 0 differs only in the allowed keys and the test-only ones
     (steps, ckpt_steps, max_clips, train_clips, val_clips); arm C still builds C's network in the same process
  10 run_pm_e3.sh and run_pm_e5.sh stop on another card (a stand-in python that reports another card)
-usage: CUDA_VISIBLE_DEVICES= python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python results/ptc_mech/tests/test_pm_train1.py
+usage: CUDA_VISIBLE_DEVICES= python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python experiments/ablations/ptc_mech/tests/test_pm_train1.py
 """
 import json
 import math
@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_train1_", dir=base))
 FAILS, N = [], [0]
@@ -54,12 +54,12 @@ def load(p):
 
 
 def t1():
-    for d, files in ((ROOT / "results/cloth_mid2", ["SHA256SUMS_m2_train"]), (ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1"]),
-                     (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"]), (PM, ["SHA256SUMS_pm_train1"])):
+    for d, files in ((ROOT / "extra/cloth_mid2", ["SHA256SUMS_m2_train"]), (ROOT / "experiments/cloth_mid4", ["SHA256SUMS_m4_stage1"]),
+                     (ROOT / "phdwm/core", ["SHA256SUMS_stage0", "SHA256SUMS_stage1"]), (PM, ["SHA256SUMS_pm_train1"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout + p.stderr)
-    line = [l for l in open(ROOT / "results/ptc_split/SHA256SUMS") if l.strip().endswith(" rs_models.py")]
-    p = subprocess.run(["sha256sum", "-c", "-"], cwd=ROOT / "results/ptc_split", input="".join(line), capture_output=True, text=True)
+    line = [l for l in open(ROOT / "experiments/ablations/ptc_split/SHA256SUMS") if l.strip().endswith(" rs_models.py")]
+    p = subprocess.run(["sha256sum", "-c", "-"], cwd=ROOT / "experiments/ablations/ptc_split", input="".join(line), capture_output=True, text=True)
     check("1 rs_models.py unchanged", len(line) == 1 and p.returncode == 0, p.stdout + p.stderr)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_train1") if l.strip()}
     check("1 SHA256SUMS_pm_train1 files", names == {"pm_e5.py", "run_pm_e5.sh", "pm_e3.py", "run_pm_e3.sh", "tests/test_pm_train1.py", "README_pm_train1.md"}, names)
@@ -191,7 +191,7 @@ def t10():
         (w / sub).mkdir(parents=True, exist_ok=True)
     for name in ("ptc_mech", "cloth_mid2", "cloth_mid4", "phdwm", "ptc_split"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     os.symlink(ROOT / "train_runs/cloth_mid4/PTC_s0", w / "train_runs/cloth_mid4/PTC_s0")
     (w / "runs/cloth_mid4/stage1/STAGE1_DONE").write_text("x\n")
     env = dict(ENV, DINO_WORK=str(w), PM_PY=str(fake))

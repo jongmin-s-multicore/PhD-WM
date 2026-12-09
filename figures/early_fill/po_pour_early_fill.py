@@ -1,15 +1,15 @@
 """Pour Water early-fill descriptive CPU report and paper-style curve figure on stored ACWM evaluation files
-(design results/lab/design/20261208_ptc_other_datasets/design.md section 24, sha256 c0d199bc64840379; Lab 2026-12-09; Coder1).
+(design docs/design/20261208_ptc_other_datasets/design.md section 24, sha256 c0d199bc64840379; Lab 2026-12-09; Coder1).
 CPU only (numpy + matplotlib); reads stored runs/ptc_other/pour/eval/{DINOWM_pour.npz, PTC_pour_s0_e26..e30.npz} without altering them.
 
 Outputs (never overwritten):
   <out_dir>/early_fill_values.json, early_fill_tables.md
   <fig_stem>.png, <fig_stem>.pdf, <fig_stem>.json   (step 4..59 box-band water pixel curves + t_pour vertical lines for Real, Enc-Dec, DINO-WM, PT-C across InD, Low water, High water)
 Usage:
-  CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/ptc_other/early_fill/po_pour_early_fill.py \
+  CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B figures/early_fill/po_pour_early_fill.py \
     --eval_dir runs/ptc_other/pour/eval \
-    --out results/ptc_other/early_fill/out \
-    --fig_out results/ptc_other/early_fill/out/fig_pour_early_fill
+    --out figures/early_fill/out \
+    --fig_out figures/early_fill/out/fig_pour_early_fill
 """
 import argparse
 import json
@@ -238,7 +238,7 @@ def main(argv=None):
         "early_fill_core.py": EFC.sha256(EFC.__file__),
     }
     res = {
-        "design": "results/lab/design/20261208_ptc_other_datasets/design.md section 24 (c0d199bc64840379)",
+        "design": "docs/design/20261208_ptc_other_datasets/design.md section 24 (c0d199bc64840379)",
         "scope": "post-hoc descriptive check on stored ACWM Pour Water evaluation files; original verdict unchanged",
         "made_utc": utc(),
         "eval_dir": str(Path(a.eval_dir)),

@@ -1,5 +1,5 @@
 """C4 fast training, diagnostics hook, stop rules, V-exact-bank, V-hook and profile runner (Option A;
-design results/lab/design/20261209_c4_manifold/design.md 1, 6, 8, 11, sha256 deeae281; Lab 2026-12-09; Coder2).
+design docs/design/20261209_c4_manifold/design.md 1, 6, 8, 11, sha256 deeae281; Lab 2026-12-09; Coder2).
 
 Zero pinned C4 files (thread0-c4-pilot fc3fca0b) are modified on disk.
 All runs enforce fp32 with TF32 disabled (matmul.allow_tf32 = False, cudnn.allow_tf32 = False).
@@ -94,8 +94,8 @@ def setup_c4_env(work_root: Path):
     """Bootstrap the pinned C4 work_root (m4_train.swap + lc6p_c4) without modifying any file on disk."""
     root = Path(work_root).resolve(strict=True)
     os.environ.update(LP_ROOT=str(root), LH_ROOT=str(root), DINO_WORK=str(root), DINO_WM_SDPA="0")
-    for name in ("cloth_mid4", "phdwm"):
-        p = str(root / "results" / name)
+    for name in ("experiments/cloth_mid4", "phdwm/core"):
+        p = str(root / name)
         if p not in sys.path:
             sys.path.insert(0, p)
     import m4_train as MT
@@ -611,7 +611,7 @@ def cmd_pilot_rel(a) -> int:
         raise SystemExit(f"{out} exists: never overwritten")
     disable_tf32()
     root = Path(a.work_root).resolve(strict=True)
-    sys.path.insert(0, str(root / "results" / "cloth_mid4"))
+    sys.path.insert(0, str(root / "experiments" / "cloth_mid4"))
     import m4_c4_pilot as pilot
     import m4_c4_pilot_data as pdata
 

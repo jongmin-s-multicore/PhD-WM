@@ -1,5 +1,5 @@
-"""PT-C on other datasets, ACWM-Phys Push Sand: the inputs of the training (design results/lab/design/20261208_ptc_other_datasets/design.md 3, 6, 12.2.3;
-Coder 2026-12-08). dino_wm env with the DINO-WM checkout (FT_REPO_CLOTH, default <root>/thread0-clothsize) and the LC6-patch code (results/phdwm, unchanged).
+"""PT-C on other datasets, ACWM-Phys Push Sand: the inputs of the training (design docs/design/20261208_ptc_other_datasets/design.md 3, 6, 12.2.3;
+Coder 2026-12-08). dino_wm env with the DINO-WM checkout (FT_REPO_CLOTH, default <root>/dino_wm) and the LC6-patch code (phdwm/core, unchanged).
 
 The data cells of design 3 are read from the baseline DINO-WM run train_sand_h1f5 (PO_SAND_BASE/hydra.yaml): ACWMPhysDataset (datasets/acwm_phys_dset.py) on
 <data_path>/ind_train, action_format pose_next (action t = (x, z, cos yaw, sin yaw) of the pusher pose at frame t + 1; 4 dimensions per raw frame, 20 per model step
@@ -30,7 +30,7 @@ s + 5 x 12 < n_obs).
                episodes, so the cos-yaw column cannot show a shift there: config.json's action_pairing may read false for that reason only; this check is the one
                the chain requires)
 Outputs are never overwritten (a command whose output exists stops). Nothing but paths and counts is printed.
-usage: python results/ptc_other/po_sand.py split | actions | cache [--device cuda] [--workers 6] | vtoken-pick --out F | vtoken-ref --out F
+usage: python experiments/ptc_other/po_sand.py split | actions | cache [--device cuda] [--workers 6] | vtoken-pick --out F | vtoken-ref --out F
        | vtoken --host F --ref F --out F | vlist --out F | pairing --out F | vrecipe --run DIR --ref-config F --out F        [--max_episodes N: tests]
 """
 import argparse
@@ -53,7 +53,7 @@ T_RAW, FS, ADIM = 64, 5, 4
 VT_EPS, VT_FRAMES = range(8), (0, 20, 40, 60)       # 12.2.3
 REF_N_IND = 100                                     # sand_tokens_real.npy rows: ind_test 0..99, then ood_test 0..99
 REL_MAX = 1e-2
-DESIGN = "results/lab/design/20261208_ptc_other_datasets/design.md"
+DESIGN = "docs/design/20261208_ptc_other_datasets/design.md"
 
 
 def sha256(p):
@@ -83,7 +83,7 @@ def fresh(p):
 
 
 def repo():
-    r = os.environ.get("FT_REPO_CLOTH") or str(ROOT / "thread0-clothsize")
+    r = os.environ.get("FT_REPO_CLOTH") or str(ROOT / "dino_wm")
     if r not in sys.path:
         sys.path.insert(0, r)
     return r

@@ -1,4 +1,4 @@
-"""multi-amount training on sand_sim: the report (design results/lab/design/20261209_multi_amount/design.md 4, 12.1, 12.2, 14.2, 18, 27-33; Coder1 2026-12-08).
+"""multi-amount training on sand_sim: the report (design docs/design/20261209_multi_amount/design.md 4, 12.1, 12.2, 14.2, 18, 27-33; Coder1 2026-12-08).
 v2 (design 27, record 18 b of the Engineer): steps where a group mean P is 0 (ma_report.py stopped with a TypeError there).
   case 1, P_roll(a,k) = 0 with P_EncDec > 0: an infinite error. The checkpoint fails G2; the e cell of (row, a, window) reads "∞ (모래가 사라진 step n/N)",
   n = the window's steps where any checkpoint of the row has no sand, N = the window's steps. Per checkpoint counts: values.json roll_zero_steps.

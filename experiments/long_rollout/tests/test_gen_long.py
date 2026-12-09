@@ -1,4 +1,4 @@
-"""Test of the long-episode generation (gen_long.py, run_gen_long.sh; design results/lab/design/20261208_long_rollout/design.md 2, 13; Coder 2026-12-08). CPU only:
+"""Test of the long-episode generation (gen_long.py, run_gen_long.sh; design docs/design/20261208_long_rollout/design.md 2, 13; Coder 2026-12-08). CPU only:
 the FleX environment is replaced by a fake one (no pyflex, no GPU). Outputs in a temporary folder. No result value is printed.
   1 SHA256SUMS_gen_long holds the four files; bash -n
   2 --vact: the first 64 steps of sample_long are actions_ood.sample_parts of the same stream, bit for bit (100 seeds)
@@ -7,8 +7,8 @@ the FleX environment is replaced by a fake one (no pyflex, no GPU). Outputs in a
   5 generate with the fake env (LR_N_ACT 20): every episode has mp4 and json with the keys, length n + 1, actions (n, 8), the seed and x0 rule; an unstable
     episode gets only an .unstable json (no second attempt); a second run skips everything; status counts made / unstable and marks a size over 30 % unread
   6 clean_claims removes the claim of an unfinished episode only
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/long_rollout/tests/test_gen_long.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/long_rollout/tests/test_gen_long.py
 """
 import json
 import os

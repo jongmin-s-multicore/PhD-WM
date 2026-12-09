@@ -1,5 +1,5 @@
 """Test of the Pour Water training part of PT-C on other datasets (po_pour.py, po_pour_train.py, po_pour_bench.py, run_po_pour.sh; design
-results/lab/design/20261208_ptc_other_datasets/design.md 16, 17; Coder 2 2026-12-08). CPU, small (2 or 3 training episodes, four torch threads). The real ACWM-Phys
+docs/design/20261208_ptc_other_datasets/design.md 16, 17; Coder 2 2026-12-08). CPU, small (2 or 3 training episodes, four torch threads). The real ACWM-Phys
 pour_water data, the baseline's hydra.yaml and checkpoint (train_pw_h1f5) and cloth mid4 C seed 0's config of this machine; outputs in a temporary store.
 No result value is read or printed.
   1 sha256: phdwm SHA256SUMS_stage0, _stage1_v3 unchanged; the Push Sand sums unchanged; SHA256SUMS_po_pour holds the new files; bash -n
@@ -19,8 +19,8 @@ No result value is read or printed.
   8 chain (fake python for po_pour_train and po_pour_bench only): seed 0 -> POUR_TRAIN_DONE, V-token, V-list, pairing, V-recipe passed, starts 240 by default;
     a missing input stops; V-token fails with a perturbed reference (nothing trained); a failing bench stops (nothing trained); V-recipe fails -> the training
     is stopped, and started again it stops without training
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_other/tests/test_po_pour.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ptc_other/tests/test_po_pour.py
 """
 import hashlib
 import json
@@ -37,9 +37,9 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 PO = HERE.parent
 ROOT = PO.parents[1]
-LC = ROOT / "results" / "phdwm"
+LC = ROOT / "phdwm" / "core"
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 REF_C = ROOT / "train_runs" / "cloth_mid4" / "PTC_s0" / "config.json"
 BASE = ROOT / "train_runs" / "outputs" / "train_pw_h1f5"
 DATA = "$DATA/data/acwm_phys/particle/pour_water"

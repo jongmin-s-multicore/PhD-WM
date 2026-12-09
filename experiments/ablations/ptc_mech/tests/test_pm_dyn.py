@@ -15,8 +15,8 @@ evaluation tokens; outputs in a temporary folder. No result value is printed (on
   6 summary on that folder (C_s0, B_s2): E1 (ol, tf; ID, OOD, sets; all, early, middle, late; three pairs), fit (c, R2), E2_E3_E4 (conditions, tf, persistence,
     E3, E4 window, u_a420 for orig / pers0 / sg), E5 for both rows, C_seed_mean_range; every number finite
   7 run_pm_dyn.sh with a fake python: rolls the eight rows in order, then summary, DYN_DONE; a failing roll stops with exit 3
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python -I results/ptc_mech/tests/test_pm_dyn.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python -I experiments/ablations/ptc_mech/tests/test_pm_dyn.py
 """
 import json
 import os
@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 TD = Path(tempfile.mkdtemp(prefix="pm_dyn_", dir=os.environ.get("TMPDIR") or tempfile.gettempdir()))
 OUT = TD / "dyn"
 FAILS, N = [], [0]

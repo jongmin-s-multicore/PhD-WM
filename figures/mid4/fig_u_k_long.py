@@ -4,7 +4,7 @@ legend above the panels; the caption facts in the json.
 Values only from runs/long_rollout/report_v2/values.json (lr_eval_v2.py, d(k) per step), whose sha256 must equal the one in Hardware's list
 runs/lab/hardware/pm/lists/lr_post.sha256 (checked by the Engineer, long_rollout record 14). Rows are the means of all three seeds, including seeds that
 failed the in-range gate: the curves after W1 are descriptive (the json says which row fails the gate in which window, taken from the report).
-usage: python results/paper_figures/mid4/fig_u_k_long.py --out results/paper_figures/mid4/out/fig_u_k_long
+usage: python figures/mid4/fig_u_k_long.py --out figures/mid4/out/fig_u_k_long
 """
 import argparse
 import json

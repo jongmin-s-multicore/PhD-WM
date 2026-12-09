@@ -1,7 +1,7 @@
 #!/bin/bash
 # LDR PhyWorld evaluation (ldr_pw_eval.py; design 20261208_ldr_dinov2 4.1; Lab 2026-12-08; Coder2). Run by Hardware in tmux on host1, one card:
 #   tmux new -d -s ldr-eval 'PW_ROOT=.. LH_ROOT=.. PW_DATA=.. PW_STORE=.. PW_RUNS=.. PW_DEC=.. PW_DINO=.. TORCH_HOME=.. PW_PY=.. LDR_D2_UNITS=.. \
-#     LDR_RUNS=.. LDR_D2_RUN=.. LDR_D1_RUN=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/results/ldr_dinov2/run_ldr_pw_eval.sh D1 D2 2>&1 | tee -a <log>'
+#     LDR_RUNS=.. LDR_D2_RUN=.. LDR_D1_RUN=.. CUDA_VISIBLE_DEVICES=0 bash <code root>/extra/ldr_dinov2/run_ldr_pw_eval.sh D1 D2 2>&1 | tee -a <log>'
 # Arguments: the rows to evaluate now (D1, D2, D2TF), in order; run again later with D2TF. Inputs: PW_STORE eval_tokens.npy, eval_mean.npy, train_mean.npy,
 # train_tokens.npy (D1's V-kp), token_stats.npz (PT-C's), PW_RUNS/stage0/real_recon.npz of this host; LDR_<ROW>_RUN = the run folder (weights, config.json).
 # Output: LDR_RUNS/eval/<ROW>_s2_e26..30_{dec,probe,e1,video}.npz; D1 also LDR_RUNS/D1_s2_{vkp,vdec}.json; LDR_RUNS/EVAL_DONE_<ROW>. A failure writes

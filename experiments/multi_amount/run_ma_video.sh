@@ -1,10 +1,10 @@
 #!/bin/bash
 # sand_sim videos (ma_video_frames.py, ma_video.py; Lab 2026-12-09; Coder2).
-#   CUDA_VISIBLE_DEVICES=<g> bash $DINO_WORK/results/multi_amount/run_ma_video.sh frames    on the host that evaluated seed 0 (GPU, about 5-10 min);
-#                                                                                            cwd thread0-clothsize with repro/env.sh sourced
-#   bash $DINO_WORK/results/multi_amount/run_ma_video.sh video                               any machine with the four frames files (CPU)
+#   CUDA_VISIBLE_DEVICES=<g> bash $DINO_WORK/experiments/multi_amount/run_ma_video.sh frames    on the host that evaluated seed 0 (GPU, about 5-10 min);
+#                                                                                            cwd dino_wm with repro/env.sh sourced
+#   bash $DINO_WORK/experiments/multi_amount/run_ma_video.sh video                               any machine with the four frames files (CPU)
 # Env as run_ma_eval_v6.sh: DINO_WORK (or LP_ROOT), SAND_RAW, SAND_STORE, MA_RUNS, MA_TRAIN, MA_DEC, MA_PY (the script is its first argument, so that
-# results/ptc_other/py_with_stubs.sh can stand in: MA_PY=<that wrapper> PO_STUB_REAL_PY=<the env's python>). MA_VIDEO_OUT (default <MA_RUNS>/videos).
+# experiments/ptc_other/py_with_stubs.sh can stand in: MA_PY=<that wrapper> PO_STUB_REAL_PY=<the env's python>). MA_VIDEO_OUT (default <MA_RUNS>/videos).
 # Markers <out>/<stage>_DONE / <stage>_FAILED. The evaluation's files are only read.
 set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1
@@ -29,8 +29,8 @@ trap on_exit EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
-(cd "$D" && sha256sum -c --quiet SHA256SUMS_ma_video && sha256sum -c --quiet SHA256SUMS_ma_eval && sha256sum -c --quiet SHA256SUMS_ma_vdecode_v2) || fail "sha256 of results/multi_amount"
-(cd "$R/results/ptc_other" && sha256sum -c --quiet SHA256SUMS_po_sand_videos) || fail "sha256 of results/ptc_other"
+(cd "$D" && sha256sum -c --quiet SHA256SUMS_ma_video && sha256sum -c --quiet SHA256SUMS_ma_eval && sha256sum -c --quiet SHA256SUMS_ma_vdecode_v2) || fail "sha256 of experiments/multi_amount"
+(cd "$R/experiments/ptc_other" && sha256sum -c --quiet SHA256SUMS_po_sand_videos) || fail "sha256 of experiments/ptc_other"
 echo "ma video $STAGE start $(date -u +%FT%TZ) host $(hostname) GPU ${CUDA_VISIBLE_DEVICES:-none}"
 if [ $STAGE = frames ]; then
   for row in DINOWM_single DINOWM_multi PTC_single PTC_multi; do

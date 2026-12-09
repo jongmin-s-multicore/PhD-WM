@@ -1,6 +1,6 @@
 # water_sim 본 생성 runner (2026-12-08, Coder1)
 
-생성 code 는 통과한 `results/water_sim/gen_v4` (SHA256SUMS_water_gen 1098d48e) 그대로이고, 이 폴더의 `run_water_gen.sh` 가 split 의 차례와 나눔만 정한다.
+생성 code 는 통과한 `experiments/water_sim/gen_v4` (SHA256SUMS_water_gen 1098d48e) 그대로이고, 이 폴더의 `run_water_gen.sh` 가 split 의 차례와 나눔만 정한다.
 
 ## 무엇을 만드는가 (설계 1.4 의 S 판)
 
@@ -21,7 +21,7 @@
 ## 실행
 
 ```
-tmux new -d -s water-gen 'WS_ROOT=<root> bash <root>/results/water_sim/gen_run/run_water_gen.sh'
+tmux new -d -s water-gen 'WS_ROOT=<root> bash <root>/experiments/water_sim/gen_run/run_water_gen.sh'
 ```
 
 host 는 Hardware 가 고른다. host3 는 쓰지 않는다.
@@ -40,5 +40,5 @@ host 는 Hardware 가 고른다. host3 는 쓰지 않는다.
 ## 시험
 
 ```
-CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B results/water_sim/gen_run/tests/test_water_gen_run.py
+CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python -B experiments/water_sim/gen_run/tests/test_water_gen_run.py
 ```

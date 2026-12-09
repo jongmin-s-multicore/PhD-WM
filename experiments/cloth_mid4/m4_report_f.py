@@ -1,5 +1,5 @@
 """cloth mid4 follow-up: report of C (PT-C mid4, seeds 0, 1, 2) and M (DINO-WM's predictor trained the PT-C way, seeds 0, 1, 2) against the DINO-WM mid4 base
-(design results/lab/design/20261207_cloth_mid4_followup/design.md, 3, 4, 5, 8, 13; Lab 2026-12-07; Coder). numpy, CPU. Values, marks and the sentences of
+(design docs/design/20261207_cloth_mid4_followup/design.md, 3, 4, 5, 8, 13; Lab 2026-12-07; Coder). numpy, CPU. Values, marks and the sentences of
 sections 4 and 5; the verdict text of result.md is the Designer's.
 
 The passed m4_report.py (SHA256SUMS_m4_stage2) is imported unchanged; its quantities, gate, bootstrap and mark are used as they are:
@@ -22,7 +22,7 @@ Seed sentences: 4.1 (three seeds), 4.3 (two seeds, one seed; the seeds left out 
 Narrative: the opposite marks (5.3), ln(E1_M / E1_B) and ln(E1_C / E1_M) on the five in-range sets per seed, the small side's sentences, the one-step marks.
 Checks: V-complete; V-card (every C and M evaluation file on an RTX 3090 Ti; the training cards are listed); the V-seed and V-way-M records; 13.1: C seed 0's D_s
   bands and marks against the passed report runs/cloth_mid4/report/m4_values.json (equal); the inputs unchanged during the run.
-usage: python results/cloth_mid4/m4_report_f.py --out runs/cloth_mid4/report_f [--eval runs/cloth_mid4/eval]
+usage: python experiments/cloth_mid4/m4_report_f.py --out runs/cloth_mid4/report_f [--eval runs/cloth_mid4/eval]
 Outputs (never overwritten): <out>/m4f_values.json, <out>/m4f_tables.md.
 """
 import argparse
@@ -391,7 +391,7 @@ def main(argv=None):
             recs[name] = json.load(open(p)).get("passed") if p.exists() else None
     V["V-seed_V-way_records"] = recs
     V["seed0_vs_passed_report"] = check_seed0(V, a.old_report)
-    V["design"] = "results/lab/design/20261207_cloth_mid4_followup/design.md (3e8e6502 + 13, 14, 15)"
+    V["design"] = "docs/design/20261207_cloth_mid4_followup/design.md (3e8e6502 + 13, 14, 15)"
     V["inputs_sha256"] = before
     V["inputs_unchanged"] = all(R.sha256(p) == h for p, h in before.items())
     V["code_sha256"] = {"m4_report_f.py": R.sha256(__file__), "m4_report.py": R.sha256(R.__file__)}

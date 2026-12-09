@@ -6,8 +6,8 @@ temporary output. No result value is printed.
   3 seeds 1, 2: files written, meta seed k, checkpoint R1_s<k>, Hardware's list of the seed, its own V-repro passed; rollouts differ between seeds
   4 stops: a changed list, a missing list, --compare of a changed array (exit 1); with another seed's stored evaluation V-repro is false
   5 the runner with a stub python: seed 0, compare, seeds 1, 2 in that order; a failed compare stops before seed 1
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/long_rollout/tests/test_lr_eval_r1_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/long_rollout/tests/test_lr_eval_r1_v2.py
 """
 import json
 import os
@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 LR = HERE.parent
 ROOT = LR.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="lr_eval_r1_v2_", dir=base))
 FAILS, N = [], [0]

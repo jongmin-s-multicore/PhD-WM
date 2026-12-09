@@ -11,8 +11,8 @@ the real checkpoints and evaluation tokens. No result value is printed: checks p
   5 V-real (17.4): R's per-episode cos(Δq, p) equals the same quantity computed apart in numpy (float64) from the real tokens and p_interp_series
     (1e-3: pm_cpu works in float32)
   6 run_pm_cpu.sh with a fake python for pm_cpu.py: the job order, skip when done, CPU_FAILED on a failing job
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 results/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
-         results/ptc_mech/tests/test_pm_cpu.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -p MemoryMax=8G python3 extra/lab/shared/coder/run_test_clean.py -- envs/dino_wm/bin/python \
+         experiments/ablations/ptc_mech/tests/test_pm_cpu.py
 """
 import json
 import os
@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 PM = HERE.parent
 ROOT = PM.parents[1]
 PY = ROOT / "envs" / "dino_wm" / "bin" / "python"
-REPO = ROOT / "thread0-clothsize"
+REPO = ROOT / "dino_wm"
 base = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 TD = Path(tempfile.mkdtemp(prefix="pm_cpu_", dir=base))
 FAILS, N = [], [0]
@@ -55,8 +55,8 @@ def run(args, env=None):
 
 
 def t1():
-    for d, files in ((ROOT / "results/cloth_mid4", ["SHA256SUMS_m4_stage1", "SHA256SUMS_m4_m_v2", "SHA256SUMS_m4_m"]),
-                     (ROOT / "results/phdwm", ["SHA256SUMS_stage0", "SHA256SUMS_stage1", "SHA256SUMS_stage3_v3"]), (PM, ["SHA256SUMS_pm_cpu"])):
+    for d, files in ((ROOT / "experiments/cloth_mid4", ["SHA256SUMS_m4_stage1", "SHA256SUMS_m4_m_v2", "SHA256SUMS_m4_m"]),
+                     (ROOT / "phdwm/core", ["SHA256SUMS_stage0", "SHA256SUMS_stage1", "SHA256SUMS_stage3_v3"]), (PM, ["SHA256SUMS_pm_cpu"])):
         p = subprocess.run(["sha256sum", "-c"] + files, cwd=d, capture_output=True, text=True)
         check(f"1 {d.name} {' '.join(files)}", p.returncode == 0, p.stdout[-300:] + p.stderr)
     names = {l.split()[1] for l in open(PM / "SHA256SUMS_pm_cpu") if l.strip()}
@@ -221,7 +221,7 @@ def t6():
     (w / "results").mkdir(parents=True)
     for name in ("ptc_mech", "cloth_mid4", "phdwm"):
         os.symlink(ROOT / "results" / name, w / "results" / name)
-    os.symlink(REPO, w / "thread0-clothsize")
+    os.symlink(REPO, w / "dino_wm")
     env = dict(ENV, DINO_WORK=str(w), PM_PY=str(fake))
     p = subprocess.run(["bash", str(PM / "run_pm_cpu.sh"), "all"], capture_output=True, text=True, env=env)
     calls = (w / "calls.log").read_text().split("\n")[:-1] if (w / "calls.log").exists() else []

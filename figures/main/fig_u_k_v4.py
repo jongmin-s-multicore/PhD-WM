@@ -1,6 +1,6 @@
-"""u(k) figure v4: same data and drawing as results/paper_figures/mid4/fig_u_k_v3.py; only the legend names change to
+"""u(k) figure v4: same data and drawing as figures/mid4/fig_u_k_v3.py; only the legend names change to
 DINO-WM (teacher-forced), DINO-WM (autoregressive), Ours (autoregressive), Ours (teacher-forced). v3 is not changed.
-usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B results/paper-phase-space-wm/output/figures/fig_u_k_v4.py --out <stem>
+usage: CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -B figures/main/fig_u_k_v4.py --out <stem>
 """
 import sys
 from pathlib import Path

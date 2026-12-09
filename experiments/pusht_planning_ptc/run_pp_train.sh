@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# PushT planning, PT-C against DINO-WM: Stage 0 checks and the two trainings (design results/lab/design/20261206_pusht_planning_ptc/design.md, 3, 4, 7, 8, 15;
+# PushT planning, PT-C against DINO-WM: Stage 0 checks and the two trainings (design docs/design/20261206_pusht_planning_ptc/design.md, 3, 4, 7, 8, 15;
 # Coder 2026-12-06). Run by Hardware in tmux on one card; both rows are trained on that card one after the other (design 7: the two rows on the same card):
-#   tmux new -d -s pp-train 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/results/pusht_planning_ptc/run_pp_train.sh 2>&1 | tee -a $DINO_WORK/runs/pusht_planning_ptc/train.log'
+#   tmux new -d -s pp-train 'CUDA_VISIBLE_DEVICES=1 bash $DINO_WORK/experiments/pusht_planning_ptc/run_pp_train.sh 2>&1 | tee -a $DINO_WORK/runs/pusht_planning_ptc/train.log'
 # Steps (each is skipped when its output exists, so the script can be started again; a stopped training continues from its last.pt):
 #   0 sha256 of the code (SHA256SUMS_pp_train)
 #   1 pp_stats.py (CPU)                        -> data_ssd/pusht_planning_ptc/stats.npz
@@ -13,7 +13,7 @@
 # Markers in runs/pusht_planning_ptc/stage1/: TRAIN_DONE_DEQ, TRAIN_DONE_PTC, STAGE1_DONE, PTC_DIVERGED, STAGE1_FAILED (with the step).
 set -u
 W=${DINO_WORK:?DINO_WORK not set}
-HERE=$W/results/pusht_planning_ptc
+HERE=$W/experiments/pusht_planning_ptc
 S0=$W/runs/pusht_planning_ptc/stage0
 S1=$W/runs/pusht_planning_ptc/stage1
 TR=$W/train_runs/pusht_planning_ptc

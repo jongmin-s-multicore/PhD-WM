@@ -14,7 +14,7 @@ The rules of run_pp_eval_v3.sh are kept:
 No result value is read: plan.json and plan.npz are only tested for existence and size; only host.json is opened. RUNS/cells.json records the check
 (rows, host and card of each row, problems); --dry checks and prints only.
 Exit 0: every cell is done, or not run by the rules above. 1: a cell has a missing row or file or another card. 2: RUNS or its stage1 marker is missing.
-usage: python3 -I results/pusht_planning_ptc/pp_cells.py RUNS [--card "RTX 3060"] [--dry]
+usage: python3 -I experiments/pusht_planning_ptc/pp_cells.py RUNS [--card "RTX 3060"] [--dry]
 """
 import argparse
 import json

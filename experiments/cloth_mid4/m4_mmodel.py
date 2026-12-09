@@ -1,5 +1,5 @@
-"""cloth mid4 follow-up, Part 2: the row M = DINO-WM's predictor trained the PT-C way (design results/lab/design/20261207_cloth_mid4_followup/design.md, 5.1, 8, 13.3;
-Lab 2026-12-07; Coder). torch; the DINO-WM code of thread0-clothsize (models/vit.py, models/proprio.py) is imported unchanged.
+"""cloth mid4 follow-up, Part 2: the row M = DINO-WM's predictor trained the PT-C way (design docs/design/20261207_cloth_mid4_followup/design.md, 5.1, 8, 13.3;
+Lab 2026-12-07; Coder). torch; the DINO-WM code of dino_wm (models/vit.py, models/proprio.py) is imported unchanged.
 
 MModel (design 5.1: the form of B, models.visual_world_model.VWorldModel with concat_dim 1, num_hist 1, the mid4 hydra.yaml):
   built after torch.manual_seed(seed) in train.py's order: proprio encoder ProprioceptiveEmbedding(in_chans=1, emb_dim=10), action encoder
@@ -28,7 +28,7 @@ import torch.nn.functional as F
 from torch import nn
 
 ROOT = Path(os.environ.get("LP_ROOT") or os.environ.get("DINO_WORK") or Path(__file__).resolve().parents[2])
-REPO = Path(os.environ.get("LC6P_REPO") or ROOT / "thread0-clothsize")
+REPO = Path(os.environ.get("LC6P_REPO") or ROOT / "dino_wm")
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 

@@ -3,8 +3,8 @@
   2 equal episode numbers (a160 6, a420 6): version 2's d_k, u and marks equal version 1's
   3 a420 with 4 episodes, a160 with 6 (Real px 600 and 300): version 2's d_k is ln 2 at every k (the mean rule); version 1's is |ln(4 x 600 / (6 x 300))|;
     version 2 writes report_v2/values.json with "version" lr_eval_v2 and leaves report/ (version 1) as it was; a second version-2 report stops
-usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 results/lab/shared/coder/run_test_clean.py -- \
-         envs/dino_wm/bin/python results/long_rollout/tests/test_lr_eval_v2.py
+usage: CUDA_VISIBLE_DEVICES= systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 python3 extra/lab/shared/coder/run_test_clean.py -- \
+         envs/dino_wm/bin/python experiments/long_rollout/tests/test_lr_eval_v2.py
 """
 import json
 import os
