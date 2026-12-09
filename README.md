@@ -109,7 +109,7 @@ PhD-WM/
 ├── phdwm/          the model: predictor.py, loss.py (report names) and their implementation (core/, lehami_phyworld/)
 ├── experiments/    the experiments of the report: Cloth Size, Pour Water, Push Sand, PushT, 50-step rollouts
 │   └── ablations/  Table 3: ablation models and Ours (teacher-forced)
-├── extra/          other experiments of the project that are not in the report tables
+├── extra/          other experiments of the project that are not in the report tables; some are imported by the report code (see extra/README.md)
 ├── figures/        scripts and stored values of every report figure and table
 ├── dino_wm/        DINO-WM code (fork of gaoyuezhou/dino_wm at 0a9492f) with our data loaders, the DINO-WM (teacher-forced) trainer and our reproduction (repro/)
 ├── docs/           design and result of each experiment (Korean), sealed readings, report tables, run records, sources and licenses

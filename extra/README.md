@@ -1,3 +1,5 @@
 # extra: other experiments of the project (not in the report tables)
 
 `cloth_mid2/` (two training sizes), `lehami_cloth/`, `lehami_diss/`, `lehami_lcfs/` (LeHami on the same tokens), `ldr_dinov2/` (LDR-style integrator; Adobe Research License, see its NOTICE), `c4_manifold/` (token manifold), `lab/` (size-law and fixed-token tests), `rollout_quality/`, `size_dynamics/`, `phyworld/`, `uwm_jepa_phyworld/`, `colab_seeds/`. LeHami and LDR are mentioned in the report as not fitting the in-distribution cloth sizes.
+
+These folders stay in the release because code of the report imports or checks some of them: the Table 1 evaluation (`experiments/cloth_mid4/run_m4_stage2.sh`, `run_m4_f_eval.sh`) checks `size_dynamics/videos_onestep`, `experiments/cloth_mid4/m4_dino_eval.py` imports `lehami_lcfs`, `phdwm/lehami_phyworld/lh_common.py` puts `phyworld` on the import path, parts of `experiments/ablations/ptc_mech/` use `lehami_cloth`, `lehami_diss`, `colab_seeds` and `cloth_mid2`, and `dino_wm/repro/eval/cloth_size_eval2.py` uses `lab`.
