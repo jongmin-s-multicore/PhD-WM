@@ -188,6 +188,30 @@
     </div>
   </section>
 
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              World models can produce visually plausible rollouts, yet their predictions increasingly violate physical
+              laws over long horizons, especially outside the training distribution. Physics-based learning mitigates this
+              by supplying explicit physical quantities, but a world model observes only pixels and knows neither these
+              quantities nor which dynamics govern the scene. Prior latent models that recover such quantities from pixels
+              assume simple dynamics and lightweight encoders, which restricts them to simple systems. We instead treat the
+              features of a frozen, pre-trained DINOv2 encoder as an abstract physical state, and tie them to dynamics by
+              augmenting each patch token with a latent derived from its temporal derivative. A residual Transformer
+              predictor jointly updates both latents across patches, predicting changes relative to the current state.
+              We evaluate out-of-distribution generalization on deformable and particle-based scenarios.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- In short -->
   <section class="section">
     <div class="container is-max-desktop">
@@ -253,30 +277,6 @@
           <li><b>Where it breaks.</b> Over 50 steps, our cloth often looks blurred and broken into pieces from about step 25,
             while both DINO-WM variants keep one thin strip. Our comparisons use 9-step rollouts.</li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Abstract -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>
-              World models can produce visually plausible rollouts, yet their predictions increasingly violate physical
-              laws over long horizons, especially outside the training distribution. Physics-based learning mitigates this
-              by supplying explicit physical quantities, but a world model observes only pixels and knows neither these
-              quantities nor which dynamics govern the scene. Prior latent models that recover such quantities from pixels
-              assume simple dynamics and lightweight encoders, which restricts them to simple systems. We instead treat the
-              features of a frozen, pre-trained DINOv2 encoder as an abstract physical state, and tie them to dynamics by
-              augmenting each patch token with a latent derived from its temporal derivative. A residual Transformer
-              predictor jointly updates both latents across patches, predicting changes relative to the current state.
-              We evaluate out-of-distribution generalization on deformable and particle-based scenarios.
-            </p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
