@@ -1,9 +1,10 @@
 """Appendix figure: decoded long rollouts at k = 9, 25, 50 for 1.00x and 4.2x (episode 0).
 Frames from out/long_frames.npz (long_frames.py); seeds B s2, C s1, M s1 as in the long-rollout videos."""
+import os
 import sys
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, "$DINO_WORK/results/paper_figures/mid4")
+sys.path.insert(0, os.path.join(os.environ.get("DINO_WORK", "."), "results/paper_figures/mid4"))
 import figcommon  # noqa: F401,E402  (rcParams)
 import matplotlib.pyplot as plt  # noqa: E402
 
