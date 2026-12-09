@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="PhD-WM: Patch-level phase-space Dynamics World Model">
+  <meta name="description" content="PhD-WM augments each frozen DINOv2 patch token with a dynamics latent from its temporal derivative and jointly updates both with a residual Transformer predictor.">
+  <meta name="keywords" content="world model, latent dynamics, DINOv2, DINO-WM, phase space, Savitzky-Golay, out-of-distribution generalization, physical dynamics, deformable objects">
+  <meta name="author" content="Jaekyung Kim, Hanbin Oh, Guebeen Lee">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Chung-Ang University">
+  <meta property="og:title" content="PhD-WM: Patch-level phase-space Dynamics World Model">
+  <meta property="og:description" content="A patch-level, phase-space-inspired latent world model built on frozen DINOv2 features.">
+  <meta property="og:url" content="https://jongmin-s-multicore.github.io/PhD-WM/">
+  <meta property="og:image" content="https://jongmin-s-multicore.github.io/PhD-WM/static/images/qualitative_rollout.png">
+  <meta property="og:image:alt" content="PhD-WM qualitative rollout comparison">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PhD-WM: Patch-level phase-space Dynamics World Model">
+  <meta name="twitter:description" content="A patch-level, phase-space-inspired latent world model built on frozen DINOv2 features.">
+  <meta name="twitter:image" content="https://jongmin-s-multicore.github.io/PhD-WM/static/images/qualitative_rollout.png">
+
+  <!-- Academic -->
+  <meta name="citation_title" content="PhD-WM: Patch-level phase-space Dynamics World Model">
+  <meta name="citation_author" content="Kim, Jaekyung">
+  <meta name="citation_author" content="Oh, Hanbin">
+  <meta name="citation_author" content="Lee, Guebeen">
+  <meta name="citation_publication_date" content="2026">
+  <!-- TODO: add citation_pdf_url once the paper is released -->
+
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>PhD-WM: Patch-level phase-space Dynamics World Model</title>
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for equations -->
+  <link rel="stylesheet" href="static/katex/katex.min.css">
+  <script defer src="static/katex/katex.min.js"></script>
+  <script defer src="static/katex/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <style>
+    .figure-caption { font-size: 0.95rem; color: #4a4a4a; margin-top: 0.75rem; text-align: left; }
+    .figure-img { width: 100%; border-radius: 8px; }
+    .button.is-disabled-link { opacity: 0.55; pointer-events: none; }
+    .contrib-list li { margin-bottom: 0.6rem; }
+    .teaser-video { max-height: 80vh; width: auto; max-width: 100%; display: block; margin: 0 auto; border-radius: 8px; }
+    .resource-card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.25rem; height: 100%; }
+    .resource-card h3 { margin-bottom: 0.5rem !important; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "PhD-WM: Patch-level phase-space Dynamics World Model",
+    "author": [
+      {"@type": "Person", "name": "Jaekyung Kim", "affiliation": {"@type": "Organization", "name": "Chung-Ang University"}},
+      {"@type": "Person", "name": "Hanbin Oh", "affiliation": {"@type": "Organization", "name": "Chung-Ang University"}},
+      {"@type": "Person", "name": "Guebeen Lee", "affiliation": {"@type": "Organization", "name": "Chung-Ang University"}}
+    ],
+    "datePublished": "2026",
+    "url": "https://jongmin-s-multicore.github.io/PhD-WM/",
+    "keywords": ["world model", "latent dynamics", "DINOv2", "phase space", "out-of-distribution generalization"]
+  }
+  </script>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+
+  <!-- Title -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">PhD-WM: Patch-level phase-space Dynamics World Model</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Jaekyung Kim<sup>*</sup>,</span>
+              <span class="author-block">Hanbin Oh<sup>*</sup>,</span>
+              <span class="author-block">Guebeen Lee<sup>*</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Department of Software, Chung-Ang University, Seoul, South Korea</span>
+              <span class="eql-cntrb"><small><br><sup>*</sup>Equal Contribution</small></span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- TODO: replace href and remove "is-disabled-link" once the paper PDF is ready -->
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-dark is-disabled-link" aria-disabled="true">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper (coming soon)</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://github.com/jongmin-s-multicore" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://huggingface.co/hanbin5/ptc-cloth/tree/main" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-database"></i></span>
+                    <span>Data &amp; Checkpoints</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser figure -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <img class="figure-img" src="static/images/qualitative_rollout.png"
+             alt="Qualitative rollout comparison: simulation, DINO-WM, and ours on a high-water-volume pouring scene">
+        <p class="figure-caption">
+          <b>Qualitative rollout comparison in a high-water-volume simulation.</b>
+          Frames at the same video times show the simulation, DINO-WM, and our method; \(t\) denotes the zero-indexed video frame number.
+          DINO-WM predicts water accumulating in the receiving container earlier, while our rollout retains water in the
+          pouring container for longer, closer to the simulated sequence.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Recent world models can predict future states that are visually plausible, yet their rollouts often violate
+              the underlying physical dynamics, particularly under conditions not covered by the training data. Capturing
+              how a scene evolves, rather than merely imitating how it appears, is crucial for real-world applications such
+              as robotics, autonomous driving, and interactive simulation. In this work, we propose a patch-level,
+              phase-space-inspired representation for latent world models, in which each patch token of a frozen,
+              pre-trained DINOv2 encoder is augmented with a dynamics latent derived from its temporal derivative.
+              A residual Transformer predictor jointly updates the visual and dynamics latents, capturing spatial
+              interactions across patches while predicting changes relative to the current state instead of the next
+              state itself. We evaluate out-of-distribution generalization on deformable and particle-based scenarios to
+              investigate whether this representation supports predictions that better follow physical dynamics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contributions -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Contributions</h2>
+      <div class="content">
+        <ul class="contrib-list">
+          <li><b>Patch-level phase-space-inspired state.</b> Each frozen DINOv2 patch token (visual latent \(q\)) is paired
+            with a dynamics latent \(p\) initialized from its temporal derivative, so the rate of change of every patch becomes
+            an explicit part of the state.</li>
+          <li><b>Residual Transformer predictor.</b> A ViT attends across all patches and outputs increments
+            \((\Delta q, \Delta p)\) that update the current state, rather than regressing the next state directly.</li>
+          <li><b>OoD evaluation.</b> We evaluate out-of-distribution generalization on the deformable (Cloth Move) and
+            particle (Push Sand) regimes of ACWM-Phys, and ablate the contribution of each component.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+      <img class="figure-img" src="static/images/method_overview.png" alt="Overview of the PhD-WM architecture">
+      <p class="figure-caption">
+        <b>Overview of the proposed world model.</b> A causal Savitzky–Golay (SG) derivative of the visual latent history
+        initializes the dynamics latent. The encoder is frozen, while the trainable predictor jointly updates both latents
+        during rollout; centered SG derivatives of observed latents provide dynamics targets for training. An optional
+        decoder is trained separately for visualization.
+      </p>
+
+      <div class="content" style="margin-top: 2rem;">
+        <h3 class="title is-5">Observation model</h3>
+        <p>
+          A frozen, pre-trained DINOv2 encoder maps each image \(o_t\) to patch embeddings \(z_t \in \mathbb{R}^{N \times E}\).
+          The visual latent \(q_t\) is obtained by standardizing \(z_t\) with fixed statistics computed over training patch tokens.
+          At the start of a rollout, the dynamics latent is initialized with a causal SG derivative of the observed history:
+        </p>
+        $$ q_t = \mathrm{standardize}(z_t), \qquad p_t^{\text{init}} = \mathrm{SGDeriv}_{\text{causal}}(q_{t-H:t}). $$
+
+        <h3 class="title is-5">Phase-space-inspired residual predictor</h3>
+        <p>
+          The action is embedded with a 1D convolution, broadcast to every patch, and concatenated with both latents.
+          A ViT processes the tokens with self-attention across patches and outputs residual increments:
+        </p>
+        $$ [\Delta q_t^i \,\|\, \Delta p_t^i] = \mathrm{Linear}_{\text{out}}\big(\mathrm{ViT}(X_t)^i\big), \qquad
+           \hat q_{t+1}^i = q_t^i + \Delta q_t^i, \quad \hat p_{t+1}^i = p_t^i + \Delta p_t^i . $$
+        <p>
+          These latents represent visual features and their changes, not measured physical positions or momenta; the design is
+          an inductive bias, and the predictor does not enforce Hamiltonian or symplectic structure.
+        </p>
+
+        <h3 class="title is-5">Autoregressive training</h3>
+        <p>
+          The predictor is rolled out for \(K\) steps, feeding back both predicted latents, and supervised on both:
+        </p>
+        $$ \mathcal{L} = \frac{1}{K}\sum_{k=1}^{K}\Big[\mathrm{MSE}(\hat q_k, q_k) + \mathrm{MSE}(\hat p_k, p_k^{\text{target}})\Big],
+           \qquad p_k^{\text{target}} = \mathrm{SGDeriv}_{\text{centered}}(\{q_s\}_s)_k . $$
+
+        <h3 class="title is-5">Planning</h3>
+        <p>
+          Following DINO-WM, we plan with MPC and the Cross-Entropy Method, minimizing
+          \(C = \lVert \hat q_T - q_g \rVert_2\) between the predicted and goal visual latents; the dynamics latent is carried
+          through the rollout.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rollout video -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Rollout Comparisons</h2>
+      <video class="teaser-video" poster="static/images/rollout_poster.jpg" autoplay controls muted loop playsinline preload="metadata">
+        <source src="static/videos/rollout_comparison.mp4" type="video/mp4">
+      </video>
+      <p class="figure-caption">
+        Pouring rollouts under in-distribution (InD), low, and high water volumes. Each triplet shows the simulation
+        (<i>Real</i>), DINO-WM, and our model (<i>PT-C</i>).
+      </p>
+    </div>
+  </section>
+
+  <!-- Analysis -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Analysis: Limits of Linear Size Probing</h2>
+      <div class="columns is-vcentered">
+        <div class="column is-5">
+          <img class="figure-img" src="static/images/size_probing.png" alt="Linear and MLP probe readout before and after LEACE erasure">
+        </div>
+        <div class="column is-7">
+          <div class="content">
+            <p>
+              On a PyFleX-generated cloth-moving dataset with nine cloth sizes, we apply scalar LEACE at each DINO-WM predictor
+              block to erase linearly decodable cloth-size information from the visual latent.
+            </p>
+            <p>
+              After erasure, linear readout drops close to zero, yet an MLP probe still predicts size (A), and linear readout
+              partly recovers at the next block (B). A physical attribute therefore cannot necessarily be fully characterized
+              by a simple linear probe, which makes it difficult to interpret or manipulate directly. This motivates making
+              scene dynamics an explicit part of the latent state.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Resources</h2>
+      <div class="columns">
+        <div class="column">
+          <div class="resource-card">
+            <h3 class="title is-5"><i class="fab fa-github"></i>&nbsp; Code</h3>
+            <p>Training, evaluation and probing code.</p>
+            <a href="https://github.com/jongmin-s-multicore" target="_blank">github.com/jongmin-s-multicore</a>
+          </div>
+        </div>
+        <div class="column">
+          <div class="resource-card">
+            <h3 class="title is-5"><i class="fas fa-database"></i>&nbsp; Data &amp; Checkpoints</h3>
+            <p>Cloth simulation data, model checkpoints, evaluation outputs and rollout videos.</p>
+            <a href="https://huggingface.co/hanbin5/ptc-cloth/tree/main" target="_blank">huggingface.co/hanbin5/ptc-cloth</a>
+          </div>
+        </div>
+        <div class="column">
+          <div class="resource-card">
+            <h3 class="title is-5"><i class="fas fa-file-pdf"></i>&nbsp; Paper</h3>
+            <p>The paper is in preparation. The link will be added here once it is released.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@misc{kim2026phdwm,
+  title={PhD-WM: Patch-level phase-space Dynamics World Model},
+  author={Kim, Jaekyung and Oh, Hanbin and Lee, Guebeen},
+  year={2026},
+  url={https://jongmin-s-multicore.github.io/PhD-WM/}
+}</code></pre>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
