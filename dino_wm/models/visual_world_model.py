@@ -1,3 +1,4 @@
+import os  # [repro]
 import torch
 import torch.nn as nn
 from torchvision import transforms
@@ -205,9 +206,12 @@ class VWorldModel(nn.Module):
         if self.predictor is not None:
             z_pred = self.predict(z_src)
             if self.decoder is not None:
-                obs_pred, diff_pred = self.decode(
-                    z_pred.detach()
-                )  # recon loss should only affect decoder
+                # [repro] decoder_loss_pred only feeds logs and plots (it is not part of `loss`), so decode without
+                # an autograd graph: same loss and gradients, less memory (OOM on 24GB at num_hist 3, batch 32)
+                with torch.no_grad():
+                    obs_pred, diff_pred = self.decode(
+                        z_pred.detach()
+                    )  # recon loss should only affect decoder
                 visual_pred = obs_pred['visual']
                 recon_loss_pred = self.decoder_criterion(visual_pred, visual_tgt)
                 decoder_loss_pred = (
@@ -289,6 +293,18 @@ class VWorldModel(nn.Module):
                 visuals: (b, t+n+1, 3, img_size, img_size)
                 z: (b, t+n+1, num_patches, emb_dim)
         """
+        # [repro] optional batch chunking to fit 24GB GPUs; samples are independent so results are unchanged
+        chunk = int(os.environ.get("DINO_WM_ROLLOUT_CHUNK", "0"))
+        if chunk > 0 and act.shape[0] > chunk and not torch.is_grad_enabled():
+            outs = [
+                self._rollout({k: v[i : i + chunk] for k, v in obs_0.items()}, act[i : i + chunk])
+                for i in range(0, act.shape[0], chunk)
+            ]
+            z_obses = {k: torch.cat([o[0][k] for o in outs], dim=0) for k in outs[0][0]}
+            return z_obses, torch.cat([o[1] for o in outs], dim=0)
+        return self._rollout(obs_0, act)
+
+    def _rollout(self, obs_0, act):
         num_obs_init = obs_0['visual'].shape[1]
         act_0 = act[:, :num_obs_init]
         action = act[:, num_obs_init:] 
