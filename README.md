@@ -35,16 +35,17 @@ We evaluate out-of-distribution generalization on deformable and particle-based 
 
 ## Core code
 
-The method itself is a small amount of code on top of DINO-WM. The rest of `phdwm/` is experiment machinery: data generation (Push Sand, water), evaluation, sealed readers, ablation variants and PushT planning.
+The method itself is a small amount of code on top of DINO-WM. `experiments/`, `ablations/` and `extra/` are the experiment machinery: data generation (Push Sand, water), evaluation, sealed readers, ablation variants and PushT planning.
 
 | What | Where |
 |---|---|
+| Entry points under the report names | [`phdwm/predictor.py`](phdwm/predictor.py) (`build_phdwm`, `PhaseSpacePredictor`), [`phdwm/loss.py`](phdwm/loss.py) (`rollout_loss`). They re-export the implementation below; "lc6_patch" is the name of the experiment in which the model was first trained |
 | Predictor (Ours): per-patch state (q, p), shared Transformer core, residual update q + Δq, p + Δp | `FreePredictor` in [`phdwm/lc6_patch/lc6p_models.py`](phdwm/lc6_patch/lc6p_models.py) |
 | Transformer core reused from the DINO-WM ViT predictor | `make_core` in the same file (`dino_wm/models/vit.py`) |
 | q = standardized frozen DINOv2 patch tokens; p = Savitzky–Golay temporal derivative of q | `Standardize` in [`lc6_patch/lc6p_train.py`](phdwm/lc6_patch/lc6p_train.py); `sg_momentum` in [`lehami_phyworld/lh_common.py`](phdwm/lehami_phyworld/lh_common.py) |
 | Autoregressive rollout loss (anchor at frame 3, self-fed steps, MSE on q and p) | `lehami_loss` in `lh_common.py` (our model passes `zero_sigreg`, so the SIGReg term is zero) |
-| Training loop (AdamW, cosine decay, batch 8, fp32) | `cmd_train` in `lc6p_train.py`; run for the report by [`cloth_mid4/m4_train.py`](phdwm/cloth_mid4/m4_train.py) (`train --kind PT --arm C`) |
-| Teacher-forced variant (R-TF / R1) | [`ptc_mech/`](phdwm/ptc_mech) (`run_pm_r1.sh`), [`ptc_split/rs_models.py`](phdwm/ptc_split/rs_models.py) |
+| Training loop (AdamW, cosine decay, batch 8, fp32) | `cmd_train` in `lc6p_train.py`; run for the report by [`cloth_mid4/m4_train.py`](experiments/cloth_mid4/m4_train.py) (`train --kind PT --arm C`) |
+| Teacher-forced variant (R-TF / R1) | [`ptc_mech/`](ablations/ptc_mech) (`run_pm_r1.sh`), [`ptc_split/rs_models.py`](ablations/ptc_split/rs_models.py) |
 
 ## Main results
 
@@ -105,29 +106,24 @@ Repository: https://github.com/jongmin-s-multicore/PhD-WM (branch `main`). The s
 
 ```
 PhD-WM/
-├── phdwm/            our code: model, training, evaluation and analysis, one folder per experiment
-│   ├── lc6_patch/        the predictor (lc6p_models.py) and its training loop (lc6p_train.py)
-│   ├── cloth_mid4/       Cloth Size: training on four sizes, evaluation (Table 1)
-│   ├── ptc_mech/         ablations and Ours (teacher-forced) (Table 3)
-│   ├── ptc_split/        teacher forcing vs rollout training
-│   ├── ptc_other/        Pour Water (Table 2, early fill)
-│   ├── sand_sim/, water_sim/, multi_amount/   Push Sand data generation, training, evaluation (Table 2)
-│   ├── pusht_planning_ptc/   PushT planning (Table 4)
-│   ├── long_rollout/     50-step rollouts (appendix)
-│   ├── lehami_phyworld/  shared rollout loss (lh_common.py)
-│   └── ...               other experiments of the project that are not in the report tables
-├── figures/          scripts and stored values of every report figure and table
-├── dino_wm/          DINO-WM code (fork of gaoyuezhou/dino_wm at 0a9492f) with our data loaders, the DINO-WM (teacher-forced) trainer and our reproduction (repro/)
-├── docs/             design and result of each experiment (Korean), sealed readings, report tables, run records, sources and licenses
-├── assets/           images of this README
+├── phdwm/          the model: predictor.py, loss.py (report names) and their implementation (lc6_patch/, lehami_phyworld/)
+├── experiments/    the experiments of the report: Cloth Size, Pour Water, Push Sand, PushT, 50-step rollouts
+├── ablations/      Table 3: ablation models and Ours (teacher-forced)
+├── extra/          other experiments of the project that are not in the report tables
+├── figures/        scripts and stored values of every report figure and table
+├── dino_wm/        DINO-WM code (fork of gaoyuezhou/dino_wm at 0a9492f) with our data loaders, the DINO-WM (teacher-forced) trainer and our reproduction (repro/)
+├── docs/           design and result of each experiment (Korean), sealed readings, report tables, run records, sources and licenses
+├── scripts/        setup_workdir.sh: builds the working folder the scripts expect
+├── assets/         images of this README
 └── environment.yaml
 ```
 
-The code was developed on branch `hanbin5/ptc-cloth` of [jongmin-s-multicore/thread0](https://github.com/jongmin-s-multicore/thread0/tree/hanbin5/ptc-cloth) (commit `56a682b`) and reorganized into these folders for this release. Our code is about 152,000 lines of Python in 488 files (`phdwm/` 85,000, the readers in `docs/analysis/` 60,000, `figures/` 8,000) plus 112 shell run scripts; the DINO-WM code (`dino_wm/`) is about 20,000 lines.
+The code was developed on branch `hanbin5/ptc-cloth` of [jongmin-s-multicore/thread0](https://github.com/jongmin-s-multicore/thread0/tree/hanbin5/ptc-cloth) (commit `56a682b`) and reorganized into these folders for this release. Our code is about 152,000 lines of Python in 488 files (`phdwm/`, `experiments/`, `ablations/`, `extra/` 85,000, the readers in `docs/analysis/` 60,000, `figures/` 8,000) plus 112 shell run scripts; the DINO-WM code (`dino_wm/`) is about 20,000 lines.
 
 | Path | Content |
 |---|---|
-| `phdwm/` | our model, training, evaluation and analysis code, one folder per experiment; [`phdwm/README.md`](phdwm/README.md) lists which folder makes which report table |
+| `phdwm/` | the model ([`phdwm/README.md`](phdwm/README.md)) |
+| `experiments/`, `ablations/`, `extra/` | training, evaluation and analysis code, one folder per experiment; each group has a README that says which folder makes which report table |
 | `figures/` | the scripts and values of the figures and tables in the report (see below) |
 | `dino_wm/` | DINO-WM code (`train.py`, `plan.py`, `models/`, `conf/`, `datasets/`, `env/`, `planning/`); see `dino_wm/README.md`. Our additions are marked `[repro]`: the Cloth Size and ACWM-Phys data loaders (`datasets/acwm_*`), the DINO-WM (teacher-forced) trainer `repro/colab/predictor_multi.py`, evaluation scripts in `repro/eval/`, and opt-in memory options for 24 GB GPUs (off by default). `dino_wm/repro/`: our DINO-WM reproduction (environment setup, settings `dino_wm/repro/SETTINGS.md`, evaluation scripts) |
 | `docs/design/` | design (written before the values) and result of each experiment (Korean) |
@@ -143,7 +139,7 @@ This is our own experiment, not a reproduction of a published paper. DINO-WM is 
 
 - Python 3.9.19, PyTorch 2.3.0 + CUDA 12.1, torchvision 0.18.0 (full list: `environment.yaml`).
   `conda env create -f environment.yaml`, then `dino_wm/repro/setup/` installs the rest; check with `dino_wm/repro/setup/check_env.sh`.
-- Cloth, sand and water data were generated with PyFleX (`dino_wm/env/deformable_env`, `phdwm/sand_sim`, `phdwm/water_sim`).
+- Cloth, sand and water data were generated with PyFleX (`dino_wm/env/deformable_env`, `experiments/sand_sim`, `experiments/water_sim`).
 - Frozen encoder: DINOv2 ViT-S/14 (downloaded by `torch.hub`).
 - GPUs: RTX 3090 Ti and RTX 3090 (24 GB). Our model: batch 8, 13-frame clips, 61,170 steps, fp32, peak GPU memory 3.70 GiB (torch), 0.154–0.165 s per step on an RTX 3090 Ti. DINO-WM (autoregressive): 3.62 GiB, 0.144–0.155 s per step.
 
@@ -159,7 +155,7 @@ Nothing large is stored in this repository. Download with `huggingface-cli downl
 | DINO-WM (teacher-forced) cloth checkpoints | model [`hanbin5/dino-wm-cloth-size`](https://huggingface.co/hanbin5/dino-wm-cloth-size) | DINO-WM rows |
 | Pour Water data | ACWM-Phys (see `docs/SOURCES_20261209.md`) | Table 2 |
 | PushT data | DINO-WM release (see `dino_wm/README.md`) | Table 4 |
-| Push Sand data | generated with `phdwm/sand_sim/` and `water_sim/` (PyFleX) | Table 2 |
+| Push Sand data | generated with `experiments/sand_sim/` and `water_sim/` (PyFleX) | Table 2 |
 
 `docs/README_experiments.md` ("Stored files on Hugging Face") says where to put each file. Rows that were still training on 2026-12-09 (R1b seed 2, Push Sand teacher-forced and water seed 1, PushT and Pour Water teacher-forced) are added to `hanbin5/ptc-cloth` after they are checked.
 
@@ -167,7 +163,7 @@ Nothing large is stored in this repository. Download with `huggingface-cli downl
 
 The scripts use these environment variables (`dino_wm/repro/env.sh` sets them; `docs/README_experiments.md`, "Paths"):
 
-- `DINO_WORK`: working folder. Copy `phdwm/` to `$DINO_WORK/results/` and `dino_wm/` to `$DINO_WORK/thread0-clothsize` (see the folder map under "Exact commands").
+- `DINO_WORK`: working folder. Run `DINO_WORK=<dir> bash scripts/setup_workdir.sh`: it links every folder of `phdwm/`, `experiments/`, `ablations/` and `extra/` as `$DINO_WORK/results/<name>` and `dino_wm/` as `$DINO_WORK/thread0-clothsize` (see the folder map under "Exact commands").
 - `DATASET_DIR`: data folder (Hugging Face datasets above).
 - `DINO_TRAIN`: DINO-WM training outputs.
 
@@ -192,7 +188,7 @@ The figure scripts read the values in their `out/*.json` files and the sealed re
 
 ## Exact commands for each table and figure
 
-**Before running a figure or table script.** The scripts were written for the working folder of our machine and keep its layout. Copy the folders to these places under `$DINO_WORK`: `phdwm` → `results/`, `docs/analysis` → `results/lab/analysis`, `docs/design` → `results/lab/design`, `figures/main` → `results/paper-phase-space-wm/output/figures`, `figures/mid4` → `results/figures/mid4`, `figures/verified` → `results/figures/20261209_verified`, `figures/early_fill` → `results/ptc_other/early_fill`, `figures/pusht` → `results/pusht_planning_ptc/paper_fig`. They read evaluation outputs under `$DINO_WORK/runs/` (download them from Hugging Face `hanbin5/ptc-cloth`). Some figure scripts also check sha256 lists of our machine (`runs/lab/hardware/...`) that are not released, and the `$DINO_WORK` path rewrite changed a few pinned json files; these checks then stop the script.
+**Before running a figure or table script.** The scripts were written for the working folder of our machine and keep its layout. Copy the folders to these places under `$DINO_WORK`: `phdwm`, `experiments`, `ablations`, `extra` → `results/` (each folder by name; `scripts/setup_workdir.sh` does this), `docs/analysis` → `results/lab/analysis`, `docs/design` → `results/lab/design`, `figures/main` → `results/paper-phase-space-wm/output/figures`, `figures/mid4` → `results/figures/mid4`, `figures/verified` → `results/figures/20261209_verified`, `figures/early_fill` → `results/ptc_other/early_fill`, `figures/pusht` → `results/pusht_planning_ptc/paper_fig`. They read evaluation outputs under `$DINO_WORK/runs/` (download them from Hugging Face `hanbin5/ptc-cloth`). Some figure scripts also check sha256 lists of our machine (`runs/lab/hardware/...`) that are not released, and the `$DINO_WORK` path rewrite changed a few pinned json files; these checks then stop the script.
 
 **What we checked for this release.** We did not re-run the figure scripts from this release. Each figure's drawn values are stored next to it in `figures/*/out/*.json`, and the Table 3 values in `figures/ablation/` were checked against the report. Table 3 rows "visual latent q only" and "+ patch-wise projection" got more seeds after the report was written; the table below gives both.
 
@@ -202,7 +198,7 @@ Run every command from `$DINO_WORK`. The figure scripts find each other by their
 
 | In this repository | Place under `$DINO_WORK` |
 |---|---|
-| `phdwm/<x>` | `results/<x>` |
+| `phdwm/<x>`, `experiments/<x>`, `ablations/<x>`, `extra/<x>` | `results/<x>` (`scripts/setup_workdir.sh`) |
 | `docs/analysis/<x>` | `results/lab/analysis/<x>` |
 | `figures/main/` | `results/paper-phase-space-wm/output/figures/` |
 | `figures/mid4/` | `results/figures/mid4/` |
