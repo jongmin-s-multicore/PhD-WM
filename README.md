@@ -1,7 +1,6 @@
 # PhD-WM: Patch-level phase-space Dynamics World Model
 
-Jaekyung Kim\*, Hanbin Oh\*, Guebeen Lee\* — Department of Software, Chung-Ang University  
-\*Equal contribution
+Hanbin Oh, Jaekyung Kim, Guebeen Lee — School of Computer Science and Engineering, Chung-Ang University
 
 **Project page:** https://jongmin-s-multicore.github.io/PhD-WM/
 
