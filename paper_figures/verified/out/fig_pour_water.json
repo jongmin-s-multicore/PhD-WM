@@ -1,0 +1,68 @@
+{
+ "figure": "fig_pour_water",
+ "sources": {
+  "po_read": {
+   "path": "$DINO_WORK/results/lab/analysis/ptc_other_datasets/po_read_20261209T015658Z.json",
+   "sha256": "80d40a6dfd78d76d7b9f3140d2fbb55dd12f8f8deb17855f495fae25b2a1b23c"
+  }
+ },
+ "data": {
+  "real_reference": 1.0,
+  "PTC_n_pass": 5,
+  "base_pass": true,
+  "verdict_mark": "가르지 못함",
+  "groups": {
+   "band high": {
+    "label": "High water (judged)",
+    "V_read": 0.9664458343359363,
+    "n_episodes": {
+     "ood": 24,
+     "ind": 50
+    },
+    "n_kept": 10,
+    "mark": "가르지 못함",
+    "rollout": {
+     "Rbar_DINOWM": 0.09375365772724233,
+     "Rbar_PTC": 0.05455805007240351,
+     "D": -0.039195607654838815,
+     "lo": -0.17691007759310146,
+     "hi": 0.06629192112143488
+    },
+    "one_step": {
+     "Rbar_DINOWM": 0.8124530407476724,
+     "Rbar_PTC": 0.915516642198457,
+     "D": 0.10306360145078453,
+     "lo": 0.07469102998569561,
+     "hi": 0.1316490678691667
+    }
+   },
+   "band low": {
+    "label": "Low water (secondary)",
+    "V_read": 0.9893364599714379,
+    "n_episodes": {
+     "ood": 26,
+     "ind": 50
+    },
+    "n_kept": 10,
+    "mark": "PT-C 가 더 지킨다",
+    "rollout": {
+     "Rbar_DINOWM": -0.00885112184087595,
+     "Rbar_PTC": 0.1267095549677711,
+     "D": 0.13556067680864703,
+     "lo": 0.08286466622349759,
+     "hi": 0.1892967457567604
+    },
+    "one_step": {
+     "Rbar_DINOWM": 0.8773494893351828,
+     "Rbar_PTC": 0.9143603422700801,
+     "D": 0.037010852934897365,
+     "lo": 0.0005353276251917288,
+     "hi": 0.07371711639787158
+    }
+   }
+  }
+ },
+ "made_utc": "2026-12-09T08:32:07Z",
+ "png": "$DINO_WORK/results/paper_figures/20261209_verified/out/fig_pour_water.png",
+ "pdf": "$DINO_WORK/results/paper_figures/20261209_verified/out/fig_pour_water.pdf"
+}

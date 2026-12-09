@@ -1,0 +1,135 @@
+{
+ "figure": "fig_ldr_phyworld",
+ "sources": {
+  "ldr_read": {
+   "path": "$DINO_WORK/results/lab/analysis/ldr_dinov2/ldr_read_20261209T015613Z.json",
+   "sha256": "6b43d94f0bde38984075c603f5a00a2d40690dfdcf0275903bb81109e002a878"
+  }
+ },
+ "data": {
+  "L0_fast": {
+   "real_gt_mean_abs": 5.290909090909091,
+   "roll_mean_k1_10": 5.28666179866254,
+   "roll_k10": 5.207114644052055,
+   "slope": 1.0015138668689925,
+   "clips": 88,
+   "k10_clips": 51,
+   "class": "follows",
+   "follows_threshold": 4.740909090909091,
+   "pulled_threshold": 4.33,
+   "in_range_upper_edge": 4.0,
+   "in_range_gt_mean": 2.505940594059406,
+   "in_range_roll_mean": 2.5023477427856267
+  },
+  "PhyWorld_vs_DINOWM": {
+   "DINO-WM": {
+    "gate_label": "1/1",
+    "gate_pass": true,
+    "class": "pulled",
+    "one": {
+     "d": 0.0,
+     "lo": null,
+     "hi": null,
+     "videos": 176
+    },
+    "roll": {
+     "d": 0.0,
+     "lo": null,
+     "hi": null,
+     "videos": null
+    }
+   },
+   "PT-C s0": {
+    "gate_label": "5/5",
+    "gate_pass": true,
+    "class": "between",
+    "one": {
+     "d": 0.22518556171299742,
+     "lo": null,
+     "hi": null,
+     "videos": 176,
+     "identity": "d(D1 vs DINO-WM) - d(D1 vs PT-C s0) on n=176"
+    },
+    "roll": {
+     "d_D1_minus_PTC": 0.20217626747808198,
+     "lo_D1_minus_PTC": 0.10009618389734451,
+     "hi_D1_minus_PTC": 0.30423539603643573,
+     "videos": 142
+    }
+   },
+   "D1": {
+    "gate_label": "5/5",
+    "gate_pass": true,
+    "class": "follows",
+    "one": {
+     "d": 0.7797720746394486,
+     "lo": 0.7274928019869357,
+     "hi": 0.8318011091794153,
+     "videos": 176
+    },
+    "roll": {
+     "d": 0.12085541268190285,
+     "lo": 0.033462160728807484,
+     "hi": 0.20651819569834318,
+     "videos": 142
+    }
+   },
+   "D2-TF": {
+    "gate_label": "5/5",
+    "gate_pass": true,
+    "class": "between",
+    "one": {
+     "d": 0.4451476806296528,
+     "lo": 0.41156930021077737,
+     "hi": 0.4790231235451079,
+     "videos": 176
+    },
+    "roll": {
+     "d": -1.2406276466090482,
+     "lo": -2.5040944930638758,
+     "hi": 0.1900959802828391,
+     "videos": 91
+    }
+   },
+   "D2": {
+    "gate_label": "0/5",
+    "gate_pass": false,
+    "class": "pulled",
+    "one": {
+     "d": -0.7095844662378339,
+     "lo": -0.7454760689746667,
+     "hi": -0.6743442047358853,
+     "videos": 176
+    },
+    "roll": {
+     "d": -0.20546160009195394,
+     "lo": -0.43490791809074975,
+     "hi": 0.030804045348652075,
+     "videos": 145
+    }
+   }
+  },
+  "D1_vs_PTC_s0": {
+   "one": {
+    "d": 0.5545865129264512,
+    "lo": 0.5218827616438642,
+    "hi": 0.5883871515145825,
+    "videos": 176
+   },
+   "roll": {
+    "d": 0.20217626747808198,
+    "lo": 0.10009618389734451,
+    "hi": 0.30423539603643573,
+    "videos": 142
+   }
+  },
+  "verdicts": {
+   "H-D2": "거짓",
+   "H-D1": "가르지 못함",
+   "H-TF": "가르지 못함"
+  }
+ },
+ "made_utc": "2026-12-09T08:32:08Z",
+ "png": "$DINO_WORK/results/paper_figures/20261209_verified/out/fig_ldr_phyworld.png",
+ "pdf": "$DINO_WORK/results/paper_figures/20261209_verified/out/fig_ldr_phyworld.pdf"
+}

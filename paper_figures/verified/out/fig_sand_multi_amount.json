@@ -1,0 +1,293 @@
+{
+ "figure": "fig_sand_multi_amount",
+ "sources": {
+  "ma_read": {
+   "path": "$DINO_WORK/results/lab/analysis/multi_amount/ma_read_20261209T024129Z.json",
+   "sha256": "5e1552d8ed4ebf05609e39e7eede6af1eac37c377416ecca8e1987434a1273d5"
+  }
+ },
+ "data": {
+  "real_reference": 1.0,
+  "training_amounts": {
+   "single": [
+    1.0
+   ],
+   "multi": [
+    0.75,
+    1.0,
+    1.5
+   ]
+  },
+  "G_long": {
+   "DINOWM_single": {
+    "W1": true,
+    "W2": true,
+    "W3": true
+   },
+   "DINOWM_multi": {
+    "W1": true,
+    "W2": true,
+    "W3": false
+   },
+   "PTC_single": {
+    "W1": true,
+    "W2": true,
+    "W3": true
+   },
+   "PTC_multi": {
+    "W1": true,
+    "W2": true,
+    "W3": true
+   }
+  },
+  "W1_retention_by_amount": {
+   "DINOWM_single": {
+    "0.5": {
+     "amount_key": "a050",
+     "Rbar": 0.5481908238328511
+    },
+    "0.75": {
+     "amount_key": "a075",
+     "Rbar": 0.44584903755489247
+    },
+    "1.25": {
+     "amount_key": "a125",
+     "Rbar": 0.4219832013719067
+    },
+    "1.5": {
+     "amount_key": "a150",
+     "Rbar": 0.4861522791089581
+    },
+    "2": {
+     "amount_key": "a200",
+     "Rbar": 0.5397705443697356
+    },
+    "3": {
+     "amount_key": "a300",
+     "Rbar": 0.5763307520178624
+    }
+   },
+   "DINOWM_multi": {
+    "0.5": {
+     "amount_key": "a050",
+     "Rbar": 0.8321745663796067
+    },
+    "0.75": {
+     "amount_key": "a075",
+     "Rbar": 0.9670921196280505
+    },
+    "1.25": {
+     "amount_key": "a125",
+     "Rbar": 1.0150763053986627
+    },
+    "1.5": {
+     "amount_key": "a150",
+     "Rbar": 0.985461835307306
+    },
+    "2": {
+     "amount_key": "a200",
+     "Rbar": 0.8395992992926722
+    },
+    "3": {
+     "amount_key": "a300",
+     "Rbar": 0.8128928860052602
+    }
+   },
+   "PTC_single": {
+    "0.5": {
+     "amount_key": "a050",
+     "Rbar": 0.6434894676025994
+    },
+    "0.75": {
+     "amount_key": "a075",
+     "Rbar": 0.5779153017684645
+    },
+    "1.25": {
+     "amount_key": "a125",
+     "Rbar": 0.6033716571071531
+    },
+    "1.5": {
+     "amount_key": "a150",
+     "Rbar": 0.6252545613426885
+    },
+    "2": {
+     "amount_key": "a200",
+     "Rbar": 0.6559296633518139
+    },
+    "3": {
+     "amount_key": "a300",
+     "Rbar": 0.6930440541462421
+    }
+   },
+   "PTC_multi": {
+    "0.5": {
+     "amount_key": "a050",
+     "Rbar": 0.9280618720267009
+    },
+    "0.75": {
+     "amount_key": "a075",
+     "Rbar": 0.993200768914283
+    },
+    "1.25": {
+     "amount_key": "a125",
+     "Rbar": 0.9716367713558756
+    },
+    "1.5": {
+     "amount_key": "a150",
+     "Rbar": 0.9944030596459144
+    },
+    "2": {
+     "amount_key": "a200",
+     "Rbar": 0.9078900886269882
+    },
+    "3": {
+     "amount_key": "a300",
+     "Rbar": 0.8964281420713238
+    }
+   }
+  },
+  "a200_retention_by_window": {
+   "DINOWM_single": {
+    "W1": {
+     "Rbar": 0.5397705443697356,
+     "g_long_pass": true
+    },
+    "W2": {
+     "Rbar": 0.20921045393999593,
+     "g_long_pass": true
+    },
+    "W3": {
+     "Rbar": 0.03877946721592018,
+     "g_long_pass": true
+    }
+   },
+   "DINOWM_multi": {
+    "W1": {
+     "Rbar": 0.8395992992926722,
+     "g_long_pass": true
+    },
+    "W2": {
+     "Rbar": 0.7309301952780671,
+     "g_long_pass": true
+    },
+    "W3": {
+     "Rbar": 0.39505701567965246,
+     "g_long_pass": false
+    }
+   },
+   "PTC_single": {
+    "W1": {
+     "Rbar": 0.6559296633518139,
+     "g_long_pass": true
+    },
+    "W2": {
+     "Rbar": 0.35799055864229434,
+     "g_long_pass": true
+    },
+    "W3": {
+     "Rbar": 0.19393111138598668,
+     "g_long_pass": true
+    }
+   },
+   "PTC_multi": {
+    "W1": {
+     "Rbar": 0.9078900886269882,
+     "g_long_pass": true
+    },
+    "W2": {
+     "Rbar": 0.8081534963146508,
+     "g_long_pass": true
+    },
+    "W3": {
+     "Rbar": 0.6603512923592648,
+     "g_long_pass": true
+    }
+   }
+  },
+  "a200_comparisons_95ci": {
+   "H-width (DINO-WM)": {
+    "W1": {
+     "D": 0.2998287549229366,
+     "lo": 0.27307889952093295,
+     "hi": 0.32931123929013323,
+     "mark": "multi 가 더 지킨다",
+     "read_under_g_long": true
+    },
+    "W2": {
+     "D": 0.5217197413380712,
+     "lo": 0.4799848703275841,
+     "hi": 0.5660371255185568,
+     "mark": "multi 가 더 지킨다",
+     "read_under_g_long": true
+    },
+    "W3": {
+     "D": null,
+     "lo": null,
+     "hi": null,
+     "mark": "읽지 않음 (범위 안 gate, W3)",
+     "read_under_g_long": false,
+     "unread_rows": [
+      "DINO-WM multi"
+     ]
+    }
+   },
+   "H-width (PT-C)": {
+    "W1": {
+     "D": 0.25196042527517426,
+     "lo": 0.23227003221702508,
+     "hi": 0.2740301186229804,
+     "mark": "multi 가 더 지킨다",
+     "read_under_g_long": true
+    },
+    "W2": {
+     "D": 0.4501629376723565,
+     "lo": 0.41889349986508334,
+     "hi": 0.48683790467924914,
+     "mark": "multi 가 더 지킨다",
+     "read_under_g_long": true
+    },
+    "W3": {
+     "D": 0.46642018097327814,
+     "lo": 0.4115675717791126,
+     "hi": 0.52642963344964,
+     "mark": "multi 가 더 지킨다",
+     "read_under_g_long": true
+    }
+   },
+   "H-model": {
+    "W1": {
+     "D": 0.06829078933431598,
+     "lo": 0.05658755221491605,
+     "hi": 0.08043378451780137,
+     "mark": "가르지 못함",
+     "read_under_g_long": true
+    },
+    "W2": {
+     "D": 0.0772233010365837,
+     "lo": 0.02870195914013711,
+     "hi": 0.1305203698911511,
+     "mark": "가르지 못함",
+     "read_under_g_long": true
+    },
+    "W3": {
+     "D": null,
+     "lo": null,
+     "hi": null,
+     "mark": "읽지 않음 (범위 안 gate, W3)",
+     "read_under_g_long": false,
+     "unread_rows": [
+      "DINO-WM multi"
+     ]
+    }
+   }
+  },
+  "verdicts": {
+   "H-width (DINO-WM)": "참",
+   "H-width (PT-C)": "참",
+   "H-model": "가르지 못함"
+  }
+ },
+ "made_utc": "2026-12-09T08:33:15Z",
+ "png": "$DINO_WORK/results/paper_figures/20261209_verified/out/fig_sand_multi_amount.png",
+ "pdf": "$DINO_WORK/results/paper_figures/20261209_verified/out/fig_sand_multi_amount.pdf"
+}
