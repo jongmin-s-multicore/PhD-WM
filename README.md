@@ -10,6 +10,8 @@ Team 06 · Task ID T12 (CSE 59358-01 3D Machine Intelligence, Fall 2026)
 
 [![Report](https://img.shields.io/badge/Report-PDF-b31b1b)](https://github.com/jongmin-s-multicore/paper/blob/main/main.pdf)
 [![Project Page](https://img.shields.io/badge/Project-Page-blue)](https://jongmin-s-multicore.github.io/PhD-WM/)
+[![Slides](https://img.shields.io/badge/Slides-PDF-orange)](presentation/team06_T12_final_slides.pdf)
+[![Video](https://img.shields.io/badge/Talk-Video-red)](presentation/team06_T12_final_video.mp4)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-ptc--cloth-yellow)](https://huggingface.co/hanbin5/ptc-cloth)
 
 <img src="assets/readme/qualitative_rollout.png" width="95%">
@@ -112,6 +114,7 @@ PhD-WM/
 ├── extra/          other experiments of the project that are not in the report tables; some are imported by the report code (see extra/README.md)
 ├── figures/        scripts and stored values of every report figure and table
 ├── dino_wm/        DINO-WM code (fork of gaoyuezhou/dino_wm at 0a9492f) with our data loaders, the DINO-WM (teacher-forced) trainer and our reproduction (repro/)
+├── presentation/   final slides (PDF, 45 pages) and the talk video (12 min)
 ├── docs/           design and result of each experiment (Korean), sealed readings, report tables, run records, sources and licenses
 ├── assets/         images of this README
 └── environment.yaml
