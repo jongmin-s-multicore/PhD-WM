@@ -124,7 +124,7 @@ PhD-WM/
 └── environment.yaml
 ```
 
-The code was developed on branch `hanbin5/ptc-cloth` of [jongmin-s-multicore/thread0](https://github.com/jongmin-s-multicore/thread0/tree/hanbin5/ptc-cloth) (commit `56a682b`) and reorganized into these folders for this release. Our code is about 155,000 lines of Python in 455 files plus 112 shell run scripts; the DINO-WM code is about 16,000 lines.
+The code was developed on branch `hanbin5/ptc-cloth` of [jongmin-s-multicore/thread0](https://github.com/jongmin-s-multicore/thread0/tree/hanbin5/ptc-cloth) (commit `56a682b`) and reorganized into these folders for this release. Our code is about 152,000 lines of Python in 488 files (`phdwm/` 85,000, the readers in `docs/analysis/` 60,000, `figures/` 8,000) plus 112 shell run scripts; the DINO-WM code (`dino_wm/`, `dino_wm_cloth/`) is about 20,000 lines.
 
 | Path | Content |
 |---|---|
