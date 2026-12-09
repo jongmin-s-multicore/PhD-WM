@@ -11,4 +11,4 @@
 | `long_rollout/` | 50-step evaluation data and rollouts | appendix |
 | `video_tools/` | rollout videos | project page |
 
-Ours (teacher-forced) R1 and the ablation rows are in `../ablations/`.
+Ours (teacher-forced) R1 and the ablation rows are in `ablations/`.

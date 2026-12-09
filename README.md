@@ -35,7 +35,7 @@ We evaluate out-of-distribution generalization on deformable and particle-based 
 
 ## Core code
 
-The method itself is a small amount of code on top of DINO-WM. `experiments/`, `ablations/` and `extra/` are the experiment machinery: data generation (Push Sand, water), evaluation, sealed readers, ablation variants and PushT planning.
+The method itself is a small amount of code on top of DINO-WM. `experiments/`, `experiments/ablations/` and `extra/` are the experiment machinery: data generation (Push Sand, water), evaluation, sealed readers, ablation variants and PushT planning.
 
 | What | Where |
 |---|---|
@@ -45,7 +45,7 @@ The method itself is a small amount of code on top of DINO-WM. `experiments/`, `
 | q = standardized frozen DINOv2 patch tokens; p = Savitzky–Golay temporal derivative of q | `Standardize` in [`core/lc6p_train.py`](phdwm/core/lc6p_train.py); `sg_momentum` in [`lehami_phyworld/lh_common.py`](phdwm/lehami_phyworld/lh_common.py) |
 | Autoregressive rollout loss (anchor at frame 3, self-fed steps, MSE on q and p) | `lehami_loss` in `lh_common.py` (our model passes `zero_sigreg`, so the SIGReg term is zero) |
 | Training loop (AdamW, cosine decay, batch 8, fp32) | `cmd_train` in `lc6p_train.py`; run for the report by [`cloth_mid4/m4_train.py`](experiments/cloth_mid4/m4_train.py) (`train --kind PT --arm C`) |
-| Teacher-forced variant (R-TF / R1) | [`ptc_mech/`](ablations/ptc_mech) (`run_pm_r1.sh`), [`ptc_split/rs_models.py`](ablations/ptc_split/rs_models.py) |
+| Teacher-forced variant (R-TF / R1) | [`ptc_mech/`](experiments/ablations/ptc_mech) (`run_pm_r1.sh`), [`ptc_split/rs_models.py`](experiments/ablations/ptc_split/rs_models.py) |
 
 ## Main results
 
@@ -108,7 +108,7 @@ Repository: https://github.com/jongmin-s-multicore/PhD-WM (branch `main`). The s
 PhD-WM/
 ├── phdwm/          the model: predictor.py, loss.py (report names) and their implementation (core/, lehami_phyworld/)
 ├── experiments/    the experiments of the report: Cloth Size, Pour Water, Push Sand, PushT, 50-step rollouts
-├── ablations/      Table 3: ablation models and Ours (teacher-forced)
+│   └── ablations/  Table 3: ablation models and Ours (teacher-forced)
 ├── extra/          other experiments of the project that are not in the report tables
 ├── figures/        scripts and stored values of every report figure and table
 ├── dino_wm/        DINO-WM code (fork of gaoyuezhou/dino_wm at 0a9492f) with our data loaders, the DINO-WM (teacher-forced) trainer and our reproduction (repro/)
@@ -118,12 +118,12 @@ PhD-WM/
 └── environment.yaml
 ```
 
-The code was developed on branch `hanbin5/ptc-cloth` of [jongmin-s-multicore/thread0](https://github.com/jongmin-s-multicore/thread0/tree/hanbin5/ptc-cloth) (commit `56a682b`) and reorganized into these folders for this release. Our code is about 152,000 lines of Python in 488 files (`phdwm/`, `experiments/`, `ablations/`, `extra/` 85,000, the readers in `docs/analysis/` 60,000, `figures/` 8,000) plus 112 shell run scripts; the DINO-WM code (`dino_wm/`) is about 20,000 lines.
+The code was developed on branch `hanbin5/ptc-cloth` of [jongmin-s-multicore/thread0](https://github.com/jongmin-s-multicore/thread0/tree/hanbin5/ptc-cloth) (commit `56a682b`) and reorganized into these folders for this release. Our code is about 152,000 lines of Python in 488 files (`phdwm/`, `experiments/` (with `experiments/ablations/`), `extra/` 85,000, the readers in `docs/analysis/` 60,000, `figures/` 8,000) plus 112 shell run scripts; the DINO-WM code (`dino_wm/`) is about 20,000 lines.
 
 | Path | Content |
 |---|---|
 | `phdwm/` | the model ([`phdwm/README.md`](phdwm/README.md)) |
-| `experiments/`, `ablations/`, `extra/` | training, evaluation and analysis code, one folder per experiment; each group has a README that says which folder makes which report table |
+| `experiments/` (with `experiments/ablations/`), `extra/` | training, evaluation and analysis code, one folder per experiment; each group has a README that says which folder makes which report table |
 | `figures/` | the scripts and values of the figures and tables in the report (see below) |
 | `dino_wm/` | DINO-WM code (`train.py`, `plan.py`, `models/`, `conf/`, `datasets/`, `env/`, `planning/`); see `dino_wm/README.md`. Our additions are marked `[repro]`: the Cloth Size and ACWM-Phys data loaders (`datasets/acwm_*`), the DINO-WM (teacher-forced) trainer `repro/colab/predictor_multi.py`, evaluation scripts in `repro/eval/`, and opt-in memory options for 24 GB GPUs (off by default). `dino_wm/repro/`: our DINO-WM reproduction (environment setup, settings `dino_wm/repro/SETTINGS.md`, evaluation scripts) |
 | `docs/design/` | design (written before the values) and result of each experiment (Korean) |
@@ -163,7 +163,7 @@ Nothing large is stored in this repository. Download with `huggingface-cli downl
 
 The scripts use these environment variables (`dino_wm/repro/env.sh` sets them; `docs/README_experiments.md`, "Paths"):
 
-- `DINO_WORK`: working folder. Run `DINO_WORK=<dir> bash scripts/setup_workdir.sh`: it links every folder of `phdwm/`, `experiments/`, `ablations/` and `extra/` as `$DINO_WORK/results/<name>` and `dino_wm/` as `$DINO_WORK/thread0-clothsize` (see the folder map under "Exact commands").
+- `DINO_WORK`: working folder. Run `DINO_WORK=<dir> bash scripts/setup_workdir.sh`: it links every folder of `phdwm/`, `experiments/`, `experiments/ablations/` and `extra/` as `$DINO_WORK/results/<name>` and `dino_wm/` as `$DINO_WORK/thread0-clothsize` (see the folder map under "Exact commands").
 - `DATASET_DIR`: data folder (Hugging Face datasets above).
 - `DINO_TRAIN`: DINO-WM training outputs.
 
@@ -198,7 +198,7 @@ Run every command from `$DINO_WORK`. The figure scripts find each other by their
 
 | In this repository | Place under `$DINO_WORK` |
 |---|---|
-| `phdwm/<x>`, `experiments/<x>`, `ablations/<x>`, `extra/<x>` | `results/<x>` (`scripts/setup_workdir.sh`) |
+| `phdwm/<x>`, `experiments/<x>`, `experiments/ablations/<x>`, `extra/<x>` | `results/<x>` (`scripts/setup_workdir.sh`) |
 | `docs/analysis/<x>` | `results/lab/analysis/<x>` |
 | `figures/main/` | `results/paper-phase-space-wm/output/figures/` |
 | `figures/mid4/` | `results/figures/mid4/` |
