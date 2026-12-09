@@ -127,7 +127,7 @@ The code was developed on branch `hanbin5/ptc-cloth` of [jongmin-s-multicore/thr
 
 | Path | Content |
 |---|---|
-| `phdwm/` | our model, training, evaluation and analysis code for every experiment in the report |
+| `phdwm/` | our model, training, evaluation and analysis code, one folder per experiment; [`phdwm/README.md`](phdwm/README.md) lists which folder makes which report table |
 | `figures/` | the scripts and values of the figures and tables in the report (see below) |
 | `dino_wm/` | DINO-WM code (`train.py`, `plan.py`, `models/`, `conf/`, `datasets/`, `env/`, `planning/`); see `dino_wm/README.md`. Our additions are marked `[repro]`: the Cloth Size and ACWM-Phys data loaders (`datasets/acwm_*`), the DINO-WM (teacher-forced) trainer `repro/colab/predictor_multi.py`, evaluation scripts in `repro/eval/`, and opt-in memory options for 24 GB GPUs (off by default). `dino_wm/repro/`: our DINO-WM reproduction (environment setup, settings `dino_wm/repro/SETTINGS.md`, evaluation scripts) |
 | `docs/design/` | design (written before the values) and result of each experiment (Korean) |
