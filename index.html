@@ -268,32 +268,6 @@
     </div>
   </section>
 
-  <!-- Analysis -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Analysis: Limits of Linear Size Probing</h2>
-      <div class="columns is-vcentered">
-        <div class="column is-5">
-          <img class="figure-img" src="static/images/size_probing.png" alt="Linear and MLP probe readout before and after LEACE erasure">
-        </div>
-        <div class="column is-7">
-          <div class="content">
-            <p>
-              On a PyFleX-generated cloth-moving dataset with nine cloth sizes, we apply scalar LEACE at each DINO-WM predictor
-              block to erase linearly decodable cloth-size information from the visual latent.
-            </p>
-            <p>
-              After erasure, linear readout drops close to zero, yet an MLP probe still predicts size (A), and linear readout
-              partly recovers at the next block (B). A physical attribute therefore cannot necessarily be fully characterized
-              by a simple linear probe, which makes it difficult to interpret or manipulate directly. This motivates making
-              scene dynamics an explicit part of the latent state.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Resources -->
   <section class="section">
     <div class="container is-max-desktop">
@@ -302,7 +276,7 @@
         <div class="column">
           <div class="resource-card">
             <h3 class="title is-5"><i class="fab fa-github"></i>&nbsp; Code</h3>
-            <p>Training, evaluation and probing code.</p>
+            <p>Training and evaluation code.</p>
             <a href="https://github.com/jongmin-s-multicore" target="_blank">github.com/jongmin-s-multicore</a>
           </div>
         </div>
