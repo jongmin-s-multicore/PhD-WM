@@ -72,6 +72,8 @@
     .resource-card h3 { margin-bottom: 0.5rem !important; }
     .hf-icon { height: 1.1em; width: auto; vertical-align: -0.15em; }
     .hf-icon-lg { height: 1.2em; }
+    .in-short p, .in-short li { max-width: 72ch; }
+    .in-short h3.title { margin-top: 1.5rem; margin-bottom: 0.5rem; }
     .lab-badge { margin: 1rem 0 .25rem; }
     .lab-badge a { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem 1rem .35rem .45rem;
       border: 1px solid var(--border-color); border-radius: 999px; background: var(--background-secondary);
@@ -182,6 +184,46 @@
           water in the pouring container for longer, closer to the simulated sequence. We noticed this pattern while viewing
           rollouts (post hoc, one seed); the final amount of water does not differ clearly between the two models.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- In short -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="content in-short">
+        <h2 class="title is-3 has-text-centered">Why PhD-WM</h2>
+
+        <h3 class="title is-5">The problem</h3>
+        <p>
+          Show DINO-WM a cloth 4.2 times larger than any cloth it was trained on. Over nine predicted steps it draws the cloth
+          smaller, on average about 30&nbsp;% of the way back toward the training sizes (drift \(u = 0.296\)).
+          The rollout still looks like a cloth. It no longer has the right size.
+        </p>
+
+        <h3 class="title is-5">The idea</h3>
+        <p>
+          A DINOv2 patch token says what a patch looks like. We give each of the 196 tokens a second latent \(p\) that says
+          how it is changing, computed from the last four frames with a Savitzky&ndash;Golay derivative. A Transformer looks
+          at all patches at once and predicts how both latents change, instead of predicting the next state directly.
+        </p>
+
+        <h3 class="title is-5">What we found</h3>
+        <ul>
+          <li><b>Unseen cloth sizes.</b> Lower drift than DINO-WM at all six unseen sizes: 63&nbsp;%, 47&nbsp;% and 37&nbsp;%
+            lower at 2.00, 2.48 and 4.2&times;. Against DINO-WM trained with our autoregressive recipe, 30&ndash;42&nbsp;% lower
+            on small cloths and 40&nbsp;% lower at 4.2&times;; at 2.00 and 2.48&times; the two differ by less than 0.05.</li>
+          <li><b>Pouring water.</b> Before the real stream reaches the target box, DINO-WM already draws 0.546 of the real final
+            amount of water there; ours draws 0.011 (real: 0.007). We noticed this while viewing rollouts (post hoc, one seed),
+            and the final amount of water does not differ clearly between the two.</li>
+          <li><b>Planning.</b> On PushT, goals 50 steps away are reached in 0.40 of the pairs, against 0.17 for DINO-WM
+            (one seed).</li>
+          <li><b>No single part explains it.</b> At 4.2&times;, autoregressive training alone does not lower \(u\)
+            (0.296 to 0.310). The residual output, the patch-wise projection and \(p\) lower it step by step to 0.233, 0.215
+            and 0.186; no single step lowers it by 0.10 or more.</li>
+          <li><b>Where it breaks.</b> Over 50 steps, our cloth often looks blurred and broken into pieces from about step 25,
+            while both DINO-WM variants keep one thin strip. Our comparisons use 9-step rollouts.</li>
+        </ul>
       </div>
     </div>
   </section>
