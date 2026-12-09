@@ -324,6 +324,70 @@
     </div>
   </section>
 
+  <!-- More evaluation videos -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">More Evaluation Rollouts</h2>
+      <div class="content">
+        <p>
+          All videos are decoded by the same shared decoder. Panel labels use the names in our code:
+          <i>DINO-WM mid4 (B)</i> = DINO-WM (teacher-forced), <i>M</i> = DINO-WM (autoregressive),
+          <i>PT-C</i> = Ours (autoregressive). Each video shows single episodes for illustration; the numbers are in
+          Main Results and in the report.
+        </p>
+
+        <h3 class="title is-5">Every cloth size (9-step rollout)</h3>
+        <video class="teaser-video" style="max-height: 90vh;" autoplay controls muted loop playsinline preload="metadata">
+          <source src="static/videos/cloth_sizes_rollout.mp4" type="video/mp4">
+        </video>
+        <p class="figure-caption">
+          One episode per cloth size, from 0.40&times; at the top to 1.60&times; at the bottom (out-of-range sizes first,
+          then in-range sizes). Frames 0&ndash;3 are real; frames 4&ndash;12 are predicted by each model from its own outputs.
+          Columns: ground truth, DINO-WM (teacher-forced, seed 2), DINO-WM (autoregressive, seed 1), Ours (autoregressive,
+          seed 1). The border marks the model whose cloth size is closest to the ground truth over steps 4&ndash;12 in this
+          episode; it is not ours on every size.
+        </p>
+
+        <h3 class="title is-5">Longer rollouts (50 steps)</h3>
+        <div class="columns">
+          <div class="column">
+            <video class="teaser-video" autoplay controls muted loop playsinline preload="metadata">
+              <source src="static/videos/long_rollout_a420.mp4" type="video/mp4">
+            </video>
+            <p class="figure-caption has-text-centered">4.2&times; (out of range)</p>
+          </div>
+        </div>
+        <div class="columns">
+          <div class="column">
+            <video class="teaser-video" autoplay controls muted loop playsinline preload="metadata">
+              <source src="static/videos/long_rollout_ind.mp4" type="video/mp4">
+            </video>
+            <p class="figure-caption has-text-centered">1.00&times; (between the training sizes)</p>
+          </div>
+        </div>
+        <p class="figure-caption">
+          Columns: ground truth, DINO-WM (teacher-forced), Ours (autoregressive), DINO-WM (autoregressive).
+          At 4.2&times; the real cloth stays large; both DINO-WM variants shrink it into a thin strip, while ours keeps it
+          wider. At 1.00&times; the real cloth itself hangs as a thin strip, which both DINO-WM variants follow; ours draws
+          it wider and, later in the rollout, blurred and broken into pieces. This is a failure case of our model:
+          the comparisons in the report use 9-step rollouts, and over longer rollouts our cloth breaks into pieces.
+        </p>
+
+        <h3 class="title is-5">Push Sand, 2.0&times; the amount of sand (out of range)</h3>
+        <video class="teaser-video" autoplay controls muted loop playsinline preload="metadata">
+          <source src="static/videos/sand_a200.mp4" type="video/mp4">
+        </video>
+        <p class="figure-caption">
+          Columns: ground truth, DINO-WM (teacher-forced) trained on one amount (<i>single</i>) and on three amounts
+          (<i>multi</i>), and Ours (autoregressive) trained on one and on three amounts. Seed 0, one episode.
+          In the report, ours keeps more of the sand difference than DINO-WM (0.641 vs. 0.539 with one amount, 0.909 vs. 0.841
+          with three), but all models move the sand about half as much as the real scene, and copying the last observed
+          frame already gives 0.927.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- Resources -->
   <section class="section">
     <div class="container is-max-desktop">
