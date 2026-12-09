@@ -111,14 +111,17 @@
               <span class="author-block">Department of Software, Chung-Ang University, Seoul, South Korea</span>
               <span class="eql-cntrb"><small><br><sup>*</sup>Equal Contribution</small></span>
             </div>
+            <div class="is-size-6 publication-authors" style="margin-top: 0.5rem;">
+              Team 06 &middot; Task ID: T12 &middot; CSE 59358-01 3D Machine Intelligence, Fall 2026
+            </div>
 
             <div class="column has-text-centered">
               <div class="publication-links">
-                <!-- TODO: replace href and remove "is-disabled-link" once the paper PDF is ready -->
                 <span class="link-block">
-                  <a href="#" class="external-link button is-normal is-rounded is-dark is-disabled-link" aria-disabled="true">
+                  <a href="https://github.com/jongmin-s-multicore/paper/blob/main/main.pdf" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                    <span>Paper (coming soon)</span>
+                    <span>Report (PDF)</span>
                   </a>
                 </span>
 
@@ -154,8 +157,9 @@
         <p class="figure-caption">
           <b>Qualitative rollout comparison in a high-water-volume simulation.</b>
           Frames at the same video times show the simulation, DINO-WM, and our method; \(t\) denotes the zero-indexed video frame number.
-          DINO-WM predicts water accumulating in the receiving container earlier, while our rollout retains water in the
-          pouring container for longer, closer to the simulated sequence.
+          In this example, DINO-WM predicts water accumulating in the receiving container earlier, while our rollout retains
+          water in the pouring container for longer, closer to the simulated sequence. We noticed this pattern while viewing
+          rollouts (post hoc, one seed); the final amount of water does not differ clearly between the two models.
         </p>
       </div>
     </div>
@@ -169,16 +173,15 @@
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p>
-              Recent world models can predict future states that are visually plausible, yet their rollouts often violate
-              the underlying physical dynamics, particularly under conditions not covered by the training data. Capturing
-              how a scene evolves, rather than merely imitating how it appears, is crucial for real-world applications such
-              as robotics, autonomous driving, and interactive simulation. In this work, we propose a patch-level,
-              phase-space-inspired representation for latent world models, in which each patch token of a frozen,
-              pre-trained DINOv2 encoder is augmented with a dynamics latent derived from its temporal derivative.
-              A residual Transformer predictor jointly updates the visual and dynamics latents, capturing spatial
-              interactions across patches while predicting changes relative to the current state instead of the next
-              state itself. We evaluate out-of-distribution generalization on deformable and particle-based scenarios to
-              investigate whether this representation supports predictions that better follow physical dynamics.
+              World models can produce visually plausible rollouts, yet their predictions increasingly violate physical
+              laws over long horizons, especially outside the training distribution. Physics-based learning mitigates this
+              by supplying explicit physical quantities, but a world model observes only pixels and knows neither these
+              quantities nor which dynamics govern the scene. Prior latent models that recover such quantities from pixels
+              assume simple dynamics and lightweight encoders, which restricts them to simple systems. We instead treat the
+              features of a frozen, pre-trained DINOv2 encoder as an abstract physical state, and tie them to dynamics by
+              augmenting each patch token with a latent derived from its temporal derivative. A residual Transformer
+              predictor jointly updates both latents across patches, predicting changes relative to the current state.
+              We evaluate out-of-distribution generalization on deformable and particle-based scenarios.
             </p>
           </div>
         </div>
@@ -197,8 +200,9 @@
             an explicit part of the state.</li>
           <li><b>Residual Transformer predictor.</b> A ViT attends across all patches and outputs increments
             \((\Delta q, \Delta p)\) that update the current state, rather than regressing the next state directly.</li>
-          <li><b>OoD evaluation.</b> We evaluate out-of-distribution generalization on the deformable (Cloth Move) and
-            particle (Push Sand) regimes of ACWM-Phys, and ablate the contribution of each component.</li>
+          <li><b>OoD evaluation.</b> We evaluate out-of-distribution generalization on unseen cloth sizes (the Cloth Move
+            scene of ACWM-Phys rebuilt in PyFleX), Pour Water (ACWM-Phys) and Push Sand (our own PyFleX scene), check planning
+            on PushT, and ablate the contribution of each component.</li>
         </ul>
       </div>
     </div>
@@ -254,6 +258,53 @@
     </div>
   </section>
 
+  <!-- Main results -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Main Results</h2>
+      <div class="content">
+        <p>
+          We train on four cloth sizes (0.60, 0.80, 1.25 and 1.60&times; the base size) and test on six unseen sizes.
+          The drift \(u\) measures how far the size of the cloth in the rollout moves from its true size toward the
+          training range (\(u = 0\): true size kept; \(u = 1\): nearest training size reached; lower is better).
+          All models share the same frozen DINOv2 ViT-S/14 encoder, data and metric.
+        </p>
+        <div class="table-container">
+        <table class="table is-narrow is-fullwidth" style="font-size: 0.92rem;">
+          <thead>
+            <tr><th>Model (\(u\) &darr;)</th><th>0.10&times;</th><th>0.26&times;</th><th>0.40&times;</th><th>2.00&times;</th><th>2.48&times;</th><th>4.2&times;</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>DINO-WM (teacher-forced)</td><td>0.322</td><td>0.237</td><td>0.237</td><td>0.361</td><td>0.281</td><td>0.296</td></tr>
+            <tr><td>DINO-WM (autoregressive)</td><td>0.408</td><td>0.310</td><td>0.327</td><td>0.156</td><td>0.192</td><td>0.310</td></tr>
+            <tr><td>Ours (autoregressive)</td><td>0.287</td><td>0.198</td><td>0.190</td><td>0.132</td><td>0.149</td><td>0.186</td></tr>
+            <tr><td>Ours (teacher-forced)</td><td>0.137</td><td>0.186</td><td>0.294</td><td>0.096</td><td>0.125</td><td>0.100</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="figure-caption" style="margin-top: -0.5rem;">
+          Drift \(u\) toward the training range on unseen cloth sizes. Mean over three seeds and model steps 4&ndash;12.
+        </p>
+        <p>
+          Our model has a lower \(u\) than DINO-WM at every unseen cloth size, most clearly on large cloths, where it
+          reduces \(u\) by 63&nbsp;%, 47&nbsp;% and 37&nbsp;% at 2.00, 2.48 and 4.2&times;. Compared with DINO-WM trained
+          autoregressively like ours, it lowers \(u\) by 30&ndash;42&nbsp;% on small cloths and by 40&nbsp;% at 4.2&times;;
+          at 2.00 and 2.48&times; the two differ by less than 0.05. In the ablation at 4.2&times;, no single component
+          (autoregressive training, residual output, patch-wise projection, dynamics latent) lowers \(u\) by 0.10 or more.
+        </p>
+        <p>
+          On PushT planning with MPC-CEM (one seed), ours succeeds more often for goals 50 steps away
+          (0.40 vs. 0.17) and for the farthest goals (4 of 20 pairs vs. none).
+        </p>
+        <p>
+          <b>Limitations.</b> Our results are empirical, and we have no theoretical account of why the dynamics latent and
+          the residual, patch-wise update help out of distribution. Our comparisons cover 9-step rollouts; over longer
+          rollouts our cloth breaks into pieces. See the report for water and sand, the ablations and the failure cases.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- Rollout video -->
   <section class="section">
     <div class="container is-max-desktop">
@@ -263,7 +314,7 @@
       </video>
       <p class="figure-caption">
         Pouring rollouts under in-distribution (InD), low, and high water volumes. Each triplet shows the simulation
-        (<i>Real</i>), DINO-WM, and our model (<i>PT-C</i>).
+        (<i>Real</i>), DINO-WM, and our model (labeled <i>PT-C</i> in the video).
       </p>
     </div>
   </section>
@@ -289,8 +340,9 @@
         </div>
         <div class="column">
           <div class="resource-card">
-            <h3 class="title is-5"><i class="fas fa-file-pdf"></i>&nbsp; Paper</h3>
-            <p>The paper is in preparation. The link will be added here once it is released.</p>
+            <h3 class="title is-5"><i class="fas fa-file-pdf"></i>&nbsp; Report</h3>
+            <p>Final report (CVPR format) with all results and the appendix.</p>
+            <a href="https://github.com/jongmin-s-multicore/paper/blob/main/main.pdf" target="_blank">Report PDF</a>
           </div>
         </div>
       </div>

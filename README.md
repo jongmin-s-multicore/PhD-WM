@@ -11,7 +11,7 @@ updates the visual and dynamics latents across patches, predicting changes relat
 
 ## Links
 
-- Paper: coming soon
+- Report: https://github.com/jongmin-s-multicore/paper/blob/main/main.pdf
 - Code: https://github.com/jongmin-s-multicore
 - Data & checkpoints: https://huggingface.co/hanbin5/ptc-cloth
 
@@ -19,6 +19,6 @@ updates the visual and dynamics latents across patches, predicting changes relat
 
 This repository hosts the project page (`index.html` + `static/`), built from the
 [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template).
-To serve it, enable GitHub Pages under **Settings → Pages → Deploy from a branch → `main` / root**.
+To serve it, enable GitHub Pages under **Settings → Pages → Deploy from a branch → `pages` / root**.
 
-When the paper is released, update the "Paper" button in `index.html` (search for `TODO`).
+The report PDF is at https://github.com/jongmin-s-multicore/paper/blob/main/main.pdf.
